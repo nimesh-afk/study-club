@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
-import { STAGE_LABEL, canStartTopic, type Stage } from "@/lib/progress/stages";
+import { NOTES_REQUIRED, STAGE_LABEL, canStartTopic, canTakeCheckpoint, reached, type Stage } from "@/lib/progress/stages";
 import type { NotesAiResult } from "@/lib/notes/service";
 import { NotesUpload } from "./notes-upload";
 
@@ -42,6 +42,8 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
     ((progress ?? []).find((p) => p.objective_id === topicId)?.stage ?? "locked") as Stage;
   const stage = stageOf(topic.id);
   const open = canStartTopic(topic, subjectTopics ?? [], stageOf);
+  // Ready for the checkpoint but not passed yet (notes in, or notes step off).
+  const checkpointReady = !reached(stage, "checkpoint_passed") && canTakeCheckpoint(stage, open);
   const latest = submissions?.[0];
   const result = latest?.ai_result as NotesAiResult | null | undefined;
   const subjectName = (topic.subjects as unknown as { name: string } | null)?.name;
@@ -60,7 +62,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
       </p>
 
       <section className="mt-6">
-        <h2 className="font-semibold">What your notes need to cover</h2>
+        <h2 className="font-semibold">{NOTES_REQUIRED ? "What your notes need to cover" : "Key points"}</h2>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
           {keyPoints.map((k) => (
             <li key={k}>{k}</li>
@@ -74,7 +76,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
         </p>
       )}
 
-      {stage === "locked" && open && (
+      {NOTES_REQUIRED && stage === "locked" && open && (
         <section className="mt-6 rounded-xl border border-zinc-200 p-4">
           <h2 className="font-semibold">Step 1: send your notes</h2>
           <p className="mt-1 mb-3 text-sm text-zinc-600">
@@ -85,10 +87,13 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
         </section>
       )}
 
-      {stage === "notes_in" && (
+      {checkpointReady && (
         <section className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm">
-          <p className="font-medium">Your notes are in.</p>
-          <p className="mt-1">Step 2: the checkpoint quiz. Get every question right to pass.</p>
+          {stage === "notes_in" && <p className="font-medium">Your notes are in.</p>}
+          <p className="mt-1">
+            {NOTES_REQUIRED ? "Step 2: the" : "The"} checkpoint quiz. Get every question right to pass.
+            Short written answers are marked by an AI, not a person.
+          </p>
           <Link
             href={`/student/topics/${topic.id}/checkpoint`}
             className="mt-3 inline-block rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white"
@@ -98,7 +103,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
         </section>
       )}
 
-      {stage !== "locked" && stage !== "notes_in" && (
+      {reached(stage, "checkpoint_passed") && (
         <section className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm">
           <p className="font-medium">Checkpoint passed.</p>
           <p className="mt-1">

@@ -3,42 +3,22 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AI_PAUSED_MESSAGE } from "@/lib/ai/budget";
 import { markAttempt, openOrStartAttempt } from "@/lib/checkpoint/service";
-import { reached, type Stage } from "@/lib/progress/stages";
+import { checkpointAccess } from "@/lib/progress/access";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export type CheckpointState = { message: string; isError: boolean };
-
-// The student's stage for an approved topic (student session: RLS).
-async function stageFor(studentId: string, topicId: string): Promise<Stage | null> {
-  const supabase = await createClient();
-  const { data: topic } = await supabase
-    .from("objectives")
-    .select("id")
-    .eq("id", topicId)
-    .eq("status", "approved")
-    .maybeSingle();
-  if (!topic) return null;
-  const { data: progress } = await supabase
-    .from("topic_progress")
-    .select("stage")
-    .eq("student_id", studentId)
-    .eq("objective_id", topicId)
-    .maybeSingle();
-  return (progress?.stage ?? "locked") as Stage;
-}
 
 // Starts a checkpoint (or reopens the unfinished one) and shows it.
 export async function startCheckpoint(formData: FormData): Promise<void> {
   const profile = await requireRole(["student"]);
   const topicId = String(formData.get("objective_id") ?? "");
   if (!UUID.test(topicId)) return;
-  const stage = await stageFor(profile.id, topicId);
-  if (!stage || !reached(stage, "notes_in")) redirect(`/student/topics/${topicId}`);
+  const access = await checkpointAccess(profile.id, topicId);
+  if (!access?.allowed) redirect(`/student/topics/${topicId}`);
   const attemptId = await openOrStartAttempt(createAdminClient(), profile.id, topicId);
   redirect(`/student/topics/${topicId}/checkpoint${attemptId ? "" : "?notready=1"}`);
 }

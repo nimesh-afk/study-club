@@ -6,7 +6,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { questionsForStudent, type AttemptResult } from "@/lib/checkpoint/service";
 import { CHECKPOINT_MAX, CHECKPOINT_MIN } from "@/lib/checkpoint/rules";
-import { reached, type Stage } from "@/lib/progress/stages";
+import { reached } from "@/lib/progress/stages";
+import { checkpointAccess } from "@/lib/progress/access";
 import { startCheckpoint } from "./actions";
 import { QuizForm } from "./quiz-form";
 
@@ -27,14 +28,9 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
     .eq("status", "approved")
     .maybeSingle();
   if (!topic) notFound();
-  const { data: progress } = await supabase
-    .from("topic_progress")
-    .select("stage")
-    .eq("student_id", profile.id)
-    .eq("objective_id", id)
-    .maybeSingle();
-  const stage = (progress?.stage ?? "locked") as Stage;
-  if (!reached(stage, "notes_in")) redirect(`/student/topics/${id}`);
+  const access = await checkpointAccess(profile.id, id);
+  if (!access?.allowed) redirect(`/student/topics/${id}`);
+  const stage = access.stage;
 
   const { data: attempts } = await supabase
     .from("checkpoint_attempts")
