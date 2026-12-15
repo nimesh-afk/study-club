@@ -276,6 +276,8 @@ npm test           # once tests are set up
 - **Public GitHub repo** (free branch protection + free Vercel collaboration). Because the code is public: no secrets, student data, real names or VCAA documents in the repo, ever.
 - **15 Dec 2026:** added **VCE Mathematical Methods Units 3&4** (`METH34`, study design 2023–2027). VCAA's Mathematics study design is one combined document (Foundation, General, Methods, Specialist), so upload only the Methods Units 3 and 4 pages as the syllabus; the scope note also tells the AI to ignore the rest.
 - *(open)* What parents can see (summaries only vs full responses).
+- **15 Dec 2026: Supabase stays on the Free plan until January 2027, then upgrades to Pro** (no inactivity pausing, 7 days of daily backups). Until then the project can pause after a week without use.
+- **15 Dec 2026: Anthropic Console monthly spend limit set to US$30** (backstop to `AI_MONTHLY_BUDGET_CENTS`).
 - Login: 6-digit email code (no magic links). Emails sent via Resend from `studyclub@mail.piyatissa.com` (Supabase custom SMTP). Code verified with `verifyOtp({ type: "email" })`.
 - No `invites` table: an admin creates people directly (People page); guardian consent is stored on the student's profile (`guardian_consent_at`, required by a CHECK constraint).
 - Light theme only for V1.
@@ -304,7 +306,7 @@ Preview links look like `https://study-club-git-<branch>-mithuru.vercel.app` (Ve
 **Older plan (kept for reference) – Next:** apply migrations + merge; upload the VCE Chemistry 3&4 study design, propose/approve topics; upload 2024/2025 exams + examiner reports, extract/approve questions; test notes and checkpoint with a test student. Then M4 step 3: daily FSRS review, figures for questions, privacy page.
 **15 Dec 2026: daily review (#24) and figures (#25) merged and live**; migrations `20261215130000_review_deck` and `20261215140000_figures_bucket` applied. 45 approved questions (35 CHEM34, 10 METH34) were waiting for a figure; another Claude session is adding them. Next for V1: Supabase backups/plan decision, three-account test pass.
 Maths Methods 3&4 (`METH34`): subject added 15 Dec 2026 (migration `20261215110000_add_methods34`); 320 questions approved 15 Dec 2026 (VCAA 2024, 2025 and NHT Exams 1 and 2; refs like `VCAA 2024 Exam 2 Section A Q12`). Exam PDFs are on the Mac in `Claude outputs/methods/exams/` (that folder is git-ignored; never commit it).
-**Privacy page:** public `/privacy` (CLAUDE.md 6.3), linked from the login page and every signed-in page's footer. Contact for access/deletion requests: the admin email. Update it whenever what we collect changes.
+**Privacy page:** public `/privacy` (CLAUDE.md 6.3), linked from the login page and every signed-in page's footer. No email address on it (Nimesh's choice): access/deletion requests go to a mentor or the club admin. Update it whenever what we collect changes.
 Year 8 Maths so far: textbook uploaded and extracted (Essential Mathematics for the Victorian Curriculum 8, 3rd ed., 955 pages → 213 chunks); no curriculum or topics yet.
 
 **Checks Claude runs:** migrations on a local Postgres 16 with stub `auth`/`storage` schemas plus per-role RLS scripts; `tsc --noEmit` and `eslint src` in the Mac VM (`~/Documents/study-club`, mounted), using a git-ignored `.claudecheck/` tsconfig with generated route types because `next typegen`/`next build` can't run there (no network for the SWC binary).

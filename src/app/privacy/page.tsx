@@ -5,8 +5,6 @@ import Link from "next/link";
 
 export const metadata = { title: "Privacy · Study Club" };
 
-const ADMIN_EMAIL = "nimesh@piyatissa.com";
-
 export default function PrivacyPage() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
@@ -96,12 +94,8 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-semibold">Seeing, fixing or deleting your information</h2>
           <p className="mt-1">
-            Email the club admin at{" "}
-            <a href={`mailto:${ADMIN_EMAIL}`} className="underline">
-              {ADMIN_EMAIL}
-            </a>{" "}
-            to see what we hold about you or your child, to correct it, or to have it deleted. Parents can ask on
-            behalf of their child.
+            Ask your mentor or the club admin to see what we hold about you or your child, to correct it, or to have
+            it deleted. Parents can ask on behalf of their child.
           </p>
         </section>
       </div>
