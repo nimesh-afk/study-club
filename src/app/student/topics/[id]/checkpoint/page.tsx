@@ -10,6 +10,7 @@ import { reached } from "@/lib/progress/stages";
 import { checkpointAccess } from "@/lib/progress/access";
 import { startCheckpoint } from "./actions";
 import { QuizForm } from "./quiz-form";
+import { QuestionFigure } from "@/components/question-figure";
 
 // Marking short answers with the AI can take a little while.
 export const maxDuration = 60;
@@ -108,6 +109,7 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
                   <p className="text-sm text-zinc-600">
                     Question {i + 1} · <span className={r.correct ? "text-green-700" : "text-red-700"}>{r.correct ? "Correct" : "Not quite"}</span>
                   </p>
+                  {q && <QuestionFigure url={q.figureUrl} />}
                   {q && <p className="mt-1 whitespace-pre-line font-medium">{q.stem}</p>}
                   <p className="mt-2 text-sm">
                     <span className="text-zinc-600">Your answer:</span> {r.response || "(blank)"}

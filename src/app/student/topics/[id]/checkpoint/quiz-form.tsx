@@ -3,6 +3,7 @@
 import { startTransition, useActionState } from "react";
 import type { StudentQuestion } from "@/lib/checkpoint/service";
 import { submitCheckpoint, type CheckpointState } from "./actions";
+import { QuestionFigure } from "@/components/question-figure";
 
 const initialState: CheckpointState = { message: "", isError: false };
 const inputClass =
@@ -38,6 +39,7 @@ export function QuizForm({
             {q.marks ? ` · ${q.marks} mark${q.marks > 1 ? "s" : ""}` : ""}
           </legend>
           {q.context && <p className="mb-2 whitespace-pre-line text-zinc-700">{q.context}</p>}
+          <QuestionFigure url={q.figureUrl} />
           <p className="whitespace-pre-line font-medium">{q.stem}</p>
           {q.kind === "mcq" && q.options && (
             <div className="mt-3 flex flex-col gap-2">

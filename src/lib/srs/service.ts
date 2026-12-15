@@ -10,6 +10,7 @@ import { reached, type Stage } from "@/lib/progress/stages";
 import { applyRating, newCardSchedule, ratingForResult, type CardSchedule, type ReviewRating } from "./scheduler";
 import { buildQueue, startOfDay, todaySoFar, type QueueCard } from "./queue";
 import { nextDeckStage } from "./secure";
+import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
 
 type Admin = ReturnType<typeof createAdminClient>;
 
@@ -27,7 +28,7 @@ function reviewableQuestions(admin: Admin, columns: string) {
     .eq("status", "approved")
     .eq("is_current", true)
     .not("objective_id", "is", null)
-    .or("needs_figure.eq.false,figure_path.not.is.null");
+    .or(HAS_FIGURE_IF_NEEDED);
 }
 
 async function insertMissingCards(
@@ -148,6 +149,7 @@ export type ReviewQuestion = {
   options: { label: string; text: string }[] | null;
   marks: number | null;
   unit: string | null;
+  figureUrl: string | null;
   topicTitle: string;
 };
 
@@ -161,11 +163,13 @@ export async function questionForCard(admin: Admin, studentId: string, cardId: s
   if (!card || card.student_id !== studentId) return null;
   const { data: q } = await admin
     .from("questions")
-    .select("id, kind, context, stem, options, marks, answer, objectives(title, statement)")
+    .select("id, kind, context, stem, options, marks, answer, figure_path, objectives(title, statement)")
     .eq("id", card.question_id)
     .maybeSingle();
   if (!q) return null;
   const topic = q.objectives as unknown as { title: string | null; statement: string } | null;
+  const figurePath = (q.figure_path as string | null) ?? null;
+  const figureUrl = figurePath ? ((await signedFigureUrls(admin, [figurePath])).get(figurePath) ?? null) : null;
   return {
     cardId: card.id as string,
     reps: card.reps as number,
@@ -175,6 +179,7 @@ export async function questionForCard(admin: Admin, studentId: string, cardId: s
     options: (q.options as ReviewQuestion["options"]) ?? null,
     marks: (q.marks as number | null) ?? null,
     unit: q.kind === "numeric" ? ((q.answer as Answer).unit ?? null) || null : null,
+    figureUrl,
     topicTitle: topic?.title ?? topic?.statement ?? "",
   };
 }

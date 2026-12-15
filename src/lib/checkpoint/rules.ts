@@ -3,7 +3,7 @@
 export const CHECKPOINT_MIN = 5;
 export const CHECKPOINT_MAX = 8;
 // Extended answers need several marking points: too harsh for a 100% gate.
-// Questions that need a figure are left out until figures can be shown.
+// Questions that need a figure are used only once the figure has been added.
 export const CHECKPOINT_KINDS = ["mcq", "numeric", "short"] as const;
 export type CheckpointKind = (typeof CHECKPOINT_KINDS)[number];
 

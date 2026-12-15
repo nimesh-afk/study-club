@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Revealed, ReviewQuestion } from "@/lib/srs/service";
 import { answerCard, rateCard, showAnswer } from "./actions";
+import { QuestionFigure } from "@/components/question-figure";
 
 const inputClass =
   "w-full rounded-lg border border-zinc-300 px-3 py-2.5 text-base outline-none focus:border-zinc-900";
@@ -73,6 +74,7 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
           {question.marks ? ` · ${question.marks} mark${question.marks > 1 ? "s" : ""}` : ""}
         </p>
         {question.context && <p className="mt-2 whitespace-pre-line text-zinc-700">{question.context}</p>}
+        <QuestionFigure url={question.figureUrl} />
         <p className="mt-2 whitespace-pre-line font-medium">{question.stem}</p>
 
         {!written && (
