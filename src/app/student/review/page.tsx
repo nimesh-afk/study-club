@@ -26,6 +26,9 @@ export default async function ReviewPage() {
         Done today: {queue.doneToday}
         {queue.cards.length > 0 ? ` · ${queue.cards.length} to go` : ""} · up to {DAILY_CARD_LIMIT} cards a day
       </p>
+      <p className="mt-1 text-sm text-zinc-600">
+        No AI here: the app marks multiple-choice and number answers, and you mark your own written answers.
+      </p>
 
       {current ? (
         <div className="mt-6">

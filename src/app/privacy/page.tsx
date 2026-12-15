@@ -1,0 +1,104 @@
+import Link from "next/link";
+
+// Public privacy page (CLAUDE.md 6.3). Anyone can read it, logged in or not.
+// Keep it in plain words, and update it whenever what we collect changes.
+
+export const metadata = { title: "Privacy · Study Club" };
+
+export default function PrivacyPage() {
+  return (
+    <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
+      <Link href="/" className="text-sm text-zinc-600">
+        ← Study Club
+      </Link>
+      <h1 className="mt-2 text-2xl font-semibold">Privacy and safety</h1>
+      <p className="mt-1 text-sm text-zinc-600">Last updated 15 December 2026</p>
+
+      <div className="mt-6 flex flex-col gap-6 leading-relaxed">
+        <section>
+          <h2 className="font-semibold">Who we are</h2>
+          <p className="mt-1">
+            Study Club is a small, private study app for one family study club. You can only use it
+            if an adult in the club has invited you. Most of our students are under 18, and a parent
+            or guardian agrees before a student is added.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-semibold">What we keep</h2>
+          <ul className="mt-1 list-disc pl-5">
+            <li>Your email address (to send you a log-in code), a display name, your role and, for students, your year level.</li>
+            <li>
+              Your study progress: which topics you&apos;ve started, checkpoint quiz answers and scores, and your daily
+              review history (which questions, when, and how you rated them).
+            </li>
+            <li>
+              Photos of handwritten notes, if a student sends them. These are deleted 30 days after they&apos;ve been
+              checked; only the result (which key points were covered) is kept.
+            </li>
+          </ul>
+          <p className="mt-2">
+            We don&apos;t collect dates of birth, addresses, phone numbers, school ID numbers or photos of people. We
+            don&apos;t use advertising, analytics or tracking tools, and we never sell or share your information.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-semibold">Who can see it</h2>
+          <ul className="mt-1 list-disc pl-5">
+            <li>Students see their own work.</li>
+            <li>Mentors linked to a student see that student&apos;s answers, notes photos and progress.</li>
+            <li>
+              Parents linked to a student see a progress summary (topic stages and how much daily review was done),
+              not the student&apos;s answers or notes.
+            </li>
+            <li>The club admin can see everything, to run the app.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="font-semibold">How AI is used</h2>
+          <p className="mt-1">
+            Some checking is done by an AI, not a person: checking notes photos against a topic&apos;s key points,
+            and marking short written answers in checkpoint quizzes. Mentors can change the AI&apos;s decisions. The
+            daily review doesn&apos;t use AI.
+          </p>
+          <p className="mt-2">
+            The AI is Claude, made by Anthropic. When something needs checking, we send Anthropic the question, the
+            answer or notes photo, and the marking guide, but never your name or email. Anthropic may process this
+            outside Australia. Under Anthropic&apos;s commercial terms, it isn&apos;t used to train their models.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-semibold">Where it&apos;s stored</h2>
+          <p className="mt-1">
+            The app and its database run in Sydney (Vercel and Supabase). Log-in emails are sent through Resend.
+            Files such as notes photos are kept in private storage that only the people above can open.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-semibold">Keeping students safe</h2>
+          <p className="mt-1">
+            The AI only helps with schoolwork and is told to keep everything age-appropriate. If a student&apos;s
+            answer suggests they may be upset or unsafe, the app shows them where to get help and lets their mentor
+            know, so an adult can check in.
+          </p>
+          <p className="mt-2">
+            If you need to talk to someone: Kids Helpline <strong>1800 55 1800</strong> (free, any time), Lifeline{" "}
+            <strong>13 11 14</strong>. In an emergency, call <strong>000</strong>.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-semibold">Seeing, fixing or deleting your information</h2>
+          <p className="mt-1">
+            Ask your mentor or the club admin to see what we hold about you or your child, to correct it, or to have
+            it deleted. Parents can ask on behalf of their child.
+          </p>
+        </section>
+      </div>
+    </main>
+  );
+}

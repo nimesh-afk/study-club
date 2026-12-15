@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 !.env.example
+
+# Working files on the Mac (exam PDFs, textbooks): never commit (CLAUDE.md 5.5)
+/Claude outputs/

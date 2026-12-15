@@ -58,7 +58,7 @@ Built to work for **any Victorian high school subject**; Year 8 Mathematics is t
 ### M6: Guardrails before real use (both)
 - ☑ `src/lib/ai/client.ts` wrapper: safety system prompt, budget check, usage logging, per-student daily cap
 - ☑ Migration: `safety_flags` + RLS
-- ☐ AI disclosure on student screens; privacy page (incl. notes photos and their deletion)
+- ☑ AI disclosure on student screens and the login page; public `/privacy` page (incl. notes photos and their deletion)
 - ☐ Anthropic Console spend limit; Supabase backups checked; decide on Supabase Pro (free projects pause after a week idle)
 - ☐ Test pass with three real accounts (student, parent, mentor) on phone, iPad and laptop
 

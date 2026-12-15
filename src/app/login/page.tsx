@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentProfile, homeFor } from "@/lib/auth";
 import { LoginForm } from "./login-form";
@@ -25,6 +26,12 @@ export default async function LoginPage({
         </p>
       )}
       <LoginForm />
+      <p className="text-sm text-zinc-600">
+        Some checking in Study Club is done by an AI, not a person.{" "}
+        <Link href="/privacy" className="underline">
+          Privacy and safety
+        </Link>
+      </p>
     </main>
   );
 }
