@@ -125,9 +125,8 @@ Built:
 - `checkpoint_attempts` — student_id, objective_id, question_ids (uuid[], order shown), status (`open` | `marked`), results (jsonb per question: response, correct, feedback, correct_answer), score, total, passed, created_at, marked_at. Read: the student, linked mentors, admins. Written only by server code. Screen: `/student/topics/[id]/checkpoint`.
 - `safety_flags` — student_id, source (`checkpoint` | `notes` | `review`), source_id, reason, created_at, reviewed_by, reviewed_at. Read and mark reviewed: linked mentors and admins (shown on `/mentor`). Written by server code when the AI's `concern` flag is set.
 
-Planned:
-- `cards` — student_id, question_id, FSRS fields (due, stability, difficulty, elapsed_days, scheduled_days, reps, lapses, state, last_review)
-- `review_logs` — student_id, card id, rating, review time, previous schedule (kept so FSRS can be tuned later)
+- `cards` — student_id, question_id, objective_id (the question's topic, for "Secure"), FSRS fields (due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state 0–3, last_review), added_from (`checkpoint_pass` | `checkpoint_wrong`). One per student per question. Read: the student, linked mentors/parents, admins. **Written only by server code** (the schedule decides "Secure").
+- `review_logs` — card_id, student_id, rating (1–4), correct (auto-marked only), the schedule before the review, reviewed_at. No typed answers are stored, so parents can see activity. Read and written like `cards`. Screen: `/student/review`.
 
 ---
 
@@ -191,7 +190,7 @@ Students are minors. These rules are not optional, and they apply to every featu
   3. `grant` only the privileges needed (e.g. `select, insert, update, delete`) to the `authenticated` role.
   - Grant to `anon` **only** if logged-out users truly need it (almost never in this app), and say why in a comment in the migration.
   - GRANTs decide *whether* a role can touch the table at all; RLS policies decide *which rows*. We need both.
-- Students: read their own topic progress and notes submissions (server code writes them), upload to their own folder of the `notes` bucket, read/write their own cards and review logs; read approved topics. Questions reach students only through server code, one at a time.
+- Students: read their own topic progress, notes submissions, cards and review logs (server code writes them), upload to their own folder of the `notes` bucket; read approved topics. Questions reach students only through server code, one at a time.
 - Mentors: read their linked students' data; create/approve topics and questions; override notes decisions.
 - Parents: read their linked students' **progress summaries** (topic stages, activity, time). By default they do not see full free-text responses. *(Decision to confirm with the family.)*
 - The `SUPABASE_SECRET_KEY` (bypasses RLS) is used only in server code for admin jobs: invites, ingestion, usage logging, and trusted results users may read but not write (topic stages, notes decisions), always after checking who is asking. Never use it where the user's own session would do.
@@ -266,7 +265,8 @@ npm test           # once tests are set up
 - Question bank is built from uploaded tests and past exams: AI extracts and tags questions, mentors approve in bulk.
 - Daily review written answers are self-rated (no AI); checkpoint short answers are AI-marked (cheap model, one call per attempt) against the model answer.
 - Checkpoint uses only `mcq`, `numeric` and `short` questions without figures (extended answers are too harsh for a 100% gate; they go to daily review). Needs at least 5 eligible questions; draws up to 8, avoiding the last attempt's. Numeric answers accept units and "2.5 x 10^-3" style. Answers are shown after marking. Rules: `src/lib/checkpoint/rules.ts`.
-- Passing a checkpoint sets the stage to `checkpoint_passed`; the review-deck PR (FSRS) will move it to `practising` and create cards from checkpoint attempts (including wrong answers).
+- Passing a checkpoint sets the stage to `checkpoint_passed`; the review deck then moves it to `practising` and creates cards from checkpoint attempts (including wrong answers).
+- **15 Dec 2026: daily review built** (`src/lib/srs/`, `/student/review`). One shared job, `ensureDeck` (runs after every checkpoint and when the student opens their home or review page), adds a card for every question a checkpoint got wrong, and for every reviewable question of each topic past its checkpoint (including questions approved later), and moves `checkpoint_passed` topics to `practising`. MCQ/numeric: right = Good, wrong = Again. Written: student sees the model answer and picks Again/Hard/Good/Easy; anything they type stays in the browser. Queue: cards already started today that are due again first, then due reviews (most overdue first), then new cards taking turns between topics; limits count different cards per Melbourne day. Cards and logs are written only by server code (not by the student's session as first planned) so "Secure" can be trusted. Parents and mentors see review activity (cards today, cards and days this week), not answers. Tests: `npm test` (Node's built-in test runner, no extra dependency; `allowImportingTsExtensions` in tsconfig so `src/lib/srs` imports `./config.ts`).
 - Notes photos: AI decides, mentor can override; photos deleted 30 days after the decision. Pass rule: at least 80% of key points covered ("partly" counts half), readable, and actually study notes (`src/lib/notes/decide.ts`). Photos are shrunk to 1,600 px JPEG in the browser before upload. Old photos are deleted whenever notes are submitted or decided (no scheduled job).
 - Students see every subject that has approved topics (no per-student subject enrolment yet).
 - Trusted results (topic stages, notes decisions) are written by server code with the admin client after checking the caller; the API gives users read-only access to them.
@@ -301,6 +301,7 @@ Preview links look like `https://study-club-git-<branch>-mithuru.vercel.app` (Ve
 **Built 27 Nov 2026, waiting to merge (stacked PRs, merge in order):** #16 M2b any subject + topics → #17 M3 question bank → #18 M4 notes → #19 M4 checkpoint + safety flags → #20 M5 dashboards. Each of #16–#19 has a migration to apply to the live database **before** merging (`20261127090000_any_subject_topics`, `20261127100000_questions`, `20261127110000_notes_and_progress`, `20261127120000_checkpoint_and_safety`).
 **15 Dec 2026:** all migrations applied and #16–#20 merged. CHEM34: 20 topics approved; 336 questions approved (VCAA 2024, 2025, 2025 NHT exams + Edrolo ch 4 and 11). Test student account: 'Test Student' (nimesh+test@piyatissa.com, not linked to a mentor). Notes step switched off (PR feat/skip-notes-step).
 **Older plan (kept for reference) – Next:** apply migrations + merge; upload the VCE Chemistry 3&4 study design, propose/approve topics; upload 2024/2025 exams + examiner reports, extract/approve questions; test notes and checkpoint with a test student. Then M4 step 3: daily FSRS review (needs `npm install ts-fsrs` on the Mac: Claude's environments can't reach the npm registry), figures for questions, privacy page.
+**Daily review (feat/daily-review):** migration `20261215130000_review_deck` to apply before merging.
 Maths Methods 3&4 (`METH34`): subject added 15 Dec 2026 (migration `20261215110000_add_methods34`); no study design, topics or questions yet.
 Year 8 Maths so far: textbook uploaded and extracted (Essential Mathematics for the Victorian Curriculum 8, 3rd ed., 955 pages → 213 chunks); no curriculum or topics yet.
 

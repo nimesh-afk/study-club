@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { StudentProgress, type ProgressTopic } from "@/components/student-progress";
 import type { Stage } from "@/lib/progress/stages";
+import { activitySince, activityText, reviewActivity } from "@/lib/srs/activity";
 
 // Mentors see their linked students; admins see every student (RLS decides).
 export default async function MentorStudentsPage() {
@@ -17,7 +18,8 @@ export default async function MentorStudentsPage() {
     .order("display_name");
   const ids = (students ?? []).map((s) => s.id);
 
-  const [{ data: subjects }, { data: topics }, { data: progress }, { data: attempts }] = await Promise.all([
+  const weekAgo = activitySince();
+  const [{ data: subjects }, { data: topics }, { data: progress }, { data: attempts }, { data: logs }] = await Promise.all([
     supabase.from("subjects").select("id, name").order("name"),
     supabase.from("objectives").select("id, subject_id, title, statement").eq("status", "approved").order("sort_order"),
     ids.length
@@ -32,7 +34,11 @@ export default async function MentorStudentsPage() {
           .order("marked_at", { ascending: false })
           .limit(200)
       : Promise.resolve({ data: [] as { student_id: string; passed: boolean; marked_at: string }[] }),
+    ids.length
+      ? supabase.from("review_logs").select("student_id, card_id, reviewed_at").in("student_id", ids).gte("reviewed_at", weekAgo)
+      : Promise.resolve({ data: [] as { student_id: string; card_id: string; reviewed_at: string }[] }),
   ]);
+  const now = new Date();
 
   return (
     <SignedInShell profile={profile}>
@@ -61,6 +67,9 @@ export default async function MentorStudentsPage() {
             <p className="text-sm text-zinc-600">
               Checkpoints in the last 7 days: {lastWeek.length} ({lastWeek.filter((a) => a.passed).length} passed)
               {mine[0] ? ` · last ${new Date(mine[0].marked_at).toLocaleDateString("en-AU")}` : ""}
+            </p>
+            <p className="text-sm text-zinc-600">
+              {activityText(reviewActivity((logs ?? []).filter((l) => l.student_id === student.id), now))}
             </p>
             <div className="mt-3">
               <StudentProgress

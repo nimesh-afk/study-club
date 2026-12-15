@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { StudentProgress, type ProgressTopic } from "@/components/student-progress";
 import type { Stage } from "@/lib/progress/stages";
+import { activitySince, activityText, reviewActivity } from "@/lib/srs/activity";
 
 // Parents see a progress summary for each linked child (CLAUDE.md 6.2):
 // topic stages only, not notes photos or answers.
@@ -18,7 +19,8 @@ export default async function ParentHome() {
     .eq("relationship", "parent");
   const childIds = (links ?? []).map((l) => l.student_id);
 
-  const [{ data: children }, { data: subjects }, { data: topics }, { data: progress }] = await Promise.all([
+  const weekAgo = activitySince();
+  const [{ data: children }, { data: subjects }, { data: topics }, { data: progress }, { data: logs }] = await Promise.all([
     childIds.length
       ? supabase.from("profiles").select("id, display_name, year_level").in("id", childIds).order("display_name")
       : Promise.resolve({ data: [] as { id: string; display_name: string; year_level: number | null }[] }),
@@ -31,7 +33,12 @@ export default async function ParentHome() {
     childIds.length
       ? supabase.from("topic_progress").select("student_id, objective_id, stage").in("student_id", childIds)
       : Promise.resolve({ data: [] as { student_id: string; objective_id: string; stage: string }[] }),
+    // Review activity only (which cards, when), never answers.
+    childIds.length
+      ? supabase.from("review_logs").select("student_id, card_id, reviewed_at").in("student_id", childIds).gte("reviewed_at", weekAgo)
+      : Promise.resolve({ data: [] as { student_id: string; card_id: string; reviewed_at: string }[] }),
   ]);
+  const now = new Date();
 
   return (
     <SignedInShell profile={profile}>
@@ -47,6 +54,9 @@ export default async function ParentHome() {
             {child.display_name}
             {child.year_level ? <span className="font-normal text-zinc-600"> · Year {child.year_level}</span> : null}
           </h2>
+          <p className="text-sm text-zinc-600">
+            {activityText(reviewActivity((logs ?? []).filter((l) => l.student_id === child.id), now))}
+          </p>
           <div className="mt-3">
             <StudentProgress
               subjects={subjects ?? []}

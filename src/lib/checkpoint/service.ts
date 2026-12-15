@@ -35,7 +35,7 @@ export type AttemptResult = {
   correct_answer: string;
 };
 
-type Answer = {
+export type Answer = {
   correct_option?: string;
   value?: number;
   unit?: string;
@@ -110,7 +110,7 @@ export async function questionsForStudent(admin: Admin, questionIds: string[]): 
     }));
 }
 
-function correctAnswerText(kind: string, answer: Answer): string {
+export function correctAnswerText(kind: string, answer: Answer): string {
   if (kind === "mcq") return `${answer.correct_option}`;
   if (kind === "numeric")
     return [`${answer.value}${answer.unit ? ` ${answer.unit}` : ""}`, answer.model_answer]

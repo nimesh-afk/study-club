@@ -1,0 +1,277 @@
+// Server-only daily review jobs (CLAUDE.md 1 step 3). Cards and review logs are
+// written by server code with the admin client, always for one student who has
+// already been checked (requireRole). Questions are mentor-only in the
+// database, so they're read here too; answers only go to the browser after the
+// student has answered.
+import { createAdminClient } from "@/lib/supabase/admin";
+import { correctAnswerText, type Answer } from "@/lib/checkpoint/service";
+import { mcqCorrect, numericCorrect } from "@/lib/checkpoint/rules";
+import { reached, type Stage } from "@/lib/progress/stages";
+import { applyRating, newCardSchedule, ratingForResult, type CardSchedule, type ReviewRating } from "./scheduler";
+import { buildQueue, startOfDay, todaySoFar, type QueueCard } from "./queue";
+import { nextDeckStage } from "./secure";
+
+type Admin = ReturnType<typeof createAdminClient>;
+
+const CARD_COLUMNS =
+  "id, student_id, question_id, objective_id, due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state, last_review";
+
+type CardRow = CardSchedule & { id: string; student_id: string; question_id: string; objective_id: string };
+
+// Questions the review can use: approved, current, with a topic, and with
+// their figure if they need one.
+function reviewableQuestions(admin: Admin, columns: string) {
+  return admin
+    .from("questions")
+    .select(columns)
+    .eq("status", "approved")
+    .eq("is_current", true)
+    .not("objective_id", "is", null)
+    .or("needs_figure.eq.false,figure_path.not.is.null");
+}
+
+async function insertMissingCards(
+  admin: Admin,
+  studentId: string,
+  questions: { id: string; objective_id: string }[],
+  addedFrom: "checkpoint_pass" | "checkpoint_wrong",
+  now: Date,
+) {
+  if (questions.length === 0) return;
+  const rows = questions.map((q) => ({
+    student_id: studentId,
+    question_id: q.id,
+    objective_id: q.objective_id,
+    added_from: addedFrom,
+    ...newCardSchedule(now),
+  }));
+  // Existing cards keep their schedule.
+  await admin.from("cards").upsert(rows, { onConflict: "student_id,question_id", ignoreDuplicates: true });
+}
+
+// Makes sure the student's deck has every card it should (safe to run often):
+//   * every question a checkpoint got wrong (CLAUDE.md 1 step 2);
+//   * every reviewable question of each topic past its checkpoint, including
+//     questions approved later;
+// and moves topics that just passed their checkpoint to "Practising".
+export async function ensureDeck(admin: Admin, studentId: string, now = new Date()): Promise<void> {
+  const [{ data: progress }, { data: attempts }, { data: existing }] = await Promise.all([
+    admin.from("topic_progress").select("objective_id, stage").eq("student_id", studentId),
+    admin.from("checkpoint_attempts").select("results").eq("student_id", studentId).eq("status", "marked"),
+    admin.from("cards").select("question_id").eq("student_id", studentId),
+  ]);
+  const have = new Set((existing ?? []).map((c) => c.question_id as string));
+
+  const wrongIds = new Set<string>();
+  for (const a of attempts ?? [])
+    for (const r of (a.results ?? []) as { question_id: string; correct: boolean }[])
+      if (!r.correct && !have.has(r.question_id)) wrongIds.add(r.question_id);
+
+  const deckTopics = (progress ?? [])
+    .filter((p) => reached(p.stage as Stage, "checkpoint_passed"))
+    .map((p) => p.objective_id as string);
+
+  type Q = { id: string; objective_id: string };
+  const [{ data: wrongData }, { data: topicData }] = await Promise.all([
+    wrongIds.size
+      ? reviewableQuestions(admin, "id, objective_id").in("id", [...wrongIds])
+      : Promise.resolve({ data: [] }),
+    deckTopics.length
+      ? reviewableQuestions(admin, "id, objective_id").in("objective_id", deckTopics)
+      : Promise.resolve({ data: [] }),
+  ]);
+  const wrong = (wrongData ?? []) as unknown as Q[];
+  const topicQuestions = (topicData ?? []) as unknown as Q[];
+
+  await insertMissingCards(admin, studentId, wrong.filter((q) => !have.has(q.id)), "checkpoint_wrong", now);
+  await insertMissingCards(
+    admin,
+    studentId,
+    topicQuestions.filter((q) => !have.has(q.id) && !wrongIds.has(q.id)),
+    "checkpoint_pass",
+    now,
+  );
+
+  const justPassed = (progress ?? []).filter((p) => p.stage === "checkpoint_passed").map((p) => p.objective_id);
+  if (justPassed.length)
+    await admin
+      .from("topic_progress")
+      .update({ stage: "practising" })
+      .eq("student_id", studentId)
+      .eq("stage", "checkpoint_passed")
+      .in("objective_id", justPassed);
+}
+
+export type DailyQueue = {
+  cards: QueueCard[];
+  doneToday: number;
+  // When the next card that isn't due yet comes back today (e.g. after "Again").
+  nextLaterToday: string | null;
+};
+
+// Today's queue for the student. Cards whose question was retired (or lost
+// its figure) are skipped.
+export async function loadQueue(admin: Admin, studentId: string, now = new Date()): Promise<DailyQueue> {
+  const dayStart = startOfDay(now);
+  const [{ data: cards }, { data: logs }] = await Promise.all([
+    admin.from("cards").select("id, objective_id, state, due, question_id").eq("student_id", studentId),
+    admin
+      .from("review_logs")
+      .select("card_id, state, reviewed_at")
+      .eq("student_id", studentId)
+      .gte("reviewed_at", dayStart.toISOString()),
+  ]);
+  const all = (cards ?? []) as (QueueCard & { question_id: string })[];
+  const { data: usable } = all.length
+    ? await reviewableQuestions(admin, "id").in("id", [...new Set(all.map((c) => c.question_id))])
+    : { data: [] };
+  const ok = new Set(((usable ?? []) as unknown as { id: string }[]).map((q) => q.id));
+  const live = all.filter((c) => ok.has(c.question_id));
+
+  const today = todaySoFar(logs ?? [], dayStart);
+  const queue = buildQueue(live, today, now);
+  const dayEnd = dayStart.getTime() + 24 * 60 * 60 * 1000;
+  const later = live
+    .filter((c) => today.cardIds.has(c.id))
+    .map((c) => new Date(c.due).getTime())
+    .filter((t) => t > now.getTime() && t < dayEnd)
+    .sort((a, b) => a - b)[0];
+  return { cards: queue, doneToday: today.cardIds.size, nextLaterToday: later ? new Date(later).toISOString() : null };
+}
+
+export type ReviewQuestion = {
+  cardId: string;
+  reps: number;
+  kind: "mcq" | "numeric" | "short" | "extended";
+  context: string | null;
+  stem: string;
+  options: { label: string; text: string }[] | null;
+  marks: number | null;
+  unit: string | null;
+  topicTitle: string;
+};
+
+// The question on a card, WITHOUT its answer.
+export async function questionForCard(admin: Admin, studentId: string, cardId: string): Promise<ReviewQuestion | null> {
+  const { data: card } = await admin
+    .from("cards")
+    .select("id, student_id, reps, question_id")
+    .eq("id", cardId)
+    .maybeSingle();
+  if (!card || card.student_id !== studentId) return null;
+  const { data: q } = await admin
+    .from("questions")
+    .select("id, kind, context, stem, options, marks, answer, objectives(title, statement)")
+    .eq("id", card.question_id)
+    .maybeSingle();
+  if (!q) return null;
+  const topic = q.objectives as unknown as { title: string | null; statement: string } | null;
+  return {
+    cardId: card.id as string,
+    reps: card.reps as number,
+    kind: q.kind as ReviewQuestion["kind"],
+    context: (q.context as string | null) ?? null,
+    stem: q.stem as string,
+    options: (q.options as ReviewQuestion["options"]) ?? null,
+    marks: (q.marks as number | null) ?? null,
+    unit: q.kind === "numeric" ? ((q.answer as Answer).unit ?? null) || null : null,
+    topicTitle: topic?.title ?? topic?.statement ?? "",
+  };
+}
+
+// Loads a card that must be the student's and in today's queue, plus its question.
+async function cardInQueue(admin: Admin, studentId: string, cardId: string, reps: number, now: Date) {
+  const queue = await loadQueue(admin, studentId, now);
+  if (!queue.cards.some((c) => c.id === cardId)) return null;
+  const { data: card } = await admin.from("cards").select(CARD_COLUMNS).eq("id", cardId).maybeSingle();
+  if (!card || card.student_id !== studentId || card.reps !== reps) return null;
+  const { data: q } = await admin.from("questions").select("kind, answer").eq("id", card.question_id).maybeSingle();
+  if (!q) return null;
+  return { card: card as CardRow, kind: q.kind as string, answer: q.answer as Answer };
+}
+
+export type Revealed = { correctAnswer: string; modelAnswer: string; markingPoints: string[] };
+
+function reveal(kind: string, answer: Answer): Revealed {
+  return {
+    correctAnswer: correctAnswerText(kind, answer),
+    modelAnswer: answer.model_answer ?? "",
+    markingPoints: answer.marking_points ?? [],
+  };
+}
+
+// Written questions: show the model answer so the student can rate themselves.
+// Nothing is saved until they rate.
+export async function revealWritten(
+  admin: Admin,
+  studentId: string,
+  cardId: string,
+  reps: number,
+): Promise<Revealed | null> {
+  const found = await cardInQueue(admin, studentId, cardId, reps, new Date());
+  if (!found || (found.kind !== "short" && found.kind !== "extended")) return null;
+  return reveal(found.kind, found.answer);
+}
+
+export type ReviewOutcome = { correct: boolean | null; revealed: Revealed };
+
+// Records one review. MCQ and numeric are marked here (right = Good, wrong =
+// Again); written answers use the student's own rating.
+export async function recordReview(input: {
+  admin: Admin;
+  studentId: string;
+  cardId: string;
+  reps: number;
+  response?: string;
+  rating?: ReviewRating;
+}): Promise<ReviewOutcome | null> {
+  const { admin, studentId, cardId, reps } = input;
+  const now = new Date();
+  const found = await cardInQueue(admin, studentId, cardId, reps, now);
+  if (!found) return null;
+  const { card, kind, answer } = found;
+
+  let correct: boolean | null = null;
+  let rating: ReviewRating;
+  if (kind === "mcq" || kind === "numeric") {
+    const response = (input.response ?? "").trim().slice(0, 200);
+    correct =
+      kind === "mcq"
+        ? mcqCorrect(answer.correct_option ?? "", response)
+        : numericCorrect(Number(answer.value), Number(answer.tolerance_pct ?? 2), response);
+    rating = ratingForResult(correct);
+  } else {
+    if (!input.rating) return null;
+    rating = input.rating;
+  }
+
+  const next = applyRating(card, rating, now);
+  // Only update if nobody reviewed this card in the meantime (double submit).
+  const { data: updated } = await admin
+    .from("cards")
+    .update(next.card)
+    .eq("id", card.id)
+    .eq("reps", card.reps)
+    .select("id");
+  if (!updated || updated.length === 0) return null;
+
+  await admin.from("review_logs").insert({ card_id: card.id, student_id: studentId, correct, ...next.log });
+  await updateTopicStage(admin, studentId, card.objective_id);
+  return { correct, revealed: reveal(kind, answer) };
+}
+
+// Practising ↔ Secure for one topic (CLAUDE.md 1 "Topic progress").
+async function updateTopicStage(admin: Admin, studentId: string, topicId: string) {
+  const [{ data: progress }, { data: cards }] = await Promise.all([
+    admin.from("topic_progress").select("stage").eq("student_id", studentId).eq("objective_id", topicId).maybeSingle(),
+    admin.from("cards").select("scheduled_days").eq("student_id", studentId).eq("objective_id", topicId),
+  ]);
+  if (!progress) return;
+  const stage = nextDeckStage(progress.stage as string, (cards ?? []) as { scheduled_days: number }[]);
+  if (!stage) return;
+  await admin
+    .from("topic_progress")
+    .update({ stage, ...(stage === "secure" ? { secure_at: new Date().toISOString() } : {}) })
+    .eq("student_id", studentId)
+    .eq("objective_id", topicId);
+}
