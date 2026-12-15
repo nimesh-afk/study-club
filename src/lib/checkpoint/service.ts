@@ -235,11 +235,17 @@ export async function markAttempt(input: {
       .maybeSingle();
     const stage = (progress?.stage ?? "locked") as Stage;
     if (!reached(stage, "checkpoint_passed")) {
-      await admin
-        .from("topic_progress")
-        .update({ stage: "checkpoint_passed", checkpoint_passed_at: new Date().toISOString() })
-        .eq("student_id", studentId)
-        .eq("objective_id", attempt.objective_id);
+      // Upsert: with the notes step off (NOTES_REQUIRED), the student may not
+      // have a progress row for this topic yet.
+      await admin.from("topic_progress").upsert(
+        {
+          student_id: studentId,
+          objective_id: attempt.objective_id,
+          stage: "checkpoint_passed",
+          checkpoint_passed_at: new Date().toISOString(),
+        },
+        { onConflict: "student_id,objective_id" },
+      );
     }
   }
   return { ok: true, passed, concern };

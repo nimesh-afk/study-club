@@ -24,6 +24,18 @@ export function reached(stage: Stage, target: Stage): boolean {
   return ORDER.indexOf(stage) >= ORDER.indexOf(target);
 }
 
+// Step 1 (notes photos unlock a topic) is switched OFF for now (Dec 2026,
+// CLAUDE.md 9): students go straight to the checkpoint quiz. Set to true to
+// bring the notes step back; the notes code is unchanged.
+export const NOTES_REQUIRED = false;
+
+// Can the student take this topic's checkpoint quiz? With notes required, the
+// notes must be in. Without them, the topic only needs to be open (see below).
+export function canTakeCheckpoint(stage: Stage, topicOpen: boolean): boolean {
+  if (reached(stage, "notes_in")) return true;
+  return !NOTES_REQUIRED && topicOpen;
+}
+
 // Can the student start this topic? A topic marked "keep in order" (locked)
 // needs every earlier approved topic of the subject past its checkpoint.
 export function canStartTopic(
