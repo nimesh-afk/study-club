@@ -13,6 +13,7 @@ import {
 } from "@/lib/ai/prompts/mark-answers";
 import { CHECKPOINT_KINDS, mcqCorrect, numericCorrect, pickCheckpoint } from "./rules";
 import { reached, type Stage } from "@/lib/progress/stages";
+import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
 
 type Admin = ReturnType<typeof createAdminClient>;
 
@@ -24,6 +25,8 @@ export type StudentQuestion = {
   options: { label: string; text: string }[] | null;
   marks: number | null;
   unit: string | null;
+  // Short-lived signed link to the question's figure, if it has one.
+  figureUrl: string | null;
 };
 
 export type AttemptResult = {
@@ -52,7 +55,7 @@ export async function eligibleQuestionIds(admin: Admin, topicId: string): Promis
     .eq("objective_id", topicId)
     .eq("status", "approved")
     .eq("is_current", true)
-    .eq("needs_figure", false)
+    .or(HAS_FIGURE_IF_NEEDED)
     .in("kind", [...CHECKPOINT_KINDS]);
   return (data ?? []).map((q) => q.id as string);
 }
@@ -92,9 +95,10 @@ export async function openOrStartAttempt(
 export async function questionsForStudent(admin: Admin, questionIds: string[]): Promise<StudentQuestion[]> {
   const { data } = await admin
     .from("questions")
-    .select("id, kind, context, stem, options, marks, answer")
+    .select("id, kind, context, stem, options, marks, answer, figure_path")
     .in("id", questionIds);
   const byId = new Map((data ?? []).map((q) => [q.id as string, q]));
+  const figures = await signedFigureUrls(admin, (data ?? []).map((q) => q.figure_path as string | null));
   return questionIds
     .map((id) => byId.get(id))
     .filter((q) => q !== undefined)
@@ -107,6 +111,7 @@ export async function questionsForStudent(admin: Admin, questionIds: string[]): 
       marks: (q.marks as number | null) ?? null,
       // Only the unit is shown (so students know what to give), never the value.
       unit: q.kind === "numeric" ? ((q.answer as Answer).unit ?? null) || null : null,
+      figureUrl: q.figure_path ? (figures.get(q.figure_path as string) ?? null) : null,
     }));
 }
 

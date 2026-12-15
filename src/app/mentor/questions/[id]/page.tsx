@@ -5,6 +5,10 @@ import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { changeQuestion } from "../actions";
 import { QuestionForm, type QuestionFormValues } from "./question-form";
+import { FigureUpload } from "./figure-upload";
+import { removeFigure } from "./figure-actions";
+import { QuestionFigure } from "@/components/question-figure";
+import { FIGURE_BUCKET } from "@/lib/figures";
 
 type Answer = {
   correct_option?: string;
@@ -24,7 +28,7 @@ export default async function QuestionPage(props: PageProps<"/mentor/questions/[
   const { data: q } = await supabase
     .from("questions")
     .select(
-      "id, subject_id, objective_id, source_ref, kind, context, stem, options, answer, marks, needs_figure, figure_page, status, subjects(code), source_documents(title)",
+      "id, subject_id, objective_id, source_ref, kind, context, stem, options, answer, marks, needs_figure, figure_page, figure_path, status, subjects(code), source_documents(title)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -42,6 +46,10 @@ export default async function QuestionPage(props: PageProps<"/mentor/questions/[
   const answer = (q.answer ?? {}) as Answer;
   const options = (q.options ?? []) as { label: string; text: string }[];
   const back = `/mentor/questions?subject=${subjectCode}&status=${q.status}`;
+  // Mentors can read the private figures bucket with their own session.
+  const figureUrl = q.figure_path
+    ? ((await supabase.storage.from(FIGURE_BUCKET).createSignedUrl(q.figure_path, 600)).data?.signedUrl ?? null)
+    : null;
 
   const values: QuestionFormValues = {
     id: q.id,
@@ -75,12 +83,30 @@ export default async function QuestionPage(props: PageProps<"/mentor/questions/[
           carefully; saving this form marks it as checked.
         </p>
       )}
-      {q.needs_figure && (
-        <p className="mt-3 rounded-lg bg-blue-50 p-3 text-sm text-blue-900">
-          This question needs a figure{q.figure_page ? ` (on page ${q.figure_page} of the paper)` : ""}.
-          Figures can&apos;t be added yet, so students won&apos;t get this question until they can.
-        </p>
-      )}
+      <section className="mt-4 rounded-xl border border-zinc-200 p-4">
+        <h2 className="font-semibold">Figure</h2>
+        {q.needs_figure && !q.figure_path && (
+          <p className="mt-2 rounded-lg bg-blue-50 p-3 text-sm text-blue-900">
+            This question needs a figure{q.figure_page ? ` (on page ${q.figure_page} of the paper)` : ""}.
+            Students won&apos;t get it until one is added.
+          </p>
+        )}
+        {!q.needs_figure && !q.figure_path && (
+          <p className="mt-1 text-sm text-zinc-600">
+            No figure. Add one only if the question needs a diagram, graph, structure or table.
+          </p>
+        )}
+        <QuestionFigure url={figureUrl} />
+        <div className="mt-3">
+          <FigureUpload questionId={q.id} hasFigure={!!q.figure_path} />
+        </div>
+        {q.figure_path && (
+          <form action={removeFigure} className="mt-3">
+            <input type="hidden" name="id" value={q.id} />
+            <button className="rounded-lg border border-red-300 px-3 py-1.5 text-sm text-red-800">Remove figure</button>
+          </form>
+        )}
+      </section>
 
       <section className="mt-6">
         <QuestionForm values={values} topics={topics ?? []} />

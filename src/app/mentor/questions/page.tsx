@@ -16,6 +16,7 @@ type Question = {
   stem: string;
   marks: number | null;
   needs_figure: boolean;
+  figure_path: string | null;
   answer: { ai_suggested?: boolean; correct_option?: string; value?: number; unit?: string };
   status: "draft" | "approved" | "retired";
   source_documents: { title: string } | null;
@@ -38,6 +39,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
     ? (one(params.status) as Question["status"])
     : "draft";
   const topicFilter = one(params.topic) ?? "";
+  const figureMissing = one(params.figure) === "missing";
 
   const { data: subjects } = await supabase.from("subjects").select("id, code, name").order("name");
   const subject =
@@ -69,7 +71,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
   let query = supabase
     .from("questions")
     .select(
-      "id, objective_id, source_ref, kind, stem, marks, needs_figure, answer, status, source_documents(title)",
+      "id, objective_id, source_ref, kind, stem, marks, needs_figure, figure_path, answer, status, source_documents(title)",
     )
     .eq("subject_id", subject.id)
     .eq("status", status)
@@ -78,6 +80,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
     .limit(200);
   if (topicFilter === "none") query = query.is("objective_id", null);
   else if (topicFilter) query = query.eq("objective_id", topicFilter);
+  if (figureMissing) query = query.eq("needs_figure", true).is("figure_path", null);
   const { data: rows } = await query;
   const questions = (rows ?? []) as unknown as Question[];
 
@@ -181,6 +184,10 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
             ))}
           </select>
         </label>
+        <label className="flex items-center gap-2 py-2 text-sm">
+          <input type="checkbox" name="figure" value="missing" defaultChecked={figureMissing} />
+          Only questions waiting for a figure
+        </label>
         <button className="rounded-lg border border-zinc-300 px-3 py-2 text-sm">Show</button>
       </form>
 
@@ -211,9 +218,10 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
               {q.answer.ai_suggested && (
                 <span className="rounded bg-red-100 px-2 py-0.5 text-xs text-red-900">AI-suggested answer</span>
               )}
-              {q.needs_figure && (
+              {q.needs_figure && !q.figure_path && (
                 <span className="rounded bg-blue-100 px-2 py-0.5 text-xs text-blue-900">needs figure</span>
               )}
+              {q.figure_path && <span className="rounded bg-zinc-100 px-2 py-0.5 text-xs text-zinc-700">has figure</span>}
             </div>
             <p className="mt-2 line-clamp-4 whitespace-pre-line">{q.stem}</p>
             <form action={changeQuestion} className="mt-3 flex flex-wrap items-center gap-2">

@@ -38,7 +38,7 @@ Built to work for **any Victorian high school subject**; Year 8 Mathematics is t
 - ☑ Migration: `questions` + RLS
 - ☑ Upload tests/past exams with marking guides or examiner reports (type `past_exam` / `examiner_report`)
 - ☑ AI splits papers into questions, pairs answers, tags topic/kind/marks/source/version → drafts
-- ◐ Figures: questions that need a diagram are flagged with their page (done); saving the figure image to private storage (to do)
+- ☑ Figures: questions that need a diagram are flagged with their page; mentors add the image (private `figures` bucket) and students see it with the question
 - ☑ Mentor question review: approve all / one, edit, retire; filter by topic and source
 
 ### M4: Student flow (A + B)
