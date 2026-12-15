@@ -32,7 +32,7 @@ Built to work for **any Victorian high school subject**; Year 8 Mathematics is t
 - ☑ Migration: seed `CHEM34`; add `key_points` and `locked` to `objectives`; per-subject structure (e.g. "Area of Study" vs "Strand") stored on `subjects`
 - ☑ Remove Year-8-Maths-only code (subject picker on mentor pages; strands/code prefixes from the subject, not constants)
 - ☑ AI proposes **10–20 topics** with key points (replaces fine-grained objectives + prerequisites); review screen shows key points
-- ☐ Run it for real: upload the VCE Chemistry study design PDF, propose, review, approve
+- ☑ Run it for real: upload the VCE Chemistry study design PDF, propose, review, approve (20 topics, 15 Dec 2026)
 
 ### M3: Question bank (B)
 - ☑ Migration: `questions` + RLS
@@ -46,14 +46,14 @@ Built to work for **any Victorian high school subject**; Year 8 Mathematics is t
 - ☑ Step 1: notes photo upload (phone camera) → AI checks coverage of key points → accepted / needs more; mentor override (B)
 - ☑ Migration: `checkpoint_attempts` + RLS
 - ☑ Step 2: checkpoint quiz — 5–8 random approved questions, 100% to pass, fresh draw each attempt, no wait; wrong answers go into the deck (A + B)
-- ☐ Migration: `cards`, `review_logs` + RLS; add `ts-fsrs`
-- ☐ `src/lib/srs/`: FSRS wrapper, daily queue (due first, then new, capped), topic stages incl. "Secure", config — pure functions **with unit tests** (A)
-- ☐ Step 3: daily review screen — auto-mark MCQ/numeric, self-rate written answers, interleaved across topics (A)
+- ☑ Migration: `cards`, `review_logs` + RLS; add `ts-fsrs`
+- ☑ `src/lib/srs/`: FSRS wrapper, daily queue (due first, then new, capped), topic stages incl. "Secure", config — pure functions **with unit tests** (A)
+- ☑ Step 3: daily review screen — auto-mark MCQ/numeric, self-rate written answers, interleaved across topics (A)
 
 ### M5: Dashboards (A)
-- ◐ Student: topics with their stage (done); today's review count, streak (with the review deck)
+- ☑ Student: topics with their stage; today's review count (streak: later)
 - ☑ Mentor: students × topics (stage) on `/mentor/students`, notes on `/mentor/notes`, safety flags on `/mentor`, question drafts on `/mentor/questions`
-- ◐ Parent: per-child topic stages (done); time spent, reviews due (with the review deck)
+- ☑ Parent: per-child topic stages; review activity (cards today, cards and days this week)
 
 ### M6: Guardrails before real use (both)
 - ☑ `src/lib/ai/client.ts` wrapper: safety system prompt, budget check, usage logging, per-student daily cap

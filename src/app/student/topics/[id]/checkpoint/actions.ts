@@ -7,6 +7,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { AI_PAUSED_MESSAGE } from "@/lib/ai/budget";
 import { markAttempt, openOrStartAttempt } from "@/lib/checkpoint/service";
 import { checkpointAccess } from "@/lib/progress/access";
+import { ensureDeck } from "@/lib/srs/service";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -38,12 +39,16 @@ export async function submitCheckpoint(
     if (key.startsWith("q_") && typeof value === "string") responses.set(key.slice(2), value);
   }
 
-  const result = await markAttempt({ admin: createAdminClient(), attemptId, studentId: profile.id, responses });
+  const admin = createAdminClient();
+  const result = await markAttempt({ admin, attemptId, studentId: profile.id, responses });
   if (!result.ok)
     return {
       message: result.paused ? AI_PAUSED_MESSAGE : "Marking didn't work this time. Your answers are still here: please submit again.",
       isError: true,
     };
+
+  // Wrong answers (and, on a pass, the whole topic) go into the daily review.
+  await ensureDeck(admin, profile.id);
 
   revalidatePath(`/student/topics/${topicId}`);
   revalidatePath("/student");

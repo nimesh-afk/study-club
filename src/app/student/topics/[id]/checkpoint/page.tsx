@@ -96,8 +96,8 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
             </p>
             <p className="mt-1 text-sm">
               {shown.passed
-                ? "Well done. These questions now go into your daily practice."
-                : "Not yet. Read the answers below, then try a fresh set of questions."}
+                ? "Well done. This topic's questions now go into your daily review."
+                : "Not yet. Read the answers below, then try a fresh set of questions. The ones you missed are now in your daily review."}
             </p>
           </div>
           <ol className="mt-4 flex flex-col gap-3">
@@ -135,9 +135,14 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
       )}
 
       {shown?.passed && (
-        <Link href="/student" className="mt-6 inline-block rounded-lg border border-zinc-300 px-4 py-2.5 font-medium">
-          Back to my topics
-        </Link>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/student/review" className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white">
+            Daily review
+          </Link>
+          <Link href="/student" className="rounded-lg border border-zinc-300 px-4 py-2.5 font-medium">
+            Back to my topics
+          </Link>
+        </div>
       )}
     </SignedInShell>
   );

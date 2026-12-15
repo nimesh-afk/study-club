@@ -1,0 +1,192 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import type { Revealed, ReviewQuestion } from "@/lib/srs/service";
+import { answerCard, rateCard, showAnswer } from "./actions";
+
+const inputClass =
+  "w-full rounded-lg border border-zinc-300 px-3 py-2.5 text-base outline-none focus:border-zinc-900";
+
+const RATINGS = [
+  { value: "again", label: "Again", hint: "Didn't know it", style: "border-red-300 text-red-800" },
+  { value: "hard", label: "Hard", hint: "Got some", style: "border-amber-300 text-amber-900" },
+  { value: "good", label: "Good", hint: "Got it", style: "border-green-300 text-green-800" },
+  { value: "easy", label: "Easy", hint: "Too easy", style: "border-blue-300 text-blue-800" },
+] as const;
+
+// One review card. MCQ and numeric: answer → marked by the app.
+// Written: think or type an answer → see the model answer → rate yourself.
+// Typed written answers stay in the browser; they aren't saved or sent anywhere.
+export function ReviewCard({ question }: { question: ReviewQuestion }) {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  const [revealed, setRevealed] = useState<Revealed | null>(null);
+  const [correct, setCorrect] = useState<boolean | null>(null);
+  const [rated, setRated] = useState(false);
+  const [message, setMessage] = useState("");
+  const written = question.kind === "short" || question.kind === "extended";
+
+  function next() {
+    startTransition(() => router.refresh());
+  }
+
+  function fail(text: string) {
+    setMessage(text);
+    setTimeout(next, 1200);
+  }
+
+  function submitAuto(form: HTMLFormElement) {
+    const response = String(new FormData(form).get("response") ?? "");
+    startTransition(async () => {
+      const result = await answerCard(question.cardId, question.reps, response);
+      if (!result.ok) return fail(result.message);
+      setCorrect(result.value.correct);
+      setRevealed(result.value.revealed);
+      setRated(true);
+    });
+  }
+
+  function reveal() {
+    startTransition(async () => {
+      const result = await showAnswer(question.cardId, question.reps);
+      if (!result.ok) return fail(result.message);
+      setRevealed(result.value);
+    });
+  }
+
+  function rate(rating: string) {
+    startTransition(async () => {
+      const result = await rateCard(question.cardId, question.reps, rating);
+      if (!result.ok) return fail(result.message);
+      // Straight on to the next card.
+      router.refresh();
+      setRated(true);
+    });
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <section className="rounded-xl border border-zinc-200 p-4">
+        <p className="text-sm text-zinc-600">
+          {question.topicTitle}
+          {question.marks ? ` · ${question.marks} mark${question.marks > 1 ? "s" : ""}` : ""}
+        </p>
+        {question.context && <p className="mt-2 whitespace-pre-line text-zinc-700">{question.context}</p>}
+        <p className="mt-2 whitespace-pre-line font-medium">{question.stem}</p>
+
+        {!written && (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!rated) submitAuto(e.currentTarget);
+            }}
+            className="mt-3 flex flex-col gap-3"
+          >
+            {question.kind === "mcq" && question.options && (
+              <div className="flex flex-col gap-2">
+                {question.options.map((o) => (
+                  <label key={o.label} className="flex items-start gap-3 rounded-lg border border-zinc-200 p-3">
+                    <input type="radio" name="response" value={o.label} required disabled={rated} className="mt-1" />
+                    <span>
+                      <span className="font-medium">{o.label}.</span> {o.text}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            )}
+            {question.kind === "numeric" && (
+              <label className="flex flex-col gap-1 text-sm">
+                Your answer (a number{question.unit ? `, in ${question.unit}` : ""}; e.g. 0.025 or 2.5 x 10^-2)
+                <input name="response" inputMode="decimal" autoComplete="off" required disabled={rated} className={inputClass} />
+              </label>
+            )}
+            {!rated && (
+              <button disabled={pending} className="self-start rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50">
+                {pending ? "Checking…" : "Check"}
+              </button>
+            )}
+          </form>
+        )}
+
+        {written && !revealed && (
+          <div className="mt-3 flex flex-col gap-3">
+            <label className="flex flex-col gap-1 text-sm">
+              Your answer (optional: write it here or in your head; it isn&apos;t saved)
+              <textarea rows={4} maxLength={3000} className={inputClass} />
+            </label>
+            <button
+              type="button"
+              onClick={reveal}
+              disabled={pending}
+              className="self-start rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
+            >
+              {pending ? "Loading…" : "Show the answer"}
+            </button>
+          </div>
+        )}
+      </section>
+
+      {revealed && !written && (
+        <section
+          className={`rounded-xl p-4 ${correct ? "border border-green-200 bg-green-50" : "border border-amber-200 bg-amber-50"}`}
+        >
+          <p className="font-semibold">{correct ? "Correct" : "Not quite"}</p>
+          {!correct && (
+            <p className="mt-1 text-sm">
+              <span className="text-zinc-600">Answer:</span> {revealed.correctAnswer}
+            </p>
+          )}
+          {revealed.modelAnswer && revealed.modelAnswer !== revealed.correctAnswer && (
+            <p className="mt-1 whitespace-pre-line text-sm text-zinc-700">{revealed.modelAnswer}</p>
+          )}
+          <p className="mt-2 text-sm text-zinc-600">
+            {correct ? "This card comes back in a while." : "This card comes back soon so you can try again."}
+          </p>
+          <button
+            type="button"
+            onClick={next}
+            disabled={pending}
+            className="mt-3 rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
+          >
+            Next card
+          </button>
+        </section>
+      )}
+
+      {revealed && written && (
+        <section className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+          <p className="font-semibold">Model answer</p>
+          {revealed.modelAnswer && <p className="mt-1 whitespace-pre-line text-sm">{revealed.modelAnswer}</p>}
+          {revealed.markingPoints.length > 0 && (
+            <>
+              <p className="mt-3 text-sm font-medium">Marking points</p>
+              <ul className="mt-1 list-disc pl-5 text-sm">
+                {revealed.markingPoints.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          <p className="mt-4 text-sm font-medium">How did you go?</p>
+          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {RATINGS.map((r) => (
+              <button
+                key={r.value}
+                type="button"
+                onClick={() => rate(r.value)}
+                disabled={pending || rated}
+                className={`rounded-lg border bg-white px-3 py-2.5 text-left disabled:opacity-50 ${r.style}`}
+              >
+                <span className="block font-medium">{r.label}</span>
+                <span className="block text-xs">{r.hint}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {message && <p role="status" className="text-sm text-zinc-600">{message}</p>}
+    </div>
+  );
+}
