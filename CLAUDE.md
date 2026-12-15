@@ -301,9 +301,8 @@ Preview links look like `https://study-club-git-<branch>-mithuru.vercel.app` (Ve
 **Done (merged):** M0, M1, M2 (AI wrapper, curriculum/objectives tables, PDF upload + extraction, objective proposal + review). Migrations applied: `20261112100000_profiles_and_links`, `20261112230000_ai_usage`, `20261113090000_curriculum_and_objectives`, `20261113100000_sources_bucket`.
 **Built 27 Nov 2026, waiting to merge (stacked PRs, merge in order):** #16 M2b any subject + topics → #17 M3 question bank → #18 M4 notes → #19 M4 checkpoint + safety flags → #20 M5 dashboards. Each of #16–#19 has a migration to apply to the live database **before** merging (`20261127090000_any_subject_topics`, `20261127100000_questions`, `20261127110000_notes_and_progress`, `20261127120000_checkpoint_and_safety`).
 **15 Dec 2026:** all migrations applied and #16–#20 merged. CHEM34: 20 topics approved; 336 questions approved (VCAA 2024, 2025, 2025 NHT exams + Edrolo ch 4 and 11). Test student account: 'Test Student' (nimesh+test@piyatissa.com, not linked to a mentor). Notes step switched off (PR feat/skip-notes-step).
-**Older plan (kept for reference) – Next:** apply migrations + merge; upload the VCE Chemistry 3&4 study design, propose/approve topics; upload 2024/2025 exams + examiner reports, extract/approve questions; test notes and checkpoint with a test student. Then M4 step 3: daily FSRS review (needs `npm install ts-fsrs` on the Mac: Claude's environments can't reach the npm registry), figures for questions, privacy page.
-**Daily review (feat/daily-review, PR #24):** migration `20261215130000_review_deck` to apply before merging.
-**Figures (feat/figures, stacked on #24):** migration `20261215140000_figures_bucket` to apply before merging. 45 approved CHEM34 questions are waiting for a figure.
+**Older plan (kept for reference) – Next:** apply migrations + merge; upload the VCE Chemistry 3&4 study design, propose/approve topics; upload 2024/2025 exams + examiner reports, extract/approve questions; test notes and checkpoint with a test student. Then M4 step 3: daily FSRS review, figures for questions, privacy page.
+**15 Dec 2026: daily review (#24) and figures (#25) merged and live**; migrations `20261215130000_review_deck` and `20261215140000_figures_bucket` applied. 45 approved CHEM34 questions are waiting for a figure. Next for V1: add those figures, AI disclosure + privacy page, Supabase backups/plan decision, three-account test pass.
 Maths Methods 3&4 (`METH34`): subject added 15 Dec 2026 (migration `20261215110000_add_methods34`); no study design, topics or questions yet.
 Year 8 Maths so far: textbook uploaded and extracted (Essential Mathematics for the Victorian Curriculum 8, 3rd ed., 955 pages → 213 chunks); no curriculum or topics yet.
 
@@ -311,7 +310,9 @@ Year 8 Maths so far: textbook uploaded and extracted (Essential Mathematics for 
 
 **How work gets done right now**
 - Nimesh is new to GitHub. Explain steps plainly; one step at a time.
+- **Nimesh stays out of the terminal (15 Dec 2026): Claude runs everything** — git, migrations, installs, checks — and only asks Nimesh for decisions and approvals ("merge").
+- Packages on the Mac: the Mac VM (`device_bash`) can reach the npm registry, but don't run a full `npm install` there (it's Linux and could swap the Mac's platform-specific packages). For a new pure-JS package, `npm pack <name>@<lockfile version>` and unpack it into `node_modules/<name>`. A package with native binaries needs `npm install` run on macOS itself.
 - Claude makes branches and commits as `Nimesh Piyatissa <230788794+nimesh-afk@users.noreply.github.com>`, pushes and opens/merges PRs through the Claude GitHub App (connected 27 Nov 2026). Merge only after Nimesh says "merge". After a merge, Claude brings Nimesh's Mac copy (`~/Documents/study-club`) up to date on `main`.
 - Older setup: a fine-grained GitHub token in `.git/claude-token` on the Mac (expires Feb 2027). **Never print or log the token.**
-- Nimesh runs `npm run dev` on his Mac to test locally.
+- Testing is on the live site and Vercel preview links (Nimesh doesn't run `npm run dev`).
 - Chami (second builder) hasn't joined yet. When she does: add as GitHub collaborator, set ruleset "protect-main" Required approvals to 1, add her on the People page.
