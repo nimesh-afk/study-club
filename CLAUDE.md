@@ -274,6 +274,7 @@ npm test           # once tests are set up
 - Retrieval by tag; pgvector/embeddings deferred.
 - English 3&4 is skills-based (text response, argument analysis, writing), not knowledge dot points. It will need its own objective and grading design before we build it.
 - **Public GitHub repo** (free branch protection + free Vercel collaboration). Because the code is public: no secrets, student data, real names or VCAA documents in the repo, ever.
+- **15 Dec 2026:** added **VCE Mathematical Methods Units 3&4** (`METH34`, study design 2023–2027). VCAA's Mathematics study design is one combined document (Foundation, General, Methods, Specialist), so upload only the Methods Units 3 and 4 pages as the syllabus; the scope note also tells the AI to ignore the rest.
 - *(open)* What parents can see (summaries only vs full responses).
 - Login: 6-digit email code (no magic links). Emails sent via Resend from `studyclub@mail.piyatissa.com` (Supabase custom SMTP). Code verified with `verifyOtp({ type: "email" })`.
 - No `invites` table: an admin creates people directly (People page); guardian consent is stored on the student's profile (`guardian_consent_at`, required by a CHECK constraint).
@@ -300,6 +301,7 @@ Preview links look like `https://study-club-git-<branch>-mithuru.vercel.app` (Ve
 **Built 27 Nov 2026, waiting to merge (stacked PRs, merge in order):** #16 M2b any subject + topics → #17 M3 question bank → #18 M4 notes → #19 M4 checkpoint + safety flags → #20 M5 dashboards. Each of #16–#19 has a migration to apply to the live database **before** merging (`20261127090000_any_subject_topics`, `20261127100000_questions`, `20261127110000_notes_and_progress`, `20261127120000_checkpoint_and_safety`).
 **15 Dec 2026:** all migrations applied and #16–#20 merged. CHEM34: 20 topics approved; 336 questions approved (VCAA 2024, 2025, 2025 NHT exams + Edrolo ch 4 and 11). Test student account: 'Test Student' (nimesh+test@piyatissa.com, not linked to a mentor). Notes step switched off (PR feat/skip-notes-step).
 **Older plan (kept for reference) – Next:** apply migrations + merge; upload the VCE Chemistry 3&4 study design, propose/approve topics; upload 2024/2025 exams + examiner reports, extract/approve questions; test notes and checkpoint with a test student. Then M4 step 3: daily FSRS review (needs `npm install ts-fsrs` on the Mac: Claude's environments can't reach the npm registry), figures for questions, privacy page.
+Maths Methods 3&4 (`METH34`): subject added 15 Dec 2026 (migration `20261215110000_add_methods34`); no study design, topics or questions yet.
 Year 8 Maths so far: textbook uploaded and extracted (Essential Mathematics for the Victorian Curriculum 8, 3rd ed., 955 pages → 213 chunks); no curriculum or topics yet.
 
 **Checks Claude runs:** migrations on a local Postgres 16 with stub `auth`/`storage` schemas plus per-role RLS scripts; `tsc --noEmit` and `eslint src` in the Mac VM (`~/Documents/study-club`, mounted), using a git-ignored `.claudecheck/` tsconfig with generated route types because `next typegen`/`next build` can't run there (no network for the SWC binary).
