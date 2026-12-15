@@ -54,8 +54,8 @@ Produce between ${TOPIC_TARGET.min} and ${TOPIC_TARGET.max} topics that together
 - group: the title of the area of study or strand it belongs to, as written in the curriculum (a shortened form is fine).
 - title: at most 8 words.
 - statement: one sentence, at most 30 words, in plain language a student understands, saying what they will be able to do or explain.
-- key_points: the curriculum dot points (for VCE: the "key knowledge" dot points; for Years 7–10: the content descriptions) that this topic covers, each copied word for word from <curriculum> (drop bullet characters only). Every in-scope dot point appears in exactly one topic. Usually 2 to 12 per topic.
-- For VCE studies: build topics from key knowledge only. Do not make topics from key science skills, outcome statements, assessment tasks or the student-designed investigation.
+- key_points: the curriculum dot points that say what students must know (for most VCE studies: the "key knowledge" dot points; for VCE Mathematics: the content dot points listed under each area of study, because there the outcome key knowledge is only general; for Years 7–10: the content descriptions) that this topic covers, each copied word for word from <curriculum> (drop bullet characters only). Every in-scope dot point appears in exactly one topic. Usually 2 to 12 per topic.
+- For VCE studies: build topics from that content only. Do not make topics from key skills (including key science skills), outcome statements, assessment tasks, the student-designed investigation, or general outcome key knowledge that applies across all areas of study (such as problem-solving in context, computational thinking or using technology).
 - Do not invent content that is not in the curriculum.
 
 Return only the JSON object described by the schema.`;
