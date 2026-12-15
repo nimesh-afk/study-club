@@ -47,6 +47,11 @@ export function SignedInShell({
         </div>
       </header>
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">{children}</main>
+      <footer className="border-t border-zinc-200 px-4 py-4 text-center text-sm text-zinc-600">
+        <Link href="/privacy" className="hover:text-zinc-900">
+          Privacy and safety
+        </Link>
+      </footer>
     </div>
   );
 }
