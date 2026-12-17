@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { SubjectCheckboxes, type SubjectOption } from "@/components/subject-checkboxes";
 import { inviteMember, type InviteState } from "./actions";
 
 export type PersonOption = {
@@ -14,7 +15,7 @@ const initialState: InviteState = { message: "", isError: false };
 const inputClass =
   "w-full rounded-lg border border-zinc-300 px-3 py-2.5 text-base outline-none focus:border-zinc-900";
 
-export function InviteForm({ people }: { people: PersonOption[] }) {
+export function InviteForm({ people, subjects }: { people: PersonOption[]; subjects: SubjectOption[] }) {
   const [state, formAction, pending] = useActionState(inviteMember, initialState);
   const [role, setRole] = useState<PersonOption["role"]>("student");
 
@@ -64,6 +65,13 @@ export function InviteForm({ people }: { people: PersonOption[] }) {
           </label>
         )}
       </div>
+
+      {role === "student" && (
+        <fieldset className="rounded-lg border border-zinc-200 p-3">
+          <legend className="px-1 text-sm font-medium">Their subjects</legend>
+          <SubjectCheckboxes subjects={subjects} />
+        </fieldset>
+      )}
 
       {linkable.length > 0 && (
         <fieldset className="rounded-lg border border-zinc-200 p-3">

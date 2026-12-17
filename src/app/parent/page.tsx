@@ -22,7 +22,7 @@ export default async function ParentHome() {
   const childIds = (links ?? []).map((l) => l.student_id);
 
   const weekAgo = activitySince();
-  const [{ data: children }, { data: subjects }, { data: topics }, { data: progress }, { data: logs }] = await Promise.all([
+  const [{ data: children }, { data: subjects }, { data: topics }, { data: progress }, { data: logs }, { data: enrolments }] = await Promise.all([
     childIds.length
       ? supabase.from("profiles").select("id, display_name, year_level").in("id", childIds).order("display_name")
       : Promise.resolve({ data: [] as { id: string; display_name: string; year_level: number | null }[] }),
@@ -39,6 +39,9 @@ export default async function ParentHome() {
     childIds.length
       ? supabase.from("review_logs").select("student_id, card_id, reviewed_at").in("student_id", childIds).gte("reviewed_at", weekAgo)
       : Promise.resolve({ data: [] as { student_id: string; card_id: string; reviewed_at: string }[] }),
+    childIds.length
+      ? supabase.from("student_subjects").select("student_id, subject_id").in("student_id", childIds)
+      : Promise.resolve({ data: [] as { student_id: string; subject_id: string }[] }),
   ]);
   const now = new Date();
   // Only children this parent is linked to (childIds comes from their own links above).
@@ -67,7 +70,9 @@ export default async function ParentHome() {
           <div className="mt-5">
             <ProgressDashboard
               studentId={child.id}
-              subjects={subjects ?? []}
+              subjects={(subjects ?? []).filter((s) =>
+                  (enrolments ?? []).some((e) => e.student_id === child.id && e.subject_id === s.id),
+                )}
               topics={topics ?? []}
               scores={scoresOf.get(child.id) ?? new Map()}
               stageOf={(topicId) =>
