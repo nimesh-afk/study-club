@@ -120,6 +120,24 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
         </section>
       )}
 
+      {reached(stage, "secure") && (
+        <section className="mt-6 rounded-xl border border-zinc-200 p-4 text-sm">
+          <h2 className="text-base font-semibold">Teach this topic</h2>
+          <p className="mt-1">
+            {stage === "explained"
+              ? "You've explained this topic. You can explain it again any time."
+              : "You know this one well. Can you explain it to a Year 10 student?"}{" "}
+            Your explanation is checked by an AI, not a person.
+          </p>
+          <Link
+            href={`/student/topics/${topic.id}/explain`}
+            className="mt-3 inline-block rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white"
+          >
+            {stage === "explained" ? "Explain it again" : "Explain it"}
+          </Link>
+        </section>
+      )}
+
       {latest && (latest.status === "needs_more" || latest.status === "accepted") && result && (
         <section className="mt-6 rounded-xl border border-zinc-200 p-4">
           <h2 className="font-semibold">

@@ -1,6 +1,6 @@
 # Feynman step: design for review
 
-**Status:** a proposal. Nothing here is built. It needs Nimesh's yes, because it adds a database table, an AI prompt and a new kind of student writing.
+**Status:** Nimesh approved this design on 18 December 2026, and part 1 is built (`src/lib/explain/`). It goes live only after his yes to the database change, the AI prompt and the privacy wording. Part 2 isn't started.
 
 ## The idea
 A student who can explain a topic in their own words understands it. After a topic is **Secure**, the app invites them to teach it. A good explanation moves the topic to **Explained**, a stage that already exists.
@@ -30,7 +30,9 @@ One short AI call for each try. Measure it on the test account before students g
 ## Part 2: recorded voice
 Only if part 1 is used. It needs a speech-to-text service, which means children's voices go to another company. Before choosing one: where audio is processed, whether it is kept or used for training, whether the service allows users under 18, how well it copes with words such as "Le Chatelier", and the price for each minute. The student would always see and fix the text before it is checked, and no audio would be kept.
 
-## Decisions for Nimesh
-1. Build part 1 as described?
-2. Offer it only when a topic is Secure (suggested), or as soon as the quiz is passed?
-3. Delete the text after 30 days?
+## Choices made (18 December 2026)
+- Offered only when a topic is Secure. The text and the AI's comments are deleted after 30 days; the result for each key point stays.
+- The key points aren't shown while the student writes, and repeating their wording counts as "partly" at most.
+- Once a topic is Explained it stays Explained, even if its review cards go overdue (this is how the stage already worked).
+- If the AI declines to read an explanation, the app shows where to get help and raises a flag, because that can be a sign of distress.
+- Mentors can read explanations but can't change the result yet.

@@ -86,6 +86,12 @@ export default async function MentorHome() {
         >
           Students&apos; notes →
         </Link>
+        <Link
+          href="/mentor/explanations"
+          className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+        >
+          Students&apos; explanations →
+        </Link>
       </div>
       {profile.role === "admin" && (
         <div className="mt-3 flex flex-wrap gap-3">
