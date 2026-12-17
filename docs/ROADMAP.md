@@ -18,6 +18,7 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 1. #67: the database change, the AI prompt and the privacy page wording.
 2. Load the 40 exam questions from 2025 Exam 1 (10 of them need their figure, which is cut out and ready).
 3. Chemistry question 2031 (T01, "Which list puts the nutrients in order from most to least energy per gram?"): option D, "Fat, carbohydrate, water", is also in order. Change its last item so that only B is right.
+4. Enrol Test Student in General Maths, so a quiz and a review can be tried on the live site (job 2).
 
 ## Waiting for review
 
