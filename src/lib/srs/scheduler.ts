@@ -1,7 +1,7 @@
 // FSRS wrapper (ts-fsrs). Turns a database row into an FSRS card, applies a
 // rating, and turns the result back into rows. Pure functions, no I/O.
-import { Rating, createEmptyCard, fsrs, generatorParameters, type Card, type Grade } from "ts-fsrs";
-import { MAXIMUM_INTERVAL_DAYS, REQUEST_RETENTION } from "./config.ts";
+import { Rating, State, createEmptyCard, fsrs, generatorParameters, type Card, type Grade } from "ts-fsrs";
+import { MAXIMUM_INTERVAL_DAYS, MISSED_AGAIN_AFTER, REQUEST_RETENTION } from "./config.ts";
 
 // The FSRS columns of a row in the `cards` table.
 export type CardSchedule = {
@@ -50,6 +50,9 @@ const scheduler = fsrs(
     maximum_interval: MAXIMUM_INTERVAL_DAYS,
     // A little randomness stops cards learned together from always coming back together.
     enable_fuzz: true,
+    // One short step, for missed cards only: the first right answer waits days, not minutes.
+    learning_steps: [MISSED_AGAIN_AFTER],
+    relearning_steps: [MISSED_AGAIN_AFTER],
   }),
 );
 
@@ -88,6 +91,19 @@ function fromRow(row: CardSchedule): Card {
   };
 }
 
+// "Hard" on a card that is still being learned (new, or just missed) repeats the
+// short step every time in FSRS, so it could go round for ever. Here it comes
+// back tomorrow as a normal review instead.
+function hardTomorrow(card: Card, now: Date): Card {
+  return {
+    ...card,
+    state: State.Review,
+    learning_steps: 0,
+    scheduled_days: 1,
+    due: new Date(now.getTime() + 24 * 60 * 60 * 1000),
+  };
+}
+
 // Applies one rating. Returns the card's new schedule and the log row
 // (the log keeps the schedule from BEFORE the review, as ts-fsrs does).
 export function applyRating(
@@ -96,8 +112,9 @@ export function applyRating(
   now: Date,
 ): { card: CardSchedule; log: LogSchedule } {
   const { card, log } = scheduler.next(fromRow(row), now, RATING[rating]);
+  const stuck = rating === "hard" && row.state !== State.Review;
   return {
-    card: toRow(card),
+    card: toRow(stuck ? hardTomorrow(card, now) : card),
     log: {
       rating: log.rating,
       state: log.state,

@@ -2,10 +2,12 @@ import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { showDate } from "@/lib/dates";
 import { allRows } from "@/lib/supabase/all-rows";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { StudentProgress, type ProgressTopic } from "@/components/student-progress";
 import type { Stage } from "@/lib/progress/stages";
+import { refreshDeckStages } from "@/lib/srs/service";
 import { activitySince, activityText, reviewActivity } from "@/lib/srs/activity";
 
 // Mentors see their linked students; admins see every student (RLS decides).
@@ -21,6 +23,9 @@ export default async function MentorStudentsPage() {
   const ids = (students ?? []).map((s) => s.id);
 
   const weekAgo = activitySince();
+  // Only students this person can see (ids comes from their own session above).
+  const admin = createAdminClient();
+  await Promise.all(ids.map((id) => refreshDeckStages(admin, id, new Date())));
   const [{ data: subjects }, { data: topics }, { data: progress }, { data: attempts }, logs, { data: enrolments }] = await Promise.all([
     supabase.from("subjects").select("id, name").order("name"),
     supabase.from("objectives").select("id, subject_id, title, statement").eq("status", "approved").order("sort_order"),

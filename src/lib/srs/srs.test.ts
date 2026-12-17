@@ -86,23 +86,68 @@ test("a lapse brings a long-interval card back soon", () => {
   assert.ok(new Date(lapsed.due).getTime() - when.getTime() < 86_400_000);
 });
 
+test("a right answer always waits at least a day, even the first time", () => {
+  for (const rating of ["good", "easy", "hard"] as const) {
+    const row = applyRating(newCardSchedule(NOW), rating, NOW).card;
+    assert.ok(new Date(row.due).getTime() - NOW.getTime() >= 86_400_000, rating);
+  }
+});
+
+test("a missed card comes back after 10 minutes, then waits a day once it's right", () => {
+  const missed = applyRating(newCardSchedule(NOW), "again", NOW).card;
+  assert.equal(new Date(missed.due).getTime() - NOW.getTime(), 10 * 60_000);
+  const later = new Date(missed.due);
+  const right = applyRating(missed, "good", later).card;
+  assert.ok(new Date(right.due).getTime() - later.getTime() >= 86_400_000);
+});
+
+test("Hard never goes round in circles: it comes back tomorrow, then the gap grows", () => {
+  for (const first of ["hard", "again"] as const) {
+    let row = applyRating(newCardSchedule(NOW), first, NOW).card;
+    let when = new Date(row.due);
+    const gaps: number[] = [];
+    for (let i = 0; i < 6; i++) {
+      row = applyRating(row, "hard", when).card;
+      gaps.push((new Date(row.due).getTime() - when.getTime()) / 86_400_000);
+      when = new Date(row.due);
+    }
+    assert.ok(gaps.every((g) => g >= 1), `${first}: ${gaps}`);
+    assert.ok(gaps[5] > gaps[0], `${first}: ${gaps}`);
+  }
+});
+
+test("cards saved halfway through the old two short steps carry on normally", () => {
+  const old = { ...applyRating(newCardSchedule(NOW), "again", NOW).card, learning_steps: 1 };
+  for (const rating of ["good", "hard"] as const) {
+    const row = applyRating(old, rating, new Date(old.due)).card;
+    assert.equal(row.state, 2, rating);
+    assert.ok(row.scheduled_days >= 1, rating);
+  }
+});
+
+const far = { scheduled_days: 30, due: daysFromNow(20) };
+const near = { scheduled_days: 3, due: daysFromNow(2) };
+
 test("Secure needs 80% of a topic's cards 21+ days out", () => {
-  assert.equal(isTopicSecure([]), false);
-  const far = { scheduled_days: 30 };
-  const near = { scheduled_days: 3 };
-  assert.equal(isTopicSecure([far, far, far, far, near]), true);
-  assert.equal(isTopicSecure([far, far, far, near, near]), false);
+  assert.equal(isTopicSecure([], NOW), false);
+  assert.equal(isTopicSecure([far, far, far, far, near], NOW), true);
+  assert.equal(isTopicSecure([far, far, far, near, near], NOW), false);
+});
+
+test("Secure fades when cards are left more than two weeks overdue", () => {
+  assert.equal(isTopicSecure([{ ...far, due: daysFromNow(-13) }], NOW), true);
+  assert.equal(isTopicSecure([{ ...far, due: daysFromNow(-15) }], NOW), false);
+  assert.equal(nextDeckStage("secure", [{ ...far, due: daysFromNow(-15) }], NOW), "practising");
 });
 
 test("topic stage moves between practising and secure, and leaves other stages alone", () => {
-  const far = { scheduled_days: 40 };
-  const near = { scheduled_days: 1 };
-  assert.equal(nextDeckStage("checkpoint_passed", [near]), "practising");
-  assert.equal(nextDeckStage("practising", [far]), "secure");
-  assert.equal(nextDeckStage("secure", [near, near]), "practising");
-  assert.equal(nextDeckStage("secure", [far]), null);
-  assert.equal(nextDeckStage("locked", [far]), null);
-  assert.equal(nextDeckStage("explained", [near]), null);
+  assert.equal(nextDeckStage("checkpoint_passed", [near], NOW), "practising");
+  assert.equal(nextDeckStage("checkpoint_passed", [], NOW), "practising");
+  assert.equal(nextDeckStage("practising", [far], NOW), "secure");
+  assert.equal(nextDeckStage("secure", [near, near], NOW), "practising");
+  assert.equal(nextDeckStage("secure", [far], NOW), null);
+  assert.equal(nextDeckStage("locked", [far], NOW), null);
+  assert.equal(nextDeckStage("explained", [near], NOW), null);
 });
 
 test("review activity counts cards today and active days this week", async () => {
