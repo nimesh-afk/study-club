@@ -5,6 +5,7 @@ import { SignedInShell } from "@/components/signed-in-shell";
 import { NOTES_REQUIRED, STAGE_LABEL, canStartTopic, type Stage } from "@/lib/progress/stages";
 import { STAGE_STYLE } from "@/components/student-progress";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { groupByArea } from "@/lib/areas";
 import { ensureDeck, loadQueue } from "@/lib/srs/service";
 
 type Topic = {
@@ -15,6 +16,8 @@ type Topic = {
   statement: string;
   locked: boolean;
   sort_order: number;
+  unit: string | null;
+  area_of_study: string;
 };
 
 export default async function StudentHome() {
@@ -27,10 +30,10 @@ export default async function StudentHome() {
 
   // RLS: students see every subject and only approved topics.
   const [{ data: subjects }, { data: topics }, { data: progress }] = await Promise.all([
-    supabase.from("subjects").select("id, name").order("name"),
+    supabase.from("subjects").select("id, name, grouping_label").order("name"),
     supabase
       .from("objectives")
-      .select("id, subject_id, code, title, statement, locked, sort_order")
+      .select("id, subject_id, code, title, statement, locked, sort_order, unit, area_of_study")
       .eq("status", "approved")
       .order("sort_order"),
     supabase.from("topic_progress").select("objective_id, stage").eq("student_id", profile.id),
@@ -73,23 +76,28 @@ export default async function StudentHome() {
         const subjectTopics = allTopics.filter((t) => t.subject_id === subject.id);
         return (
           <section key={subject.id} className="mt-8">
-            <h2 className="mb-2 font-semibold">{subject.name}</h2>
-            <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200">
-              {subjectTopics.map((t) => {
-                const stage = stageOf(t.id);
-                const open = canStartTopic(t, subjectTopics, stageOf);
-                return (
-                  <li key={t.id}>
-                    <Link href={`/student/topics/${t.id}`} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-zinc-50">
-                      <span className={open || stage !== "locked" ? "" : "text-zinc-400"}>{t.title ?? t.statement}</span>
-                      <span className={`shrink-0 rounded px-2 py-0.5 text-xs font-medium ${STAGE_STYLE[stage]}`}>
-                        {stage === "locked" && !open ? "Later" : STAGE_LABEL[stage]}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <h2 className="text-lg font-semibold">{subject.name}</h2>
+            {groupByArea(subjectTopics, subject.grouping_label).map((group) => (
+              <div key={group.topics[0].id} className="mt-4">
+                <h3 className="mb-2 text-sm font-medium text-zinc-700">{group.label}</h3>
+                <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200">
+                  {group.topics.map((t) => {
+                    const stage = stageOf(t.id);
+                    const open = canStartTopic(t, subjectTopics, stageOf);
+                    return (
+                      <li key={t.id}>
+                        <Link href={`/student/topics/${t.id}`} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-zinc-50">
+                          <span className={open || stage !== "locked" ? "" : "text-zinc-400"}>{t.title ?? t.statement}</span>
+                          <span className={`shrink-0 rounded px-2 py-0.5 text-xs font-medium ${STAGE_STYLE[stage]}`}>
+                            {stage === "locked" && !open ? "Later" : STAGE_LABEL[stage]}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </section>
         );
       })}
