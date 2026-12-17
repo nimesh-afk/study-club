@@ -38,3 +38,12 @@ export const ENOUGH_TRIED = 5;
 export function needsPractice(s: Score): boolean {
   return s.tried >= ENOUGH_TRIED && percent(s.right, s.tried) < NEEDS_PRACTICE_BELOW;
 }
+
+// The topics that most need practice, weakest first.
+export function weakestTopics(scores: Map<string, Score>, most: number): { topicId: string; score: Score }[] {
+  return [...scores]
+    .filter(([, score]) => needsPractice(score))
+    .sort(([, a], [, b]) => a.right / a.tried - b.right / b.tried)
+    .slice(0, most)
+    .map(([topicId, score]) => ({ topicId, score }));
+}

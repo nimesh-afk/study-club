@@ -1,13 +1,14 @@
 import { requireRole } from "@/lib/auth";
-import { allRows } from "@/lib/supabase/all-rows";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SignedInShell } from "@/components/signed-in-shell";
+import { ChildSummary } from "@/components/child-summary";
 import { ProgressDashboard } from "@/components/progress-dashboard";
 import { loadStudentAnswers } from "@/lib/progress/service";
+import { weakestTopics } from "@/lib/progress/scores";
 import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
+import { countByWeek, isThisWeek, studyWeek } from "@/lib/progress/week";
 import { refreshDeckStages } from "@/lib/srs/service";
-import { activitySince, activityText, reviewActivity } from "@/lib/srs/activity";
 
 // Parents see a progress summary for each linked child (CLAUDE.md 6.2):
 // topic stages and question scores (counts), not notes photos or answers.
@@ -23,11 +24,10 @@ export default async function ParentHome() {
     .eq("relationship", "parent");
   const childIds = (links ?? []).map((l) => l.student_id);
 
-  const weekAgo = activitySince();
   // Only children this parent is linked to (childIds comes from their own links above).
   const admin = createAdminClient();
   await Promise.all(childIds.map((id) => refreshDeckStages(admin, id, new Date())));
-  const [{ data: children }, { data: subjects }, { data: topics }, { data: progress }, logs, { data: enrolments }] = await Promise.all([
+  const [{ data: children }, { data: subjects }, { data: topics }, { data: progress }, { data: enrolments }] = await Promise.all([
     childIds.length
       ? supabase.from("profiles").select("id, display_name, year_level").in("id", childIds).order("display_name")
       : Promise.resolve({ data: [] as { id: string; display_name: string; year_level: number | null }[] }),
@@ -38,27 +38,15 @@ export default async function ParentHome() {
       .eq("status", "approved")
       .order("sort_order"),
     childIds.length
-      ? supabase.from("topic_progress").select("student_id, objective_id, stage").in("student_id", childIds)
-      : Promise.resolve({ data: [] as { student_id: string; objective_id: string; stage: string }[] }),
-    // Review activity only (which cards, when), never answers.
-    childIds.length
-      ? allRows<{ student_id: string; card_id: string; reviewed_at: string }>((from, to) =>
-          supabase
-            .from("review_logs")
-            .select("student_id, card_id, reviewed_at")
-            .in("student_id", childIds)
-            .gte("reviewed_at", weekAgo)
-            .order("id")
-            .range(from, to),
-        )
-      : Promise.resolve([]),
+      ? supabase.from("topic_progress").select("student_id, objective_id, stage, checkpoint_passed_at").in("student_id", childIds)
+      : Promise.resolve({ data: [] as { student_id: string; objective_id: string; stage: string; checkpoint_passed_at: string | null }[] }),
     childIds.length
       ? supabase.from("student_subjects").select("student_id, subject_id").in("student_id", childIds)
       : Promise.resolve({ data: [] as { student_id: string; subject_id: string }[] }),
   ]);
   const now = new Date();
-  const scoresOf = new Map(
-    await Promise.all((children ?? []).map(async (c) => [c.id, (await loadStudentAnswers(admin, c.id)).scores] as const)),
+  const answersOf = new Map(
+    await Promise.all((children ?? []).map(async (c) => [c.id, await loadStudentAnswers(admin, c.id)] as const)),
   );
 
   return (
@@ -69,31 +57,61 @@ export default async function ParentHome() {
         your child&apos;s notes or answers.
       </p>
       {(children ?? []).length === 0 && <p className="mt-6 text-zinc-600">No children are linked to your account yet.</p>}
-      {(children ?? []).map((child) => (
-        <section key={child.id} className="mt-8">
-          <h2 className="text-xl font-semibold">
-            {child.display_name}
-            {child.year_level ? <span className="font-normal text-zinc-600"> · Year {child.year_level}</span> : null}
-          </h2>
-          <p className="text-sm text-zinc-600">
-            {activityText(reviewActivity(logs.filter((l) => l.student_id === child.id), now))}
-          </p>
-          <div className="mt-5">
+      {(children ?? []).length > 1 && (
+        <nav aria-label="Your children" className="mt-4 flex flex-wrap gap-2">
+          {(children ?? []).map((child) => (
+            <a key={child.id} href={`#${child.id}`} className="rounded-lg border border-zinc-300 px-3 py-2 text-sm font-medium">
+              {child.display_name}
+            </a>
+          ))}
+        </nav>
+      )}
+      {(children ?? []).map((child) => {
+        const mySubjects = (subjects ?? []).filter((s) =>
+          (enrolments ?? []).some((e) => e.student_id === child.id && e.subject_id === s.id),
+        );
+        const myProgress = (progress ?? []).filter((p) => p.student_id === child.id);
+        const answers = answersOf.get(child.id);
+        const scores = answers?.scores ?? new Map();
+        const reviewTimes = answers?.reviewTimes ?? [];
+        // Not answers.quizTimes: parents are told about quizzes passed, not every try (privacy page).
+        const passedTimes = myProgress.flatMap((p) => (p.checkpoint_passed_at ? [p.checkpoint_passed_at] : []));
+        // A topic's name and subject, for topics of subjects the child takes.
+        const named = (topicId: string) => {
+          const topic = (topics ?? []).find((t) => t.id === topicId);
+          const subject = mySubjects.find((s) => s.id === topic?.subject_id);
+          return topic && subject ? { title: topic.title ?? topic.statement, subject: subject.name } : null;
+        };
+        return (
+          <section key={child.id} id={child.id} className="mt-8 scroll-mt-4">
+            <h2 className="mb-3 text-xl font-semibold">
+              {child.display_name}
+              {child.year_level ? <span className="font-normal text-zinc-600"> · Year {child.year_level}</span> : null}
+            </h2>
+            <ChildSummary
+              name={child.display_name}
+              week={studyWeek([...reviewTimes, ...passedTimes], now)}
+              reviewed={countByWeek(reviewTimes, now)}
+              passed={myProgress.flatMap((p) => {
+                const topic = p.checkpoint_passed_at && isThisWeek(p.checkpoint_passed_at, now) ? named(p.objective_id) : null;
+                return topic ? [topic] : [];
+              })}
+              help={weakestTopics(scores, 3).flatMap(({ topicId, score }) => {
+                const topic = named(topicId);
+                return topic ? [{ ...topic, score }] : [];
+              })}
+            />
+            <h3 className="mt-6 mb-2 font-semibold">Progress in each subject</h3>
             <ProgressDashboard
               studentId={child.id}
-              subjects={(subjects ?? []).filter((s) =>
-                  (enrolments ?? []).some((e) => e.student_id === child.id && e.subject_id === s.id),
-                )}
+              subjects={mySubjects}
               topics={topics ?? []}
-              scores={scoresOf.get(child.id) ?? new Map()}
-              stageOf={(topicId) =>
-                ((progress ?? []).find((p) => p.student_id === child.id && p.objective_id === topicId)?.stage ??
-                  "locked") as Stage
-              }
+              scores={scores}
+              stageOf={(topicId) => (myProgress.find((p) => p.objective_id === topicId)?.stage ?? "locked") as Stage}
             />
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
     </SignedInShell>
   );
 }
