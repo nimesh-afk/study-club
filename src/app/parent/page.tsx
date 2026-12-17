@@ -1,4 +1,5 @@
 import { requireRole } from "@/lib/auth";
+import { allRows } from "@/lib/supabase/all-rows";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SignedInShell } from "@/components/signed-in-shell";
@@ -22,7 +23,7 @@ export default async function ParentHome() {
   const childIds = (links ?? []).map((l) => l.student_id);
 
   const weekAgo = activitySince();
-  const [{ data: children }, { data: subjects }, { data: topics }, { data: progress }, { data: logs }, { data: enrolments }] = await Promise.all([
+  const [{ data: children }, { data: subjects }, { data: topics }, { data: progress }, logs, { data: enrolments }] = await Promise.all([
     childIds.length
       ? supabase.from("profiles").select("id, display_name, year_level").in("id", childIds).order("display_name")
       : Promise.resolve({ data: [] as { id: string; display_name: string; year_level: number | null }[] }),
@@ -37,8 +38,16 @@ export default async function ParentHome() {
       : Promise.resolve({ data: [] as { student_id: string; objective_id: string; stage: string }[] }),
     // Review activity only (which cards, when), never answers.
     childIds.length
-      ? supabase.from("review_logs").select("student_id, card_id, reviewed_at").in("student_id", childIds).gte("reviewed_at", weekAgo)
-      : Promise.resolve({ data: [] as { student_id: string; card_id: string; reviewed_at: string }[] }),
+      ? allRows<{ student_id: string; card_id: string; reviewed_at: string }>((from, to) =>
+          supabase
+            .from("review_logs")
+            .select("student_id, card_id, reviewed_at")
+            .in("student_id", childIds)
+            .gte("reviewed_at", weekAgo)
+            .order("id")
+            .range(from, to),
+        )
+      : Promise.resolve([]),
     childIds.length
       ? supabase.from("student_subjects").select("student_id, subject_id").in("student_id", childIds)
       : Promise.resolve({ data: [] as { student_id: string; subject_id: string }[] }),
@@ -65,7 +74,7 @@ export default async function ParentHome() {
             {child.year_level ? <span className="font-normal text-zinc-600"> · Year {child.year_level}</span> : null}
           </h2>
           <p className="text-sm text-zinc-600">
-            {activityText(reviewActivity((logs ?? []).filter((l) => l.student_id === child.id), now))}
+            {activityText(reviewActivity(logs.filter((l) => l.student_id === child.id), now))}
           </p>
           <div className="mt-5">
             <ProgressDashboard
