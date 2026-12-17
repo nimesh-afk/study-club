@@ -10,6 +10,7 @@ import { reached } from "@/lib/progress/stages";
 import { checkpointAccess } from "@/lib/progress/access";
 import { startCheckpoint } from "./actions";
 import { QuizForm } from "./quiz-form";
+import { ExamLabel } from "@/components/exam-label";
 import { QuestionFigure } from "@/components/question-figure";
 import { Science } from "@/components/science";
 
@@ -116,6 +117,7 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
                       <span className={r.correct ? "text-green-700" : "text-red-700"}>{r.correct ? "Correct" : "Not quite"}</span>
                     )}
                   </p>
+                  {q && <div className="mt-1"><ExamLabel label={q.examLabel} /></div>}
                   {q?.context && (
                     <p className="mt-1 whitespace-pre-line text-zinc-700">
                       <Science text={q.context} />

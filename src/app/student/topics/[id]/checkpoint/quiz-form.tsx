@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useRef } from "react";
 import type { StudentQuestion } from "@/lib/checkpoint/service";
 import { submitCheckpoint, type CheckpointState } from "./actions";
+import { ExamLabel } from "@/components/exam-label";
 import { QuestionFigure } from "@/components/question-figure";
 import { Science } from "@/components/science";
 import { useAnswerClock } from "@/components/use-answer-clock";
@@ -50,6 +51,7 @@ export function QuizForm({
             Question {i + 1} of {questions.length}
             {q.marks ? ` · ${q.marks} mark${q.marks > 1 ? "s" : ""}` : ""}
           </legend>
+          <ExamLabel label={q.examLabel} />
           {q.context && <p className="mb-2 whitespace-pre-line text-zinc-700"><Science text={q.context} /></p>}
           <QuestionFigure url={q.figureUrl} />
           <p className="whitespace-pre-line font-medium"><Science text={q.stem} /></p>
