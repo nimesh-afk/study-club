@@ -276,6 +276,7 @@ npm test           # once tests are set up
 - English 3&4 is skills-based (text response, argument analysis, writing), not knowledge dot points. It will need its own objective and grading design before we build it.
 - **Public GitHub repo** (free branch protection + free Vercel collaboration). Because the code is public: no secrets, student data, real names or VCAA documents in the repo, ever.
 - **15 Dec 2026:** added **VCE Mathematical Methods Units 3&4** (`METH34`, study design 2023–2027). VCAA's Mathematics study design is one combined document (Foundation, General, Methods, Specialist), so upload only the Methods Units 3 and 4 pages as the syllabus; the scope note also tells the AI to ignore the rest.
+- **17 Dec 2026:** added **VCE Psychology Units 3&4** (`PSYC34`, study design 2023–2027; VCAA's Notice to Schools 23 of 19 Feb 2024 has it ending 31 December 2027, so it covers Units 3&4 in 2027).
 - **17 Dec 2026:** added **VCE Biology Units 3&4** (`BIOL34`, study design from 2022, version 1.2). VCAA has taken the end dates off its study designs and has announced no new Biology design, so the 2022 one is used for 2027 (Nimesh's decision). If VCAA publishes a new one, check it before adding more content.
 - *(open)* What parents can see (summaries only vs full responses).
 - **15 Dec 2026: Supabase stays on the Free plan until January 2027, then upgrades to Pro** (no inactivity pausing, 7 days of daily backups). Until then the project can pause after a week without use.
