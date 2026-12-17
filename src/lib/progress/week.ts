@@ -46,6 +46,10 @@ export function studyWeek(times: string[], now: Date): StudyWeek {
   };
 }
 
+export function isThisWeek(time: string, now: Date): boolean {
+  return melbourneDate(new Date(time)) >= mondayOf(melbourneDate(now));
+}
+
 // How many of these times fall in this week, and in the week before.
 export function countByWeek(times: string[], now: Date): { thisWeek: number; lastWeek: number } {
   const monday = mondayOf(melbourneDate(now));

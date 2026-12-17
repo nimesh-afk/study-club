@@ -1,7 +1,7 @@
 // This week's study days against the goal. Used on the student's home page and the parent page.
 import type { StudyWeek } from "@/lib/progress/week";
 
-export function StudyWeekStrip({ week }: { week: StudyWeek }) {
+export function StudyWeekStrip({ week, note }: { week: StudyWeek; note?: string }) {
   const { days, studied, goal, weeksInARow } = week;
   const left = goal - studied;
   return (
@@ -38,6 +38,7 @@ export function StudyWeekStrip({ week }: { week: StudyWeek }) {
         {left > 0 ? `${left} more to reach the weekly goal. Any ${goal} days count.` : "Weekly goal reached. Any more days are a bonus."}
         {weeksInARow > 1 ? ` Goal reached ${weeksInARow} weeks in a row.` : ""}
       </p>
+      {note && <p className="mt-1 text-sm text-zinc-600">{note}</p>}
     </div>
   );
 }

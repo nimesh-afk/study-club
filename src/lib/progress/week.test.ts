@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { countByWeek, studyWeek } from "./week.ts";
+import { countByWeek, isThisWeek, studyWeek } from "./week.ts";
 
 // Wednesday 10 March 2027, 1 pm in Melbourne (UTC+11).
 const NOW = new Date("2027-03-10T02:00:00Z");
@@ -46,4 +46,9 @@ test("nothing yet, and the week daylight saving ends", () => {
 
 test("questions this week and last week", () => {
   assert.deepEqual(countByWeek([noon(8), noon(9), noon(7), noon(1), "2027-02-28T01:00:00Z"], NOW), { thisWeek: 2, lastWeek: 2 });
+});
+
+test("this week starts on Monday", () => {
+  assert.equal(isThisWeek(noon(8), NOW), true);
+  assert.equal(isThisWeek(noon(7), NOW), false);
 });

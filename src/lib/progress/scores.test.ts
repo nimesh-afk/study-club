@@ -1,7 +1,7 @@
 // Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addScores, needsPractice, percent, topicScores } from "./scores.ts";
+import { addScores, needsPractice, percent, topicScores, weakestTopics } from "./scores.ts";
 
 const a = (questionId: string, topicId: string, right: boolean, at: string) => ({ questionId, topicId, right, at });
 
@@ -26,4 +26,16 @@ test("needs practice only after enough questions", () => {
   assert.equal(needsPractice({ tried: 4, right: 0 }), false);
   assert.equal(needsPractice({ tried: 5, right: 2 }), true);
   assert.equal(needsPractice({ tried: 5, right: 3 }), false);
+});
+
+test("topics to help with: only ones that need practice, weakest first, no more than asked for", () => {
+  const scores = new Map([
+    ["fine", { tried: 10, right: 8 }],
+    ["tooFew", { tried: 4, right: 0 }],
+    ["half", { tried: 10, right: 5 }],
+    ["weak", { tried: 10, right: 2 }],
+    ["third", { tried: 9, right: 3 }],
+  ]);
+  assert.deepEqual(weakestTopics(scores, 2).map((t) => t.topicId), ["weak", "third"]);
+  assert.deepEqual(weakestTopics(new Map(), 3), []);
 });
