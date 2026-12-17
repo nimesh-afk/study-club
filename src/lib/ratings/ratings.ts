@@ -20,6 +20,8 @@ export type RatedQuestion = {
   length: number;
   numberOptions: boolean;
   fromExam: boolean;
+  // Percentage of all VCE students who got full marks, for past exam questions (null if unknown).
+  statePct?: number | null;
 };
 
 // One answer. `right` is null when it can't be used (the student marked it
@@ -34,6 +36,7 @@ export type QuestionRating = {
   tries: number;
   right: number;
   fromResults: boolean;
+  statePct: number | null;
   // Several students tried it and nobody was right: its answer may be wrong.
   checkAnswer: boolean;
   // The middle (median) time students took on their first try, if any were timed.
@@ -76,6 +79,15 @@ export function estimateLevel(q: RatedQuestion): Level {
   }
 }
 
+// Where a question starts: from the state's results if we have them, otherwise
+// from the estimate. The average VCE student counts as 1000, so a question half
+// the state got right starts at 1000 (medium), and one that 10% got right near 1400.
+export function startRating(q: RatedQuestion): number {
+  if (q.statePct == null) return START + (estimateLevel(q) - 3) * LEVEL_STEP;
+  const p = Math.min(98, Math.max(2, q.statePct)) / 100;
+  return START + 400 * Math.log10((1 - p) / p);
+}
+
 // Only a student's first try at each question counts: the app shows the answer
 // afterwards. If the first try can't be used, later ones don't count either.
 export function firstTries(answers: RatedAnswer[]): FirstTry[] {
@@ -97,7 +109,7 @@ export function rate(
   now: Date = new Date(),
 ): { questions: Map<string, QuestionRating>; students: Map<string, StudentRating> } {
   const qs = new Map(
-    questions.map((q) => [q.id, { rating: START + (estimateLevel(q) - 3) * LEVEL_STEP, tries: 0, right: 0, times: [] as number[] }]),
+    questions.map((q) => [q.id, { rating: startRating(q), statePct: q.statePct ?? null, tries: 0, right: 0, times: [] as number[] }]),
   );
   const students = new Map<string, { rating: number; tries: number; right: number; before: number | null }>();
   const trendStart = now.getTime() - TREND_DAYS * 24 * 60 * 60 * 1000;
@@ -130,6 +142,7 @@ export function rate(
           tries: q.tries,
           right: q.right,
           fromResults: q.tries >= QUESTION_MIN_TRIES,
+          statePct: q.statePct,
           checkAnswer: q.tries >= CHECK_ANSWER_TRIES && q.right === 0,
           typicalMs: median(q.times),
         },

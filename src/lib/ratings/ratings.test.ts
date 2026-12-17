@@ -1,7 +1,7 @@
 // Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { estimateLevel, firstTries, rankStudents, rate, type RatedAnswer, type RatedQuestion } from "./ratings.ts";
+import { estimateLevel, firstTries, rankStudents, rate, startRating, type RatedAnswer, type RatedQuestion } from "./ratings.ts";
 
 const question = (id: string, extra: Partial<RatedQuestion> = {}): RatedQuestion => ({
   id, kind: "short", marks: 2, markingPoints: 2, length: 200, numberOptions: false, fromExam: false, ...extra,
@@ -16,6 +16,15 @@ test("estimates go up with steps and marks", () => {
   assert.equal(estimateLevel(question("a", { kind: "numeric", marks: 1, markingPoints: 1 })), 2);
   assert.equal(estimateLevel(question("a", { kind: "numeric", marks: 9, markingPoints: 9 })), 5);
   assert.equal(estimateLevel(question("a", { kind: "extended", marks: null, markingPoints: 0 })), 4);
+});
+
+test("state results set the starting difficulty when there are any", () => {
+  assert.equal(startRating(question("a", { statePct: 50 })), 1000);
+  assert.ok(startRating(question("a", { statePct: 10 })) > startRating(question("a", { statePct: 40 })));
+  assert.ok(Number.isFinite(startRating(question("a", { statePct: 0 }))) && Number.isFinite(startRating(question("a", { statePct: 100 }))));
+  const level = (statePct: number) => rate([question("a", { statePct })], []).questions.get("a")!.level;
+  assert.deepEqual([level(92), level(70), level(50), level(24), level(6)], [1, 2, 3, 4, 5]);
+  assert.equal(startRating(question("a", { statePct: null })), startRating(question("a")));
 });
 
 test("only the first try counts, whatever order answers arrive in", () => {

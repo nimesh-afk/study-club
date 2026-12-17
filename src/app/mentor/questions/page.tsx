@@ -312,12 +312,14 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
   );
 }
 
-// "Difficulty 4 of 5 (Hard), estimate · 6 first tries, 50% right"
+// "Difficulty 4 of 5 (Hard), from state results (24% got full marks) · 6 first tries, 50% right"
 function Difficulty({ rating }: { rating?: QuestionRating }) {
   if (!rating) return null;
+  const state = rating.statePct === null ? null : `${rating.statePct}% of the state got full marks`;
+  const source = rating.fromResults ? `from results${state ? ` (${state})` : ""}` : state ? `from state results (${state})` : "estimate";
   return (
     <p className="mt-2 text-sm text-zinc-600">
-      Difficulty {rating.level} of 5 ({LEVEL_LABEL[rating.level]}), {rating.fromResults ? "from results" : "estimate"} ·{" "}
+      Difficulty {rating.level} of 5 ({LEVEL_LABEL[rating.level]}), {source} ·{" "}
       {rating.tries === 0
         ? "not tried yet"
         : `${rating.tries} first ${rating.tries === 1 ? "try" : "tries"}, ${percent(rating.right, rating.tries)}% right`}
