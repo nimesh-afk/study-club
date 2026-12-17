@@ -44,6 +44,24 @@ test("new cards take turns between topics", () => {
   assert.deepEqual(mixed.map((c) => c.id), ["a1", "b1", "c1", "a2", "a3"]);
 });
 
+test("new cards keep changing topic as the student answers them", () => {
+  // Like the review page: take the first card, answer it, build the queue again.
+  let cards = ["a1", "a2", "a3", "b1", "b2", "c1"].map((id) => ({
+    ...card(id, id[0], 0, minutesAgo(60)),
+    subject_id: "chem",
+  }));
+  const logs: { card_id: string; reviewed_at: string; state: number }[] = [];
+  const shown: string[] = [];
+  for (let i = 0; i < 6; i++) {
+    const at = new Date(NOW.getTime() + i * 60_000);
+    const next = queuesBySubject(cards, logs, at).get("chem")!.cards[0];
+    shown.push(next.id);
+    logs.push({ card_id: next.id, reviewed_at: at.toISOString(), state: 0 });
+    cards = cards.map((c) => (c.id === next.id ? { ...c, state: 2, due: daysFromNow(3) } : c));
+  }
+  assert.deepEqual(shown, ["a1", "b1", "c1", "a2", "b2", "a3"]);
+});
+
 test("the day starts at midnight in Melbourne", () => {
   // 1 pm AEDT on 10 March 2027 (UTC+11) → midnight AEDT = 13:00 UTC on 9 March.
   assert.equal(startOfDay(NOW).toISOString(), "2027-03-09T13:00:00.000Z");
