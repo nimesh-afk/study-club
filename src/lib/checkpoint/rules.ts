@@ -33,17 +33,33 @@ export function pickCheckpoint(
   return shuffle([...fresh, ...repeats].slice(0, count), random);
 }
 
-// Reads a number typed by a student: "0.0251", "2.51e-2", "2.51 x 10^-2",
-// "2.51×10⁻²" is not supported but "2.51 × 10^-2 mol" is. Units are ignored.
+const SUPERSCRIPTS = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻";
+const PLAIN = "0123456789+-";
+const NUMBER = String.raw`(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?`;
+
+// Reads a number typed by a student. Units after it are ignored. It understands
+// "0.0251", "2.51e-2", "2.51 x 10^-2", "2.51×10⁻²", "10^-3", fractions
+// ("3/8", "-1/2", "1 1/2") and an answer written as "k = 50" or "$360".
 export function parseStudentNumber(text: string): number | null {
   const cleaned = text
-    .replace(/,/g, "")
-    .replace(/−/g, "-")
+    .replace(/^.*[=≈]/, "")
+    .replace(/[,$]/g, "")
+    .replace(/[−–]/g, "-")
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, (run) => "^" + [...run].map((c) => PLAIN[SUPERSCRIPTS.indexOf(c)]).join(""))
+    .trim();
+  // "1 1/2" must be read before the spaces go, or it becomes "11/2".
+  const mixed = cleaned.match(/^([+-]?)\s*(\d+)\s+(\d+)\s*\/\s*(\d+)/);
+  if (mixed) {
+    const value = Number(mixed[2]) + Number(mixed[3]) / Number(mixed[4]);
+    return Number.isFinite(value) ? (mixed[1] === "-" ? -value : value) : null;
+  }
+  const compact = cleaned
     .replace(/\s+/g, "")
-    .replace(/[×x*]10\^?/i, "e");
-  const match = cleaned.match(/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i);
+    .replace(/[×x*]10\^?/i, "e")
+    .replace(/^([+-]?)10\^/, "$11e");
+  const match = compact.match(new RegExp(`^([+-]?${NUMBER})(?:/(${NUMBER}))?`, "i"));
   if (!match) return null;
-  const value = Number(match[0]);
+  const value = Number(match[1]) / (match[2] === undefined ? 1 : Number(match[2]));
   return Number.isFinite(value) ? value : null;
 }
 
@@ -51,7 +67,9 @@ export function numericCorrect(expected: number, tolerancePct: number, response:
   const given = parseStudentNumber(response);
   if (given === null) return false;
   if (expected === 0) return Math.abs(given) < 1e-9;
-  return Math.abs(given - expected) <= (Math.abs(expected) * Math.max(0, tolerancePct)) / 100;
+  // The tiny extra covers rounding inside the computer, not the student's.
+  const allowed = (Math.abs(expected) * Math.max(0, tolerancePct)) / 100 + Math.abs(expected) * 1e-9;
+  return Math.abs(given - expected) <= allowed;
 }
 
 export function mcqCorrect(correctOption: string, response: string): boolean {

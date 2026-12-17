@@ -69,8 +69,9 @@ export function QuizForm({
           )}
           {q.kind === "numeric" && (
             <label className="mt-3 flex flex-col gap-1 text-sm">
-              Your answer (a number{q.unit && <>, in <Science text={q.unit} /></>}; e.g. 0.025 or 2.5 x 10^-2)
-              <input name={`q_${q.id}`} inputMode="decimal" autoComplete="off" required className={inputClass} />
+              Your answer (a number{q.unit && <>, in <Science text={q.unit} /></>}; e.g. 0.025, -3/8 or 2.5 x 10^-2)
+              {/* Not "decimal": the iPhone number pad has no minus sign, slash or ^. */}
+              <input name={`q_${q.id}`} inputMode="text" autoComplete="off" required className={inputClass} />
             </label>
           )}
           {q.kind === "short" && (

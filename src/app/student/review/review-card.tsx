@@ -113,8 +113,9 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
             )}
             {question.kind === "numeric" && (
               <label className="flex flex-col gap-1 text-sm">
-                Your answer (a number{question.unit && <>, in <Science text={question.unit} /></>}; e.g. 0.025 or 2.5 x 10^-2)
-                <input name="response" inputMode="decimal" autoComplete="off" required disabled={rated} className={inputClass} />
+                Your answer (a number{question.unit && <>, in <Science text={question.unit} /></>}; e.g. 0.025, -3/8 or 2.5 x 10^-2)
+                {/* Not "decimal": the iPhone number pad has no minus sign, slash or ^. */}
+                <input name="response" inputMode="text" autoComplete="off" required disabled={rated} className={inputClass} />
               </label>
             )}
             {!rated && (
