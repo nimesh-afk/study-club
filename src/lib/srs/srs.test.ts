@@ -178,12 +178,12 @@ test("each subject has its own queue and its own count", () => {
   ];
   const at = (d: number) => daysFromNow(d);
   const logs = [
-    { card_id: "c1", reviewed_at: NOW.toISOString() },
-    { card_id: "c1", reviewed_at: NOW.toISOString() },
-    { card_id: "c1", reviewed_at: at(-2) },
+    { card_id: "c1", reviewed_at: NOW.toISOString(), state: 0 },
+    { card_id: "c1", reviewed_at: NOW.toISOString(), state: 1 },
+    { card_id: "c1", reviewed_at: at(-2), state: 0 },
   ];
   const queues = queuesBySubject(cards, logs, NOW);
-  assert.deepEqual(queues.get("chem"), { cards: [], answersToday: 2, nextLaterToday: soon });
+  assert.deepEqual(queues.get("chem"), { cards: [], answersToday: 2, started: 1, newToday: 1, nextLaterToday: soon });
   assert.equal(queues.get("maths")?.cards.length, 1);
   assert.equal(queues.get("maths")?.answersToday, 0);
 });
