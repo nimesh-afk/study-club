@@ -1,10 +1,11 @@
 "use client";
 
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, useRef } from "react";
 import type { StudentQuestion } from "@/lib/checkpoint/service";
 import { submitCheckpoint, type CheckpointState } from "./actions";
 import { QuestionFigure } from "@/components/question-figure";
 import { Science } from "@/components/science";
+import { useAnswerClock } from "@/components/use-answer-clock";
 
 const initialState: CheckpointState = { message: "", isError: false };
 const inputClass =
@@ -20,6 +21,9 @@ export function QuizForm({
   questions: StudentQuestion[];
 }) {
   const [state, formAction, pending] = useActionState(submitCheckpoint, initialState);
+  // Time goes to the question whose answer changes: reading and thinking come before that.
+  const lap = useAnswerClock();
+  const times = useRef(new Map<string, number>());
   return (
     <form
       // Submitted by hand (not action=) so React doesn't clear the answers if
@@ -27,7 +31,14 @@ export function QuizForm({
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
+        for (const [id, ms] of times.current) data.set(`t_${id}`, String(Math.round(ms)));
         startTransition(() => formAction(data));
+      }}
+      onChange={(e) => {
+        const name = (e.target as unknown as HTMLInputElement).name;
+        if (!name?.startsWith("q_")) return;
+        const id = name.slice(2);
+        times.current.set(id, (times.current.get(id) ?? 0) + lap());
       }}
       className="flex flex-col gap-6"
     >

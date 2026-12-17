@@ -6,6 +6,11 @@ import { TopicOptions } from "@/components/topic-options";
 import { ExtractQuestionsForm } from "./extract-form";
 import { approveAllQuestions, changeQuestion } from "./actions";
 import { Science } from "@/components/science";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { percent } from "@/lib/progress/scores";
+import { LEVEL_LABEL, type QuestionRating } from "@/lib/ratings/ratings";
+import { showTime } from "@/lib/ratings/times";
+import { subjectRatings } from "@/lib/ratings/service";
 
 // AI extraction of a whole paper can take a few minutes. 300 s is the Vercel Hobby maximum.
 export const maxDuration = 300;
@@ -24,6 +29,9 @@ type Question = {
   source_documents: { title: string } | null;
 };
 
+const SORTS = { paper: "Paper order", hardest: "Hardest first", easiest: "Easiest first", check: "Answer may be wrong" };
+type Sort = keyof typeof SORTS;
+const SORTED_LIMIT = 50; // their ids go in the request, so keep it short
 const STATUSES = ["draft", "approved", "retired"] as const;
 const kindLabel = { mcq: "Multiple choice", numeric: "Numeric", short: "Short answer", extended: "Extended" };
 const statusStyle = {
@@ -42,6 +50,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
     : "draft";
   const topicFilter = one(params.topic) ?? "";
   const figureMissing = one(params.figure) === "missing";
+  const sort: Sort = Object.hasOwn(SORTS, one(params.sort) ?? "") ? (one(params.sort) as Sort) : "paper";
 
   const { data: subjects } = await supabase.from("subjects").select("id, code, name, grouping_label").order("name");
   const subject =
@@ -70,6 +79,9 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
     supabase.from("questions").select("status").eq("subject_id", subject.id),
   ]);
 
+  // Mentors and admins only (checked above): how hard each question is, from everyone's first tries.
+  const ratings = await subjectRatings(createAdminClient(), subject.id);
+
   let query = supabase
     .from("questions")
     .select(
@@ -83,8 +95,22 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
   if (topicFilter === "none") query = query.is("objective_id", null);
   else if (topicFilter) query = query.eq("objective_id", topicFilter);
   if (figureMissing) query = query.eq("needs_figure", true).is("figure_path", null);
+  if (sort !== "paper") {
+    const ids = ratings.list
+      .filter((q) => q.status === status && (!topicFilter || (q.topicId ?? "none") === topicFilter))
+      .map((q) => ({ id: q.id, ...(ratings.questions.get(q.id) as QuestionRating) }))
+      .filter((q) => sort !== "check" || q.checkAnswer)
+      .sort((a, b) => (sort === "easiest" ? a.rating - b.rating : b.rating - a.rating))
+      .slice(0, SORTED_LIMIT)
+      .map((q) => q.id);
+    query = query.in("id", ids);
+  }
   const { data: rows } = await query;
   const questions = (rows ?? []) as unknown as Question[];
+  if (sort !== "paper") {
+    const ratingOf = (q: Question) => ratings.questions.get(q.id)?.rating ?? 0;
+    questions.sort((a, b) => (sort === "easiest" ? ratingOf(a) - ratingOf(b) : ratingOf(b) - ratingOf(a)));
+  }
 
   const topicList = topics ?? [];
   const countOf = (s: string) => (counts ?? []).filter((c) => c.status === s).length;
@@ -94,7 +120,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
     .map((p) => ({ id: p.id, title: p.title }));
   const draftsWithTopic = questions.filter((q) => q.status === "draft" && q.objective_id).length;
   const here = (extra: Record<string, string>) => {
-    const p = new URLSearchParams({ subject: subject.code, status, ...(topicFilter ? { topic: topicFilter } : {}), ...extra });
+    const p = new URLSearchParams({ subject: subject.code, status, ...(topicFilter ? { topic: topicFilter } : {}), ...(sort !== "paper" ? { sort } : {}), ...extra });
     for (const [k, v] of [...p.entries()]) if (!v) p.delete(k);
     return `/mentor/questions?${p.toString()}`;
   };
@@ -181,6 +207,16 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
             <TopicOptions topics={topicList} groupingLabel={subject.grouping_label} />
           </select>
         </label>
+        <label className="flex flex-col gap-1 text-sm">
+          Order
+          <select name="sort" defaultValue={sort} className="rounded-lg border border-zinc-300 px-3 py-2 text-base">
+            {Object.entries(SORTS).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
         <label className="flex items-center gap-2 py-2 text-sm">
           <input type="checkbox" name="figure" value="missing" defaultChecked={figureMissing} />
           Only questions waiting for a figure
@@ -220,6 +256,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
               )}
               {q.figure_path && <span className="rounded bg-zinc-100 px-2 py-0.5 text-xs text-zinc-700">has figure</span>}
             </div>
+            <Difficulty rating={ratings.questions.get(q.id)} />
             <p className="mt-2 line-clamp-4 whitespace-pre-line"><Science text={q.stem} /></p>
             <form action={changeQuestion} className="mt-3 flex flex-wrap items-center gap-2">
               <input type="hidden" name="id" value={q.id} />
@@ -267,7 +304,27 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
           </li>
         ))}
       </ul>
+      {sort !== "paper" && questions.length === SORTED_LIMIT && (
+        <p className="mt-3 text-sm text-zinc-600">Showing the first {SORTED_LIMIT}. Pick a topic to see more.</p>
+      )}
       {questions.length === 200 && <p className="mt-3 text-sm text-zinc-600">Showing the first 200. Pick a topic to see more.</p>}
     </SignedInShell>
+  );
+}
+
+// "Difficulty 4 of 5 (Hard), estimate · 6 first tries, 50% right"
+function Difficulty({ rating }: { rating?: QuestionRating }) {
+  if (!rating) return null;
+  return (
+    <p className="mt-2 text-sm text-zinc-600">
+      Difficulty {rating.level} of 5 ({LEVEL_LABEL[rating.level]}), {rating.fromResults ? "from results" : "estimate"} ·{" "}
+      {rating.tries === 0
+        ? "not tried yet"
+        : `${rating.tries} first ${rating.tries === 1 ? "try" : "tries"}, ${percent(rating.right, rating.tries)}% right`}
+      {rating.typicalMs !== null && `, usually ${showTime(rating.typicalMs)}`}
+      {rating.checkAnswer && (
+        <span className="ml-2 rounded bg-red-100 px-2 py-0.5 text-xs text-red-900">nobody got this right: check the answer</span>
+      )}
+    </p>
   );
 }
