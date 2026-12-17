@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         ← Study Club
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">Privacy and safety</h1>
-      <p className="mt-1 text-sm text-zinc-600">Last updated 17 December 2026</p>
+      <p className="mt-1 text-sm text-zinc-600">Last updated 18 December 2026</p>
 
       <div className="mt-6 flex flex-col gap-6 leading-relaxed">
         <section>
@@ -37,6 +37,12 @@ export default function PrivacyPage() {
               Photos of handwritten notes, if a student sends them. These are deleted 30 days after they&apos;ve been
               checked; only the result (which key points were covered) is kept.
             </li>
+            <li>
+              What a student writes when they explain a topic. The text, and the AI&apos;s comments on it, are deleted
+              30 days later; only the result (which key points were covered) is kept. If a student speaks instead of
+              typing, their own device turns the speech into text under its own settings (some devices send speech to
+              their maker to do this). The app never receives a recording.
+            </li>
           </ul>
           <p className="mt-2">
             We don&apos;t collect dates of birth, addresses, phone numbers, school ID numbers or photos of people. We
@@ -48,12 +54,12 @@ export default function PrivacyPage() {
           <h2 className="font-semibold">Who can see it</h2>
           <ul className="mt-1 list-disc pl-5">
             <li>Students see their own work and their own rating, never anyone else&apos;s.</li>
-            <li>Mentors linked to a student see that student&apos;s answers, notes photos and progress, and how
+            <li>Mentors linked to a student see that student&apos;s answers, explanations, notes photos and progress, and how
               their linked students&apos; ratings compare.</li>
             <li>
               Parents linked to a student see a progress summary (topic stages, how many questions were right in each
               topic, and how much daily review was done),
-              not the student&apos;s answers, notes or rating.
+              not the student&apos;s answers, explanations, notes or rating.
             </li>
             <li>The club admin can see everything, to run the app.</li>
           </ul>
@@ -62,13 +68,13 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-semibold">How AI is used</h2>
           <p className="mt-1">
-            Some checking is done by an AI, not a person: checking notes photos against a topic&apos;s key points,
-            and marking short written answers in checkpoint quizzes. Mentors can change the AI&apos;s decisions. The
+            Some checking is done by an AI, not a person: checking notes photos and written explanations against a
+            topic&apos;s key points, and marking short written answers in checkpoint quizzes. Mentors can change the AI&apos;s decisions about notes. The
             daily review doesn&apos;t use AI.
           </p>
           <p className="mt-2">
             The AI is Claude, made by Anthropic. When something needs checking, we send Anthropic the question, the
-            answer or notes photo, and the marking guide, but never your name or email. Anthropic may process this
+            answer, explanation or notes photo, and the marking guide, but never your name or email. Anthropic may process this
             outside Australia. Under Anthropic&apos;s commercial terms, it isn&apos;t used to train their models.
           </p>
         </section>

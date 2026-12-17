@@ -37,8 +37,12 @@ export type AskOptions = {
 };
 
 // Thrown when Claude didn't give a usable answer (refused, cut off, bad JSON).
+// `declined` is true only when Claude refused.
 export class AiAnswerError extends Error {
-  constructor(message: string) {
+  constructor(
+    message: string,
+    public declined = false,
+  ) {
     super(message);
     this.name = "AiAnswerError";
   }
@@ -94,7 +98,7 @@ async function callClaude(
   });
 
   if (response.stop_reason === "refusal") {
-    throw new AiAnswerError("Claude declined to answer.");
+    throw new AiAnswerError("Claude declined to answer.", true);
   }
   if (response.stop_reason === "max_tokens") {
     throw new AiAnswerError("Claude's answer was cut off (raise maxTokens).");

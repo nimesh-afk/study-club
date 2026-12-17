@@ -29,7 +29,7 @@ Topics are stored in the existing `objectives` table (one row per topic).
 1. **Notes unlock the topic.** *(Switched off since 15 Dec 2026: `NOTES_REQUIRED = false` in `src/lib/progress/stages.ts`; students go straight to step 2. See section 9.)* The student photographs their handwritten notes for a topic. The AI checks that the notes cover the topic's key points (coverage, not neatness) and says which points are missing. Accepted notes unlock step 2. A mentor can override the AI's decision. Notes are the key that opens a topic; they are not proof of learning.
 2. **Checkpoint quiz: 100% to pass.** 5–8 approved questions drawn at random from the topic's question bank, a **fresh draw on every attempt** (avoiding the previous attempt's questions where the bank allows). Instant feedback. **No waiting time** between attempts. Every question the student gets wrong goes straight into their review deck. Passing adds the topic's questions to the student's review deck.
 3. **Daily review (Anki style).** One review **per subject**: spaced repetition on individual questions, **mixed across the subject's topics** the student has unlocked (interleaving). Multiple-choice and numeric answers are marked by the app; for written answers the student sees the model answer and rates themselves (Again / Hard / Good / Easy). No AI in the daily review.
-4. **Feynman (later, not V1).** The student explains a topic out loud; speech is transcribed and the AI grades the transcript against a rubric. Speech-to-text and this step are built after V1.
+4. **Feynman: "Teach this topic".** Once a topic is Secure, the student explains it in writing (typed, or with their device's own dictation). The AI compares it with the key points. Pass = at least 80% of key points ("partly" counts half) and no mistake about one; the topic becomes Explained. Rules: `src/lib/explain/rules.ts`; design: `docs/FEYNMAN.md`. Recorded voice comes later, if this is used.
 
 ### Spaced repetition (FSRS)
 - Each question a student studies is a **card** with its own schedule. We use **FSRS** (the Free Spaced Repetition Scheduler used by modern Anki) via the `ts-fsrs` package (MIT licence). A correct answer pushes the next review further out; a lapse brings it back.
@@ -47,7 +47,7 @@ Each student has one stage per topic:
 | Checkpoint passed | Core knowledge checked | 100% on a checkpoint quiz |
 | Practising | Reviewing in the daily deck | Automatic after the checkpoint |
 | Secure | Remembered over weeks | At least 80% of the topic's cards are scheduled 21+ days out and no more than 14 days overdue (thresholds in `src/lib/srs/config.ts`) |
-| Explained | Can teach it | Feynman step passed (later) |
+| Explained | Can teach it | Feynman step passed. It stays Explained after that |
 
 A topic can fall from Secure back to Practising if the student starts forgetting its cards or stops reviewing them. Retired questions don't count.
 
@@ -124,7 +124,9 @@ Built:
 - `notes_submissions` — student_id, objective_id, photo_paths (private `notes` bucket, `<student_id>/<uuid>.jpg`), status (`checking` | `accepted` | `needs_more` | `failed`), ai_result (jsonb: per key point yes/partly/no, feedback, readable, is_study_notes), decided_by (`ai` | `mentor`), decided_by_user, decided_at, photos_deleted_at. Read: the student, linked mentors, admins (not parents). Written only by server code. Screens: `/student/topics/[id]`, `/mentor/notes`.
 
 - `checkpoint_attempts` — student_id, objective_id, question_ids (uuid[], order shown), status (`open` | `marked`), results (jsonb per question: response, correct, feedback, correct_answer, `ms` = answer time), score, total, passed, created_at, marked_at. Read: the student, linked mentors, admins. Written only by server code. Screen: `/student/topics/[id]/checkpoint`.
-- `safety_flags` — student_id, source (`checkpoint` | `notes` | `review`), source_id, reason, created_at, reviewed_by, reviewed_at. Read and mark reviewed: linked mentors and admins (shown on `/mentor`). Written by server code when the AI's `concern` flag is set.
+- `safety_flags` — student_id, source (`checkpoint` | `notes` | `review` | `explain`), source_id, reason, created_at, reviewed_by, reviewed_at. Read and mark reviewed: linked mentors and admins (shown on `/mentor`). Written by server code when the AI's `concern` flag is set.
+
+- `explanations` — student_id, objective_id, body (what the student wrote), feedback (jsonb, the AI's comments), key_points (jsonb: per key point yes/partly/no, null if the AI declined), passed, created_at, text_deleted_at (body and feedback are emptied after 30 days). Read: the student, linked mentors, admins (not parents). Written only by server code. Screens: `/student/topics/[id]/explain`, `/mentor/explanations`.
 
 - `cards` — student_id, question_id, objective_id (the question's topic, for "Secure"), FSRS fields (due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state 0–3, last_review), added_from (`checkpoint_pass` | `checkpoint_wrong`). One per student per question. Read: the student, linked mentors/parents, admins. **Written only by server code** (the schedule decides "Secure").
 - `review_logs` — card_id, student_id, rating (1–4), correct (auto-marked only), the schedule before the review, answer_ms (answer time, null if unknown), reviewed_at. No typed answers are stored, so parents can see activity. Read and written like `cards`. Screen: `/student/review`.
