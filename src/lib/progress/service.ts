@@ -1,6 +1,6 @@
-// Server-only: question scores for the progress dashboard. Parents can't read
-// quiz attempts (they hold the student's answers), so this reads them with the
-// admin client and returns COUNTS only. The caller must have checked that the
+// Server-only: question scores and answer times for the progress dashboard. Parents
+// can't read quiz attempts (they hold the student's answers), so this reads them with
+// the admin client and returns COUNTS and TIMES only. The caller must have checked that the
 // person may see this student (own profile, or a row in student_links).
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { AttemptResult } from "@/lib/checkpoint/service";
@@ -9,11 +9,20 @@ import { topicScores, type AnswerRecord, type Score } from "./scores";
 const PAGE = 1000; // Supabase returns at most 1,000 rows at a time.
 const GOOD = 3; // Written answers rate themselves: Good or Easy counts as right.
 
-export async function loadTopicScores(
+export type StudentAnswers = {
+  scores: Map<string, Score>; // by topic
+  // When things were answered, for study days: one time per quiz and per review answer.
+  quizTimes: string[];
+  reviewTimes: string[];
+};
+
+export async function loadStudentAnswers(
   admin: ReturnType<typeof createAdminClient>,
   studentId: string,
-): Promise<Map<string, Score>> {
+): Promise<StudentAnswers> {
   const answers: AnswerRecord[] = [];
+  const quizTimes: string[] = [];
+  const reviewTimes: string[] = [];
 
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await admin
@@ -24,10 +33,12 @@ export async function loadTopicScores(
       .order("id")
       .range(from, from + PAGE - 1);
     if (error) throw new Error("Could not load quiz scores.");
-    for (const attempt of data)
+    for (const attempt of data) {
+      quizTimes.push(attempt.marked_at);
       for (const r of (attempt.results ?? []) as AttemptResult[])
         if (!r.unmarked)
           answers.push({ questionId: r.question_id, topicId: attempt.objective_id, right: r.correct, at: attempt.marked_at });
+    }
     if (data.length < PAGE) break;
   }
 
@@ -40,6 +51,7 @@ export async function loadTopicScores(
       .range(from, from + PAGE - 1);
     if (error) throw new Error("Could not load review scores.");
     for (const log of data) {
+      reviewTimes.push(log.reviewed_at);
       const card = log.cards as unknown as { question_id: string; objective_id: string } | null;
       if (card)
         answers.push({
@@ -51,5 +63,5 @@ export async function loadTopicScores(
     }
     if (data.length < PAGE) break;
   }
-  return topicScores(answers);
+  return { scores: topicScores(answers), quizTimes, reviewTimes };
 }
