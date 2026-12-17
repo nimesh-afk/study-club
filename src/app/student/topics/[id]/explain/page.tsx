@@ -73,7 +73,7 @@ export default async function ExplainPage(props: PageProps<"/student/topics/[id]
         <section
           className={`mt-6 rounded-xl border p-4 ${shown.passed ? "border-green-200 bg-green-50" : "border-amber-200 bg-amber-50"}`}
         >
-          <h2 className="mb-2 text-lg font-semibold">{shown.passed ? "Explained!" : "Nearly: here's what to work on"}</h2>
+          <h2 className="mb-2 text-lg font-semibold">{shown.passed ? "Explained!" : "Not yet: here's what to work on"}</h2>
           {!care && <ExplanationResult row={shown} />}
         </section>
       )}

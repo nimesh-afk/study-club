@@ -14,17 +14,15 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 **Not tested:** #67's database change and its AI prompt; anything on a real iPhone or iPad; the parent and mentor pages signed in.
 **Fixed:** General Maths draft 1207 had $935 as its answer. It was loaded with the right one, $936.
 
+**Approved and done later that night (Nimesh: "approve all"):** #67 merged and its database change applied; the 40 questions from 2025 Exam 1 loaded with their figures; Chemistry question 2031 fixed; Test Student enrolled in General Maths.
+
+**Feynman, tested live as Test Student:** a weak explanation (both planted mistakes found, not passed), a strong one (5 of 5, Explained), a good Psychology answer about stress (passed, no flag), and one with a student's own distress inside it (help shown, flag raised, not passed). About 1.0 to 1.4 US cents a try. Reading access was checked for each role.
+**General Maths, tested live:** Test Student passed the T19 quiz 8 out of 8 at phone width, with exam figures and labels showing, and its questions went into the daily review.
+
 **Waiting for Nimesh's yes**
-1. #67: the database change, the AI prompt and the privacy page wording.
-2. Load the 40 exam questions from 2025 Exam 1 (10 of them need their figure, which is cut out and ready).
-3. Chemistry question 2031 (T01, "Which list puts the nutrients in order from most to least energy per gram?"): option D, "Fat, carbohydrate, water", is also in order. Change its last item so that only B is right.
-4. Enrol Test Student in General Maths, so a quiz and a review can be tried on the live site (job 2).
+1. Put Test Student's topics back after the test: Chemistry T01 to Practising, and remove the Psychology T04 progress row and its review cards. Test data only. The database tool asks for a confirmation, and nobody was there to give it.
 
-## Waiting for review
-
-| Job | Where | Done when |
-|---|---|---|
-| Feynman step, part 1 | #67 (database change first) | See job 10 |
+**To know:** the mentor page shows one "Please check in" flag from this test (Test Student, 18 December, source `explain`). It isn't a real student.
 
 Merged on 18 December, still to be seen working by a person:
 - The daily review changes topic with each new card, and `19/20` is marked right for 0.95 (live site).
@@ -34,8 +32,7 @@ Merged on 18 December, still to be seen working by a person:
 ## Before 1 January 2027
 
 1. ☑ **General Maths: topics loaded** (18 December 2026, 20 approved).
-2. ☐ **General Maths: try it as a student.** 142 questions are approved, 7 or 8 for each topic. *Needs Nimesh: enrol Test Student in General Maths on the People page, or say yes to Claude doing it.*
-   Done when: Test Student has passed one General Maths quiz.
+2. ☑ **General Maths: tried as a student** (18 December 2026): quiz passed, review opens.
 3. ☐ **More questions for thin topics,** so a second try can be all new. Under 16 quiz questions: every General Maths topic (the past exams in job 9 will help); Methods T01, T07, T14, T17; Psychology T08, T11, T18; Biology T01.
    Done when: every topic has at least 16 quiz questions.
 4. ☐ **Re-check the original questions' answers** in Chemistry, Biology and Psychology (1,327), without looking at the saved answer first. Make a list for a teacher to sample. *Done so far, all matching: Chemistry number questions (100) and multiple choice up to `source_seq` 5014 (101); all Psychology multiple choice (105); Biology multiple choice and number questions (17 December). Left: Chemistry multiple choice after 5014 (198), Psychology number questions (6), and the written answers in all three.*
@@ -53,8 +50,7 @@ Merged on 18 December, still to be seen working by a person:
    Done when: the first four weekly summaries are in the daily report, each with the top three fixes.
 9. ☐ **General Maths past exam questions** from the papers on the Mac (2023 to 2026 and NHT). *2025 Exam 1 is drafted. The nightly run can't reach the Mac, so this needs a session with the Mac on. 2024 Exams 1 and 2 and both 2025 NHT papers are scans.*
     Done when: every usable question is drafted with the official answer, and questions that need a diagram are flagged.
-10. ☐ **Feynman step, part 1:** the student explains a topic by typing, or with the device's own dictation, and the AI checks it against the key points. Design: `docs/FEYNMAN.md` (approved). Built in #67. *Needs Nimesh: the database change, the AI prompt and the privacy wording.*
-    Done when: Test Student can reach "Explained" on one topic, a distress message raises a flag, and the cost per try is known.
+10. ☑ **Feynman step, part 1** (18 December 2026, live). Design: `docs/FEYNMAN.md`. Next: see whether students use it before starting part 2.
 11. ☐ **A separate test database,** so previews and tests never touch real students. *Needs Nimesh: it may cost money.*
     Done when: preview links use made-up data only, and the live database is used only by the live site.
 12. ☐ **Feynman step, part 2:** recorded voice. Only if part 1 is used. *Needs Nimesh: a new service and new privacy wording.*

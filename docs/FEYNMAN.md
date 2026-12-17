@@ -1,6 +1,6 @@
 # Feynman step: design for review
 
-**Status:** Nimesh approved this design on 18 December 2026, and part 1 is built (`src/lib/explain/`). It goes live only after his yes to the database change, the AI prompt and the privacy wording. Part 2 isn't started.
+**Status:** Nimesh approved this design on 18 December 2026, and part 1 is live (`src/lib/explain/`). He also approved the database change, the AI prompt and the privacy wording. Part 2 isn't started.
 
 ## The idea
 A student who can explain a topic in their own words understands it. After a topic is **Secure**, the app invites them to teach it. A good explanation moves the topic to **Explained**, a stage that already exists.
