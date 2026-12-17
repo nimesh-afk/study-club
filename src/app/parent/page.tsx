@@ -1,12 +1,14 @@
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { SignedInShell } from "@/components/signed-in-shell";
-import { StudentProgress, type ProgressTopic } from "@/components/student-progress";
+import { ProgressDashboard } from "@/components/progress-dashboard";
+import { loadTopicScores } from "@/lib/progress/service";
 import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
 import { activitySince, activityText, reviewActivity } from "@/lib/srs/activity";
 
 // Parents see a progress summary for each linked child (CLAUDE.md 6.2):
-// topic stages only, not notes photos or answers.
+// topic stages and question scores (counts), not notes photos or answers.
 export default async function ParentHome() {
   const profile = await requireRole(["parent"]);
   const supabase = await createClient();
@@ -24,10 +26,10 @@ export default async function ParentHome() {
     childIds.length
       ? supabase.from("profiles").select("id, display_name, year_level").in("id", childIds).order("display_name")
       : Promise.resolve({ data: [] as { id: string; display_name: string; year_level: number | null }[] }),
-    supabase.from("subjects").select("id, name").order("name"),
+    supabase.from("subjects").select("id, name, grouping_label").order("name"),
     supabase
       .from("objectives")
-      .select("id, subject_id, title, statement")
+      .select("id, subject_id, title, statement, unit, area_of_study")
       .eq("status", "approved")
       .order("sort_order"),
     childIds.length
@@ -39,6 +41,11 @@ export default async function ParentHome() {
       : Promise.resolve({ data: [] as { student_id: string; card_id: string; reviewed_at: string }[] }),
   ]);
   const now = new Date();
+  // Only children this parent is linked to (childIds comes from their own links above).
+  const admin = createAdminClient();
+  const scoresOf = new Map(
+    await Promise.all((children ?? []).map(async (c) => [c.id, await loadTopicScores(admin, c.id)] as const)),
+  );
 
   return (
     <SignedInShell profile={profile}>
@@ -49,18 +56,19 @@ export default async function ParentHome() {
       </p>
       {(children ?? []).length === 0 && <p className="mt-6 text-zinc-600">No children are linked to your account yet.</p>}
       {(children ?? []).map((child) => (
-        <section key={child.id} className="mt-8 rounded-xl border border-zinc-200 p-4">
-          <h2 className="text-lg font-semibold">
+        <section key={child.id} className="mt-8">
+          <h2 className="text-xl font-semibold">
             {child.display_name}
             {child.year_level ? <span className="font-normal text-zinc-600"> · Year {child.year_level}</span> : null}
           </h2>
           <p className="text-sm text-zinc-600">
             {activityText(reviewActivity((logs ?? []).filter((l) => l.student_id === child.id), now))}
           </p>
-          <div className="mt-3">
-            <StudentProgress
+          <div className="mt-5">
+            <ProgressDashboard
               subjects={subjects ?? []}
-              topics={(topics ?? []) as ProgressTopic[]}
+              topics={topics ?? []}
+              scores={scoresOf.get(child.id) ?? new Map()}
               stageOf={(topicId) =>
                 ((progress ?? []).find((p) => p.student_id === child.id && p.objective_id === topicId)?.stage ??
                   "locked") as Stage
