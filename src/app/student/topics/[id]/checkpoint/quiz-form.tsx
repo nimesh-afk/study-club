@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useRef } from "react";
+import { startTransition, useActionState, useEffect, useRef } from "react";
 import type { StudentQuestion } from "@/lib/checkpoint/service";
 import { submitCheckpoint, type CheckpointState } from "./actions";
 import { ExamLabel } from "@/components/exam-label";
@@ -9,6 +9,33 @@ import { Science } from "@/components/science";
 import { useAnswerClock } from "@/components/use-answer-clock";
 
 const initialState: CheckpointState = { message: "", isError: false };
+// Phones close pages they think aren't being used. The answers so far are kept in
+// this browser tab only (never sent anywhere), and cleared once the quiz is marked.
+const draftKey = (attemptId: string) => `quiz:${attemptId}`;
+
+function saveDraft(attemptId: string, form: HTMLFormElement) {
+  const answers = [...new FormData(form)].filter(([name]) => name.startsWith("q_"));
+  try {
+    sessionStorage.setItem(draftKey(attemptId), JSON.stringify(Object.fromEntries(answers)));
+  } catch {
+    // Storage can be switched off; the quiz still works without it.
+  }
+}
+
+function restoreDraft(attemptId: string, form: HTMLFormElement) {
+  try {
+    const answers: Record<string, string> = JSON.parse(sessionStorage.getItem(draftKey(attemptId)) ?? "{}");
+    for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[name^='q_']")) {
+      const answer = answers[field.name];
+      if (typeof answer !== "string") continue;
+      if (field.type === "radio") (field as HTMLInputElement).checked = field.value === answer;
+      else if (!field.value) field.value = answer;
+    }
+  } catch {
+    // As above.
+  }
+}
+
 const inputClass =
   "w-full rounded-lg border border-zinc-300 px-3 py-2.5 text-base outline-none focus:border-zinc-900";
 
@@ -25,19 +52,37 @@ export function QuizForm({
   // Time goes to the question whose answer changes: reading and thinking come before that.
   const lap = useAnswerClock();
   const times = useRef(new Map<string, number>());
+  const formRef = useRef<HTMLFormElement>(null);
+  const sent = useRef(false);
+  useEffect(() => {
+    if (formRef.current) restoreDraft(attemptId, formRef.current);
+    // After marking, this form is replaced by the results. If marking fails it stays.
+    return () => {
+      if (!sent.current) return;
+      try {
+        sessionStorage.removeItem(draftKey(attemptId));
+      } catch {
+        // As above.
+      }
+    };
+  }, [attemptId]);
   return (
     <form
+      ref={formRef}
       // Submitted by hand (not action=) so React doesn't clear the answers if
       // marking fails and the student needs to submit again.
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
         for (const [id, ms] of times.current) data.set(`t_${id}`, String(Math.round(ms)));
+        sent.current = true;
         startTransition(() => formAction(data));
       }}
       onChange={(e) => {
         const name = (e.target as unknown as HTMLInputElement).name;
         if (!name?.startsWith("q_")) return;
+        sent.current = false;
+        saveDraft(attemptId, e.currentTarget);
         const id = name.slice(2);
         times.current.set(id, (times.current.get(id) ?? 0) + lap());
       }}
