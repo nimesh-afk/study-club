@@ -36,7 +36,7 @@ export function StudyWeekStrip({ week }: { week: StudyWeek }) {
       </ul>
       <p className="mt-3 text-sm text-zinc-600">
         {left > 0 ? `${left} more to reach the weekly goal. Any ${goal} days count.` : "Weekly goal reached. Any more days are a bonus."}
-        {weeksInARow > 1 ? ` ${weeksInARow} weeks in a row.` : ""}
+        {weeksInARow > 1 ? ` Goal reached ${weeksInARow} weeks in a row.` : ""}
       </p>
     </div>
   );
