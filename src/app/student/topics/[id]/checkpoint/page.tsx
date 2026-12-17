@@ -4,7 +4,7 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SignedInShell } from "@/components/signed-in-shell";
-import { questionsForStudent, type AttemptResult } from "@/lib/checkpoint/service";
+import { questionsForStudent, type AttemptResult, type StudentQuestion } from "@/lib/checkpoint/service";
 import { CHECKPOINT_MAX, CHECKPOINT_MIN } from "@/lib/checkpoint/rules";
 import { reached } from "@/lib/progress/stages";
 import { checkpointAccess } from "@/lib/progress/access";
@@ -116,14 +116,19 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
                       <span className={r.correct ? "text-green-700" : "text-red-700"}>{r.correct ? "Correct" : "Not quite"}</span>
                     )}
                   </p>
+                  {q?.context && (
+                    <p className="mt-1 whitespace-pre-line text-zinc-700">
+                      <Science text={q.context} />
+                    </p>
+                  )}
                   {q && <QuestionFigure url={q.figureUrl} />}
                   {q && <p className="mt-1 whitespace-pre-line font-medium"><Science text={q.stem} /></p>}
                   <p className="mt-2 text-sm">
-                    <span className="text-zinc-600">Your answer:</span> {r.response || "(blank)"}
+                    <span className="text-zinc-600">Your answer:</span> <OptionText question={q} answer={r.response} typed />
                   </p>
                   {!r.correct && (
                     <p className="mt-1 text-sm">
-                      <span className="text-zinc-600">Answer:</span> <Science text={r.correct_answer} />
+                      <span className="text-zinc-600">Answer:</span> <OptionText question={q} answer={r.correct_answer} />
                     </p>
                   )}
                   {r.feedback && <p className="mt-1 text-sm text-zinc-700"><Science text={r.feedback} /></p>}
@@ -155,4 +160,17 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
       )}
     </SignedInShell>
   );
+}
+
+// Multiple choice is stored as a letter: show what that option says too.
+// Anything the student typed is shown exactly as they wrote it.
+function OptionText({ question, answer, typed = false }: { question?: StudentQuestion; answer: string; typed?: boolean }) {
+  const option = question?.kind === "mcq" && question.options?.find((o) => o.label.toLowerCase() === answer.trim().toLowerCase());
+  if (option)
+    return (
+      <>
+        {option.label}. <Science text={option.text} />
+      </>
+    );
+  return typed ? answer || "(blank)" : <Science text={answer} />;
 }
