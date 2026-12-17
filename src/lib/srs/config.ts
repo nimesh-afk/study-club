@@ -1,9 +1,8 @@
-// Every limit for the daily review lives here (CLAUDE.md 1 "Spaced repetition").
+// Every setting for the daily review lives here (CLAUDE.md 1 "Spaced repetition").
 
-// At most this many different cards a day (reviews + new cards together).
-export const DAILY_CARD_LIMIT = 30;
-// Of those, at most this many cards the student hasn't seen before.
-export const DAILY_NEW_LIMIT = 10;
+// Questions in one review session, in one subject. There is no daily limit: a
+// student can start another session as long as there are questions ready.
+export const SESSION_SIZE = 10;
 
 // FSRS aims for this chance of remembering a card when it comes due.
 export const REQUEST_RETENTION = 0.9;

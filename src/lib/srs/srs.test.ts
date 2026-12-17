@@ -1,7 +1,7 @@
 // Unit tests for the daily review rules. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildQueue, interleaveByTopic, startOfDay, todaySoFar, type QueueCard } from "./queue.ts";
+import { buildQueue, interleaveByTopic, queuesBySubject, reviewSession, startOfDay, type QueueCard } from "./queue.ts";
 import { applyRating, newCardSchedule, ratingForResult } from "./scheduler.ts";
 import { isTopicSecure, nextDeckStage } from "./secure.ts";
 
@@ -12,7 +12,7 @@ const daysFromNow = (d: number) => new Date(NOW.getTime() + d * 86_400_000).toIS
 function card(id: string, topic: string, state: number, due: string): QueueCard {
   return { id, objective_id: topic, state, due };
 }
-const nothingToday = { cardIds: new Set<string>(), newCount: 0 };
+const nothingToday = new Set<string>();
 
 test("due reviews come first, most overdue first, then new cards", () => {
   const q = buildQueue(
@@ -33,33 +33,6 @@ test("cards that aren't due yet are left out", () => {
   assert.equal(q.length, 0);
 });
 
-test("daily limit and new-card limit are respected", () => {
-  const cards: QueueCard[] = [];
-  for (let i = 0; i < 25; i++) cards.push(card(`r${i}`, "A", 2, minutesAgo(100 + i)));
-  for (let i = 0; i < 20; i++) cards.push(card(`n${i}`, "B", 0, minutesAgo(10)));
-  const q = buildQueue(cards, nothingToday, NOW, { daily: 30, newPerDay: 10 });
-  assert.equal(q.filter((c) => c.state === 2).length, 25);
-  assert.equal(q.filter((c) => c.state === 0).length, 5);
-  assert.equal(q.length, 30);
-
-  const fewReviews = buildQueue(cards.slice(20), nothingToday, NOW, { daily: 30, newPerDay: 10 });
-  assert.equal(fewReviews.filter((c) => c.state === 0).length, 10);
-});
-
-test("cards already reviewed today count against the limits", () => {
-  const cards = [card("n1", "A", 0, minutesAgo(5)), card("n2", "A", 0, minutesAgo(5)), card("r1", "A", 2, minutesAgo(5))];
-  const today = { cardIds: new Set(["done1", "done2"]), newCount: 1 };
-  const q = buildQueue(cards, today, NOW, { daily: 3, newPerDay: 2 });
-  assert.deepEqual(q.map((c) => c.id), ["r1"]);
-});
-
-test("a card marked Again today comes back first when due, without using more of the limit", () => {
-  const cards = [card("again", "A", 1, minutesAgo(1)), card("r1", "A", 2, minutesAgo(50))];
-  const today = { cardIds: new Set(["again"]), newCount: 1 };
-  const q = buildQueue(cards, today, NOW, { daily: 2, newPerDay: 1 });
-  assert.deepEqual(q.map((c) => c.id), ["again", "r1"]);
-});
-
 test("new cards take turns between topics", () => {
   const mixed = interleaveByTopic([
     card("a1", "A", 0, NOW.toISOString()),
@@ -69,21 +42,6 @@ test("new cards take turns between topics", () => {
     card("c1", "C", 0, NOW.toISOString()),
   ]);
   assert.deepEqual(mixed.map((c) => c.id), ["a1", "b1", "c1", "a2", "a3"]);
-});
-
-test("today so far counts each card once and new cards by their state before review", () => {
-  const dayStart = startOfDay(NOW);
-  const t = todaySoFar(
-    [
-      { card_id: "x", state: 0, reviewed_at: minutesAgo(30) },
-      { card_id: "x", state: 1, reviewed_at: minutesAgo(20) },
-      { card_id: "y", state: 2, reviewed_at: minutesAgo(10) },
-      { card_id: "old", state: 0, reviewed_at: new Date(dayStart.getTime() - 1000).toISOString() },
-    ],
-    dayStart,
-  );
-  assert.deepEqual([...t.cardIds].sort(), ["x", "y"]);
-  assert.equal(t.newCount, 1);
 });
 
 test("the day starts at midnight in Melbourne", () => {
@@ -159,4 +117,39 @@ test("review activity counts cards today and active days this week", async () =>
     NOW,
   );
   assert.deepEqual(a, { today: 1, daysThisWeek: 2, cardsThisWeek: 2 });
+});
+
+test("a card answered today that is due again comes first", () => {
+  const cards = [card("old", "A", 2, daysFromNow(-5)), card("again", "A", 1, daysFromNow(-0.001))];
+  assert.deepEqual(buildQueue(cards, new Set(["again"]), NOW).map((c) => c.id), ["again", "old"]);
+});
+
+test("each subject has its own queue and its own count", () => {
+  const inSubject = (subject_id: string, c: QueueCard) => ({ ...c, subject_id });
+  const soon = new Date(NOW.getTime() + 10 * 60 * 1000).toISOString();
+  const cards = [
+    inSubject("chem", { ...card("c1", "A", 1, daysFromNow(-1)), due: soon }),
+    inSubject("maths", card("m1", "B", 0, daysFromNow(-1))),
+  ];
+  const at = (d: number) => daysFromNow(d);
+  const logs = [
+    { card_id: "c1", reviewed_at: NOW.toISOString() },
+    { card_id: "c1", reviewed_at: NOW.toISOString() },
+    { card_id: "c1", reviewed_at: at(-2) },
+  ];
+  const queues = queuesBySubject(cards, logs, NOW);
+  assert.deepEqual(queues.get("chem"), { cards: [], answersToday: 2, nextLaterToday: soon });
+  assert.equal(queues.get("maths")?.cards.length, 1);
+  assert.equal(queues.get("maths")?.answersToday, 0);
+});
+
+test("sessions are 10 questions, and the next one waits until it's asked for", () => {
+  assert.deepEqual(reviewSession(0, 50), { left: 10, finished: false });
+  assert.deepEqual(reviewSession(6, 50), { left: 4, finished: false });
+  assert.deepEqual(reviewSession(6, 2), { left: 2, finished: false });
+  assert.deepEqual(reviewSession(10, 50), { left: 0, finished: true });
+  assert.deepEqual(reviewSession(10, 50, 0), { left: 0, finished: true });
+  assert.deepEqual(reviewSession(10, 50, 10), { left: 10, finished: false });
+  assert.deepEqual(reviewSession(11, 50, 10), { left: 9, finished: false });
+  assert.deepEqual(reviewSession(20, 50, 10), { left: 0, finished: true });
 });

@@ -1,6 +1,6 @@
 // What comes next in the daily review (CLAUDE.md 1: plain TypeScript, no AI).
 // Pure functions, no I/O.
-import { DAILY_CARD_LIMIT, DAILY_NEW_LIMIT, TIME_ZONE } from "./config.ts";
+import { SESSION_SIZE, TIME_ZONE } from "./config.ts";
 
 export const STATE_NEW = 0;
 
@@ -11,46 +11,33 @@ export type QueueCard = {
   due: string;
 };
 
-export type TodaySoFar = {
-  // Different cards already reviewed today.
-  cardIds: Set<string>;
-  // Of those, how many were new when first seen today.
-  newCount: number;
-};
-
-export type Limits = { daily: number; newPerDay: number };
-export const DEFAULT_LIMITS: Limits = { daily: DAILY_CARD_LIMIT, newPerDay: DAILY_NEW_LIMIT };
-
-// Today's queue, in order:
-//   1. cards already started today that are due again (e.g. after "Again"),
-//      so the student finishes them; they don't count against the limit twice;
+// Everything ready to review now, in order:
+//   1. cards already answered today that are due again (e.g. after "Again");
 //   2. due review cards, most overdue first;
-//   3. new cards, taking turns between topics (interleaving),
-// within the daily limits.
-export function buildQueue(
-  cards: QueueCard[],
-  today: TodaySoFar,
-  now: Date,
-  limits: Limits = DEFAULT_LIMITS,
-): QueueCard[] {
-  const isDue = (c: QueueCard) => new Date(c.due).getTime() <= now.getTime();
+//   3. new cards, taking turns between topics (interleaving).
+export function buildQueue(cards: QueueCard[], answeredToday: Set<string>, now: Date): QueueCard[] {
   const byDue = (a: QueueCard, b: QueueCard) => new Date(a.due).getTime() - new Date(b.due).getTime();
+  const due = cards.filter((c) => new Date(c.due).getTime() <= now.getTime()).sort(byDue);
+  const rest = due.filter((c) => !answeredToday.has(c.id));
+  return [
+    ...due.filter((c) => answeredToday.has(c.id)),
+    ...rest.filter((c) => c.state !== STATE_NEW),
+    ...interleaveByTopic(rest.filter((c) => c.state === STATE_NEW)),
+  ];
+}
 
-  const repeats = cards.filter((c) => today.cardIds.has(c.id) && isDue(c)).sort(byDue);
-
-  let room = Math.max(0, limits.daily - today.cardIds.size);
-  const reviews = cards
-    .filter((c) => !today.cardIds.has(c.id) && c.state !== STATE_NEW && isDue(c))
-    .sort(byDue)
-    .slice(0, room);
-  room -= reviews.length;
-
-  const newRoom = Math.min(room, Math.max(0, limits.newPerDay - today.newCount));
-  const fresh = interleaveByTopic(
-    cards.filter((c) => !today.cardIds.has(c.id) && c.state === STATE_NEW && isDue(c)).sort(byDue),
-  ).slice(0, newRoom);
-
-  return [...repeats, ...reviews, ...fresh];
+// Where the student is in their sessions of SESSION_SIZE questions. Sessions
+// are counted from the answers given today, so a student who stops halfway
+// carries on with the same session. At the end of one, the next only starts
+// when they ask for it: `startedAfter` is the number of answers they had then.
+export function reviewSession(
+  answersToday: number,
+  ready: number,
+  startedAfter: number | null = null,
+): { left: number; finished: boolean } {
+  const into = answersToday % SESSION_SIZE;
+  const finished = answersToday > 0 && into === 0 && startedAfter !== answersToday;
+  return { left: finished ? 0 : Math.min(SESSION_SIZE - into, ready), finished };
 }
 
 // Takes one card from each topic in turn, keeping each topic's own order.
@@ -69,23 +56,43 @@ export function interleaveByTopic(cards: QueueCard[]): QueueCard[] {
   return out;
 }
 
-// What a review log says about the card it was for.
-export type TodayLog = { card_id: string; state: number; reviewed_at: string };
+export type TodayLog = { card_id: string; reviewed_at: string };
 
-// Works out "today so far" from logs (any order; older logs are ignored).
-export function todaySoFar(logs: TodayLog[], dayStart: Date): TodaySoFar {
-  const todays = logs
-    .filter((l) => new Date(l.reviewed_at).getTime() >= dayStart.getTime())
-    .sort((a, b) => new Date(a.reviewed_at).getTime() - new Date(b.reviewed_at).getTime());
-  const cardIds = new Set<string>();
-  let newCount = 0;
-  for (const log of todays) {
-    if (cardIds.has(log.card_id)) continue;
-    cardIds.add(log.card_id);
-    // The log keeps the card's state before the review: 0 means it was new.
-    if (log.state === STATE_NEW) newCount++;
+export type DailyQueue = {
+  // Everything ready now (not only this session's questions).
+  cards: QueueCard[];
+  // Questions answered today; a question answered twice counts twice.
+  answersToday: number;
+  // When the next card that isn't due yet comes back today (e.g. after "Again").
+  nextLaterToday: string | null;
+};
+
+// One queue for each subject the student has cards in: each subject is its own review.
+export function queuesBySubject(
+  cards: (QueueCard & { subject_id: string })[],
+  logs: TodayLog[],
+  now: Date,
+): Map<string, DailyQueue> {
+  const dayStart = startOfDay(now);
+  const dayEnd = dayStart.getTime() + 24 * 60 * 60 * 1000;
+  const queues = new Map<string, DailyQueue>();
+  for (const subjectId of new Set(cards.map((c) => c.subject_id))) {
+    const mine = cards.filter((c) => c.subject_id === subjectId);
+    const ids = new Set(mine.map((c) => c.id));
+    const today = logs.filter((l) => ids.has(l.card_id) && new Date(l.reviewed_at).getTime() >= dayStart.getTime());
+    const answered = new Set(today.map((l) => l.card_id));
+    const later = mine
+      .filter((c) => answered.has(c.id))
+      .map((c) => new Date(c.due).getTime())
+      .filter((t) => t > now.getTime() && t < dayEnd)
+      .sort((a, b) => a - b)[0];
+    queues.set(subjectId, {
+      cards: buildQueue(mine, answered, now),
+      answersToday: today.length,
+      nextLaterToday: later ? new Date(later).toISOString() : null,
+    });
   }
-  return { cardIds, newCount };
+  return queues;
 }
 
 // Midnight at the start of `now`'s day in the club's time zone, as a Date.

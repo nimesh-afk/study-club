@@ -24,7 +24,7 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
   // Student session (RLS): approved topic, own progress, own attempts.
   const { data: topic } = await supabase
     .from("objectives")
-    .select("id, title, statement")
+    .select("id, title, statement, subjects(code)")
     .eq("id", id)
     .eq("status", "approved")
     .maybeSingle();
@@ -45,6 +45,7 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
     (attempts ?? []).find((a) => a.status === "open") ??
     (reached(stage, "checkpoint_passed") ? (attempts ?? []).find((a) => a.passed) : undefined);
   const title = topic.title ?? topic.statement;
+  const subjectCode = (topic.subjects as unknown as { code: string } | null)?.code ?? "";
 
   // The questions of the attempt being shown (answers are NOT included).
   const admin = createAdminClient();
@@ -143,7 +144,7 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
 
       {shown?.passed && (
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/student/review" className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white">
+          <Link href={`/student/review?subject=${subjectCode}`} className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white">
             Daily review
           </Link>
           <Link href="/student" className="rounded-lg border border-zinc-300 px-4 py-2.5 font-medium">

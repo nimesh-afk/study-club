@@ -8,7 +8,7 @@ import { correctAnswerText, type Answer } from "@/lib/checkpoint/service";
 import { mcqCorrect, numericCorrect } from "@/lib/checkpoint/rules";
 import { reached, type Stage } from "@/lib/progress/stages";
 import { applyRating, newCardSchedule, ratingForResult, type CardSchedule, type ReviewRating } from "./scheduler";
-import { buildQueue, startOfDay, todaySoFar, type QueueCard } from "./queue";
+import { queuesBySubject, startOfDay, type DailyQueue } from "./queue";
 import { nextDeckStage } from "./secure";
 import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
 
@@ -103,41 +103,35 @@ export async function ensureDeck(admin: Admin, studentId: string, now = new Date
       .in("objective_id", justPassed);
 }
 
-export type DailyQueue = {
-  cards: QueueCard[];
-  doneToday: number;
-  // When the next card that isn't due yet comes back today (e.g. after "Again").
-  nextLaterToday: string | null;
-};
-
-// Today's queue for the student. Cards whose question was retired (or lost
-// its figure) are skipped.
-export async function loadQueue(admin: Admin, studentId: string, now = new Date()): Promise<DailyQueue> {
-  const dayStart = startOfDay(now);
-  const [{ data: cards }, { data: logs }] = await Promise.all([
-    admin.from("cards").select("id, objective_id, state, due, question_id").eq("student_id", studentId),
+// Today's queue for each subject the student has cards in (key: subject id).
+// Cards whose question was retired (or lost its figure) are skipped.
+export async function loadQueues(admin: Admin, studentId: string, now = new Date()): Promise<Map<string, DailyQueue>> {
+  const [{ data: cards, error }, { data: logs, error: logsError }] = await Promise.all([
+    admin
+      .from("cards")
+      .select(
+        "id, objective_id, state, due, questions!inner(status, is_current, needs_figure, figure_path), objectives!inner(subject_id)",
+      )
+      .eq("student_id", studentId),
     admin
       .from("review_logs")
-      .select("card_id, state, reviewed_at")
+      .select("card_id, reviewed_at")
       .eq("student_id", studentId)
-      .gte("reviewed_at", dayStart.toISOString()),
+      .gte("reviewed_at", startOfDay(now).toISOString()),
   ]);
-  const all = (cards ?? []) as (QueueCard & { question_id: string })[];
-  const { data: usable } = all.length
-    ? await reviewableQuestions(admin, "id").in("id", [...new Set(all.map((c) => c.question_id))])
-    : { data: [] };
-  const ok = new Set(((usable ?? []) as unknown as { id: string }[]).map((q) => q.id));
-  const live = all.filter((c) => ok.has(c.question_id));
-
-  const today = todaySoFar(logs ?? [], dayStart);
-  const queue = buildQueue(live, today, now);
-  const dayEnd = dayStart.getTime() + 24 * 60 * 60 * 1000;
-  const later = live
-    .filter((c) => today.cardIds.has(c.id))
-    .map((c) => new Date(c.due).getTime())
-    .filter((t) => t > now.getTime() && t < dayEnd)
-    .sort((a, b) => a - b)[0];
-  return { cards: queue, doneToday: today.cardIds.size, nextLaterToday: later ? new Date(later).toISOString() : null };
+  if (error || logsError) throw new Error("Could not load the daily review.");
+  const live = cards.flatMap((c) => {
+    const q = c.questions as unknown as {
+      status: string;
+      is_current: boolean;
+      needs_figure: boolean;
+      figure_path: string | null;
+    };
+    const topic = c.objectives as unknown as { subject_id: string };
+    const usable = q.status === "approved" && q.is_current && (!q.needs_figure || q.figure_path !== null);
+    return usable ? [{ id: c.id, objective_id: c.objective_id, state: c.state, due: c.due, subject_id: topic.subject_id }] : [];
+  });
+  return queuesBySubject(live, logs, now);
 }
 
 export type ReviewQuestion = {
@@ -184,10 +178,10 @@ export async function questionForCard(admin: Admin, studentId: string, cardId: s
   };
 }
 
-// Loads a card that must be the student's and in today's queue, plus its question.
+// Loads a card that must be the student's and in today's queue for its subject, plus its question.
 async function cardInQueue(admin: Admin, studentId: string, cardId: string, reps: number, now: Date) {
-  const queue = await loadQueue(admin, studentId, now);
-  if (!queue.cards.some((c) => c.id === cardId)) return null;
+  const queues = await loadQueues(admin, studentId, now);
+  if (![...queues.values()].some((q) => q.cards.some((c) => c.id === cardId))) return null;
   const { data: card } = await admin.from("cards").select(CARD_COLUMNS).eq("id", cardId).maybeSingle();
   if (!card || card.student_id !== studentId || card.reps !== reps) return null;
   const { data: q } = await admin.from("questions").select("kind, answer").eq("id", card.question_id).maybeSingle();
