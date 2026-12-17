@@ -29,7 +29,7 @@ export default async function ParentHome() {
     supabase.from("subjects").select("id, name, grouping_label").order("name"),
     supabase
       .from("objectives")
-      .select("id, subject_id, title, statement, unit, area_of_study")
+      .select("id, subject_id, title, statement, unit, area_of_study, locked, sort_order")
       .eq("status", "approved")
       .order("sort_order"),
     childIds.length
@@ -66,6 +66,7 @@ export default async function ParentHome() {
           </p>
           <div className="mt-5">
             <ProgressDashboard
+              studentId={child.id}
               subjects={subjects ?? []}
               topics={topics ?? []}
               scores={scoresOf.get(child.id) ?? new Map()}

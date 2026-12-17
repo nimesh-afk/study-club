@@ -1,9 +1,12 @@
 // The progress dashboard: how much of each subject is done, and how the
-// student is going on each topic's questions. Students see their own; parents
-// see their linked children's. The caller fetches the data and checks access.
+// student is going on each topic's questions. It is the student's home page
+// (topics are links) and the parent page (no links). Subjects and areas of
+// study open and close. The caller fetches the data and checks access.
+import Link from "next/link";
+import { Collapsible } from "@/components/collapsible";
 import { groupByArea } from "@/lib/areas";
 import { STAGE_STYLE } from "@/components/student-progress";
-import { STAGE_LABEL, reached, type Stage } from "@/lib/progress/stages";
+import { STAGE_LABEL, canStartTopic, reached, type Stage } from "@/lib/progress/stages";
 import { addScores, needsPractice, percent, type Score } from "@/lib/progress/scores";
 
 export type DashboardSubject = { id: string; name: string; grouping_label: string };
@@ -14,6 +17,8 @@ export type DashboardTopic = {
   statement: string;
   unit: string | null;
   area_of_study: string;
+  locked: boolean;
+  sort_order: number;
 };
 
 // The numbers are always written next to the bar, so the bar itself is hidden from screen readers.
@@ -35,11 +40,15 @@ function Stat({ value, label }: { value: string; label: string }) {
 }
 
 export function ProgressDashboard({
+  studentId,
+  linkTopics = false,
   subjects,
   topics,
   stageOf,
   scores,
 }: {
+  studentId: string;
+  linkTopics?: boolean;
   subjects: DashboardSubject[];
   topics: DashboardTopic[];
   stageOf: (topicId: string) => Stage;
@@ -47,59 +56,86 @@ export function ProgressDashboard({
 }) {
   const withTopics = subjects.filter((s) => topics.some((t) => t.subject_id === s.id));
   if (withTopics.length === 0) return <p className="text-zinc-600">No topics are ready yet.</p>;
+  const started = (t: DashboardTopic) => stageOf(t.id) !== "locked" || scores.has(t.id);
+  const nothingStarted = !topics.some(started);
+
   return (
-    <div className="flex flex-col gap-10">
-      {withTopics.map((subject) => {
+    <div className="flex flex-col gap-4">
+      {withTopics.map((subject, subjectIndex) => {
         const list = topics.filter((t) => t.subject_id === subject.id);
-        const done = list.filter((t) => reached(stageOf(t.id), "checkpoint_passed")).length;
+        const isDone = (t: DashboardTopic) => reached(stageOf(t.id), "checkpoint_passed");
+        const done = list.filter(isDone).length;
         const secure = list.filter((t) => reached(stageOf(t.id), "secure")).length;
         const total = addScores(list.map((t) => scores.get(t.id)));
+        const subjectStarted = list.some(started);
         return (
-          <section key={subject.id}>
-            <h2 className="text-lg font-semibold">{subject.name}</h2>
-            <p className="mt-2 mb-1.5 text-sm">
-              <strong>{percent(done, list.length)}% complete</strong> · {done} of {list.length} topics
-            </p>
-            <Bar value={percent(done, list.length)} thick />
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <Stat
-                value={total.tried ? `${percent(total.right, total.tried)}%` : "–"}
-                label={total.tried ? `questions right (${total.right} of ${total.tried} tried)` : "no questions tried yet"}
-              />
-              <Stat value={`${secure} of ${list.length}`} label="topics secure (remembered over weeks)" />
-            </div>
-
-            {groupByArea(list, subject.grouping_label).map((group) => (
-              <div key={group.topics[0].id} className="mt-5">
-                <h3 className="mb-2 text-sm font-medium text-zinc-700">{group.label}</h3>
-                <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200">
-                  {group.topics.map((t) => {
-                    const stage = stageOf(t.id);
-                    const score = scores.get(t.id);
-                    return (
-                      <li key={t.id} className="px-4 py-3">
-                        <div className="flex items-start justify-between gap-3">
-                          <span>{t.title ?? t.statement}</span>
-                          <span className={`shrink-0 rounded px-2 py-0.5 text-xs font-medium ${STAGE_STYLE[stage]}`}>
-                            {stage === "locked" && score ? "Started" : STAGE_LABEL[stage]}
-                          </span>
-                        </div>
-                        {score && (
-                          <>
-                            <p className="mt-1 mb-1.5 text-sm text-zinc-600">
-                              {score.right} of {score.tried} questions right · {percent(score.right, score.tried)}%
-                              {needsPractice(score) && <strong className="text-zinc-900"> · Needs practice</strong>}
-                            </p>
-                            <Bar value={percent(score.right, score.tried)} />
-                          </>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
+          <Collapsible
+            key={subject.id}
+            id={`${studentId}:${subject.id}`}
+            // Open what the student is working on; for a new student, the first subject.
+            defaultOpen={subjectStarted || (nothingStarted && subjectIndex === 0)}
+            className="rounded-xl border border-zinc-200"
+            summary={
+              <>
+                <h2 className="text-lg font-semibold">{subject.name}</h2>
+                <p className="mt-1 mb-1.5 text-sm">
+                  <strong>{percent(done, list.length)}% complete</strong> · {done} of {list.length} topics
+                </p>
+                <Bar value={percent(done, list.length)} thick />
+              </>
+            }
+          >
+            <div className="px-3 pb-3 sm:px-4 sm:pb-4">
+              <div className="grid grid-cols-2 gap-2">
+                <Stat
+                  value={total.tried ? `${percent(total.right, total.tried)}%` : "–"}
+                  label={total.tried ? `questions right (${total.right} of ${total.tried} tried)` : "no questions tried yet"}
+                />
+                <Stat value={`${secure} of ${list.length}`} label="topics secure (remembered over weeks)" />
               </div>
-            ))}
-          </section>
+
+              {groupByArea(list, subject.grouping_label).map((group, groupIndex) => (
+                <Collapsible
+                  key={group.topics[0].id}
+                  id={`${studentId}:${group.topics[0].id}`}
+                  defaultOpen={group.topics.some(started) || (!subjectStarted && groupIndex === 0)}
+                  className="mt-3 rounded-xl border border-zinc-200"
+                  summary={
+                    <>
+                      <h3 className="text-sm font-medium">{group.label}</h3>
+                      <p className="mt-0.5 text-sm text-zinc-600">
+                        {group.topics.filter(isDone).length} of {group.topics.length} complete
+                      </p>
+                    </>
+                  }
+                >
+                  <ul className="divide-y divide-zinc-200 border-t border-zinc-200">
+                    {group.topics.map((t) => {
+                      const row = (
+                        <TopicRow
+                          topic={t}
+                          stage={stageOf(t.id)}
+                          open={canStartTopic(t, list, stageOf)}
+                          score={scores.get(t.id)}
+                        />
+                      );
+                      return (
+                        <li key={t.id}>
+                          {linkTopics ? (
+                            <Link href={`/student/topics/${t.id}`} className="block px-4 py-3 hover:bg-zinc-50">
+                              {row}
+                            </Link>
+                          ) : (
+                            <div className="px-4 py-3">{row}</div>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </Collapsible>
+              ))}
+            </div>
+          </Collapsible>
         );
       })}
       <p className="text-sm text-zinc-600">
@@ -107,5 +143,28 @@ export function ProgressDashboard({
         or daily review. In daily review, students rate their own written answers.
       </p>
     </div>
+  );
+}
+
+function TopicRow({ topic, stage, open, score }: { topic: DashboardTopic; stage: Stage; open: boolean; score?: Score }) {
+  const later = stage === "locked" && !open;
+  return (
+    <>
+      <div className="flex items-start justify-between gap-3">
+        <span className={later ? "text-zinc-400" : ""}>{topic.title ?? topic.statement}</span>
+        <span className={`shrink-0 rounded px-2 py-0.5 text-xs font-medium ${STAGE_STYLE[stage]}`}>
+          {later ? "Later" : stage === "locked" && score ? "Started" : STAGE_LABEL[stage]}
+        </span>
+      </div>
+      {score && (
+        <>
+          <p className="mt-1 mb-1.5 text-sm text-zinc-600">
+            {score.right} of {score.tried} questions right · {percent(score.right, score.tried)}%
+            {needsPractice(score) && <strong className="text-zinc-900"> · Needs practice</strong>}
+          </p>
+          <Bar value={percent(score.right, score.tried)} />
+        </>
+      )}
+    </>
   );
 }
