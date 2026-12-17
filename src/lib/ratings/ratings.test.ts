@@ -76,3 +76,11 @@ test("ranking: highest first, ties share a place, unsettled students get none", 
   const ranked = rankStudents([s("new", 1500, false), s("b", 1100), s("a", 1200), s("c", 1100), { name: "none", rating: null }]);
   assert.deepEqual(ranked.map((r) => [r.name, r.place]), [["a", 1], ["b", 2], ["c", 2], ["new", null], ["none", null]]);
 });
+
+test("questions nobody has tried don't change a student's rating, so they can be left out", () => {
+  const tried = [question("a"), question("b", { kind: "mcq", statePct: 20 })];
+  const untried = [question("c"), question("d", { statePct: 90 })];
+  const answers = [answer("s", "a", true, 1), answer("t", "a", false, 2), answer("s", "b", false, 3), answer("t", "b", true, 4)];
+  const now = new Date(day(5));
+  assert.deepEqual(rate(tried, answers, now).students, rate([...untried, ...tried], answers, now).students);
+});

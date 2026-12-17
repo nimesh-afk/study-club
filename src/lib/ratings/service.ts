@@ -26,16 +26,26 @@ type QuestionRow = {
   answer: { marking_points?: string[] } | null;
 };
 
-export async function subjectRatings(admin: Admin, subjectId: string) {
-  const [questions, attempts, logs] = await Promise.all([
-    allRows<QuestionRow>((from, to) =>
-      admin
-        .from("questions")
-        .select("id, objective_id, status, kind, marks, source_ref, state_pct, context, stem, options, answer")
-        .eq("subject_id", subjectId)
-        .order("id")
-        .range(from, to),
-    ),
+const QUESTION_COLUMNS = "id, objective_id, status, kind, marks, source_ref, state_pct, context, stem, options, answer";
+
+// Every question in the subject, or only the ones in `ids`.
+async function loadQuestions(admin: Admin, subjectId: string, ids: string[] | null): Promise<QuestionRow[]> {
+  const load = (some: string[] | null) =>
+    allRows<QuestionRow>((from, to) => {
+      const query = admin.from("questions").select(QUESTION_COLUMNS).eq("subject_id", subjectId);
+      return (some ? query.in("id", some) : query).order("id").range(from, to);
+    });
+  if (!ids) return load(null);
+  // In groups, because the list of ids goes in the request's address.
+  const groups: string[][] = [];
+  for (let i = 0; i < ids.length; i += 100) groups.push(ids.slice(i, i + 100));
+  return (await Promise.all(groups.map(load))).flat();
+}
+
+// `answeredOnly`: leave out questions nobody has tried. They can't change a student's
+// rating, and loading them makes the student's home page slow.
+export async function subjectRatings(admin: Admin, subjectId: string, answeredOnly = false) {
+  const [attempts, logs] = await Promise.all([
     allRows<{ student_id: string; results: AttemptResult[] | null; marked_at: string }>((from, to) =>
       admin
         .from("checkpoint_attempts")
@@ -68,6 +78,8 @@ export async function subjectRatings(admin: Admin, subjectId: string) {
     // `correct` is null when the student marked their own written answer.
     ...logs.map((l) => ({ studentId: l.student_id, questionId: l.cards.question_id, right: l.correct, at: l.reviewed_at, ms: l.answer_ms })),
   ];
+  const ids = answeredOnly ? [...new Set(answers.map((a) => a.questionId))] : null;
+  const questions = await loadQuestions(admin, subjectId, ids);
   const rated = rate(
     questions.map((q) => ({
       id: q.id,
@@ -91,6 +103,6 @@ export async function ownRating(
   subjectId: string,
   studentId: string,
 ): Promise<{ rating: StudentRating | null; improvement: Improvement | null }> {
-  const { students, improvement } = await subjectRatings(admin, subjectId);
+  const { students, improvement } = await subjectRatings(admin, subjectId, true);
   return { rating: students.get(studentId) ?? null, improvement: improvement.get(studentId) ?? null };
 }
