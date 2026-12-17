@@ -192,7 +192,7 @@ Students are minors. These rules are not optional, and they apply to every featu
   - GRANTs decide *whether* a role can touch the table at all; RLS policies decide *which rows*. We need both.
 - Students: read their own topic progress, notes submissions, cards and review logs (server code writes them), upload to their own folder of the `notes` bucket; read approved topics. Questions reach students only through server code, one at a time.
 - Mentors: read their linked students' data; create/approve topics and questions; override notes decisions.
-- Parents: read their linked students' **progress summaries** (topic stages, activity, time). By default they do not see full free-text responses. *(Decision to confirm with the family.)*
+- Parents: read their linked students' **progress summaries** (topic stages, number of questions right per topic, activity). By default they do not see full free-text responses. *(Decision to confirm with the family.)*
 - The `SUPABASE_SECRET_KEY` (bypasses RLS) is used only in server code for admin jobs: invites, ingestion, usage logging, and trusted results users may read but not write (topic stages, notes decisions), always after checking who is asking. Never use it where the user's own session would do.
 
 ### 6.3 AI safety (Anthropic requirements for products used by minors)
@@ -292,6 +292,7 @@ npm test           # once tests are set up
 - **17 Dec 2026: daily review waits for the student.** After an answer, the result stays on screen until the student presses "Next card" (Nimesh's choice); a typed answer stays next to the model answer. So the review actions must not call `revalidatePath` (it re-renders the page and skips the result).
 - **17 Dec 2026: every written quiz answer must really be marked.** When one answer showed distress, the AI skipped the others and they counted as wrong. Now each answer is marked on its own, unmarked ones are asked for once more, and an answer the AI never marked is not treated as wrong: the student is asked to submit again (or, if there is a safety concern, the results show with that answer labelled as not marked). Helper: `src/lib/checkpoint/mark-written.ts`.
 - **17 Dec 2026:** dates on screen are always Melbourne time (`src/lib/dates.ts`; the server runs in UTC). Questions with a figure say "the figure", not "the exam paper".
+- **17 Dec 2026: progress dashboard** for students (`/student/progress`) and parents (`/parent`), same component (`src/components/progress-dashboard.tsx`). Complete = checkpoint passed. Question score = each question once, by its latest answer (quiz or daily review; self-rated Good/Easy counts as right). "Needs practice" = under 60% with 5+ questions tried (`src/lib/progress/scores.ts`). Parents can't read quiz attempts, so server code counts them with the admin client and returns numbers only, never answers.
 - **Textbook questions (Edrolo VCE Chemistry Units 3&4, 3rd ed.)** may be shown to club students one at a time: Nimesh confirmed the club has permission to use the book. The book itself stays out of the repo.
 
 ---

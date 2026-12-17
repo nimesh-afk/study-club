@@ -107,7 +107,11 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
         <section className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm">
           <p className="font-medium">Checkpoint passed.</p>
           <p className="mt-1">
-            This topic&apos;s questions go into your daily practice (coming soon).{" "}
+            This topic&apos;s questions are in your{" "}
+            <Link href="/student/review" className="underline">
+              daily review
+            </Link>
+            .{" "}
             <Link href={`/student/topics/${topic.id}/checkpoint`} className="underline">
               See your checkpoint
             </Link>

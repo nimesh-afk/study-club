@@ -49,7 +49,8 @@ export default function PrivacyPage() {
             <li>Students see their own work.</li>
             <li>Mentors linked to a student see that student&apos;s answers, notes photos and progress.</li>
             <li>
-              Parents linked to a student see a progress summary (topic stages and how much daily review was done),
+              Parents linked to a student see a progress summary (topic stages, how many questions were right in each
+              topic, and how much daily review was done),
               not the student&apos;s answers or notes.
             </li>
             <li>The club admin can see everything, to run the app.</li>

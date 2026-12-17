@@ -71,6 +71,16 @@ export default async function StudentHome() {
         </span>
         <span aria-hidden>→</span>
       </Link>
+      <Link
+        href="/student/progress"
+        className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-zinc-200 p-4 hover:bg-zinc-50"
+      >
+        <span>
+          <span className="block font-semibold">My progress</span>
+          <span className="block text-sm text-zinc-600">How much you&apos;ve finished, and how you&apos;re going on each topic</span>
+        </span>
+        <span aria-hidden>→</span>
+      </Link>
 
       {withTopics.length === 0 && <p className="mt-6 text-zinc-600">No topics are ready yet. Check back soon.</p>}
 
