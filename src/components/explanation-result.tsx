@@ -9,6 +9,7 @@ const word = { yes: "Covered", partly: "Partly covered", no: "Missing" } as cons
 
 export function ExplanationResult({ row }: { row: Pick<ExplanationRow, "feedback" | "key_points"> }) {
   const { feedback, key_points: items } = row;
+  const count = (covered: "yes" | "partly") => (items ?? []).filter((k) => k.covered === covered).length;
   return (
     <div className="flex flex-col gap-4 text-sm">
       {feedback?.went_well && <p><Science text={feedback.went_well} /></p>}
@@ -49,7 +50,7 @@ export function ExplanationResult({ row }: { row: Pick<ExplanationRow, "feedback
       {items && (
         <details>
           <summary className="cursor-pointer py-2 font-medium">
-            Key points: {items.filter((k) => k.covered === "yes").length} of {items.length} covered
+            Key points: {count("yes")} of {items.length} covered{count("partly") > 0 && `, ${count("partly")} partly`}
           </summary>
           <ul className="mt-1 space-y-1">
             {items.map((k) => (
