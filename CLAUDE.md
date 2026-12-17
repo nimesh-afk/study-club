@@ -384,7 +384,7 @@ npm test           # once tests are set up
 
 **START HERE (18 Dec 2026).** The app is built and live; students start on 1 January 2027. This block is the latest; the dated notes below are history.
 - **What to do next:** `docs/ROADMAP.md`, from the top. **What needs a yes:** "Who decides what" in section 7.
-- **Waiting for Nimesh's review:** pull requests #57 to #64 and the one that adds these rules. #64 needs its database change first. #61 builds on #60, so merge #60 first.
+- **Waiting for Nimesh's review:** pull requests #57 to #66. #64 needs its database change first. #61 builds on #60, so merge #60 first.
 - **Approved questions:** CHEM34 1,067 · BIOL34 615 · PSYC34 474 · METH34 320 (2,476 in total). No drafts in the database, and none waiting for a figure.
 - **Tested 18 Dec 2026 on the live site as Test Student, at phone width:** a full daily review session (Chemistry), a quiz (Methods, Normal distribution) and the home page. They work; the faults found are fixed in #57 to #59. The year plan's messages were checked by running its code at ten dates in 2027, because it only starts on 1 January.
 - **Not checked yet:** no person has checked the original questions' answers (`ai_suggested`: 745 CHEM34, 321 BIOL34, 261 PSYC34). Nothing has been tested on a real iPhone or iPad. The new parent and student pages have only been seen with made-up data.
