@@ -14,15 +14,22 @@ export type QueueCard = {
 // Everything ready to review now, in order:
 //   1. cards already answered today that are due again (e.g. after "Again");
 //   2. due review cards, most overdue first;
-//   3. new cards, taking turns between topics (interleaving).
-export function buildQueue(cards: QueueCard[], answeredToday: Set<string>, now: Date): QueueCard[] {
+//   3. new cards, taking turns between topics (interleaving), starting with the
+//      topic the student has gone longest without today. The queue is built again
+//      after every answer, so without this the same topic would always go first.
+export function buildQueue(
+  cards: QueueCard[],
+  answeredToday: Set<string>,
+  now: Date,
+  topicLastSeen: Map<string, number> = new Map(),
+): QueueCard[] {
   const byDue = (a: QueueCard, b: QueueCard) => new Date(a.due).getTime() - new Date(b.due).getTime();
   const due = cards.filter((c) => new Date(c.due).getTime() <= now.getTime()).sort(byDue);
   const rest = due.filter((c) => !answeredToday.has(c.id));
   return [
     ...due.filter((c) => answeredToday.has(c.id)),
     ...rest.filter((c) => c.state !== STATE_NEW),
-    ...interleaveByTopic(rest.filter((c) => c.state === STATE_NEW)),
+    ...interleaveByTopic(rest.filter((c) => c.state === STATE_NEW), topicLastSeen),
   ];
 }
 
@@ -41,14 +48,17 @@ export function reviewSession(
 }
 
 // Takes one card from each topic in turn, keeping each topic's own order.
-export function interleaveByTopic(cards: QueueCard[]): QueueCard[] {
+// `lastSeen` (topic id -> time) puts topics not seen today first, then the longest ago.
+export function interleaveByTopic(cards: QueueCard[], lastSeen: Map<string, number> = new Map()): QueueCard[] {
   const groups = new Map<string, QueueCard[]>();
   for (const card of cards) {
     const list = groups.get(card.objective_id) ?? [];
     list.push(card);
     groups.set(card.objective_id, list);
   }
-  const lists = [...groups.values()];
+  const lists = [...groups]
+    .sort(([a], [b]) => (lastSeen.get(a) ?? 0) - (lastSeen.get(b) ?? 0))
+    .map(([, list]) => list);
   const out: QueueCard[] = [];
   for (let i = 0; out.length < cards.length; i++) {
     for (const list of lists) if (i < list.length) out.push(list[i]);
@@ -85,13 +95,19 @@ export function queuesBySubject(
     const ids = new Set(mine.map((c) => c.id));
     const today = logs.filter((l) => ids.has(l.card_id) && new Date(l.reviewed_at).getTime() >= dayStart.getTime());
     const answered = new Set(today.map((l) => l.card_id));
+    const topicOf = new Map(mine.map((c) => [c.id, c.objective_id]));
+    const topicLastSeen = new Map<string, number>();
+    for (const l of today) {
+      const topic = topicOf.get(l.card_id)!;
+      topicLastSeen.set(topic, Math.max(topicLastSeen.get(topic) ?? 0, new Date(l.reviewed_at).getTime()));
+    }
     const later = mine
       .filter((c) => answered.has(c.id))
       .map((c) => new Date(c.due).getTime())
       .filter((t) => t > now.getTime() && t < dayEnd)
       .sort((a, b) => a - b)[0];
     queues.set(subjectId, {
-      cards: buildQueue(mine, answered, now),
+      cards: buildQueue(mine, answered, now, topicLastSeen),
       answersToday: today.length,
       started: mine.filter((c) => c.state !== STATE_NEW).length,
       newToday: today.filter((l) => l.state === STATE_NEW).length,
