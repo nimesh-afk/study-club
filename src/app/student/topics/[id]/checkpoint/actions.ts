@@ -7,6 +7,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { AI_PAUSED_MESSAGE } from "@/lib/ai/budget";
 import { markAttempt, openOrStartAttempt } from "@/lib/checkpoint/service";
 import { checkpointAccess } from "@/lib/progress/access";
+import { cleanMs } from "@/lib/ratings/times";
 import { ensureDeck } from "@/lib/srs/service";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -35,12 +36,15 @@ export async function submitCheckpoint(
   if (!UUID.test(attemptId) || !UUID.test(topicId)) return { message: "Quiz not found.", isError: true };
 
   const responses = new Map<string, string>();
+  const times = new Map<string, number>();
   for (const [key, value] of formData.entries()) {
     if (key.startsWith("q_") && typeof value === "string") responses.set(key.slice(2), value);
+    const ms = key.startsWith("t_") ? cleanMs(value) : null;
+    if (ms !== null) times.set(key.slice(2), ms);
   }
 
   const admin = createAdminClient();
-  const result = await markAttempt({ admin, attemptId, studentId: profile.id, responses });
+  const result = await markAttempt({ admin, attemptId, studentId: profile.id, responses, times });
   if (!result.ok)
     return {
       message: result.paused ? AI_PAUSED_MESSAGE : "Marking didn't work this time. Your answers are still here: please submit again.",
