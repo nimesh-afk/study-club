@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { showDate } from "@/lib/dates";
+import { allRows } from "@/lib/supabase/all-rows";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { StudentProgress, type ProgressTopic } from "@/components/student-progress";
@@ -20,7 +21,7 @@ export default async function MentorStudentsPage() {
   const ids = (students ?? []).map((s) => s.id);
 
   const weekAgo = activitySince();
-  const [{ data: subjects }, { data: topics }, { data: progress }, { data: attempts }, { data: logs }, { data: enrolments }] = await Promise.all([
+  const [{ data: subjects }, { data: topics }, { data: progress }, { data: attempts }, logs, { data: enrolments }] = await Promise.all([
     supabase.from("subjects").select("id, name").order("name"),
     supabase.from("objectives").select("id, subject_id, title, statement").eq("status", "approved").order("sort_order"),
     ids.length
@@ -36,8 +37,16 @@ export default async function MentorStudentsPage() {
           .limit(200)
       : Promise.resolve({ data: [] as { student_id: string; passed: boolean; marked_at: string }[] }),
     ids.length
-      ? supabase.from("review_logs").select("student_id, card_id, reviewed_at").in("student_id", ids).gte("reviewed_at", weekAgo)
-      : Promise.resolve({ data: [] as { student_id: string; card_id: string; reviewed_at: string }[] }),
+      ? allRows<{ student_id: string; card_id: string; reviewed_at: string }>((from, to) =>
+          supabase
+            .from("review_logs")
+            .select("student_id, card_id, reviewed_at")
+            .in("student_id", ids)
+            .gte("reviewed_at", weekAgo)
+            .order("id")
+            .range(from, to),
+        )
+      : Promise.resolve([]),
     ids.length
       ? supabase.from("student_subjects").select("student_id, subject_id").in("student_id", ids)
       : Promise.resolve({ data: [] as { student_id: string; subject_id: string }[] }),
@@ -73,7 +82,7 @@ export default async function MentorStudentsPage() {
               {mine[0] ? ` · last ${showDate(mine[0].marked_at)}` : ""}
             </p>
             <p className="text-sm text-zinc-600">
-              {activityText(reviewActivity((logs ?? []).filter((l) => l.student_id === student.id), now))}
+              {activityText(reviewActivity(logs.filter((l) => l.student_id === student.id), now))}
             </p>
             <div className="mt-3">
               <StudentProgress

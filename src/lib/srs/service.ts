@@ -4,6 +4,7 @@
 // database, so they're read here too; answers only go to the browser after the
 // student has answered.
 import { createAdminClient } from "@/lib/supabase/admin";
+import { allRows } from "@/lib/supabase/all-rows";
 import { correctAnswerText, type Answer } from "@/lib/checkpoint/service";
 import { mcqCorrect, numericCorrect } from "@/lib/checkpoint/rules";
 import { reached, type Stage } from "@/lib/progress/stages";
@@ -57,16 +58,26 @@ async function insertMissingCards(
 //     questions approved later;
 // and moves topics that just passed their checkpoint to "Practising".
 export async function ensureDeck(admin: Admin, studentId: string, now = new Date()): Promise<void> {
-  const [{ data: progress }, { data: attempts }, { data: existing }] = await Promise.all([
+  const [{ data: progress }, attempts, existing] = await Promise.all([
     admin.from("topic_progress").select("objective_id, stage").eq("student_id", studentId),
-    admin.from("checkpoint_attempts").select("results").eq("student_id", studentId).eq("status", "marked"),
-    admin.from("cards").select("question_id").eq("student_id", studentId),
+    allRows<{ results: { question_id: string; correct: boolean }[] | null }>((from, to) =>
+      admin
+        .from("checkpoint_attempts")
+        .select("results")
+        .eq("student_id", studentId)
+        .eq("status", "marked")
+        .order("id")
+        .range(from, to),
+    ),
+    allRows<{ question_id: string }>((from, to) =>
+      admin.from("cards").select("question_id").eq("student_id", studentId).order("id").range(from, to),
+    ),
   ]);
-  const have = new Set((existing ?? []).map((c) => c.question_id as string));
+  const have = new Set(existing.map((c) => c.question_id));
 
   const wrongIds = new Set<string>();
-  for (const a of attempts ?? [])
-    for (const r of (a.results ?? []) as { question_id: string; correct: boolean }[])
+  for (const a of attempts)
+    for (const r of a.results ?? [])
       if (!r.correct && !have.has(r.question_id)) wrongIds.add(r.question_id);
 
   const deckTopics = (progress ?? [])
@@ -74,16 +85,17 @@ export async function ensureDeck(admin: Admin, studentId: string, now = new Date
     .map((p) => p.objective_id as string);
 
   type Q = { id: string; objective_id: string };
-  const [{ data: wrongData }, { data: topicData }] = await Promise.all([
+  const [{ data: wrongData }, topicQuestions] = await Promise.all([
     wrongIds.size
       ? reviewableQuestions(admin, "id, objective_id").in("id", [...wrongIds])
       : Promise.resolve({ data: [] }),
     deckTopics.length
-      ? reviewableQuestions(admin, "id, objective_id").in("objective_id", deckTopics)
-      : Promise.resolve({ data: [] }),
+      ? allRows<Q>((from, to) =>
+          reviewableQuestions(admin, "id, objective_id").in("objective_id", deckTopics).order("id").range(from, to),
+        )
+      : Promise.resolve([] as Q[]),
   ]);
   const wrong = (wrongData ?? []) as unknown as Q[];
-  const topicQuestions = (topicData ?? []) as unknown as Q[];
 
   await insertMissingCards(admin, studentId, wrong.filter((q) => !have.has(q.id)), "checkpoint_wrong", now);
   await insertMissingCards(
@@ -107,30 +119,43 @@ export async function ensureDeck(admin: Admin, studentId: string, now = new Date
 // Today's queue for each subject the student has cards in (key: subject id).
 // Cards whose question was retired (or lost its figure) are skipped.
 export async function loadQueues(admin: Admin, studentId: string, now = new Date()): Promise<Map<string, DailyQueue>> {
-  const [{ data: cards, error }, { data: logs, error: logsError }] = await Promise.all([
-    admin
-      .from("cards")
-      .select(
-        "id, objective_id, state, due, questions!inner(status, is_current, needs_figure, figure_path), objectives!inner(subject_id)",
-      )
-      .eq("student_id", studentId),
-    admin
-      .from("review_logs")
-      .select("card_id, reviewed_at")
-      .eq("student_id", studentId)
-      .gte("reviewed_at", startOfDay(now).toISOString()),
+  type Row = {
+    id: string;
+    objective_id: string;
+    state: number;
+    due: string;
+    questions: { status: string; is_current: boolean; needs_figure: boolean; figure_path: string | null; source_seq: number | null };
+    objectives: { subject_id: string };
+  };
+  const [cards, logs] = await Promise.all([
+    allRows<Row>((from, to) =>
+      admin
+        .from("cards")
+        .select(
+          "id, objective_id, state, due, questions!inner(status, is_current, needs_figure, figure_path, source_seq), objectives!inner(subject_id)",
+        )
+        .eq("student_id", studentId)
+        .order("id")
+        .range(from, to),
+    ),
+    allRows<{ card_id: string; reviewed_at: string }>((from, to) =>
+      admin
+        .from("review_logs")
+        .select("card_id, reviewed_at")
+        .eq("student_id", studentId)
+        .gte("reviewed_at", startOfDay(now).toISOString())
+        .order("id")
+        .range(from, to),
+    ),
   ]);
-  if (error || logsError) throw new Error("Could not load the daily review.");
+  // New cards are all due at once, so they keep this order: the paper's, with part a before part b.
+  cards.sort((a, b) => (a.questions.source_seq ?? 0) - (b.questions.source_seq ?? 0));
   const live = cards.flatMap((c) => {
-    const q = c.questions as unknown as {
-      status: string;
-      is_current: boolean;
-      needs_figure: boolean;
-      figure_path: string | null;
-    };
-    const topic = c.objectives as unknown as { subject_id: string };
+    const q = c.questions;
     const usable = q.status === "approved" && q.is_current && (!q.needs_figure || q.figure_path !== null);
-    return usable ? [{ id: c.id, objective_id: c.objective_id, state: c.state, due: c.due, subject_id: topic.subject_id }] : [];
+    return usable
+      ? [{ id: c.id, objective_id: c.objective_id, state: c.state, due: c.due, subject_id: c.objectives.subject_id }]
+      : [];
   });
   return queuesBySubject(live, logs, now);
 }

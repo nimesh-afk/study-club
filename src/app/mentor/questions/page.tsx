@@ -63,7 +63,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
     );
   }
 
-  const [{ data: topics }, { data: papers }, { data: counts }] = await Promise.all([
+  const [{ data: topics }, { data: papers }, counts] = await Promise.all([
     supabase
       .from("objectives")
       .select("id, code, title, statement, unit, area_of_study")
@@ -76,7 +76,17 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
       .eq("subject_id", subject.id)
       .in("type", ["past_exam", "examiner_report"])
       .order("created_at", { ascending: false }),
-    supabase.from("questions").select("status").eq("subject_id", subject.id),
+    // Counted in the database: a list of rows would stop at 1,000.
+    Promise.all(
+      STATUSES.map(async (s) => {
+        const { count } = await supabase
+          .from("questions")
+          .select("id", { count: "exact", head: true })
+          .eq("subject_id", subject.id)
+          .eq("status", s);
+        return [s, count ?? 0] as const;
+      }),
+    ),
   ]);
 
   // Mentors and admins only (checked above): how hard each question is, from everyone's first tries.
@@ -113,7 +123,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
   }
 
   const topicList = topics ?? [];
-  const countOf = (s: string) => (counts ?? []).filter((c) => c.status === s).length;
+  const countOf = new Map<string, number>(counts);
   const exams = (papers ?? []).filter((p) => p.type === "past_exam");
   const answerOptions = (papers ?? [])
     .filter((p) => p.status === "extracted")
@@ -191,7 +201,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
               s === status ? "border-zinc-900 font-medium" : "border-zinc-200 text-zinc-600"
             }`}
           >
-            {s[0].toUpperCase() + s.slice(1)} ({countOf(s)})
+            {s[0].toUpperCase() + s.slice(1)} ({countOf.get(s) ?? 0})
           </Link>
         ))}
       </nav>

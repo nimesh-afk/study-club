@@ -5,23 +5,12 @@
 //   * a student: their own rating and improvement only (ownRating).
 // Never send the whole result to a student's or parent's page.
 import { createAdminClient } from "@/lib/supabase/admin";
+import { allRows } from "@/lib/supabase/all-rows";
 import type { AttemptResult } from "@/lib/checkpoint/service";
 import { improvements, type Improvement } from "./improvement";
 import { rate, type RatedAnswer, type RatedQuestion, type StudentRating } from "./ratings";
 
 type Admin = ReturnType<typeof createAdminClient>;
-const PAGE = 1000; // Supabase returns at most 1,000 rows at a time.
-
-async function allRows<T>(load: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>): Promise<T[]> {
-  const rows: T[] = [];
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await load(from, from + PAGE - 1);
-    if (error) throw new Error("Could not load the ratings.");
-    const page = (data ?? []) as T[];
-    rows.push(...page);
-    if (page.length < PAGE) return rows;
-  }
-}
 
 type QuestionRow = {
   id: string;
