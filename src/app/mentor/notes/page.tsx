@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
+import { showDateTime } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import type { NotesAiResult } from "@/lib/notes/service";
@@ -80,7 +81,7 @@ export default async function MentorNotesPage() {
                 {statusLabel[s.status]}
                 {s.decided_by === "mentor" ? " (mentor)" : s.decided_by === "ai" ? " (AI)" : ""}
               </span>
-              <span className="text-sm text-zinc-500">{new Date(s.created_at).toLocaleString("en-AU")}</span>
+              <span className="text-sm text-zinc-500">{showDateTime(s.created_at)}</span>
             </div>
 
             {s.ai_result && (

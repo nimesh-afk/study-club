@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth";
+import { showDate } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { changeObjectiveStatus } from "../actions";
@@ -40,7 +41,7 @@ export default async function EditTopicPage(props: PageProps<"/mentor/objectives
       <p className="mt-1 text-sm text-zinc-600">
         Status: <strong>{topic.status}</strong>
         {topic.approved_at &&
-          ` · approved ${new Date(topic.approved_at).toLocaleDateString("en-AU")}`}
+          ` · approved ${showDate(topic.approved_at)}`}
       </p>
 
       <section className="mt-6">
