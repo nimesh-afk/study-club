@@ -34,7 +34,7 @@ Topics are stored in the existing `objectives` table (one row per topic).
 ### Spaced repetition (FSRS)
 - Each question a student studies is a **card** with its own schedule. We use **FSRS** (the Free Spaced Repetition Scheduler used by modern Anki) via the `ts-fsrs` package (MIT licence). A correct answer pushes the next review further out; a lapse brings it back.
 - **No separate decay rule:** FSRS tracks forgetting from real answers.
-- **Daily load is capped** so students don't drown in overdue cards. Defaults, **for each subject**: at most 30 cards a day; due reviews first (most overdue first), then up to 10 new cards. All limits live in one config file (`src/lib/srs/config.ts`).
+- **Review comes in sessions of 10 questions** in one subject, and a student can do as many sessions as they like (no daily limit). Due reviews come first (most overdue first), then new cards. The session size lives in `src/lib/srs/config.ts`.
 - What comes next is decided by plain TypeScript with unit tests. **No AI call decides what comes next.**
 
 ### Topic progress (do not change without updating this file)
@@ -293,7 +293,7 @@ npm test           # once tests are set up
 - **17 Dec 2026: every written quiz answer must really be marked.** When one answer showed distress, the AI skipped the others and they counted as wrong. Now each answer is marked on its own, unmarked ones are asked for once more, and an answer the AI never marked is not treated as wrong: the student is asked to submit again (or, if there is a safety concern, the results show with that answer labelled as not marked). Helper: `src/lib/checkpoint/mark-written.ts`.
 - **17 Dec 2026:** dates on screen are always Melbourne time (`src/lib/dates.ts`; the server runs in UTC). Questions with a figure say "the figure", not "the exam paper".
 - **17 Dec 2026: progress dashboard** for students (on their home page `/student`, not a separate page: Nimesh's choice) and parents (`/parent`), same component (`src/components/progress-dashboard.tsx`). Subjects and areas of study open and close; the browser remembers which (`src/components/collapsible.tsx`). Complete = checkpoint passed. Question score = each question once, by its latest answer (quiz or daily review; self-rated Good/Easy counts as right). "Needs practice" = under 60% with 5+ questions tried (`src/lib/progress/scores.ts`). Parents can't read quiz attempts, so server code counts them with the admin client and returns numbers only, never answers.
-- **17 Dec 2026: daily review is per subject** (Nimesh's choice; it was one review mixed across subjects). The student starts each subject's review from the home page (`/student/review?subject=CHEM34`). The limits (30 a day, 10 new) now apply to each subject separately. `queuesBySubject` in `src/lib/srs/queue.ts`.
+- **17 Dec 2026: daily review is per subject** (Nimesh's choice; it was one review mixed across subjects). The student starts each subject's review from the home page (`/student/review?subject=CHEM34`). **Sessions of 10 questions, as many as they like**, replace the old daily limits (30 cards, 10 new). Every answer counts, including a missed question that comes round again. Stopping halfway and coming back the same day carries on with that session. `queuesBySubject` and `reviewSession` in `src/lib/srs/queue.ts`.
 - **Textbook questions (Edrolo VCE Chemistry Units 3&4, 3rd ed.)** may be shown to club students one at a time: Nimesh confirmed the club has permission to use the book. The book itself stays out of the repo.
 
 ---

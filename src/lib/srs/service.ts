@@ -115,7 +115,7 @@ export async function loadQueues(admin: Admin, studentId: string, now = new Date
       .eq("student_id", studentId),
     admin
       .from("review_logs")
-      .select("card_id, state, reviewed_at")
+      .select("card_id, reviewed_at")
       .eq("student_id", studentId)
       .gte("reviewed_at", startOfDay(now).toISOString()),
   ]);
