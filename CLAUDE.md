@@ -384,11 +384,11 @@ npm test           # once tests are set up
 
 **START HERE (18 Dec 2026).** The app is built and live; students start on 1 January 2027. This block is the latest; the dated notes below are history.
 - **What to do next:** `docs/ROADMAP.md`, from the top. **What needs a yes:** "Who decides what" in section 7.
-- **Waiting for Nimesh's review:** pull requests #57 to #62 and the ones listed under "Waiting for review" in the roadmap. #61 builds on #60, so merge #60 first.
+- **Waiting for Nimesh's review:** pull requests #57 to #64 and the one that adds these rules. #64 needs its database change first. #61 builds on #60, so merge #60 first.
 - **Approved questions:** CHEM34 1,067 · BIOL34 615 · PSYC34 474 · METH34 320 (2,476 in total). No drafts in the database, and none waiting for a figure.
 - **Tested 18 Dec 2026 on the live site as Test Student, at phone width:** a full daily review session (Chemistry), a quiz (Methods, Normal distribution) and the home page. They work; the faults found are fixed in #57 to #59. The year plan's messages were checked by running its code at ten dates in 2027, because it only starts on 1 January.
 - **Not checked yet:** no person has checked the original questions' answers (`ai_suggested`: 745 CHEM34, 321 BIOL34, 261 PSYC34). Nothing has been tested on a real iPhone or iPad. The new parent and student pages have only been seen with made-up data.
-- **Thin topics:** Methods T08 and T16 have only 8 quiz questions each, so every try at those quizzes shows the same ones.
+- **Thin topics:** Methods T08 and T16 have only 8 quiz questions each, so every try at those quizzes shows the same ones. 38 more Methods drafts are waiting (roadmap).
 
 **Live:** https://study-club-dun.vercel.app · Vercel team `mithuru`, Hobby plan, functions in `syd1`.
 Preview links look like `https://study-club-git-<branch>-mithuru.vercel.app` (Vercel login required to view).
@@ -413,7 +413,8 @@ Biology 3&4 (`BIOL34`): subject added by migration `20261218100000_add_biology34
 **Privacy page:** public `/privacy` (CLAUDE.md 6.3), linked from the login page and every signed-in page's footer. No email address on it (Nimesh's choice): access/deletion requests go to a mentor or the club admin. Update it whenever what we collect changes.
 Year 8 Maths (left out since 18 Dec 2026): textbook uploaded and extracted (Essential Mathematics for the Victorian Curriculum 8, 3rd ed., 955 pages → 213 chunks); no curriculum or topics yet.
 
-**Checks Claude runs:** migrations on a local Postgres 16 with stub `auth`/`storage` schemas plus per-role RLS scripts; `tsc --noEmit` and `eslint src` in the Mac VM (`~/Documents/study-club`, mounted), using a git-ignored `.claudecheck/` tsconfig with generated route types because `next typegen`/`next build` can't run there (no network for the SWC binary).
+**Checks Claude runs (18 Dec 2026):** in the cloud workspace, a clone with `npm ci` can run lint, tests and `next build` (Google Fonts is blocked there, so the build check swaps in a system font). Screens are checked by rendering components with made-up data. A local test database was blocked by the session's permission check, so migrations were not test-run that night.
+**Earlier:** migrations on a local Postgres 16 with stub `auth`/`storage` schemas plus per-role RLS scripts; `tsc --noEmit` and `eslint src` in the Mac VM (`~/Documents/study-club`, mounted), using a git-ignored `.claudecheck/` tsconfig with generated route types because `next typegen`/`next build` can't run there (no network for the SWC binary).
 
 **How work gets done right now**
 - Nimesh is new to GitHub. Explain steps plainly; one step at a time.
