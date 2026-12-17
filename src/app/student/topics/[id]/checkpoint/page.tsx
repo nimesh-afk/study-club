@@ -107,7 +107,12 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
               return (
                 <li key={r.question_id} className="rounded-xl border border-zinc-200 p-4">
                   <p className="text-sm text-zinc-600">
-                    Question {i + 1} · <span className={r.correct ? "text-green-700" : "text-red-700"}>{r.correct ? "Correct" : "Not quite"}</span>
+                    Question {i + 1} ·{" "}
+                    {r.unmarked ? (
+                      <span>Not marked</span>
+                    ) : (
+                      <span className={r.correct ? "text-green-700" : "text-red-700"}>{r.correct ? "Correct" : "Not quite"}</span>
+                    )}
                   </p>
                   {q && <QuestionFigure url={q.figureUrl} />}
                   {q && <p className="mt-1 whitespace-pre-line font-medium">{q.stem}</p>}
