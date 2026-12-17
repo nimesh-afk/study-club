@@ -2,10 +2,12 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { ProgressDashboard } from "@/components/progress-dashboard";
+import { MyRatings } from "@/components/my-ratings";
 import { ReviewLinks } from "@/components/review-links";
 import { loadTopicScores } from "@/lib/progress/service";
 import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { ownRating } from "@/lib/ratings/service";
 import { ensureDeck, loadQueues } from "@/lib/srs/service";
 
 // The student's home: daily review, then every topic with their progress on it.
@@ -30,6 +32,11 @@ export default async function StudentHome() {
   ]);
   const stages = new Map((progress ?? []).map((p) => [p.objective_id, p.stage as Stage]));
 
+  // RLS: only the subjects this student is enrolled in. Only their own rating leaves the server.
+  const ratings = await Promise.all(
+    (subjects ?? []).map(async (s) => ({ subjectId: s.id, name: s.name, ...(await ownRating(admin, s.id, profile.id)) })),
+  );
+
   return (
     <SignedInShell profile={profile}>
       <h1 className="text-2xl font-semibold">Hi {profile.display_name}</h1>
@@ -50,6 +57,8 @@ export default async function StudentHome() {
           <p className="text-sm text-zinc-600">Nothing yet. Your first checkpoint quiz adds questions here.</p>
         )}
       </section>
+
+      {ratings.length > 0 && <MyRatings ratings={ratings} />}
 
       <h2 className="mt-8 mb-2 font-semibold">My progress</h2>
       <ProgressDashboard

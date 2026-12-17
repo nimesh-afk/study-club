@@ -223,6 +223,7 @@ export async function recordReview(input: {
   reps: number;
   response?: string;
   rating?: ReviewRating;
+  ms: number | null;
 }): Promise<ReviewOutcome | null> {
   const { admin, studentId, cardId, reps } = input;
   const now = new Date();
@@ -254,7 +255,7 @@ export async function recordReview(input: {
     .select("id");
   if (!updated || updated.length === 0) return null;
 
-  await admin.from("review_logs").insert({ card_id: card.id, student_id: studentId, correct, ...next.log });
+  await admin.from("review_logs").insert({ card_id: card.id, student_id: studentId, correct, answer_ms: input.ms, ...next.log });
   await updateTopicStage(admin, studentId, card.objective_id);
   return { correct, revealed: reveal(kind, answer) };
 }

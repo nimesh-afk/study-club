@@ -37,6 +37,8 @@ export type AttemptResult = {
   feedback: string;
   // The AI never marked this one (see mark-written.ts): shown as "Not marked".
   unmarked?: boolean;
+  // How long the student spent on it, in milliseconds (missing on older quizzes).
+  ms?: number;
   // Shown after marking:
   correct_answer: string;
 };
@@ -135,8 +137,9 @@ export async function markAttempt(input: {
   attemptId: string;
   studentId: string;
   responses: Map<string, string>;
+  times: Map<string, number>;
 }): Promise<{ ok: true; passed: boolean; concern: boolean } | { ok: false; paused: boolean }> {
-  const { admin, attemptId, studentId, responses } = input;
+  const { admin, attemptId, studentId, responses, times } = input;
   const { data: attempt } = await admin
     .from("checkpoint_attempts")
     .select("id, student_id, objective_id, question_ids, status")
@@ -166,6 +169,8 @@ export async function markAttempt(input: {
       feedback: "",
       correct_answer: correctAnswerText(q.kind as string, answer),
     };
+    const ms = times.get(id);
+    if (ms !== undefined) result.ms = ms;
     if (q.kind === "mcq") result.correct = mcqCorrect(answer.correct_option ?? "", response);
     else if (q.kind === "numeric")
       result.correct = numericCorrect(Number(answer.value), Number(answer.tolerance_pct ?? 2), response);

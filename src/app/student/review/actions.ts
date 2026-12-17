@@ -3,6 +3,7 @@
 import { requireRole } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isReviewRating } from "@/lib/srs/scheduler";
+import { cleanMs } from "@/lib/ratings/times";
 import { recordReview, revealWritten, type Revealed, type ReviewOutcome } from "@/lib/srs/service";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -16,7 +17,12 @@ const STALE = "This card has already been answered. Loading the next one…";
 // The card moves on itself (router.refresh) when the student presses "Next card".
 
 // MCQ and numeric: the app marks the answer and schedules the card.
-export async function answerCard(cardId: string, reps: number, response: string): Promise<ActionResult<ReviewOutcome>> {
+export async function answerCard(
+  cardId: string,
+  reps: number,
+  response: string,
+  ms: number | null,
+): Promise<ActionResult<ReviewOutcome>> {
   const profile = await requireRole(["student"]);
   if (!UUID.test(cardId) || !Number.isInteger(reps)) return { ok: false, message: STALE };
   const outcome = await recordReview({
@@ -25,6 +31,7 @@ export async function answerCard(cardId: string, reps: number, response: string)
     cardId,
     reps,
     response: String(response ?? ""),
+    ms: cleanMs(ms),
   });
   if (!outcome) return { ok: false, message: STALE };
   return { ok: true, value: outcome };
@@ -40,10 +47,15 @@ export async function showAnswer(cardId: string, reps: number): Promise<ActionRe
 }
 
 // Written answers, part 2: the student's own rating schedules the card.
-export async function rateCard(cardId: string, reps: number, rating: string): Promise<ActionResult<ReviewOutcome>> {
+export async function rateCard(
+  cardId: string,
+  reps: number,
+  rating: string,
+  ms: number | null,
+): Promise<ActionResult<ReviewOutcome>> {
   const profile = await requireRole(["student"]);
   if (!UUID.test(cardId) || !Number.isInteger(reps) || !isReviewRating(rating)) return { ok: false, message: STALE };
-  const outcome = await recordReview({ admin: createAdminClient(), studentId: profile.id, cardId, reps, rating });
+  const outcome = await recordReview({ admin: createAdminClient(), studentId: profile.id, cardId, reps, rating, ms: cleanMs(ms) });
   if (!outcome) return { ok: false, message: STALE };
   return { ok: true, value: outcome };
 }

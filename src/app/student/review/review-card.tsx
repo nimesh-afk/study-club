@@ -6,6 +6,7 @@ import type { Revealed, ReviewQuestion } from "@/lib/srs/service";
 import { answerCard, rateCard, showAnswer } from "./actions";
 import { QuestionFigure } from "@/components/question-figure";
 import { Science } from "@/components/science";
+import { useAnswerClock } from "@/components/use-answer-clock";
 
 const inputClass =
   "w-full rounded-lg border border-zinc-300 px-3 py-2.5 text-base outline-none focus:border-zinc-900";
@@ -27,6 +28,9 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
   const [correct, setCorrect] = useState<boolean | null>(null);
   const [rated, setRated] = useState(false);
   const [message, setMessage] = useState("");
+  // From seeing the question to pressing "Check" or "Show the answer".
+  const lap = useAnswerClock();
+  const answerMs = useRef<number | null>(null);
   // The result can open below the edge of a phone screen: bring it into view.
   const resultRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -45,8 +49,9 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
 
   function submitAuto(form: HTMLFormElement) {
     const response = String(new FormData(form).get("response") ?? "");
+    const ms = lap();
     startTransition(async () => {
-      const result = await answerCard(question.cardId, question.reps, response);
+      const result = await answerCard(question.cardId, question.reps, response, ms);
       if (!result.ok) return fail(result.message);
       setCorrect(result.value.correct);
       setRevealed(result.value.revealed);
@@ -55,6 +60,7 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
   }
 
   function reveal() {
+    answerMs.current ??= lap();
     startTransition(async () => {
       const result = await showAnswer(question.cardId, question.reps);
       if (!result.ok) return fail(result.message);
@@ -64,7 +70,7 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
 
   function rate(rating: string) {
     startTransition(async () => {
-      const result = await rateCard(question.cardId, question.reps, rating);
+      const result = await rateCard(question.cardId, question.reps, rating, answerMs.current);
       if (!result.ok) return fail(result.message);
       // Straight on to the next card.
       router.refresh();

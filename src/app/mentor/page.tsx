@@ -75,6 +75,12 @@ export default async function MentorHome() {
           Students →
         </Link>
         <Link
+          href="/mentor/ranking"
+          className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+        >
+          Student ranking →
+        </Link>
+        <Link
           href="/mentor/notes"
           className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
         >
