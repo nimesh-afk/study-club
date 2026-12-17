@@ -2,7 +2,7 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { StudentProgress, type ProgressTopic } from "@/components/student-progress";
-import type { Stage } from "@/lib/progress/stages";
+import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
 import { activitySince, activityText, reviewActivity } from "@/lib/srs/activity";
 
 // Parents see a progress summary for each linked child (CLAUDE.md 6.2):
@@ -44,7 +44,7 @@ export default async function ParentHome() {
     <SignedInShell profile={profile}>
       <h1 className="text-2xl font-semibold">Parent area</h1>
       <p className="mt-2 text-zinc-600">
-        Each topic goes: notes in → checkpoint passed → practising → secure. You see progress, not
+        Each topic goes: {NOTES_REQUIRED ? "notes in → " : ""}checkpoint passed → practising → secure. You see progress, not
         your child&apos;s notes or answers.
       </p>
       {(children ?? []).length === 0 && <p className="mt-6 text-zinc-600">No children are linked to your account yet.</p>}

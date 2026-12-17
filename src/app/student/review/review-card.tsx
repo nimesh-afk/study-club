@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Revealed, ReviewQuestion } from "@/lib/srs/service";
 import { answerCard, rateCard, showAnswer } from "./actions";
@@ -26,6 +26,11 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
   const [correct, setCorrect] = useState<boolean | null>(null);
   const [rated, setRated] = useState(false);
   const [message, setMessage] = useState("");
+  // The result can open below the edge of a phone screen: bring it into view.
+  const resultRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (revealed) resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [revealed]);
   const written = question.kind === "short" || question.kind === "extended";
 
   function next() {
@@ -111,26 +116,29 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
           </form>
         )}
 
-        {written && !revealed && (
+        {written && (
           <div className="mt-3 flex flex-col gap-3">
             <label className="flex flex-col gap-1 text-sm">
-              Your answer (optional: write it here or in your head; it isn&apos;t saved)
-              <textarea rows={4} maxLength={3000} className={inputClass} />
+              {revealed ? "Your answer" : "Your answer (optional: write it here or in your head; it isn't saved)"}
+              <textarea rows={4} maxLength={3000} readOnly={!!revealed} className={inputClass} />
             </label>
-            <button
-              type="button"
-              onClick={reveal}
-              disabled={pending}
-              className="self-start rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
-            >
-              {pending ? "Loading…" : "Show the answer"}
-            </button>
+            {!revealed && (
+              <button
+                type="button"
+                onClick={reveal}
+                disabled={pending}
+                className="self-start rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
+              >
+                {pending ? "Loading…" : "Show the answer"}
+              </button>
+            )}
           </div>
         )}
       </section>
 
       {revealed && !written && (
         <section
+          ref={resultRef}
           className={`rounded-xl p-4 ${correct ? "border border-green-200 bg-green-50" : "border border-amber-200 bg-amber-50"}`}
         >
           <p className="font-semibold">{correct ? "Correct" : "Not quite"}</p>
@@ -157,7 +165,7 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
       )}
 
       {revealed && written && (
-        <section className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+        <section ref={resultRef} className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
           <p className="font-semibold">Model answer</p>
           {revealed.modelAnswer && <p className="mt-1 whitespace-pre-line text-sm">{revealed.modelAnswer}</p>}
           {revealed.markingPoints.length > 0 && (

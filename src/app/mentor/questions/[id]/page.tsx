@@ -8,7 +8,6 @@ import { QuestionForm, type QuestionFormValues } from "./question-form";
 import { FigureUpload } from "./figure-upload";
 import { removeFigure } from "./figure-actions";
 import { QuestionFigure } from "@/components/question-figure";
-import { areaLabeller } from "@/lib/areas";
 import { FIGURE_BUCKET } from "@/lib/figures";
 
 type Answer = {
@@ -44,9 +43,6 @@ export default async function QuestionPage(props: PageProps<"/mentor/questions/[
 
   const subject = q.subjects as unknown as { code: string; grouping_label: string } | null;
   const subjectCode = subject?.code ?? "";
-  const groupingLabel = subject?.grouping_label ?? "Area of study";
-  const topic = (topics ?? []).find((t) => t.id === q.objective_id);
-  const area = topic ? areaLabeller(topics ?? [], groupingLabel)(topic).full : null;
   const paper = (q.source_documents as unknown as { title: string } | null)?.title;
   const answer = (q.answer ?? {}) as Answer;
   const options = (q.options ?? []) as { label: string; text: string }[];
@@ -82,7 +78,6 @@ export default async function QuestionPage(props: PageProps<"/mentor/questions/[
       <p className="mt-1 text-sm text-zinc-600">
         {paper} · status <strong>{q.status}</strong>
       </p>
-      {area && <p className="mt-1 text-sm font-medium">{area}</p>}
       {answer.ai_suggested && (
         <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">
           The answer below was worked out by the AI, not taken from a marking guide. Check it
@@ -115,7 +110,7 @@ export default async function QuestionPage(props: PageProps<"/mentor/questions/[
       </section>
 
       <section className="mt-6">
-        <QuestionForm values={values} topics={topics ?? []} groupingLabel={groupingLabel} />
+        <QuestionForm values={values} topics={topics ?? []} groupingLabel={subject?.grouping_label ?? "Area of study"} />
       </section>
 
       <section className="mt-8 flex flex-wrap gap-3 border-t border-zinc-200 pt-6">

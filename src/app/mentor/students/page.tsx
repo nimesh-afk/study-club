@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
+import { showDate } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { StudentProgress, type ProgressTopic } from "@/components/student-progress";
@@ -66,7 +67,7 @@ export default async function MentorStudentsPage() {
             </h2>
             <p className="text-sm text-zinc-600">
               Checkpoints in the last 7 days: {lastWeek.length} ({lastWeek.filter((a) => a.passed).length} passed)
-              {mine[0] ? ` · last ${new Date(mine[0].marked_at).toLocaleDateString("en-AU")}` : ""}
+              {mine[0] ? ` · last ${showDate(mine[0].marked_at)}` : ""}
             </p>
             <p className="text-sm text-zinc-600">
               {activityText(reviewActivity((logs ?? []).filter((l) => l.student_id === student.id), now))}

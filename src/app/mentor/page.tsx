@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { SignedInShell } from "@/components/signed-in-shell";
+import { showDateTime } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { reviewSafetyFlag } from "./actions";
 
@@ -31,7 +32,7 @@ export default async function MentorHome() {
               <li key={f.id} className="text-sm">
                 <p>
                   <strong>{nameOf.get(f.student_id) ?? "A student"}</strong> ·{" "}
-                  {new Date(f.created_at).toLocaleString("en-AU")} · {f.source}
+                  {showDateTime(f.created_at)} · {f.source}
                 </p>
                 <p className="mt-1">{f.reason}</p>
                 <form action={reviewSafetyFlag} className="mt-2">

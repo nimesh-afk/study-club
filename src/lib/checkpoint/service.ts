@@ -11,6 +11,7 @@ import {
   buildMarkAnswersPrompt,
   type MarkedAnswer,
 } from "@/lib/ai/prompts/mark-answers";
+import { markWritten } from "./mark-written";
 import { CHECKPOINT_KINDS, mcqCorrect, numericCorrect, pickCheckpoint } from "./rules";
 import { reached, type Stage } from "@/lib/progress/stages";
 import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
@@ -34,6 +35,8 @@ export type AttemptResult = {
   response: string;
   correct: boolean;
   feedback: string;
+  // The AI never marked this one (see mark-written.ts): shown as "Not marked".
+  unmarked?: boolean;
   // Shown after marking:
   correct_answer: string;
 };
@@ -175,30 +178,41 @@ export async function markAttempt(input: {
   let concern = false;
   if (written.length > 0) {
     try {
-      const reply = await askClaudeJson<{ answers: MarkedAnswer[] }>(
-        {
-          purpose: "mark_checkpoint",
-          tier: "cheap",
-          user: { id: studentId, role: "student" },
-          instructions: MARK_ANSWERS_INSTRUCTIONS,
-          prompt: buildMarkAnswersPrompt(
-            written.map((w) => ({
-              context: w.context,
-              stem: w.stem,
-              modelAnswer: w.answer.model_answer ?? "",
-              markingPoints: w.answer.marking_points ?? [],
-              response: w.response,
-            })),
-          ),
-          maxTokens: 3000,
-        },
-        MARKED_ANSWERS_SCHEMA,
-      );
+      const ask = async (items: typeof written) => {
+        const reply = await askClaudeJson<{ answers: MarkedAnswer[] }>(
+          {
+            purpose: "mark_checkpoint",
+            tier: "cheap",
+            user: { id: studentId, role: "student" },
+            instructions: MARK_ANSWERS_INSTRUCTIONS,
+            prompt: buildMarkAnswersPrompt(
+              items.map((w) => ({
+                context: w.context,
+                stem: w.stem,
+                modelAnswer: w.answer.model_answer ?? "",
+                markingPoints: w.answer.marking_points ?? [],
+                response: w.response,
+              })),
+            ),
+            maxTokens: 3000,
+          },
+          MARKED_ANSWERS_SCHEMA,
+        );
+        return reply.answers;
+      };
+      const marks = await markWritten(written, ask);
+      concern = marks.some((m) => m?.concern);
+      // Something wasn't marked: ask the student to submit again (the attempt
+      // stays open). With a concern we carry on, so the help message and the
+      // mentor's flag aren't held up.
+      if (!concern && marks.includes(null)) return { ok: false, paused: false };
       written.forEach((w, i) => {
-        const mark = reply.answers.find((a) => a.number === i + 1);
+        const mark = marks[i];
         results[w.index].correct = mark?.correct ?? false;
-        results[w.index].feedback = (mark?.feedback ?? "").trim().slice(0, 400);
-        if (mark?.concern) concern = true;
+        if (!mark) results[w.index].unmarked = true;
+        results[w.index].feedback = mark
+          ? mark.feedback.trim().slice(0, 400)
+          : "This answer couldn't be marked this time. Compare it with the answer above.";
       });
     } catch (error) {
       if (!(error instanceof AiPausedError) && !(error instanceof AiAnswerError))

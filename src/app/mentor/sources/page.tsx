@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
+import { showDate } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { UploadForm, type SubjectOption } from "./upload-form";
@@ -68,7 +69,7 @@ export default async function SourcesPage() {
                   {" · "}
                   {statusLabel[d.status] ?? d.status}
                   {" · "}
-                  {new Date(d.created_at).toLocaleDateString("en-AU")}
+                  {showDate(d.created_at)}
                 </span>
                 {d.status === "extracted" ? (
                   <span className="text-sm text-zinc-600">

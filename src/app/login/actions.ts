@@ -72,7 +72,7 @@ export async function loginAction(
   // intent === "send"
   // shouldCreateUser: false -> this can never create an account.
   // Accounts are created only by an admin (invite-only, CLAUDE.md 1).
-  // The login email shows a 6-digit code (Supabase email template).
+  // The login email shows a one-time code (Supabase email template).
   // emailRedirectTo is only used if a template ever includes a link again;
   // Supabase only accepts addresses on its allow-list.
   const origin = (await headers()).get("origin") ?? "";

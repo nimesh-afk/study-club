@@ -3,7 +3,6 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { TopicOptions } from "@/components/topic-options";
-import { areaLabeller } from "@/lib/areas";
 import { ExtractQuestionsForm } from "./extract-form";
 import { approveAllQuestions, changeQuestion } from "./actions";
 
@@ -87,8 +86,6 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
   const questions = (rows ?? []) as unknown as Question[];
 
   const topicList = topics ?? [];
-  const labelOf = areaLabeller(topicList, subject.grouping_label);
-  const areaOfTopic = new Map(topicList.map((t) => [t.id, labelOf(t)]));
   const countOf = (s: string) => (counts ?? []).filter((c) => c.status === s).length;
   const exams = (papers ?? []).filter((p) => p.type === "past_exam");
   const answerOptions = (papers ?? [])
@@ -206,76 +203,68 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
 
       <ul className="mt-4 flex flex-col gap-3">
         {questions.length === 0 && <li className="text-zinc-600">No {status} questions here.</li>}
-        {questions.map((q) => {
-          const area = q.objective_id ? areaOfTopic.get(q.objective_id) : undefined;
-          return (
-            <li key={q.id} className="rounded-xl border border-zinc-200 p-4">
-              {area && (
-                <p className="mb-2 text-sm font-medium" title={area.full}>
-                  {area.short}
-                </p>
+        {questions.map((q) => (
+          <li key={q.id} className="rounded-xl border border-zinc-200 p-4">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <span className={`rounded px-2 py-0.5 text-xs font-medium ${statusStyle[q.status]}`}>{q.status}</span>
+              <span className="text-zinc-600">
+                {q.source_documents?.title} · {q.source_ref ?? "?"} · {kindLabel[q.kind]}
+                {q.marks ? ` · ${q.marks} mark${q.marks > 1 ? "s" : ""}` : ""}
+              </span>
+              {q.answer.ai_suggested && (
+                <span className="rounded bg-red-100 px-2 py-0.5 text-xs text-red-900">AI-suggested answer</span>
               )}
-              <div className="flex flex-wrap items-center gap-2 text-sm">
-                <span className={`rounded px-2 py-0.5 text-xs font-medium ${statusStyle[q.status]}`}>{q.status}</span>
-                <span className="text-zinc-600">
-                  {q.source_documents?.title} · {q.source_ref ?? "?"} · {kindLabel[q.kind]}
-                  {q.marks ? ` · ${q.marks} mark${q.marks > 1 ? "s" : ""}` : ""}
-                </span>
-                {q.answer.ai_suggested && (
-                  <span className="rounded bg-red-100 px-2 py-0.5 text-xs text-red-900">AI-suggested answer</span>
-                )}
-                {q.needs_figure && !q.figure_path && (
-                  <span className="rounded bg-blue-100 px-2 py-0.5 text-xs text-blue-900">needs figure</span>
-                )}
-                {q.figure_path && <span className="rounded bg-zinc-100 px-2 py-0.5 text-xs text-zinc-700">has figure</span>}
-              </div>
-              <p className="mt-2 line-clamp-4 whitespace-pre-line">{q.stem}</p>
-              <form action={changeQuestion} className="mt-3 flex flex-wrap items-center gap-2">
-                <input type="hidden" name="id" value={q.id} />
-                <input type="hidden" name="action" value="topic" />
-                <select
-                  name="objective_id"
-                  defaultValue={q.objective_id ?? ""}
-                  className="max-w-full rounded-lg border border-zinc-300 px-2 py-1.5 text-sm"
-                  aria-label="Topic"
-                >
-                  <option value="">No topic</option>
-                  <TopicOptions topics={topicList} groupingLabel={subject.grouping_label} />
-                </select>
-                <button className="rounded-lg border border-zinc-300 px-2 py-1.5 text-sm">Set topic</button>
-              </form>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Link
-                  href={`/mentor/questions/${q.id}`}
-                  className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium"
-                >
-                  View / edit
-                </Link>
-                {q.status === "draft" && q.objective_id && (
-                  <form action={changeQuestion}>
-                    <input type="hidden" name="id" value={q.id} />
-                    <input type="hidden" name="action" value="approve" />
-                    <button className="rounded-lg bg-green-700 px-3 py-1.5 text-sm font-medium text-white">Approve</button>
-                  </form>
-                )}
-                {q.status === "draft" && (
-                  <form action={changeQuestion}>
-                    <input type="hidden" name="id" value={q.id} />
-                    <input type="hidden" name="action" value="delete" />
-                    <button className="rounded-lg border border-red-300 px-3 py-1.5 text-sm text-red-800">Delete</button>
-                  </form>
-                )}
-                {q.status === "approved" && (
-                  <form action={changeQuestion}>
-                    <input type="hidden" name="id" value={q.id} />
-                    <input type="hidden" name="action" value="retire" />
-                    <button className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm">Retire</button>
-                  </form>
-                )}
-              </div>
-            </li>
-          );
-        })}
+              {q.needs_figure && !q.figure_path && (
+                <span className="rounded bg-blue-100 px-2 py-0.5 text-xs text-blue-900">needs figure</span>
+              )}
+              {q.figure_path && <span className="rounded bg-zinc-100 px-2 py-0.5 text-xs text-zinc-700">has figure</span>}
+            </div>
+            <p className="mt-2 line-clamp-4 whitespace-pre-line">{q.stem}</p>
+            <form action={changeQuestion} className="mt-3 flex flex-wrap items-center gap-2">
+              <input type="hidden" name="id" value={q.id} />
+              <input type="hidden" name="action" value="topic" />
+              <select
+                name="objective_id"
+                defaultValue={q.objective_id ?? ""}
+                className="max-w-full rounded-lg border border-zinc-300 px-2 py-1.5 text-sm"
+                aria-label="Topic"
+              >
+                <option value="">No topic</option>
+                <TopicOptions topics={topicList} groupingLabel={subject.grouping_label} />
+              </select>
+              <button className="rounded-lg border border-zinc-300 px-2 py-1.5 text-sm">Set topic</button>
+            </form>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Link
+                href={`/mentor/questions/${q.id}`}
+                className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium"
+              >
+                View / edit
+              </Link>
+              {q.status === "draft" && q.objective_id && (
+                <form action={changeQuestion}>
+                  <input type="hidden" name="id" value={q.id} />
+                  <input type="hidden" name="action" value="approve" />
+                  <button className="rounded-lg bg-green-700 px-3 py-1.5 text-sm font-medium text-white">Approve</button>
+                </form>
+              )}
+              {q.status === "draft" && (
+                <form action={changeQuestion}>
+                  <input type="hidden" name="id" value={q.id} />
+                  <input type="hidden" name="action" value="delete" />
+                  <button className="rounded-lg border border-red-300 px-3 py-1.5 text-sm text-red-800">Delete</button>
+                </form>
+              )}
+              {q.status === "approved" && (
+                <form action={changeQuestion}>
+                  <input type="hidden" name="id" value={q.id} />
+                  <input type="hidden" name="action" value="retire" />
+                  <button className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm">Retire</button>
+                </form>
+              )}
+            </div>
+          </li>
+        ))}
       </ul>
       {questions.length === 200 && <p className="mt-3 text-sm text-zinc-600">Showing the first 200. Pick a topic to see more.</p>}
     </SignedInShell>
