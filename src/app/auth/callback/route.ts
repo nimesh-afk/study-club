@@ -1,4 +1,4 @@
-// Fallback for sign-in links. Our login email now shows a 6-digit code
+// Fallback for sign-in links. Our login email now shows a one-time code
 // (custom SMTP via Resend + edited template), so this is only used if an
 // email template ever contains a link again. Handles both link styles:
 //   ?code=...                 (default link, PKCE flow)

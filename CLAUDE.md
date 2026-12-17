@@ -278,7 +278,7 @@ npm test           # once tests are set up
 - *(open)* What parents can see (summaries only vs full responses).
 - **15 Dec 2026: Supabase stays on the Free plan until January 2027, then upgrades to Pro** (no inactivity pausing, 7 days of daily backups). Until then the project can pause after a week without use.
 - **15 Dec 2026: Anthropic Console monthly spend limit set to US$30** (backstop to `AI_MONTHLY_BUDGET_CENTS`).
-- Login: 6-digit email code (no magic links). Emails sent via Resend from `studyclub@mail.piyatissa.com` (Supabase custom SMTP). Code verified with `verifyOtp({ type: "email" })`.
+- Login: one-time email code (8 digits as set in Supabase; the app accepts 6 to 10) (no magic links). Emails sent via Resend from `studyclub@mail.piyatissa.com` (Supabase custom SMTP). Code verified with `verifyOtp({ type: "email" })`.
 - No `invites` table: an admin creates people directly (People page); guardian consent is stored on the student's profile (`guardian_consent_at`, required by a CHECK constraint).
 - Light theme only for V1.
 - **Topics are set up once a year per subject** (new curriculum/textbook upload → extract → AI proposes → mentor reviews and approves). So the review screen is deliberately simple: edit, delete drafts, approve one or all, retire. No merge/split tools: edit, delete or propose again instead.
@@ -292,6 +292,7 @@ npm test           # once tests are set up
 - **17 Dec 2026: area of study labels on mentor screens.** Each question in the bank shows its area (e.g. `Unit 3 · Area of study 1`), topic pickers are grouped by area, and the Topics page headings use the same label. Areas are numbered within each unit by topic order; where an area runs across units (Methods) or there are no units (strands), the name is shown without a number, because our order isn't the official numbering. Helper: `src/lib/areas.ts`.
 - **17 Dec 2026: daily review waits for the student.** After an answer, the result stays on screen until the student presses "Next card" (Nimesh's choice); a typed answer stays next to the model answer. So the review actions must not call `revalidatePath` (it re-renders the page and skips the result).
 - **17 Dec 2026: every written quiz answer must really be marked.** When one answer showed distress, the AI skipped the others and they counted as wrong. Now each answer is marked on its own, unmarked ones are asked for once more, and an answer the AI never marked is not treated as wrong: the student is asked to submit again (or, if there is a safety concern, the results show with that answer labelled as not marked). Helper: `src/lib/checkpoint/mark-written.ts`.
+- **17 Dec 2026:** dates on screen are always Melbourne time (`src/lib/dates.ts`; the server runs in UTC). Questions with a figure say "the figure", not "the exam paper".
 - **Textbook questions (Edrolo VCE Chemistry Units 3&4, 3rd ed.)** may be shown to club students one at a time: Nimesh confirmed the club has permission to use the book. The book itself stays out of the repo.
 
 ---

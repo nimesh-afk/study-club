@@ -14,7 +14,7 @@ Built to work for **any Victorian high school subject**; Year 8 Mathematics is t
 - ☑ Supabase client helpers (`src/lib/supabase/`) + session proxy
 
 ### M1: Accounts and roles (A)
-- ☑ Turn off public sign-ups; email login page (6-digit code); auth callback
+- ☑ Turn off public sign-ups; email login page (one-time code); auth callback
 - ☑ Migration: `profiles`, `student_links` + RLS (consent stored on the student's profile)
 - ☑ Admin "add a person" screen (server action using the secret key) with parent consent checkbox for students
 - ☑ Role-based routing: student → /student, mentor → /mentor, parent → /parent

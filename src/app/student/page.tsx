@@ -50,7 +50,9 @@ export default async function StudentHome() {
         {NOTES_REQUIRED
           ? "Pick a topic. Step 1 is sending photos of your handwritten notes; then a short checkpoint quiz unlocks daily review."
           : "Pick a topic and take its checkpoint quiz. Passing it adds the topic to your daily review."}{" "}
-        Notes checks and written-answer marking are done by an AI, not a person.
+        {NOTES_REQUIRED
+          ? "Notes checks and written-answer marking are done by an AI, not a person."
+          : "Written quiz answers are marked by an AI, not a person."}
       </p>
 
       <Link
