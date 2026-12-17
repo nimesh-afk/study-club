@@ -30,6 +30,7 @@ type QuestionRow = {
   kind: RatedQuestion["kind"];
   marks: number | null;
   source_ref: string | null;
+  state_pct: number | null;
   context: string | null;
   stem: string;
   options: { text: string }[] | null;
@@ -41,7 +42,7 @@ export async function subjectRatings(admin: Admin, subjectId: string) {
     allRows<QuestionRow>((from, to) =>
       admin
         .from("questions")
-        .select("id, objective_id, status, kind, marks, source_ref, context, stem, options, answer")
+        .select("id, objective_id, status, kind, marks, source_ref, state_pct, context, stem, options, answer")
         .eq("subject_id", subjectId)
         .order("id")
         .range(from, to),
@@ -87,6 +88,7 @@ export async function subjectRatings(admin: Admin, subjectId: string) {
       length: (q.context?.length ?? 0) + q.stem.length,
       numberOptions: (q.options ?? []).filter((o) => /^[^A-Za-z]*\d/.test(o.text)).length >= 3,
       fromExam: q.source_ref?.startsWith("VCAA") ?? false,
+      statePct: q.state_pct,
     })),
     answers,
   );
