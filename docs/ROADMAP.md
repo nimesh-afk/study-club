@@ -6,30 +6,38 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 **Goal for 1 January 2027:** five VCE subjects ready, students have reasons to come back, and parents can see how it's going.
 **Goal for 2027:** fix what real use shows, then make the app fit for paying families.
 
+## Last night (18 December 2026)
+
+**Merged:** #57 to #66 (Nimesh's yes). **Loaded, with his yes:** General Maths, its 20 topics and 142 questions; 38 more Methods questions. Every row was compared with its file and matched.
+**Built:** #67, the Feynman step in writing. Drafts of all 40 questions from the VCAA 2025 General Maths Exam 1 (on the Mac, `Claude outputs/general maths/drafts/past exams/`).
+**Checked:** 306 original answers worked again without looking at the saved one: 100 Chemistry number questions, 101 Chemistry multiple choice and all 105 Psychology multiple choice. All match. One question needs a small fix (below).
+**Not tested:** #67's database change and its AI prompt; anything on a real iPhone or iPad; the parent and mentor pages signed in.
+**Fixed:** General Maths draft 1207 had $935 as its answer. It was loaded with the right one, $936.
+
+**Waiting for Nimesh's yes**
+1. #67: the database change, the AI prompt and the privacy page wording.
+2. Load the 40 exam questions from 2025 Exam 1 (10 of them need their figure, which is cut out and ready).
+3. Chemistry question 2031 (T01, "Which list puts the nutrients in order from most to least energy per gram?"): option D, "Fat, carbohydrate, water", is also in order. Change its last item so that only B is right.
+
 ## Waiting for review
 
 | Job | Where | Done when |
 |---|---|---|
-| Daily review changes topic with every new card | #57 | Test Student sees the topic change between new cards on the live site |
-| Number answers: fractions, and minus signs on iPhones | #58 | `19/20` is marked right for 0.95 on the live site |
-| Phone review: start at the top, zoom figures | #59 | The next question shows from its first line on a real phone |
-| Student home: study days and next quiz | #60 | Both show the right days and topics for Test Student on the live site |
-| Parent page: week summary and where to help | #61 (after #60) | Test Parent sees Test Student's week, with no answers or failed tries |
-| Add to home screen | #62 | It opens from an icon on a real iPhone, without browser bars |
-| Quiz answers survive a page reload | #63 | Reloading halfway through a quiz on the live site keeps the answers |
-| Faster student home page | #66 | Test Student's ratings are unchanged, and the page opens in under 2 seconds on a phone connection |
-| Standing rules and this list | #65 | Merged |
-| General Maths: the subject itself | #64 (database change first) | `GENM34` shows on the mentor Topics page |
+| Feynman step, part 1 | #67 (database change first) | See job 10 |
+
+Merged on 18 December, still to be seen working by a person:
+- The daily review changes topic with each new card, and `19/20` is marked right for 0.95 (live site).
+- The next review question shows from its first line, and the app opens from a home screen icon without browser bars (real iPhone).
+- The parent page shows Test Student's week, with no answers or failed tries (as Test Parent).
 
 ## Before 1 January 2027
 
-1. ☐ **General Maths: load the topics.** 20 drafts are ready on the Mac in `Claude outputs/general maths/drafts/`. *Needs Nimesh: approve the topics, after #64.*
-   Done when: `GENM34` has 20 approved topics, and Test Student can open one.
-2. ☐ **General Maths: load the checked questions.** 142 original drafts are in the same folder. *Needs Nimesh: someone checks a sample first.*
-   Done when: every topic has at least 5 quiz questions approved, and Test Student has passed one quiz.
-3. ☐ **Methods: load 38 more questions for thin topics** (T02, T04, T06, T08, T11, T16). Drafts are in `Claude outputs/methods/drafts/`. *Needs Nimesh: someone checks a sample first.*
-   Done when: every one of those topics has at least 16 quiz questions, so a second try can be all new.
-4. ☐ **Re-check the original questions' answers** in Chemistry, Biology and Psychology (1,327), without looking at the saved answer first. Make a list for a teacher to sample. *Started 18 December 2026: all 100 original Chemistry number questions were worked again, and all 100 match.*
+1. ☑ **General Maths: topics loaded** (18 December 2026, 20 approved).
+2. ☐ **General Maths: try it as a student.** 142 questions are approved, 7 or 8 for each topic. *Needs Nimesh: enrol Test Student in General Maths on the People page, or say yes to Claude doing it.*
+   Done when: Test Student has passed one General Maths quiz.
+3. ☐ **More questions for thin topics,** so a second try can be all new. Under 16 quiz questions: every General Maths topic (the past exams in job 9 will help); Methods T01, T07, T14, T17; Psychology T08, T11, T18; Biology T01.
+   Done when: every topic has at least 16 quiz questions.
+4. ☐ **Re-check the original questions' answers** in Chemistry, Biology and Psychology (1,327), without looking at the saved answer first. Make a list for a teacher to sample. *Done so far, all matching: Chemistry number questions (100) and multiple choice up to `source_seq` 5014 (101); all Psychology multiple choice (105); Biology multiple choice and number questions (17 December). Left: Chemistry multiple choice after 5014 (198), Psychology number questions (6), and the written answers in all three.*
    Done when: every original has been worked twice, and each mismatch is fixed or listed for Nimesh.
 5. ☐ **Three-account test on real devices** (student, parent, mentor; phone, iPad, laptop). *Needs Nimesh for the devices.*
    Done when: each account has been used on each device, and every fault has a pull request.
@@ -42,9 +50,9 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 
 8. ☐ **Weekly look at real use:** days studied, quizzes tried, where students stop, faults in the logs. Counts only, no names in the report.
    Done when: the first four weekly summaries are in the daily report, each with the top three fixes.
-9. ☐ **General Maths past exam questions** from the papers on the Mac (2023 to 2026 and NHT).
+9. ☐ **General Maths past exam questions** from the papers on the Mac (2023 to 2026 and NHT). *2025 Exam 1 is drafted. The nightly run can't reach the Mac, so this needs a session with the Mac on. 2024 Exams 1 and 2 and both 2025 NHT papers are scans.*
     Done when: every usable question is drafted with the official answer, and questions that need a diagram are flagged.
-10. ☐ **Feynman step, part 1:** the student explains a topic by typing, or with the device's own dictation, and the AI checks it against the key points. Design: `docs/FEYNMAN.md`. *Needs Nimesh: the design, the database change and the safety prompt.*
+10. ☐ **Feynman step, part 1:** the student explains a topic by typing, or with the device's own dictation, and the AI checks it against the key points. Design: `docs/FEYNMAN.md` (approved). Built in #67. *Needs Nimesh: the database change, the AI prompt and the privacy wording.*
     Done when: Test Student can reach "Explained" on one topic, a distress message raises a flag, and the cost per try is known.
 11. ☐ **A separate test database,** so previews and tests never touch real students. *Needs Nimesh: it may cost money.*
     Done when: preview links use made-up data only, and the live database is used only by the live site.
