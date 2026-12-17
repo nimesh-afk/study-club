@@ -13,9 +13,10 @@ export const PLAN = {
   mostNewPerDay: 20,
 };
 
-// Today's date in Melbourne, like "2027-03-10".
-export function melbourneDate(now: Date): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+// The date in Melbourne at that moment, like "2027-03-10".
+const MELBOURNE = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" });
+export function melbourneDate(at: Date): string {
+  return MELBOURNE.format(at);
 }
 
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);

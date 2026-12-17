@@ -4,7 +4,10 @@ import { SignedInShell } from "@/components/signed-in-shell";
 import { ProgressDashboard } from "@/components/progress-dashboard";
 import { MyRatings } from "@/components/my-ratings";
 import { ReviewLinks } from "@/components/review-links";
-import { loadTopicScores } from "@/lib/progress/service";
+import { NextQuizzes } from "@/components/next-quizzes";
+import { StudyWeekStrip } from "@/components/study-week";
+import { loadStudentAnswers } from "@/lib/progress/service";
+import { studyWeek } from "@/lib/progress/week";
 import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ownRating } from "@/lib/ratings/service";
@@ -20,7 +23,7 @@ export default async function StudentHome() {
   const queues = await loadQueues(admin, profile.id);
 
   // RLS: students see every subject and only approved topics.
-  const [{ data: subjects }, { data: topics }, { data: progress }, scores] = await Promise.all([
+  const [{ data: subjects }, { data: topics }, { data: progress }, answers] = await Promise.all([
     supabase.from("subjects").select("id, code, name, grouping_label").order("name"),
     supabase
       .from("objectives")
@@ -28,13 +31,17 @@ export default async function StudentHome() {
       .eq("status", "approved")
       .order("sort_order"),
     supabase.from("topic_progress").select("objective_id, stage").eq("student_id", profile.id),
-    loadTopicScores(admin, profile.id),
+    loadStudentAnswers(admin, profile.id),
   ]);
   const stages = new Map((progress ?? []).map((p) => [p.objective_id, p.stage as Stage]));
+  const stageOf = (id: string) => stages.get(id) ?? "locked";
+  const week = studyWeek([...answers.quizTimes, ...answers.reviewTimes], new Date());
+  // A subject with no topics yet (still being set up) has nothing to rate.
+  const readySubjects = (subjects ?? []).filter((s) => (topics ?? []).some((t) => t.subject_id === s.id));
 
   // RLS: only the subjects this student is enrolled in. Only their own rating leaves the server.
   const ratings = await Promise.all(
-    (subjects ?? []).map(async (s) => ({ subjectId: s.id, name: s.name, ...(await ownRating(admin, s.id, profile.id)) })),
+    readySubjects.map(async (s) => ({ subjectId: s.id, name: s.name, ...(await ownRating(admin, s.id, profile.id)) })),
   );
 
   const questionCounts = new Map(
@@ -54,6 +61,11 @@ export default async function StudentHome() {
       </p>
 
       <section className="mt-6">
+        <h2 className="mb-2 font-semibold">This week</h2>
+        <StudyWeekStrip week={week} />
+      </section>
+
+      <section className="mt-8">
         <h2 className="mb-2 font-semibold">Daily review</h2>
         {queues.size > 0 ? (
           <ReviewLinks subjects={subjects ?? []} queues={queues} questionCounts={questionCounts} />
@@ -61,6 +73,8 @@ export default async function StudentHome() {
           <p className="text-sm text-zinc-600">Nothing yet. Your first checkpoint quiz adds questions here.</p>
         )}
       </section>
+
+      <NextQuizzes subjects={subjects ?? []} topics={topics ?? []} stageOf={stageOf} />
 
       {ratings.length > 0 && <MyRatings ratings={ratings} />}
 
@@ -70,8 +84,8 @@ export default async function StudentHome() {
         linkTopics
         subjects={subjects ?? []}
         topics={topics ?? []}
-        stageOf={(id) => stages.get(id) ?? "locked"}
-        scores={scores}
+        stageOf={stageOf}
+        scores={answers.scores}
       />
     </SignedInShell>
   );

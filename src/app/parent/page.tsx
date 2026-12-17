@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { ProgressDashboard } from "@/components/progress-dashboard";
-import { loadTopicScores } from "@/lib/progress/service";
+import { loadStudentAnswers } from "@/lib/progress/service";
 import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
 import { refreshDeckStages } from "@/lib/srs/service";
 import { activitySince, activityText, reviewActivity } from "@/lib/srs/activity";
@@ -58,7 +58,7 @@ export default async function ParentHome() {
   ]);
   const now = new Date();
   const scoresOf = new Map(
-    await Promise.all((children ?? []).map(async (c) => [c.id, await loadTopicScores(admin, c.id)] as const)),
+    await Promise.all((children ?? []).map(async (c) => [c.id, (await loadStudentAnswers(admin, c.id)).scores] as const)),
   );
 
   return (
