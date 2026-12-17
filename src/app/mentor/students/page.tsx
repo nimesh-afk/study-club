@@ -20,7 +20,7 @@ export default async function MentorStudentsPage() {
   const ids = (students ?? []).map((s) => s.id);
 
   const weekAgo = activitySince();
-  const [{ data: subjects }, { data: topics }, { data: progress }, { data: attempts }, { data: logs }] = await Promise.all([
+  const [{ data: subjects }, { data: topics }, { data: progress }, { data: attempts }, { data: logs }, { data: enrolments }] = await Promise.all([
     supabase.from("subjects").select("id, name").order("name"),
     supabase.from("objectives").select("id, subject_id, title, statement").eq("status", "approved").order("sort_order"),
     ids.length
@@ -38,6 +38,9 @@ export default async function MentorStudentsPage() {
     ids.length
       ? supabase.from("review_logs").select("student_id, card_id, reviewed_at").in("student_id", ids).gte("reviewed_at", weekAgo)
       : Promise.resolve({ data: [] as { student_id: string; card_id: string; reviewed_at: string }[] }),
+    ids.length
+      ? supabase.from("student_subjects").select("student_id, subject_id").in("student_id", ids)
+      : Promise.resolve({ data: [] as { student_id: string; subject_id: string }[] }),
   ]);
   const now = new Date();
 
@@ -74,7 +77,9 @@ export default async function MentorStudentsPage() {
             </p>
             <div className="mt-3">
               <StudentProgress
-                subjects={subjects ?? []}
+                subjects={(subjects ?? []).filter((s) =>
+                  (enrolments ?? []).some((e) => e.student_id === student.id && e.subject_id === s.id),
+                )}
                 topics={(topics ?? []) as ProgressTopic[]}
                 stageOf={(topicId) =>
                   ((progress ?? []).find((p) => p.student_id === student.id && p.objective_id === topicId)?.stage ??

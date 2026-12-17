@@ -19,7 +19,12 @@ function fail(message: string): InviteState {
   return { message, isError: true };
 }
 
-// Adds a person: creates their login, their profile, and any links.
+// The ticked subjects. The database refuses ids that aren't real subjects.
+function readSubjectIds(formData: FormData): string[] {
+  return [...new Set(formData.getAll("subject_ids").map(String))].filter((id) => UUID_PATTERN.test(id));
+}
+
+// Adds a person: creates their login, their profile, any links and subjects.
 // Admin only. Nothing is emailed; they log in at the site with their email.
 export async function inviteMember(
   _previous: InviteState,
@@ -39,6 +44,8 @@ export async function inviteMember(
     .map(String)
     .filter((id) => UUID_PATTERN.test(id));
 
+  const subjectIds = readSubjectIds(formData);
+
   if (!EMAIL_PATTERN.test(email) || email.length > 254)
     return fail("Please enter a valid email address.");
   if (displayName.length < 1 || displayName.length > 60)
@@ -55,6 +62,9 @@ export async function inviteMember(
         "A parent or guardian must agree before a student can be added.",
       );
   }
+
+  if (role === "student" && subjectIds.length === 0)
+    return fail("Please choose at least one subject.");
 
   const admin = createAdminClient();
 
@@ -122,9 +132,49 @@ export async function inviteMember(
     }
   }
 
+  // 7. Enrol a student in their subjects.
+  if (role === "student") {
+    const { error: subjectError } = await admin
+      .from("student_subjects")
+      .insert(subjectIds.map((id) => ({ student_id: newId, subject_id: id })));
+    if (subjectError) {
+      await admin.auth.admin.deleteUser(newId); // profile and links are removed with it
+      return fail("Couldn't enrol them in those subjects. Nothing was created; please try again.");
+    }
+  }
+
   revalidatePath("/mentor/people");
   return {
     message: `${displayName} has been added. They can now log in at the Study Club website with ${email}.`,
     isError: false,
   };
+}
+
+// Changes which subjects a student is enrolled in. Admin only. Their progress
+// in a subject that's taken away is kept, just not shown.
+export async function updateSubjects(_previous: InviteState, formData: FormData): Promise<InviteState> {
+  await requireRole(["admin"]);
+  const studentId = String(formData.get("student_id") ?? "");
+  const wanted = readSubjectIds(formData);
+  if (!UUID_PATTERN.test(studentId)) return fail("Student not found.");
+
+  const admin = createAdminClient();
+  const { data: student } = await admin.from("profiles").select("role").eq("id", studentId).maybeSingle();
+  if (student?.role !== "student") return fail("Student not found.");
+
+  // Add first, then remove, so a failure never leaves them with nothing.
+  if (wanted.length > 0) {
+    const { error } = await admin.from("student_subjects").upsert(
+      wanted.map((id) => ({ student_id: studentId, subject_id: id })),
+      { onConflict: "student_id,subject_id", ignoreDuplicates: true },
+    );
+    if (error) return fail("Couldn't save their subjects. Please try again.");
+  }
+  let removal = admin.from("student_subjects").delete().eq("student_id", studentId);
+  if (wanted.length > 0) removal = removal.not("subject_id", "in", `(${wanted.join(",")})`);
+  const { error } = await removal;
+  if (error) return fail("Couldn't save their subjects. Please try again.");
+
+  revalidatePath("/mentor/people");
+  return { message: "Subjects saved.", isError: false };
 }
