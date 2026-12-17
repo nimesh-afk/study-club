@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { Revealed, ReviewQuestion } from "@/lib/srs/service";
 import { answerCard, rateCard, showAnswer } from "./actions";
 import { QuestionFigure } from "@/components/question-figure";
+import { Science } from "@/components/science";
 
 const inputClass =
   "w-full rounded-lg border border-zinc-300 px-3 py-2.5 text-base outline-none focus:border-zinc-900";
@@ -78,9 +79,9 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
           {question.topicTitle}
           {question.marks ? ` · ${question.marks} mark${question.marks > 1 ? "s" : ""}` : ""}
         </p>
-        {question.context && <p className="mt-2 whitespace-pre-line text-zinc-700">{question.context}</p>}
+        {question.context && <p className="mt-2 whitespace-pre-line text-zinc-700"><Science text={question.context} /></p>}
         <QuestionFigure url={question.figureUrl} />
-        <p className="mt-2 whitespace-pre-line font-medium">{question.stem}</p>
+        <p className="mt-2 whitespace-pre-line font-medium"><Science text={question.stem} /></p>
 
         {!written && (
           <form
@@ -96,7 +97,7 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
                   <label key={o.label} className="flex items-start gap-3 rounded-lg border border-zinc-200 p-3">
                     <input type="radio" name="response" value={o.label} required disabled={rated} className="mt-1" />
                     <span>
-                      <span className="font-medium">{o.label}.</span> {o.text}
+                      <span className="font-medium">{o.label}.</span> <Science text={o.text} />
                     </span>
                   </label>
                 ))}
@@ -104,7 +105,7 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
             )}
             {question.kind === "numeric" && (
               <label className="flex flex-col gap-1 text-sm">
-                Your answer (a number{question.unit ? `, in ${question.unit}` : ""}; e.g. 0.025 or 2.5 x 10^-2)
+                Your answer (a number{question.unit && <>, in <Science text={question.unit} /></>}; e.g. 0.025 or 2.5 x 10^-2)
                 <input name="response" inputMode="decimal" autoComplete="off" required disabled={rated} className={inputClass} />
               </label>
             )}
@@ -144,11 +145,11 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
           <p className="font-semibold">{correct ? "Correct" : "Not quite"}</p>
           {!correct && (
             <p className="mt-1 text-sm">
-              <span className="text-zinc-600">Answer:</span> {revealed.correctAnswer}
+              <span className="text-zinc-600">Answer:</span> <Science text={revealed.correctAnswer} />
             </p>
           )}
           {revealed.modelAnswer && revealed.modelAnswer !== revealed.correctAnswer && (
-            <p className="mt-1 whitespace-pre-line text-sm text-zinc-700">{revealed.modelAnswer}</p>
+            <p className="mt-1 whitespace-pre-line text-sm text-zinc-700"><Science text={revealed.modelAnswer} /></p>
           )}
           <p className="mt-2 text-sm text-zinc-600">
             {correct ? "This card comes back in a while." : "This card comes back soon so you can try again."}
@@ -167,13 +168,13 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
       {revealed && written && (
         <section ref={resultRef} className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
           <p className="font-semibold">Model answer</p>
-          {revealed.modelAnswer && <p className="mt-1 whitespace-pre-line text-sm">{revealed.modelAnswer}</p>}
+          {revealed.modelAnswer && <p className="mt-1 whitespace-pre-line text-sm"><Science text={revealed.modelAnswer} /></p>}
           {revealed.markingPoints.length > 0 && (
             <>
               <p className="mt-3 text-sm font-medium">Marking points</p>
               <ul className="mt-1 list-disc pl-5 text-sm">
                 {revealed.markingPoints.map((m) => (
-                  <li key={m}>{m}</li>
+                  <li key={m}><Science text={m} /></li>
                 ))}
               </ul>
             </>

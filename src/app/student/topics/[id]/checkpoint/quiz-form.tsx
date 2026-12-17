@@ -4,6 +4,7 @@ import { startTransition, useActionState } from "react";
 import type { StudentQuestion } from "@/lib/checkpoint/service";
 import { submitCheckpoint, type CheckpointState } from "./actions";
 import { QuestionFigure } from "@/components/question-figure";
+import { Science } from "@/components/science";
 
 const initialState: CheckpointState = { message: "", isError: false };
 const inputClass =
@@ -38,16 +39,16 @@ export function QuizForm({
             Question {i + 1} of {questions.length}
             {q.marks ? ` · ${q.marks} mark${q.marks > 1 ? "s" : ""}` : ""}
           </legend>
-          {q.context && <p className="mb-2 whitespace-pre-line text-zinc-700">{q.context}</p>}
+          {q.context && <p className="mb-2 whitespace-pre-line text-zinc-700"><Science text={q.context} /></p>}
           <QuestionFigure url={q.figureUrl} />
-          <p className="whitespace-pre-line font-medium">{q.stem}</p>
+          <p className="whitespace-pre-line font-medium"><Science text={q.stem} /></p>
           {q.kind === "mcq" && q.options && (
             <div className="mt-3 flex flex-col gap-2">
               {q.options.map((o) => (
                 <label key={o.label} className="flex items-start gap-3 rounded-lg border border-zinc-200 p-3">
                   <input type="radio" name={`q_${q.id}`} value={o.label} required className="mt-1" />
                   <span>
-                    <span className="font-medium">{o.label}.</span> {o.text}
+                    <span className="font-medium">{o.label}.</span> <Science text={o.text} />
                   </span>
                 </label>
               ))}
@@ -55,7 +56,7 @@ export function QuizForm({
           )}
           {q.kind === "numeric" && (
             <label className="mt-3 flex flex-col gap-1 text-sm">
-              Your answer (a number{q.unit ? `, in ${q.unit}` : ""}; e.g. 0.025 or 2.5 x 10^-2)
+              Your answer (a number{q.unit && <>, in <Science text={q.unit} /></>}; e.g. 0.025 or 2.5 x 10^-2)
               <input name={`q_${q.id}`} inputMode="decimal" autoComplete="off" required className={inputClass} />
             </label>
           )}

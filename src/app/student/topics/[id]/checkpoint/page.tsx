@@ -11,6 +11,7 @@ import { checkpointAccess } from "@/lib/progress/access";
 import { startCheckpoint } from "./actions";
 import { QuizForm } from "./quiz-form";
 import { QuestionFigure } from "@/components/question-figure";
+import { Science } from "@/components/science";
 
 // Marking short answers with the AI can take a little while.
 export const maxDuration = 60;
@@ -116,16 +117,16 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
                     )}
                   </p>
                   {q && <QuestionFigure url={q.figureUrl} />}
-                  {q && <p className="mt-1 whitespace-pre-line font-medium">{q.stem}</p>}
+                  {q && <p className="mt-1 whitespace-pre-line font-medium"><Science text={q.stem} /></p>}
                   <p className="mt-2 text-sm">
                     <span className="text-zinc-600">Your answer:</span> {r.response || "(blank)"}
                   </p>
                   {!r.correct && (
                     <p className="mt-1 text-sm">
-                      <span className="text-zinc-600">Answer:</span> {r.correct_answer}
+                      <span className="text-zinc-600">Answer:</span> <Science text={r.correct_answer} />
                     </p>
                   )}
-                  {r.feedback && <p className="mt-1 text-sm text-zinc-700">{r.feedback}</p>}
+                  {r.feedback && <p className="mt-1 text-sm text-zinc-700"><Science text={r.feedback} /></p>}
                 </li>
               );
             })}

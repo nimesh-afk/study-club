@@ -6,6 +6,7 @@ import { SignedInShell } from "@/components/signed-in-shell";
 import { NOTES_REQUIRED, STAGE_LABEL, canStartTopic, canTakeCheckpoint, reached, type Stage } from "@/lib/progress/stages";
 import type { NotesAiResult } from "@/lib/notes/service";
 import { NotesUpload } from "./notes-upload";
+import { Science } from "@/components/science";
 
 // The AI notes check can take up to a minute.
 export const maxDuration = 120;
@@ -56,7 +57,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
       </Link>
       <p className="mt-2 text-sm text-zinc-600">{subject?.name}</p>
       <h1 className="text-2xl font-semibold">{topic.title ?? topic.statement}</h1>
-      {topic.title && <p className="mt-1 text-zinc-700">{topic.statement}</p>}
+      {topic.title && <p className="mt-1 text-zinc-700"><Science text={topic.statement} /></p>}
       <p className="mt-2 text-sm">
         Stage: <strong>{STAGE_LABEL[stage]}</strong>
       </p>
@@ -65,7 +66,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
         <h2 className="font-semibold">{NOTES_REQUIRED ? "What your notes need to cover" : "Key points"}</h2>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
           {keyPoints.map((k) => (
-            <li key={k}>{k}</li>
+            <li key={k}><Science text={k} /></li>
           ))}
         </ol>
       </section>
@@ -130,7 +131,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
             {result.key_points.map((k) => (
               <li key={k.point} className="flex gap-2">
                 <span className={`w-4 shrink-0 font-bold ${coverStyle[k.covered]}`}>{coverMark[k.covered]}</span>
-                <span>{k.point}</span>
+                <span><Science text={k.point} /></span>
               </li>
             ))}
           </ul>

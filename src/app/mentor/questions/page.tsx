@@ -5,6 +5,7 @@ import { SignedInShell } from "@/components/signed-in-shell";
 import { TopicOptions } from "@/components/topic-options";
 import { ExtractQuestionsForm } from "./extract-form";
 import { approveAllQuestions, changeQuestion } from "./actions";
+import { Science } from "@/components/science";
 
 // AI extraction of a whole paper can take a few minutes. 300 s is the Vercel Hobby maximum.
 export const maxDuration = 300;
@@ -219,7 +220,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
               )}
               {q.figure_path && <span className="rounded bg-zinc-100 px-2 py-0.5 text-xs text-zinc-700">has figure</span>}
             </div>
-            <p className="mt-2 line-clamp-4 whitespace-pre-line">{q.stem}</p>
+            <p className="mt-2 line-clamp-4 whitespace-pre-line"><Science text={q.stem} /></p>
             <form action={changeQuestion} className="mt-3 flex flex-wrap items-center gap-2">
               <input type="hidden" name="id" value={q.id} />
               <input type="hidden" name="action" value="topic" />
