@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isReviewRating } from "@/lib/srs/scheduler";
@@ -11,6 +10,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export type ActionResult<T> = { ok: true; value: T } | { ok: false; message: string };
 
 const STALE = "This card has already been answered. Loading the next one…";
+
+// Don't call revalidatePath in these actions: it re-renders the review page at
+// once, so the next card replaces this one before the student sees the result.
+// The card moves on itself (router.refresh) when the student presses "Next card".
 
 // MCQ and numeric: the app marks the answer and schedules the card.
 export async function answerCard(cardId: string, reps: number, response: string): Promise<ActionResult<ReviewOutcome>> {
@@ -24,7 +27,6 @@ export async function answerCard(cardId: string, reps: number, response: string)
     response: String(response ?? ""),
   });
   if (!outcome) return { ok: false, message: STALE };
-  revalidatePath("/student");
   return { ok: true, value: outcome };
 }
 
@@ -43,6 +45,5 @@ export async function rateCard(cardId: string, reps: number, rating: string): Pr
   if (!UUID.test(cardId) || !Number.isInteger(reps) || !isReviewRating(rating)) return { ok: false, message: STALE };
   const outcome = await recordReview({ admin: createAdminClient(), studentId: profile.id, cardId, reps, rating });
   if (!outcome) return { ok: false, message: STALE };
-  revalidatePath("/student");
   return { ok: true, value: outcome };
 }
