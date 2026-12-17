@@ -37,6 +37,13 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
   useEffect(() => {
     if (revealed) resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [revealed]);
+  // After "Next card" a phone is still scrolled down to the last result: go back up
+  // so the new question is read from its start.
+  const cardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const card = cardRef.current;
+    if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
+  }, []);
   const written = question.kind === "short" || question.kind === "extended";
 
   function next() {
@@ -80,7 +87,7 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div ref={cardRef} className="flex scroll-mt-4 flex-col gap-4">
       <section className="rounded-xl border border-zinc-200 p-4">
         <p className="text-sm text-zinc-600">
           {question.topicTitle}
