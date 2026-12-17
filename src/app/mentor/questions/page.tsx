@@ -6,6 +6,7 @@ import { TopicOptions } from "@/components/topic-options";
 import { ExtractQuestionsForm } from "./extract-form";
 import { approveAllQuestions, changeQuestion } from "./actions";
 import { Science } from "@/components/science";
+import { examLabel } from "@/lib/exam-label";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { percent } from "@/lib/progress/scores";
 import { LEVEL_LABEL, type QuestionRating } from "@/lib/ratings/ratings";
@@ -26,7 +27,6 @@ type Question = {
   figure_path: string | null;
   answer: { ai_suggested?: boolean; correct_option?: string; value?: number; unit?: string };
   status: "draft" | "approved" | "retired";
-  source_documents: { title: string } | null;
 };
 
 const SORTS = { paper: "Paper order", hardest: "Hardest first", easiest: "Easiest first", check: "Answer may be wrong" };
@@ -85,7 +85,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
   let query = supabase
     .from("questions")
     .select(
-      "id, objective_id, source_ref, kind, stem, marks, needs_figure, figure_path, answer, status, source_documents(title)",
+      "id, objective_id, source_ref, kind, stem, marks, needs_figure, figure_path, answer, status",
     )
     .eq("subject_id", subject.id)
     .eq("status", status)
@@ -245,7 +245,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className={`rounded px-2 py-0.5 text-xs font-medium ${statusStyle[q.status]}`}>{q.status}</span>
               <span className="text-zinc-600">
-                {q.source_documents?.title} · {q.source_ref ?? "?"} · {kindLabel[q.kind]}
+                {[examLabel(q.source_ref), kindLabel[q.kind]].filter(Boolean).join(" · ")}
                 {q.marks ? ` · ${q.marks} mark${q.marks > 1 ? "s" : ""}` : ""}
               </span>
               {q.answer.ai_suggested && (

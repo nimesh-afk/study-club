@@ -8,6 +8,7 @@ import { QuestionForm, type QuestionFormValues } from "./question-form";
 import { FigureUpload } from "./figure-upload";
 import { removeFigure } from "./figure-actions";
 import { QuestionFigure } from "@/components/question-figure";
+import { examLabel } from "@/lib/exam-label";
 import { FIGURE_BUCKET } from "@/lib/figures";
 
 type Answer = {
@@ -74,9 +75,9 @@ export default async function QuestionPage(props: PageProps<"/mentor/questions/[
       <Link href={back} className="text-sm text-zinc-600">
         ← Question bank
       </Link>
-      <h1 className="mt-2 text-xl font-semibold">{q.source_ref ?? "Question"}</h1>
+      <h1 className="mt-2 text-xl font-semibold">{examLabel(q.source_ref) ?? "Question"}</h1>
       <p className="mt-1 text-sm text-zinc-600">
-        {paper} · status <strong>{q.status}</strong>
+        {paper ? `${paper} · ` : ""}Status: <strong>{q.status}</strong>
       </p>
       {answer.ai_suggested && (
         <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">
