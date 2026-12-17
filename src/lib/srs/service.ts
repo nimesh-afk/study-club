@@ -10,7 +10,7 @@ import { mcqCorrect, numericCorrect } from "@/lib/checkpoint/rules";
 import { reached, type Stage } from "@/lib/progress/stages";
 import { applyRating, newCardSchedule, ratingForResult, type CardSchedule, type ReviewRating } from "./scheduler";
 import { queuesBySubject, startOfDay, type DailyQueue } from "./queue";
-import { nextDeckStage } from "./secure";
+import { nextDeckStage, type SecureCard } from "./secure";
 import { examLabel } from "@/lib/exam-label";
 import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
 
@@ -31,6 +31,13 @@ function reviewableQuestions(admin: Admin, columns: string) {
     .eq("is_current", true)
     .not("objective_id", "is", null)
     .or(HAS_FIGURE_IF_NEEDED);
+}
+
+// The same rule for a question that came with a card: retired questions, and ones
+// that lost their figure, are skipped.
+type QuestionStatus = { status: string; is_current: boolean; needs_figure: boolean; figure_path: string | null };
+function isUsable(q: QuestionStatus): boolean {
+  return q.status === "approved" && q.is_current && (!q.needs_figure || q.figure_path !== null);
 }
 
 async function insertMissingCards(
@@ -56,7 +63,8 @@ async function insertMissingCards(
 //   * every question a checkpoint got wrong (CLAUDE.md 1 step 2);
 //   * every reviewable question of each topic past its checkpoint, including
 //     questions approved later;
-// and moves topics that just passed their checkpoint to "Practising".
+// and brings each topic's stage up to date (a topic that just passed its checkpoint
+// moves to "Practising").
 export async function ensureDeck(admin: Admin, studentId: string, now = new Date()): Promise<void> {
   const [{ data: progress }, attempts, existing] = await Promise.all([
     admin.from("topic_progress").select("objective_id, stage").eq("student_id", studentId),
@@ -106,14 +114,7 @@ export async function ensureDeck(admin: Admin, studentId: string, now = new Date
     now,
   );
 
-  const justPassed = (progress ?? []).filter((p) => p.stage === "checkpoint_passed").map((p) => p.objective_id);
-  if (justPassed.length)
-    await admin
-      .from("topic_progress")
-      .update({ stage: "practising" })
-      .eq("student_id", studentId)
-      .eq("stage", "checkpoint_passed")
-      .in("objective_id", justPassed);
+  await refreshDeckStages(admin, studentId, now);
 }
 
 // Today's queue for each subject the student has cards in (key: subject id).
@@ -124,7 +125,7 @@ export async function loadQueues(admin: Admin, studentId: string, now = new Date
     objective_id: string;
     state: number;
     due: string;
-    questions: { status: string; is_current: boolean; needs_figure: boolean; figure_path: string | null; source_seq: number | null };
+    questions: QuestionStatus & { source_seq: number | null };
     objectives: { subject_id: string };
   };
   const [cards, logs] = await Promise.all([
@@ -150,13 +151,9 @@ export async function loadQueues(admin: Admin, studentId: string, now = new Date
   ]);
   // New cards are all due at once, so they keep this order: the paper's, with part a before part b.
   cards.sort((a, b) => (a.questions.source_seq ?? 0) - (b.questions.source_seq ?? 0));
-  const live = cards.flatMap((c) => {
-    const q = c.questions;
-    const usable = q.status === "approved" && q.is_current && (!q.needs_figure || q.figure_path !== null);
-    return usable
-      ? [{ id: c.id, objective_id: c.objective_id, state: c.state, due: c.due, subject_id: c.objectives.subject_id }]
-      : [];
-  });
+  const live = cards
+    .filter((c) => isUsable(c.questions))
+    .map((c) => ({ id: c.id, objective_id: c.objective_id, state: c.state, due: c.due, subject_id: c.objectives.subject_id }));
   return queuesBySubject(live, logs, now);
 }
 
@@ -285,22 +282,45 @@ export async function recordReview(input: {
   if (!updated || updated.length === 0) return null;
 
   await admin.from("review_logs").insert({ card_id: card.id, student_id: studentId, correct, answer_ms: input.ms, ...next.log });
-  await updateTopicStage(admin, studentId, card.objective_id);
+  await refreshDeckStages(admin, studentId, now, card.objective_id);
   return { correct, revealed: reveal(kind, answer) };
 }
 
-// Practising ↔ Secure for one topic (CLAUDE.md 1 "Topic progress").
-async function updateTopicStage(admin: Admin, studentId: string, topicId: string) {
-  const [{ data: progress }, { data: cards }] = await Promise.all([
-    admin.from("topic_progress").select("stage").eq("student_id", studentId).eq("objective_id", topicId).maybeSingle(),
-    admin.from("cards").select("scheduled_days").eq("student_id", studentId).eq("objective_id", topicId),
-  ]);
-  if (!progress) return;
-  const stage = nextDeckStage(progress.stage as string, (cards ?? []) as { scheduled_days: number }[]);
-  if (!stage) return;
-  await admin
+// Moves each topic in the student's deck between Practising and Secure (CLAUDE.md 1
+// "Topic progress"). Time alone can end Secure, so pages that show a student's stages
+// to a parent or mentor run this first: the student may not have opened the app.
+// The caller must have checked that the person may see this student.
+export async function refreshDeckStages(admin: Admin, studentId: string, now: Date, topicId?: string): Promise<void> {
+  let topics = admin
     .from("topic_progress")
-    .update({ stage, ...(stage === "secure" ? { secure_at: new Date().toISOString() } : {}) })
+    .select("objective_id, stage")
     .eq("student_id", studentId)
-    .eq("objective_id", topicId);
+    .in("stage", ["checkpoint_passed", "practising", "secure"]);
+  if (topicId) topics = topics.eq("objective_id", topicId);
+  const { data: progress } = await topics;
+  if (!progress || progress.length === 0) return;
+
+  const cards = await allRows<SecureCard & { objective_id: string; questions: QuestionStatus }>((from, to) => {
+    let query = admin
+      .from("cards")
+      .select("objective_id, scheduled_days, due, questions!inner(status, is_current, needs_figure, figure_path)")
+      .eq("student_id", studentId);
+    if (topicId) query = query.eq("objective_id", topicId);
+    return query.order("id").range(from, to);
+  });
+  const byTopic = new Map<string, SecureCard[]>();
+  for (const c of cards) if (isUsable(c.questions)) byTopic.set(c.objective_id, [...(byTopic.get(c.objective_id) ?? []), c]);
+
+  await Promise.all(
+    progress.map(async (p) => {
+      const stage = nextDeckStage(p.stage, byTopic.get(p.objective_id) ?? [], now);
+      if (!stage) return;
+      await admin
+        .from("topic_progress")
+        .update({ stage, ...(stage === "secure" ? { secure_at: now.toISOString() } : {}) })
+        .eq("student_id", studentId)
+        .eq("objective_id", p.objective_id)
+        .eq("stage", p.stage);
+    }),
+  );
 }

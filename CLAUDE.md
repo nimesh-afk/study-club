@@ -46,10 +46,10 @@ Each student has one stage per topic:
 | Notes in | Notes accepted | AI (or a mentor) accepts the notes photos |
 | Checkpoint passed | Core knowledge checked | 100% on a checkpoint quiz |
 | Practising | Reviewing in the daily deck | Automatic after the checkpoint |
-| Secure | Remembered over weeks | At least 80% of the topic's cards are scheduled 21+ days out (thresholds in `src/lib/srs/config.ts`) |
+| Secure | Remembered over weeks | At least 80% of the topic's cards are scheduled 21+ days out and no more than 14 days overdue (thresholds in `src/lib/srs/config.ts`) |
 | Explained | Can teach it | Feynman step passed (later) |
 
-A topic can fall from Secure back to Practising if the student starts forgetting its cards.
+A topic can fall from Secure back to Practising if the student starts forgetting its cards or stops reviewing them. Retired questions don't count.
 
 ---
 
@@ -331,6 +331,7 @@ npm test           # once tests are set up
 - **17 Dec 2026: distress rule for quiz marking.** Course answers about stress, anxiety, phobias, sleep or wellbeing, or about a person in the question, don't raise a safety flag. A student describing their own distress or danger, or that of someone they know, still does, even inside a correct answer; if the AI is unsure, it flags. Prompt: `src/lib/ai/prompts/mark-answers.ts`.
 - **17 Dec 2026: past exam questions show where they're from** (Nimesh's choice), e.g. `VCAA 2024 NHT · Section A Q12`, in the quiz, its results and the daily review. The label comes from `source_ref`, so refs for past exam questions must start `VCAA <year>`, then `NHT` and `Exam <number>` if they apply. No other question shows where it came from, on student or mentor screens (Nimesh's choice). `source_ref` still records it in the database (e.g. `Original T05, modelled on Edrolo 3F Q10`), so keep filling it in. Helper: `src/lib/exam-label.ts`.
 - **17 Dec 2026: Supabase returns at most 1,000 rows at a time**, with no error when there are more (found when CHEM34 passed 1,000 questions). Any list that can grow past that uses `allRows` (`src/lib/supabase/all-rows.ts`); totals are counted in the database (`count: "exact"`). New cards in the daily review come up in paper order (`source_seq`).
+- **17 Dec 2026: review timing and Secure changed** (Nimesh's choice). A right answer waits at least a day, even the first time (it used to come back after 10 minutes). A missed card comes back after 10 minutes. Hard on a card still being learned means tomorrow (it used to repeat every few minutes). Secure ends when too many cards are more than 14 days overdue, and ignores retired questions. `refreshDeckStages` (`src/lib/srs/service.ts`) keeps stages up to date: it runs when the student opens the app or answers, and before the parent page and mentor Students page show stages. Still open: finishing reviews before the exam, and whether passing a quiz should add fewer questions.
 - **Textbook questions (Edrolo VCE Chemistry Units 3&4, 3rd ed.):** Nimesh confirmed the club has permission to use the book, but since 17 Dec 2026 no book questions are shown to students, only originals modelled on them. The book itself stays out of the repo.
 
 ---

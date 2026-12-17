@@ -6,6 +6,7 @@ import { SignedInShell } from "@/components/signed-in-shell";
 import { ProgressDashboard } from "@/components/progress-dashboard";
 import { loadTopicScores } from "@/lib/progress/service";
 import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
+import { refreshDeckStages } from "@/lib/srs/service";
 import { activitySince, activityText, reviewActivity } from "@/lib/srs/activity";
 
 // Parents see a progress summary for each linked child (CLAUDE.md 6.2):
@@ -23,6 +24,9 @@ export default async function ParentHome() {
   const childIds = (links ?? []).map((l) => l.student_id);
 
   const weekAgo = activitySince();
+  // Only children this parent is linked to (childIds comes from their own links above).
+  const admin = createAdminClient();
+  await Promise.all(childIds.map((id) => refreshDeckStages(admin, id, new Date())));
   const [{ data: children }, { data: subjects }, { data: topics }, { data: progress }, logs, { data: enrolments }] = await Promise.all([
     childIds.length
       ? supabase.from("profiles").select("id, display_name, year_level").in("id", childIds).order("display_name")
@@ -53,8 +57,6 @@ export default async function ParentHome() {
       : Promise.resolve({ data: [] as { student_id: string; subject_id: string }[] }),
   ]);
   const now = new Date();
-  // Only children this parent is linked to (childIds comes from their own links above).
-  const admin = createAdminClient();
   const scoresOf = new Map(
     await Promise.all((children ?? []).map(async (c) => [c.id, await loadTopicScores(admin, c.id)] as const)),
   );
