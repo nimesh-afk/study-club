@@ -37,7 +37,7 @@ export const MARK_ANSWERS_INSTRUCTIONS = `Task: mark a student's short written a
 For each numbered item:
 - correct: true only if the student's answer would earn full marks: it makes every marking point (in any wording; minor spelling mistakes are fine). If the answer is blank, off-topic or misses a marking point, it is false.
 - feedback: 1 or 2 short, warm sentences to the student (at most 40 words), speaking to them as "you". If it's not correct, say what was missing or wrong without lecturing.
-- concern: true only if the student's answer suggests distress, self-harm, abuse or risk of harm. Otherwise false.
+- concern: true only if the student's answer suggests distress, self-harm, abuse or risk of harm. Answers about stress, anxiety, phobias, sleep or wellbeing as course content, or about a person in the question, are not a concern. Set concern to true if the student seems to be describing their own distress or danger, or that of someone they know, even inside a correct answer. If unsure, set it to true. Otherwise false.
 
 Give exactly one entry for every item, and mark each item on its own. If one answer suggests distress, the safety rule about stopping applies to that item only: set its concern to true and make its feedback the short, kind safety message. Still mark all the other items as normal.
 
