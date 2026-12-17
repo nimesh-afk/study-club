@@ -10,6 +10,7 @@ import { reached, type Stage } from "@/lib/progress/stages";
 import { applyRating, newCardSchedule, ratingForResult, type CardSchedule, type ReviewRating } from "./scheduler";
 import { queuesBySubject, startOfDay, type DailyQueue } from "./queue";
 import { nextDeckStage } from "./secure";
+import { examLabel } from "@/lib/exam-label";
 import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
 
 type Admin = ReturnType<typeof createAdminClient>;
@@ -144,6 +145,8 @@ export type ReviewQuestion = {
   marks: number | null;
   unit: string | null;
   figureUrl: string | null;
+  // "VCAA 2024 · Section A Q27", or null if it isn't a past exam question.
+  examLabel: string | null;
   topicTitle: string;
 };
 
@@ -157,7 +160,7 @@ export async function questionForCard(admin: Admin, studentId: string, cardId: s
   if (!card || card.student_id !== studentId) return null;
   const { data: q } = await admin
     .from("questions")
-    .select("id, kind, context, stem, options, marks, answer, figure_path, objectives(title, statement)")
+    .select("id, kind, context, stem, options, marks, answer, figure_path, source_ref, objectives(title, statement)")
     .eq("id", card.question_id)
     .maybeSingle();
   if (!q) return null;
@@ -174,6 +177,7 @@ export async function questionForCard(admin: Admin, studentId: string, cardId: s
     marks: (q.marks as number | null) ?? null,
     unit: q.kind === "numeric" ? ((q.answer as Answer).unit ?? null) || null : null,
     figureUrl,
+    examLabel: examLabel(q.source_ref as string | null),
     topicTitle: topic?.title ?? topic?.statement ?? "",
   };
 }

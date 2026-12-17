@@ -14,6 +14,7 @@ import {
 import { markWritten } from "./mark-written";
 import { CHECKPOINT_KINDS, mcqCorrect, numericCorrect, pickCheckpoint } from "./rules";
 import { reached, type Stage } from "@/lib/progress/stages";
+import { examLabel } from "@/lib/exam-label";
 import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
 
 type Admin = ReturnType<typeof createAdminClient>;
@@ -28,6 +29,8 @@ export type StudentQuestion = {
   unit: string | null;
   // Short-lived signed link to the question's figure, if it has one.
   figureUrl: string | null;
+  // "VCAA 2024 · Section A Q27", or null if it isn't a past exam question.
+  examLabel: string | null;
 };
 
 export type AttemptResult = {
@@ -100,7 +103,7 @@ export async function openOrStartAttempt(
 export async function questionsForStudent(admin: Admin, questionIds: string[]): Promise<StudentQuestion[]> {
   const { data } = await admin
     .from("questions")
-    .select("id, kind, context, stem, options, marks, answer, figure_path")
+    .select("id, kind, context, stem, options, marks, answer, figure_path, source_ref")
     .in("id", questionIds);
   const byId = new Map((data ?? []).map((q) => [q.id as string, q]));
   const figures = await signedFigureUrls(admin, (data ?? []).map((q) => q.figure_path as string | null));
@@ -117,6 +120,7 @@ export async function questionsForStudent(admin: Admin, questionIds: string[]): 
       // Only the unit is shown (so students know what to give), never the value.
       unit: q.kind === "numeric" ? ((q.answer as Answer).unit ?? null) || null : null,
       figureUrl: q.figure_path ? (figures.get(q.figure_path as string) ?? null) : null,
+      examLabel: examLabel(q.source_ref as string | null),
     }));
 }
 

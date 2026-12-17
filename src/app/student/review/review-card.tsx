@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Revealed, ReviewQuestion } from "@/lib/srs/service";
 import { answerCard, rateCard, showAnswer } from "./actions";
+import { ExamLabel } from "@/components/exam-label";
 import { QuestionFigure } from "@/components/question-figure";
 import { Science } from "@/components/science";
 import { useAnswerClock } from "@/components/use-answer-clock";
@@ -85,6 +86,7 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
           {question.topicTitle}
           {question.marks ? ` · ${question.marks} mark${question.marks > 1 ? "s" : ""}` : ""}
         </p>
+        <div className="mt-2"><ExamLabel label={question.examLabel} /></div>
         {question.context && <p className="mt-2 whitespace-pre-line text-zinc-700"><Science text={question.context} /></p>}
         <QuestionFigure url={question.figureUrl} />
         <p className="mt-2 whitespace-pre-line font-medium"><Science text={question.stem} /></p>
