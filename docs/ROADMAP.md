@@ -1,74 +1,78 @@
-# Roadmap
+# Roadmap: the one to-do list
 
-Each line marked ☐ is meant to be one branch → one pull request. Owner A and B are the two builders.
-Suggested split: **A = accounts, security and dashboards**; **B = content pipeline and AI**.
+Work from the top. Each job is one branch and one pull request, and is finished only when its "Done when" line is true.
+Who can approve what: CLAUDE.md section 7, "Who decides what". What was built before 18 December 2026 is in CLAUDE.md sections 9 and 10.
 
-## V1 goal
-One student can learn **VCE Chemistry Units 3&4** end to end (start with two or three topics): the mentor uploads the study design and past exams → approves 10–20 topics → approves the question bank → the student uploads notes, passes checkpoints and does daily reviews → topic stages update → all three dashboards show it.
+**Goal for 1 January 2027:** five VCE subjects ready, students have reasons to come back, and parents can see how it's going.
+**Goal for 2027:** fix what real use shows, then make the app fit for paying families.
 
-Built to work for **any Victorian high school subject**; Year 8 Mathematics is the second subject.
+## Waiting for review
 
-### M0: Foundations (both)
-- ☑ Blank Next.js app deployed to Vercel (`syd1`) with CLAUDE.md, ROADMAP.md, `.env.example`
-- ☑ Supabase project created in Sydney; env vars added locally and in Vercel
-- ☑ Supabase client helpers (`src/lib/supabase/`) + session proxy
+| Job | Where | Done when |
+|---|---|---|
+| Daily review changes topic with every new card | #57 | Test Student sees the topic change between new cards on the live site |
+| Number answers: fractions, and minus signs on iPhones | #58 | `19/20` is marked right for 0.95 on the live site |
+| Phone review: start at the top, zoom figures | #59 | The next question shows from its first line on a real phone |
+| Student home: study days and next quiz | #60 | Both show the right days and topics for Test Student on the live site |
+| Parent page: week summary and where to help | #61 (after #60) | Test Parent sees Test Student's week, with no answers or failed tries |
+| Add to home screen | #62 | It opens from an icon on a real iPhone, without browser bars |
+| Quiz answers survive a page reload | #63 | Reloading halfway through a quiz on the live site keeps the answers |
+| Faster student home page | #66 | Test Student's ratings are unchanged, and the page opens in under 2 seconds on a phone connection |
+| Standing rules and this list | #65 | Merged |
+| General Maths: the subject itself | #64 (database change first) | `GENM34` shows on the mentor Topics page |
 
-### M1: Accounts and roles (A)
-- ☑ Turn off public sign-ups; email login page (one-time code); auth callback
-- ☑ Migration: `profiles`, `student_links` + RLS (consent stored on the student's profile)
-- ☑ Admin "add a person" screen (server action using the secret key) with parent consent checkbox for students
-- ☑ Role-based routing: student → /student, mentor → /mentor, parent → /parent
-- ☑ Custom email sender: Resend via mail.piyatissa.com (studyclub@mail.piyatissa.com)
+## Before 1 January 2027
 
-### M2: Curriculum → objectives (B) — built, now being generalised
-- ☑ `src/lib/ai/` wrapper (budget check, per-student daily cap, usage log, safety prompt) + `ai_usage` migration + admin AI check page
-- ☑ Anthropic API key (Console, monthly spend limit) in `.env.local` and Vercel; AI check page passes
-- ☑ Migration: `subjects`, `source_documents`, `chunks`, `chunk_objectives`, `objectives`, `objective_prereqs` + RLS
-- ☑ Mentor upload of source PDFs to the private `sources` bucket (`/mentor/sources`)
-- ☑ Text extraction (no AI) and chunking
-- ☑ AI proposes objectives + mentor review screen (`/mentor/objectives`)
+1. ☐ **General Maths: load the topics.** 20 drafts are ready on the Mac in `Claude outputs/general maths/drafts/`. *Needs Nimesh: approve the topics, after #64.*
+   Done when: `GENM34` has 20 approved topics, and Test Student can open one.
+2. ☐ **General Maths: load the checked questions.** 142 original drafts are in the same folder. *Needs Nimesh: someone checks a sample first.*
+   Done when: every topic has at least 5 quiz questions approved, and Test Student has passed one quiz.
+3. ☐ **Methods: load 38 more questions for thin topics** (T02, T04, T06, T08, T11, T16). Drafts are in `Claude outputs/methods/drafts/`. *Needs Nimesh: someone checks a sample first.*
+   Done when: every one of those topics has at least 16 quiz questions, so a second try can be all new.
+4. ☐ **Re-check the original questions' answers** in Chemistry, Biology and Psychology (1,327), without looking at the saved answer first. Make a list for a teacher to sample. *Started 18 December 2026: all 100 original Chemistry number questions were worked again, and all 100 match.*
+   Done when: every original has been worked twice, and each mismatch is fixed or listed for Nimesh.
+5. ☐ **Three-account test on real devices** (student, parent, mentor; phone, iPad, laptop). *Needs Nimesh for the devices.*
+   Done when: each account has been used on each device, and every fault has a pull request.
+6. ☐ **Confirm people and subjects** on the People page. *Needs Nimesh.*
+   Done when: every student has the right subjects and at least one linked mentor.
+7. ☐ **Supabase Pro** (no pausing, daily backups). *Needs Nimesh: it costs money.*
+   Done when: the project is on Pro and a backup from the last day is listed.
 
-### M2b: Any subject, 10–20 topics (B)
-- ☑ Migration: seed `CHEM34`; add `key_points` and `locked` to `objectives`; per-subject structure (e.g. "Area of Study" vs "Strand") stored on `subjects`
-- ☑ Remove Year-8-Maths-only code (subject picker on mentor pages; strands/code prefixes from the subject, not constants)
-- ☑ AI proposes **10–20 topics** with key points (replaces fine-grained objectives + prerequisites); review screen shows key points
-- ☑ Run it for real: upload the VCE Chemistry study design PDF, propose, review, approve (20 topics, 15 Dec 2026)
+## January to March 2027: fix what real use shows
 
-### M3: Question bank (B)
-- ☑ Migration: `questions` + RLS
-- ☑ Upload tests/past exams with marking guides or examiner reports (type `past_exam` / `examiner_report`)
-- ☑ AI splits papers into questions, pairs answers, tags topic/kind/marks/source/version → drafts
-- ☑ Figures: questions that need a diagram are flagged with their page; mentors add the image (private `figures` bucket) and students see it with the question
-- ☑ Mentor question review: approve all / one, edit, retire; filter by topic and source
+8. ☐ **Weekly look at real use:** days studied, quizzes tried, where students stop, faults in the logs. Counts only, no names in the report.
+   Done when: the first four weekly summaries are in the daily report, each with the top three fixes.
+9. ☐ **General Maths past exam questions** from the papers on the Mac (2023 to 2026 and NHT).
+    Done when: every usable question is drafted with the official answer, and questions that need a diagram are flagged.
+10. ☐ **Feynman step, part 1:** the student explains a topic by typing, or with the device's own dictation, and the AI checks it against the key points. Design: `docs/FEYNMAN.md`. *Needs Nimesh: the design, the database change and the safety prompt.*
+    Done when: Test Student can reach "Explained" on one topic, a distress message raises a flag, and the cost per try is known.
+11. ☐ **A separate test database,** so previews and tests never touch real students. *Needs Nimesh: it may cost money.*
+    Done when: preview links use made-up data only, and the live database is used only by the live site.
+12. ☐ **Feynman step, part 2:** recorded voice. Only if part 1 is used. *Needs Nimesh: a new service and new privacy wording.*
+    Done when: a student can speak for two minutes, see the text, fix it and have it checked, and no audio is kept.
 
-### M4: Student flow (A + B)
-- ☑ Migration: `notes_submissions`, private `notes` bucket (30-day deletion), `topic_progress` + RLS
-- ☑ Step 1: notes photo upload (phone camera) → AI checks coverage of key points → accepted / needs more; mentor override (B)
-- ☑ Migration: `checkpoint_attempts` + RLS
-- ☑ Step 2: checkpoint quiz — 5–8 random approved questions, 100% to pass, fresh draw each attempt, no wait; wrong answers go into the deck (A + B)
-- ☑ Migration: `cards`, `review_logs` + RLS; add `ts-fsrs`
-- ☑ `src/lib/srs/`: FSRS wrapper, daily queue (due first, then new, capped), topic stages incl. "Secure", config — pure functions **with unit tests** (A)
-- ☑ Step 3: daily review screen — auto-mark MCQ/numeric, self-rate written answers, interleaved across topics (A)
+## Before anyone pays
 
-### M5: Dashboards (A)
-- ☑ Student: topics with their stage; today's review count (streak: later)
-- ☑ Mentor: students × topics (stage) on `/mentor/students`, notes on `/mentor/notes`, safety flags on `/mentor`, question drafts on `/mentor/questions`
-- ☑ Parent: per-child topic stages; review activity (cards today, cards and days this week)
+Nothing here is legal advice. None of it can be skipped: each one could stop the app or break a promise to a family. *All need Nimesh.*
 
-### M6: Guardrails before real use (both)
-- ☑ `src/lib/ai/client.ts` wrapper: safety system prompt, budget check, usage logging, per-student daily cap
-- ☑ Migration: `safety_flags` + RLS
-- ☑ AI disclosure on student screens and the login page; public `/privacy` page (incl. notes photos and their deletion)
-- ☐ Anthropic Console spend limit; Supabase backups checked; decide on Supabase Pro (free projects pause after a week idle)
-- ☐ Test pass with three real accounts (student, parent, mentor) on phone, iPad and laptop
+13. ☐ **Exam questions:** ask VCAA for permission for paid use, or build a version with original questions only.
+    Done when: there is written permission, or no VCAA question can reach a paying family.
+14. ☐ **Textbook-modelled questions:** the Edrolo permission is for the club. Check that the originals can be sold.
+    Done when: there is written advice or permission, and any question in doubt is kept out of the paid version.
+15. ☐ **Privacy and safety review** by someone qualified, including the Children's Online Privacy Code.
+    Done when: the advice is in writing and each point is done or has a job here.
+16. ☐ **Separate clubs:** one family's or group's people, progress and flags can't be seen by another's.
+    Done when: access tests with two clubs show no shared rows for any role.
+17. ☐ **Someone responsible for safety flags** in every club, and what happens if nobody looks.
+    Done when: a flag in a test club is seen by the right adult within the agreed time.
+18. ☐ **Paid hosting and a private code repository** (the current hosting plan is for non-commercial use).
+    Done when: hosting is on a commercial plan, and the total is still under the monthly limit.
+19. ☐ **Sign-up, consent, terms, refunds and payments.**
+    Done when: a test family can join, pay in test mode, leave, and have its data deleted.
 
-**→ V1 release to one student.** Use it for 2 weeks, collect feedback, then continue.
+## Later
 
-## V1.1 and later (rough order)
-1. Year 8 Mathematics (curriculum + textbook + school tests through the same pipeline)
-2. Step 4: Feynman — student explains a topic by voice; speech-to-text (provider to decide); AI grades the transcript against a rubric
-3. Tune FSRS from real review logs
-4. Separate test database for preview links
-5. Installable on iPad/phone home screen (PWA), daily review reminders
-6. More subjects: Biology 3&4, Chemistry 1&2, …
-7. English 3&4 (needs its own design: skills, essay feedback, examiner criteria)
+- Reminders (needs a choice about how, and new privacy wording).
+- Tune the review timing from real results.
+- More subjects; English 3&4 needs its own design first.
+- Year 8 Maths: left out (Nimesh, 18 December 2026).

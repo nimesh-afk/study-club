@@ -12,7 +12,7 @@ Next.js-specific coding guidance (kept up to date by Next.js) is in AGENTS.md:
 
 An adaptive learning app for a small, private family study club, covering **any Victorian high school subject** (Years 7–12).
 
-- **Subjects:** any subject a mentor sets up from its curriculum document: Victorian Curriculum 2.0 (Years 7–10) or a VCE study design (Units 1–4). **Pilot subject: VCE Chemistry Units 3&4** (study design 2024–2027). Year 8 Mathematics comes next; others follow.
+- **Subjects:** any subject a mentor sets up from its curriculum document: Victorian Curriculum 2.0 (Years 7–10) or a VCE study design (Units 1–4). **Pilot subject: VCE Chemistry Units 3&4** (study design 2024–2027). The order of what comes next is in `docs/ROADMAP.md`.
 - **Users:** students (Year 7–12, about 12–18 years old, **all under 18**), mentors (adults who teach and approve content), parents (adults who watch progress).
 - **Devices:** iPad, laptop, phone. Every screen must work on a phone-width screen first.
 - **Access:** invite-only. Everyone logs in by email (one-time code). There is no public sign-up.
@@ -235,6 +235,40 @@ Students are minors. These rules are not optional, and they apply to every featu
 - Prefer simple, readable code over clever code. Two beginners maintain this.
 - When unsure about a product decision, stop and ask rather than guess. Record the answer in section 9.
 
+### Who decides what (Nimesh's standing rules, 18 Dec 2026)
+Claude builds in large chunks; Nimesh reviews once a day. `docs/ROADMAP.md` is the only to-do list: work from the top.
+
+**1. Claude decides and merges alone**, once lint, tests and the production build pass:
+- notes and documents, except the safety and privacy rules (sections 5.5 and 6) and this section;
+- tests, and fixes to them;
+- small fixes: one fault, under about 100 changed lines, no new feature, and nothing from group 3.
+
+How to build something, names, layout, wording on screen and the order of steps inside a job are Claude's to choose. Write down any choice Nimesh might have made differently.
+
+**2. Waits for the daily review** (ready as a pull request, with a Vercel preview link):
+- new features, and anything that changes how students learn, are marked or are scored;
+- new topics and questions: kept as drafts in files until approved, then loaded;
+- larger fixes, changed product rules, and new packages;
+- a change in the order of the roadmap.
+
+**3. Always needs Nimesh's clear yes for that one thing**, however small it is:
+- student safety rules and safety prompts, the privacy page, or what data is kept or who can see it;
+- log-ins, accounts, roles and row-level security;
+- the live database: migrations, loading or changing content, fixing data;
+- deleting anything (code that a pull request removes is fine);
+- spending money, changing a plan or a spending limit, or a new outside service;
+- messages to anyone, and anything published outside this repo;
+- copyright: using VCAA, Edrolo or other people's material in a new way;
+- changes to this section.
+
+**How a run works**
+- One branch and one pull request per job. Test each one, including at phone width (375 px). Say what wasn't tested.
+- If a job gets stuck, or something blocks it, note why in the roadmap and start the next one. Don't work around a block.
+- Merge only after a "yes" that names the pull request, unless it is in group 1. After merging, check the live site still opens, and undo the merge if it doesn't.
+- The only account used for testing is Test Student, Test Parent or Test Mentor.
+- **Daily report:** 6:30 am Melbourne time, in the Claude chat with a phone alert and by email to Nimesh only. What was built, what was and wasn't tested, choices made, money spent this month, and a numbered list of approvals.
+- **Money:** everything together stays under **A$100 a month**. Report it if it's heading over A$80.
+
 ### Commands
 ```
 npm run dev        # local app at http://localhost:3000
@@ -333,18 +367,28 @@ npm test           # once tests are set up
 - **17 Dec 2026: Supabase returns at most 1,000 rows at a time**, with no error when there are more (found when CHEM34 passed 1,000 questions). Any list that can grow past that uses `allRows` (`src/lib/supabase/all-rows.ts`); totals are counted in the database (`count: "exact"`). New cards in the daily review come up in paper order (`source_seq`).
 - **17 Dec 2026: review timing and Secure changed** (Nimesh's choice). A right answer waits at least a day, even the first time (it used to come back after 10 minutes). A missed card comes back after 10 minutes. Hard on a card still being learned means tomorrow (it used to repeat every few minutes). Secure ends when too many cards are more than 14 days overdue, and ignores retired questions. `refreshDeckStages` (`src/lib/srs/service.ts`) keeps stages up to date: it runs when the student opens the app or answers, and before the parent page and mentor Students page show stages. Passing a quiz still adds the whole topic, and there is no special run-through before the exam: simulations show the questions that don't come back in the last four weeks are ones answered right 3 or more times in a row, or rated Easy (Nimesh's choice).
 - **17 Dec 2026: year plan** (dates from Nimesh). Start 1 Jan 2027, every topic done by **30 July**, then only review until **30 October**, 5 study days a week, the same for every subject. The student home page shows what is left today (new questions and reviews), and the progress dashboard (students and parents) shows on track or how many topics behind. Guidance only: it never limits or reorders the review. A topic is done when its checkpoint is passed. New questions are spread over the study days left, at most 20 a day. All dates and rules: `src/lib/progress/plan.ts`; change them there each year.
+- **18 Dec 2026: Nimesh's answers on where this is going.**
+  - *By 1 January 2027:* five subjects ready (Chemistry, Methods, General Maths, Psychology, Biology), reasons for students to come back, and a better parent section. After that: fix what real use shows, then add subjects.
+  - *Who it's for:* paying families in 2027. Nothing is sold until every "before anyone pays" job in the roadmap is done.
+  - *Order:* parent section, General Maths, Feynman. **Year 8 Maths is left out** (its uploaded textbook stays where it is).
+  - *Money:* A$100 a month in total. *Merging and reports:* see "Who decides what" in section 7.
+- **18 Dec 2026: study days, not streaks** (Claude's choice). The student's home page counts study days in the week against the plan's 5. A missed day never resets anything, and there are no notifications.
+- **18 Dec 2026: what parents see in the week summary** (Claude's choice, to stay within the privacy page): days with daily review or a *passed* quiz, review questions answered, quizzes passed, and topics under 60%. Tries that weren't passed are not shown.
+- **18 Dec 2026: General Maths 3&4 will be `GENM34`** (same VCE Mathematics study design as Methods, 2023–2027), 20 topics. Its headings say "Topic area" and not "Area of study", because VCAA puts recursion, matrices and networks together in one area of study. Draft questions are original, with number answers worked out by code.
+- **18 Dec 2026: number answers** may be typed as fractions, mixed numbers, powers of ten or `k = 50`. The box uses the normal keyboard because the iPhone number pad has no minus sign.
 - **Textbook questions (Edrolo VCE Chemistry Units 3&4, 3rd ed.):** Nimesh confirmed the club has permission to use the book, but since 17 Dec 2026 no book questions are shown to students, only originals modelled on them. The book itself stays out of the repo.
 
 ---
 
 ## 10. Current state (update this as things change)
 
-**START HERE (17 Dec 2026, end of day).** The app is built and live; students start on 1 January 2027. This block is the latest; the dated notes below are history.
-- **Merged up to PR #54** (year plan). No migrations waiting.
-- **Approved questions:** CHEM34 1,067 · BIOL34 615 · PSYC34 474 · METH34 320 (2,476 in total). No drafts, and none waiting for a figure.
-- **Figures:** the last 11 METH34 ones were added 17 Dec 2026. The model answer of `VCAA 2024 NHT Exam 2 Section B Q4h` was wrong and was corrected from VCAA's assessment guide.
-- **Not checked yet:** no person has checked the original questions' answers (`ai_suggested`: 745 CHEM34, 321 BIOL34, 261 PSYC34). Nobody has opened the daily review or the year plan signed in as a student since PRs #52 to #54.
-- **Next:** that student check; confirm each student's subjects on the People page; teachers sample the original questions; Supabase to Pro in January 2027; Year 8 Maths topics.
+**START HERE (18 Dec 2026).** The app is built and live; students start on 1 January 2027. This block is the latest; the dated notes below are history.
+- **What to do next:** `docs/ROADMAP.md`, from the top. **What needs a yes:** "Who decides what" in section 7.
+- **Waiting for Nimesh's review:** pull requests #57 to #66. #64 needs its database change first. #61 builds on #60, so merge #60 first.
+- **Approved questions:** CHEM34 1,067 · BIOL34 615 · PSYC34 474 · METH34 320 (2,476 in total). No drafts in the database, and none waiting for a figure.
+- **Tested 18 Dec 2026 on the live site as Test Student, at phone width:** a full daily review session (Chemistry), a quiz (Methods, Normal distribution) and the home page. They work; the faults found are fixed in #57 to #59. The year plan's messages were checked by running its code at ten dates in 2027, because it only starts on 1 January.
+- **Not checked yet:** no person has checked the original questions' answers (`ai_suggested`: 745 CHEM34, 321 BIOL34, 261 PSYC34). Nothing has been tested on a real iPhone or iPad. The new parent and student pages have only been seen with made-up data.
+- **Thin topics:** Methods T08 and T16 have only 8 quiz questions each, so every try at those quizzes shows the same ones. 38 more Methods drafts are waiting (roadmap).
 
 **Live:** https://study-club-dun.vercel.app · Vercel team `mithuru`, Hobby plan, functions in `syd1`.
 Preview links look like `https://study-club-git-<branch>-mithuru.vercel.app` (Vercel login required to view).
@@ -367,15 +411,16 @@ Biology 3&4 (`BIOL34`): subject added by migration `20261218100000_add_biology34
 **17 Dec 2026, PSYC34 question bank:** 20 topics approved. **474 questions approved** by Nimesh. 2023 Section A Q36 and Q37, which describe rocks being thrown at a child, were deleted at his request: don't load them again. 213 are from the VCAA 2023, 2024 and 2025 exams (`state_pct` filled in; 2024 Section A Q39 left out because VCAA accepted every option) and 261 are original (`ai_suggested`), modelled on Edrolo or written for weak spots in the assessor reports. Every topic has at least 15, with multiple choice, short and extended answers. Claude checked the original answers; no person has yet. Tables and diagrams are described in words; `VCAA 2024 Section A Q27` has its graph as a figure. The textbook's "8 ways" framework isn't in the study design, so it isn't used. Source files are in `Claude outputs/psychology/`.
 **Source files on the Mac** (exams, reports, textbooks, study designs) are in `Claude outputs/` (`chemistry/`, `methods/`, `year 8 maths/`, `science/`), moved out of Downloads 17 Dec 2026. The folder is git-ignored; never commit it.
 **Privacy page:** public `/privacy` (CLAUDE.md 6.3), linked from the login page and every signed-in page's footer. No email address on it (Nimesh's choice): access/deletion requests go to a mentor or the club admin. Update it whenever what we collect changes.
-Year 8 Maths so far: textbook uploaded and extracted (Essential Mathematics for the Victorian Curriculum 8, 3rd ed., 955 pages → 213 chunks); no curriculum or topics yet.
+Year 8 Maths (left out since 18 Dec 2026): textbook uploaded and extracted (Essential Mathematics for the Victorian Curriculum 8, 3rd ed., 955 pages → 213 chunks); no curriculum or topics yet.
 
-**Checks Claude runs:** migrations on a local Postgres 16 with stub `auth`/`storage` schemas plus per-role RLS scripts; `tsc --noEmit` and `eslint src` in the Mac VM (`~/Documents/study-club`, mounted), using a git-ignored `.claudecheck/` tsconfig with generated route types because `next typegen`/`next build` can't run there (no network for the SWC binary).
+**Checks Claude runs (18 Dec 2026):** in the cloud workspace, a clone with `npm ci` can run lint, tests and `next build` (Google Fonts is blocked there, so the build check swaps in a system font). Screens are checked by rendering components with made-up data. A local test database was blocked by the session's permission check, so migrations were not test-run that night.
+**Earlier:** migrations on a local Postgres 16 with stub `auth`/`storage` schemas plus per-role RLS scripts; `tsc --noEmit` and `eslint src` in the Mac VM (`~/Documents/study-club`, mounted), using a git-ignored `.claudecheck/` tsconfig with generated route types because `next typegen`/`next build` can't run there (no network for the SWC binary).
 
 **How work gets done right now**
 - Nimesh is new to GitHub. Explain steps plainly; one step at a time.
 - **Nimesh stays out of the terminal (15 Dec 2026): Claude runs everything** — git, migrations, installs, checks — and only asks Nimesh for decisions and approvals ("merge").
 - Packages on the Mac: the Mac VM (`device_bash`) can reach the npm registry, but don't run a full `npm install` there (it's Linux and could swap the Mac's platform-specific packages). For a new pure-JS package, `npm pack <name>@<lockfile version>` and unpack it into `node_modules/<name>`. A package with native binaries needs `npm install` run on macOS itself.
-- Claude makes branches and commits as `Nimesh Piyatissa <230788794+nimesh-afk@users.noreply.github.com>`, pushes and opens/merges PRs through the Claude GitHub App (connected 27 Nov 2026). Merge only after Nimesh says "merge". After a merge, Claude brings Nimesh's Mac copy (`~/Documents/study-club`) up to date on `main`.
+- Claude makes branches and commits as `Nimesh Piyatissa <230788794+nimesh-afk@users.noreply.github.com>`, pushes and opens/merges PRs through the Claude GitHub App (connected 27 Nov 2026). What can be merged without asking is in "Who decides what" (section 7); everything else waits for Nimesh's yes. After a merge, Claude brings Nimesh's Mac copy (`~/Documents/study-club`) up to date on `main`.
 - Older setup: a fine-grained GitHub token in `.git/claude-token` on the Mac (expires Feb 2027). **Never print or log the token.**
 - Testing is on the live site and Vercel preview links (Nimesh doesn't run `npm run dev`).
 - Chami (second builder) hasn't joined yet. When she does: add as GitHub collaborator, set ruleset "protect-main" Required approvals to 1, add her on the People page.
