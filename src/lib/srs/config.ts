@@ -1,5 +1,6 @@
 // Every limit for the daily review lives here (CLAUDE.md 1 "Spaced repetition").
 
+// The daily limits are for EACH subject: every subject has its own daily review.
 // At most this many different cards a day (reviews + new cards together).
 export const DAILY_CARD_LIMIT = 30;
 // Of those, at most this many cards the student hasn't seen before.

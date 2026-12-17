@@ -88,6 +88,42 @@ export function todaySoFar(logs: TodayLog[], dayStart: Date): TodaySoFar {
   return { cardIds, newCount };
 }
 
+export type DailyQueue = {
+  cards: QueueCard[];
+  doneToday: number;
+  // When the next card that isn't due yet comes back today (e.g. after "Again").
+  nextLaterToday: string | null;
+};
+
+// One daily queue for each subject the student has cards in. Each subject is
+// its own review, with its own daily limits.
+export function queuesBySubject(
+  cards: (QueueCard & { subject_id: string })[],
+  logs: TodayLog[],
+  now: Date,
+  limits: Limits = DEFAULT_LIMITS,
+): Map<string, DailyQueue> {
+  const dayStart = startOfDay(now);
+  const dayEnd = dayStart.getTime() + 24 * 60 * 60 * 1000;
+  const queues = new Map<string, DailyQueue>();
+  for (const subjectId of new Set(cards.map((c) => c.subject_id))) {
+    const mine = cards.filter((c) => c.subject_id === subjectId);
+    const ids = new Set(mine.map((c) => c.id));
+    const today = todaySoFar(logs.filter((l) => ids.has(l.card_id)), dayStart);
+    const later = mine
+      .filter((c) => today.cardIds.has(c.id))
+      .map((c) => new Date(c.due).getTime())
+      .filter((t) => t > now.getTime() && t < dayEnd)
+      .sort((a, b) => a - b)[0];
+    queues.set(subjectId, {
+      cards: buildQueue(mine, today, now, limits),
+      doneToday: today.cardIds.size,
+      nextLaterToday: later ? new Date(later).toISOString() : null,
+    });
+  }
+  return queues;
+}
+
 // Midnight at the start of `now`'s day in the club's time zone, as a Date.
 export function startOfDay(now: Date, timeZone: string = TIME_ZONE): Date {
   const parts = new Intl.DateTimeFormat("en-AU", {

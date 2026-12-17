@@ -1,25 +1,25 @@
-import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { ProgressDashboard } from "@/components/progress-dashboard";
+import { ReviewLinks } from "@/components/review-links";
 import { loadTopicScores } from "@/lib/progress/service";
 import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { ensureDeck, loadQueue } from "@/lib/srs/service";
+import { ensureDeck, loadQueues } from "@/lib/srs/service";
 
 // The student's home: daily review, then every topic with their progress on it.
 export default async function StudentHome() {
   const profile = await requireRole(["student"]);
   const supabase = await createClient();
-  // The daily review count (server code: cards are written by the server).
+  // What's ready to review in each subject (server code: cards are written by the server).
   const admin = createAdminClient();
   await ensureDeck(admin, profile.id);
-  const review = await loadQueue(admin, profile.id);
+  const queues = await loadQueues(admin, profile.id);
 
   // RLS: students see every subject and only approved topics.
   const [{ data: subjects }, { data: topics }, { data: progress }, scores] = await Promise.all([
-    supabase.from("subjects").select("id, name, grouping_label").order("name"),
+    supabase.from("subjects").select("id, code, name, grouping_label").order("name"),
     supabase
       .from("objectives")
       .select("id, subject_id, title, statement, locked, sort_order, unit, area_of_study")
@@ -42,33 +42,24 @@ export default async function StudentHome() {
           : "Written quiz answers are marked by an AI, not a person."}
       </p>
 
-      <Link
-        href="/student/review"
-        className={`mt-6 flex items-center justify-between gap-3 rounded-xl border p-4 ${review.cards.length > 0 ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-200"}`}
-      >
-        <span>
-          <span className="block font-semibold">Daily review</span>
-          <span className={`block text-sm ${review.cards.length > 0 ? "text-zinc-300" : "text-zinc-600"}`}>
-            {review.cards.length > 0
-              ? `${review.cards.length} card${review.cards.length === 1 ? "" : "s"} ready`
-              : review.doneToday > 0
-                ? `All done for today (${review.doneToday} cards)`
-                : "Nothing due right now"}
-          </span>
-        </span>
-        <span aria-hidden>→</span>
-      </Link>
+      <section className="mt-6">
+        <h2 className="mb-2 font-semibold">Daily review</h2>
+        {queues.size > 0 ? (
+          <ReviewLinks subjects={subjects ?? []} queues={queues} />
+        ) : (
+          <p className="text-sm text-zinc-600">Nothing yet. Your first checkpoint quiz adds questions here.</p>
+        )}
+      </section>
 
-      <div className="mt-6">
-        <ProgressDashboard
-          studentId={profile.id}
-          linkTopics
-          subjects={subjects ?? []}
-          topics={topics ?? []}
-          stageOf={(id) => stages.get(id) ?? "locked"}
-          scores={scores}
-        />
-      </div>
+      <h2 className="mt-8 mb-2 font-semibold">My progress</h2>
+      <ProgressDashboard
+        studentId={profile.id}
+        linkTopics
+        subjects={subjects ?? []}
+        topics={topics ?? []}
+        stageOf={(id) => stages.get(id) ?? "locked"}
+        scores={scores}
+      />
     </SignedInShell>
   );
 }

@@ -1,7 +1,7 @@
 // Unit tests for the daily review rules. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildQueue, interleaveByTopic, startOfDay, todaySoFar, type QueueCard } from "./queue.ts";
+import { buildQueue, interleaveByTopic, queuesBySubject, startOfDay, todaySoFar, type QueueCard } from "./queue.ts";
 import { applyRating, newCardSchedule, ratingForResult } from "./scheduler.ts";
 import { isTopicSecure, nextDeckStage } from "./secure.ts";
 
@@ -159,4 +159,23 @@ test("review activity counts cards today and active days this week", async () =>
     NOW,
   );
   assert.deepEqual(a, { today: 1, daysThisWeek: 2, cardsThisWeek: 2 });
+});
+
+test("each subject has its own queue and its own daily limits", () => {
+  const inSubject = (subject_id: string, c: QueueCard) => ({ ...c, subject_id });
+  const cards = [
+    inSubject("chem", card("c1", "A", 0, daysFromNow(-1))),
+    inSubject("chem", card("c2", "A", 0, daysFromNow(-1))),
+    inSubject("maths", card("m1", "B", 0, daysFromNow(-1))),
+    inSubject("maths", card("m2", "B", 0, daysFromNow(-1))),
+  ];
+  // c1 was new and has been done today: chemistry is at its limit of 1, maths isn't.
+  const logs = [{ card_id: "c1", state: 0, reviewed_at: NOW.toISOString() }];
+  cards[0].due = new Date(NOW.getTime() + 10 * 60 * 1000).toISOString();
+  const queues = queuesBySubject(cards, logs, NOW, { daily: 1, newPerDay: 1 });
+  assert.deepEqual(queues.get("chem")?.cards, []);
+  assert.equal(queues.get("chem")?.doneToday, 1);
+  assert.equal(queues.get("chem")?.nextLaterToday, cards[0].due);
+  assert.equal(queues.get("maths")?.cards.length, 1);
+  assert.equal(queues.get("maths")?.doneToday, 0);
 });

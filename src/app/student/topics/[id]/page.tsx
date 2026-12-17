@@ -21,7 +21,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
   // RLS: students only see approved topics.
   const { data: topic } = await supabase
     .from("objectives")
-    .select("id, subject_id, code, title, statement, key_points, locked, sort_order, subjects(name)")
+    .select("id, subject_id, code, title, statement, key_points, locked, sort_order, subjects(code, name)")
     .eq("id", id)
     .eq("status", "approved")
     .maybeSingle();
@@ -46,7 +46,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
   const checkpointReady = !reached(stage, "checkpoint_passed") && canTakeCheckpoint(stage, open);
   const latest = submissions?.[0];
   const result = latest?.ai_result as NotesAiResult | null | undefined;
-  const subjectName = (topic.subjects as unknown as { name: string } | null)?.name;
+  const subject = topic.subjects as unknown as { code: string; name: string } | null;
   const keyPoints = (topic.key_points as string[] | null) ?? [];
 
   return (
@@ -54,7 +54,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
       <Link href="/student" className="text-sm text-zinc-600">
         ← My topics
       </Link>
-      <p className="mt-2 text-sm text-zinc-600">{subjectName}</p>
+      <p className="mt-2 text-sm text-zinc-600">{subject?.name}</p>
       <h1 className="text-2xl font-semibold">{topic.title ?? topic.statement}</h1>
       {topic.title && <p className="mt-1 text-zinc-700">{topic.statement}</p>}
       <p className="mt-2 text-sm">
@@ -108,7 +108,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
           <p className="font-medium">Checkpoint passed.</p>
           <p className="mt-1">
             This topic&apos;s questions are in your{" "}
-            <Link href="/student/review" className="underline">
+            <Link href={`/student/review?subject=${subject?.code ?? ""}`} className="underline">
               daily review
             </Link>
             .{" "}
