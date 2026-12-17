@@ -1,6 +1,7 @@
 // One "start daily review" button for each subject the student has cards in.
 import Link from "next/link";
-import { reviewSession, type DailyQueue } from "@/lib/srs/queue";
+import { todayTarget } from "@/lib/progress/plan";
+import { STATE_NEW, reviewSession, type DailyQueue } from "@/lib/srs/queue";
 
 export type ReviewSubject = { id: string; code: string; name: string };
 
@@ -10,7 +11,29 @@ export const questionCount = (n: number) => `${n} question${n === 1 ? "" : "s"}`
 export const sessionLink = (code: string, answersToday: number) =>
   `/student/review?subject=${code}&after=${answersToday}`;
 
-export function ReviewLinks({ subjects, queues }: { subjects: ReviewSubject[]; queues: Map<string, DailyQueue> }) {
+// Today's part of the year plan, e.g. "Left today: 6 new and 28 to review".
+function targetText(queue: DailyQueue, questions: number): string | null {
+  const newReady = queue.cards.filter((c) => c.state === STATE_NEW).length;
+  const { started, newToday } = queue;
+  const target = todayTarget({ questions, started, newToday, newReady, dueReady: queue.cards.length - newReady }, new Date());
+  if (!target) return null;
+  const { newLeft, reviewLeft, moreAfterQuiz } = target;
+  const quiz = moreAfterQuiz ? " Pass your next topic's quiz to get more new questions." : "";
+  if (newLeft + reviewLeft === 0) return quiz ? quiz.trim() : "Today's target is done.";
+  const parts = [newLeft > 0 ? `${newLeft} new` : "", reviewLeft > 0 ? `${reviewLeft} to review` : ""].filter(Boolean);
+  return `Left today: ${parts.join(" and ")}.${quiz}`;
+}
+
+// `questionCounts` (subject id -> questions in the subject) adds today's target under each subject.
+export function ReviewLinks({
+  subjects,
+  queues,
+  questionCounts,
+}: {
+  subjects: ReviewSubject[];
+  queues: Map<string, DailyQueue>;
+  questionCounts?: Map<string, number>;
+}) {
   return (
     <ul className="flex flex-col gap-2">
       {subjects.map((subject) => {
@@ -20,6 +43,7 @@ export function ReviewLinks({ subjects, queues }: { subjects: ReviewSubject[]; q
         const { left } = reviewSession(done, queue.cards.length, done);
         const doneText = done > 0 ? ` · ${done} done today` : "";
         const halfway = !reviewSession(done, 0).finished && done > 0;
+        const target = questionCounts ? targetText(queue, questionCounts.get(subject.id) ?? 0) : null;
         return (
           <li key={subject.id}>
             <Link
@@ -38,6 +62,7 @@ export function ReviewLinks({ subjects, queues }: { subjects: ReviewSubject[]; q
               </span>
               <span aria-hidden>→</span>
             </Link>
+            {target && <p className="mt-1 px-4 text-sm text-zinc-600">{target}</p>}
           </li>
         );
       })}

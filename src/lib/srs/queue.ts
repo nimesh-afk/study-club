@@ -56,13 +56,17 @@ export function interleaveByTopic(cards: QueueCard[]): QueueCard[] {
   return out;
 }
 
-export type TodayLog = { card_id: string; reviewed_at: string };
+// `state` is the card's state before that review (0 = it was new).
+export type TodayLog = { card_id: string; reviewed_at: string; state: number };
 
 export type DailyQueue = {
   // Everything ready now (not only this session's questions).
   cards: QueueCard[];
   // Questions answered today; a question answered twice counts twice.
   answersToday: number;
+  // Cards reviewed at least once, and how many of those were first reviewed today.
+  started: number;
+  newToday: number;
   // When the next card that isn't due yet comes back today (e.g. after "Again").
   nextLaterToday: string | null;
 };
@@ -89,6 +93,8 @@ export function queuesBySubject(
     queues.set(subjectId, {
       cards: buildQueue(mine, answered, now),
       answersToday: today.length,
+      started: mine.filter((c) => c.state !== STATE_NEW).length,
+      newToday: today.filter((l) => l.state === STATE_NEW).length,
       nextLaterToday: later ? new Date(later).toISOString() : null,
     });
   }

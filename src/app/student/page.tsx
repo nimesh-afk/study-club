@@ -8,7 +8,7 @@ import { loadTopicScores } from "@/lib/progress/service";
 import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ownRating } from "@/lib/ratings/service";
-import { ensureDeck, loadQueues } from "@/lib/srs/service";
+import { countQuestions, ensureDeck, loadQueues } from "@/lib/srs/service";
 
 // The student's home: daily review, then every topic with their progress on it.
 export default async function StudentHome() {
@@ -37,6 +37,10 @@ export default async function StudentHome() {
     (subjects ?? []).map(async (s) => ({ subjectId: s.id, name: s.name, ...(await ownRating(admin, s.id, profile.id)) })),
   );
 
+  const questionCounts = new Map(
+    await Promise.all((subjects ?? []).map(async (s) => [s.id, await countQuestions(admin, s.id)] as const)),
+  );
+
   return (
     <SignedInShell profile={profile}>
       <h1 className="text-2xl font-semibold">Hi {profile.display_name}</h1>
@@ -52,7 +56,7 @@ export default async function StudentHome() {
       <section className="mt-6">
         <h2 className="mb-2 font-semibold">Daily review</h2>
         {queues.size > 0 ? (
-          <ReviewLinks subjects={subjects ?? []} queues={queues} />
+          <ReviewLinks subjects={subjects ?? []} queues={queues} questionCounts={questionCounts} />
         ) : (
           <p className="text-sm text-zinc-600">Nothing yet. Your first checkpoint quiz adds questions here.</p>
         )}

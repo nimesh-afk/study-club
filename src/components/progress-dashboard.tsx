@@ -7,6 +7,7 @@ import { Collapsible } from "@/components/collapsible";
 import { groupByArea } from "@/lib/areas";
 import { STAGE_STYLE } from "@/components/student-progress";
 import { STAGE_LABEL, canStartTopic, reached, type Stage } from "@/lib/progress/stages";
+import { topicPace } from "@/lib/progress/plan";
 import { addScores, needsPractice, percent, type Score } from "@/lib/progress/scores";
 
 export type DashboardSubject = { id: string; name: string; grouping_label: string };
@@ -67,6 +68,7 @@ export function ProgressDashboard({
         const done = list.filter(isDone).length;
         const secure = list.filter((t) => reached(stageOf(t.id), "secure")).length;
         const total = addScores(list.map((t) => scores.get(t.id)));
+        const pace = topicPace(done, list.length, new Date());
         const subjectStarted = list.some(started);
         return (
           <Collapsible
@@ -82,6 +84,9 @@ export function ProgressDashboard({
                   <strong>{percent(done, list.length)}% complete</strong> · {done} of {list.length} topics
                 </p>
                 <Bar value={percent(done, list.length)} thick />
+                {pace && (
+                  <p className={`mt-1.5 text-sm ${pace.behind ? "font-medium text-amber-800" : "text-zinc-600"}`}>{pace.text}</p>
+                )}
               </>
             }
           >

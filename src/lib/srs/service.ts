@@ -9,7 +9,7 @@ import { correctAnswerText, type Answer } from "@/lib/checkpoint/service";
 import { mcqCorrect, numericCorrect } from "@/lib/checkpoint/rules";
 import { reached, type Stage } from "@/lib/progress/stages";
 import { applyRating, newCardSchedule, ratingForResult, type CardSchedule, type ReviewRating } from "./scheduler";
-import { queuesBySubject, startOfDay, type DailyQueue } from "./queue";
+import { queuesBySubject, startOfDay, type DailyQueue, type TodayLog } from "./queue";
 import { nextDeckStage, type SecureCard } from "./secure";
 import { examLabel } from "@/lib/exam-label";
 import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
@@ -23,10 +23,10 @@ type CardRow = CardSchedule & { id: string; student_id: string; question_id: str
 
 // Questions the review can use: approved, current, with a topic, and with
 // their figure if they need one.
-function reviewableQuestions(admin: Admin, columns: string) {
+function reviewableQuestions(admin: Admin, columns: string, options?: { count: "exact"; head: true }) {
   return admin
     .from("questions")
-    .select(columns)
+    .select(columns, options)
     .eq("status", "approved")
     .eq("is_current", true)
     .not("objective_id", "is", null)
@@ -139,10 +139,10 @@ export async function loadQueues(admin: Admin, studentId: string, now = new Date
         .order("id")
         .range(from, to),
     ),
-    allRows<{ card_id: string; reviewed_at: string }>((from, to) =>
+    allRows<TodayLog>((from, to) =>
       admin
         .from("review_logs")
-        .select("card_id, reviewed_at")
+        .select("card_id, reviewed_at, state")
         .eq("student_id", studentId)
         .gte("reviewed_at", startOfDay(now).toISOString())
         .order("id")
@@ -155,6 +155,12 @@ export async function loadQueues(admin: Admin, studentId: string, now = new Date
     .filter((c) => isUsable(c.questions))
     .map((c) => ({ id: c.id, objective_id: c.objective_id, state: c.state, due: c.due, subject_id: c.objectives.subject_id }));
   return queuesBySubject(live, logs, now);
+}
+
+// How many questions a subject has that a student can be shown, for today's target.
+export async function countQuestions(admin: Admin, subjectId: string): Promise<number> {
+  const { count } = await reviewableQuestions(admin, "id", { count: "exact", head: true }).eq("subject_id", subjectId);
+  return count ?? 0;
 }
 
 export type ReviewQuestion = {
