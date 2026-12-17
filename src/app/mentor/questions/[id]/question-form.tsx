@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { TopicOptions, type TopicOption } from "@/components/topic-options";
 import { saveQuestion, type SaveState } from "../actions";
 
 export type QuestionFormValues = {
@@ -28,9 +29,11 @@ const labelClass = "flex flex-col gap-1 text-sm font-medium";
 export function QuestionForm({
   values,
   topics,
+  groupingLabel,
 }: {
   values: QuestionFormValues;
-  topics: { id: string; code: string; title: string | null; statement: string }[];
+  topics: TopicOption[];
+  groupingLabel: string;
 }) {
   const [state, formAction, pending] = useActionState(saveQuestion, initialState);
   const [kind, setKind] = useState(values.kind);
@@ -43,11 +46,7 @@ export function QuestionForm({
           Topic
           <select name="objective_id" defaultValue={values.objectiveId} className={inputClass}>
             <option value="">No topic (can&apos;t be approved)</option>
-            {topics.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.code} {t.title ?? t.statement}
-              </option>
-            ))}
+            <TopicOptions topics={topics} groupingLabel={groupingLabel} />
           </select>
         </label>
         <label className={labelClass}>

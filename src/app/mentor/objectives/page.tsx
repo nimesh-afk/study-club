@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
+import { groupByArea } from "@/lib/areas";
 import { ProposeButton } from "./propose-button";
 import { ApproveAllButton } from "./approve-all-button";
 
@@ -25,18 +26,6 @@ const statusStyle: Record<Topic["status"], string> = {
   approved: "bg-green-100 text-green-900",
   retired: "bg-zinc-100 text-zinc-600",
 };
-
-// Groups topics by unit and area of study / strand, keeping their order.
-function groupTopics(topics: Topic[]) {
-  const groups: { label: string; topics: Topic[] }[] = [];
-  for (const t of topics) {
-    const label = [t.unit, t.area_of_study].filter(Boolean).join(" · ");
-    const last = groups[groups.length - 1];
-    if (last && last.label === label) last.topics.push(t);
-    else groups.push({ label, topics: [t] });
-  }
-  return groups;
-}
 
 export default async function TopicsPage(props: PageProps<"/mentor/objectives">) {
   const profile = await requireRole(["mentor", "admin"]);
@@ -109,8 +98,8 @@ export default async function TopicsPage(props: PageProps<"/mentor/objectives">)
         </section>
       )}
 
-      {groupTopics(list).map((group) => (
-        <section key={group.label} className="mt-8">
+      {groupByArea(list, subject?.grouping_label ?? "Area of study").map((group) => (
+        <section key={group.topics[0].id} className="mt-8">
           <h2 className="mb-2 font-semibold">{group.label}</h2>
           <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200">
             {group.topics.map((t) => (
