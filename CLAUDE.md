@@ -374,7 +374,7 @@ npm test           # once tests are set up
   - *Money:* A$100 a month in total. *Merging and reports:* see "Who decides what" in section 7.
 - **18 Dec 2026: study days, not streaks** (Claude's choice). The student's home page counts study days in the week against the plan's 5. A missed day never resets anything, and there are no notifications.
 - **18 Dec 2026: what parents see in the week summary** (Claude's choice, to stay within the privacy page): days with daily review or a *passed* quiz, review questions answered, quizzes passed, and topics under 60%. Tries that weren't passed are not shown.
-- **18 Dec 2026: General Maths 3&4 will be `GENM34`** (same VCE Mathematics study design as Methods, 2023–2027), 20 topics. Its headings say "Topic area" and not "Area of study", because VCAA puts recursion, matrices and networks together in one area of study. Draft questions are original, with number answers worked out by code.
+- **18 Dec 2026: General Maths 3&4 is `GENM34`** (same VCE Mathematics study design as Methods, 2023–2027), 20 topics. Its headings say "Topic area" and not "Area of study", because VCAA puts recursion, matrices and networks together in one area of study. The first 142 questions are original, with number answers worked out by code; Nimesh approved them and 38 more Methods originals that day. `source_seq`: topic × 100 + number for General Maths; 20000 + that for the Methods ones; 30000 + question number for VCAA 2025 Exam 1 (`VCAA 2025 Exam 1 Q12`).
 - **18 Dec 2026: number answers** may be typed as fractions, mixed numbers, powers of ten or `k = 50`. The box uses the normal keyboard because the iPhone number pad has no minus sign.
 - **Textbook questions (Edrolo VCE Chemistry Units 3&4, 3rd ed.):** Nimesh confirmed the club has permission to use the book, but since 17 Dec 2026 no book questions are shown to students, only originals modelled on them. The book itself stays out of the repo.
 
@@ -384,11 +384,12 @@ npm test           # once tests are set up
 
 **START HERE (18 Dec 2026).** The app is built and live; students start on 1 January 2027. This block is the latest; the dated notes below are history.
 - **What to do next:** `docs/ROADMAP.md`, from the top. **What needs a yes:** "Who decides what" in section 7.
-- **Waiting for Nimesh's review:** pull requests #57 to #66. #64 needs its database change first. #61 builds on #60, so merge #60 first.
-- **Approved questions:** CHEM34 1,067 · BIOL34 615 · PSYC34 474 · METH34 320 (2,476 in total). No drafts in the database, and none waiting for a figure.
+- **Waiting for Nimesh's yes:** the list at the top of the roadmap. #67 (Feynman) needs its database change first.
+- **Approved questions:** CHEM34 1,067 · BIOL34 615 · PSYC34 474 · METH34 358 · GENM34 142 (2,656 in total). No drafts in the database, and none waiting for a figure.
+- **Nightly runs:** two scheduled tasks in Nimesh's Claude account, "Study Club nightly build" (10:38 pm Melbourne) and "Study Club morning report" (6:22 am). They run in the cloud and can't reach the Mac. Each build updates "Last night" in the roadmap, and the report is written from it.
 - **Tested 18 Dec 2026 on the live site as Test Student, at phone width:** a full daily review session (Chemistry), a quiz (Methods, Normal distribution) and the home page. They work; the faults found are fixed in #57 to #59. The year plan's messages were checked by running its code at ten dates in 2027, because it only starts on 1 January.
-- **Not checked yet:** no person has checked the original questions' answers (`ai_suggested`: 745 CHEM34, 321 BIOL34, 261 PSYC34). Nothing has been tested on a real iPhone or iPad. The new parent and student pages have only been seen with made-up data.
-- **Thin topics:** Methods T08 and T16 have only 8 quiz questions each, so every try at those quizzes shows the same ones. 38 more Methods drafts are waiting (roadmap).
+- **Not checked yet:** no person has checked the original questions' answers (`ai_suggested`: 745 CHEM34, 321 BIOL34, 261 PSYC34, 142 GENM34, 38 METH34). Nothing has been tested on a real iPhone or iPad. The new parent page has only been seen with made-up data, and no one has taken a General Maths quiz.
+- **Thin topics:** General Maths has 7 or 8 quiz questions for each topic, so most tries at a quiz show the same ones.
 
 **Live:** https://study-club-dun.vercel.app · Vercel team `mithuru`, Hobby plan, functions in `syd1`.
 Preview links look like `https://study-club-git-<branch>-mithuru.vercel.app` (Vercel login required to view).
