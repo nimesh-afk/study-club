@@ -4,7 +4,8 @@ import { useState, useTransition } from "react";
 import { flagQuestion } from "@/app/student/flag-actions";
 import { FLAG_NOTE_MAX, REASONS, reasonsFor, type FlagPlace, type FlagReason } from "@/lib/flags/rules";
 
-// "Flag this question", under each question in the quiz, its results and the daily review.
+// The flag in the top corner of each question in the quiz, its results and the daily
+// review. Tap it to say what's wrong. Put it first in the question's card: it floats right.
 // It can sit inside the quiz's form: nothing here has a name, so it's never sent as an answer.
 export function FlagQuestion({ questionId, place, answerShown }: { questionId: string; place: FlagPlace; answerShown: boolean }) {
   const [open, setOpen] = useState(false);
@@ -16,14 +17,22 @@ export function FlagQuestion({ questionId, place, answerShown }: { questionId: s
 
   if (sent)
     return (
-      <p role="status" className="mt-4 text-sm text-green-800">
+      <p role="status" className="mb-3 flex items-start gap-2 text-sm text-green-800">
+        <FlagIcon filled />
         Flagged, thanks. A mentor will check it, and the answer will show in Your feedback.
       </p>
     );
   if (!open)
     return (
-      <button type="button" onClick={() => setOpen(true)} className="mt-4 text-sm text-zinc-600 underline underline-offset-4">
-        Flag this question
+      <button
+        type="button"
+        aria-label="Flag this question"
+        title="Flag this question"
+        onClick={() => setOpen(true)}
+        // Big enough to tap, without pushing the question down.
+        className="float-right -mt-2 -mr-2 ml-2 flex h-11 w-11 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
+      >
+        <FlagIcon />
       </button>
     );
 
@@ -41,7 +50,7 @@ export function FlagQuestion({ questionId, place, answerShown }: { questionId: s
   }
 
   return (
-    <div role="group" aria-label="Flag this question" className="mt-4 rounded-lg bg-zinc-50 p-3 text-sm">
+    <div role="group" aria-label="Flag this question" className="mb-4 rounded-lg bg-zinc-50 p-3 text-sm">
       <p className="font-medium">What&apos;s wrong with this question?</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {reasonsFor(answerShown).map((r) => (
@@ -87,5 +96,20 @@ export function FlagQuestion({ questionId, place, answerShown }: { questionId: s
         tell an adult you trust or call Kids Helpline on 1800 55 1800.
       </p>
     </div>
+  );
+}
+
+export function FlagIcon({ filled = false }: { filled?: boolean }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 shrink-0">
+      <path
+        d="M5 21V4m0 0c4-2.5 8 2.5 14 0v10c-6 2.5-10-2.5-14 0"
+        fill={filled ? "currentColor" : "none"}
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }

@@ -91,6 +91,7 @@ export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion
   return (
     <div ref={cardRef} className="flex scroll-mt-4 flex-col gap-4">
       <section className="rounded-xl border border-zinc-200 p-4">
+        <FlagQuestion questionId={question.questionId} place="review" answerShown={revealed !== null} />
         <p className="text-sm text-zinc-600">
           {question.topicTitle}
           {question.marks ? ` · ${question.marks} mark${question.marks > 1 ? "s" : ""}` : ""}
@@ -217,7 +218,6 @@ export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion
         </section>
       )}
 
-      <FlagQuestion questionId={question.questionId} place="review" answerShown={revealed !== null} />
       {message && <p role="status" className="text-sm text-zinc-600">{message}</p>}
     </div>
   );

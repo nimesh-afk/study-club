@@ -45,7 +45,7 @@ export default async function FeedbackPage() {
           {flags.length > 0 ? (
             <MyQuestionFlags flags={flags} />
           ) : (
-            <p className="text-zinc-600">None yet. If a quiz or review question looks wrong, press “Flag this question” under it.</p>
+            <p className="text-zinc-600">None yet. If a quiz or review question looks wrong, tap the flag in its corner.</p>
           )}
         </section>
       )}

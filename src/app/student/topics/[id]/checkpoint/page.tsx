@@ -110,6 +110,7 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
               const q = questionById.get(r.question_id);
               return (
                 <li key={r.question_id} className="rounded-xl border border-zinc-200 p-4">
+                  <FlagQuestion questionId={r.question_id} place="results" answerShown />
                   <p className="text-sm text-zinc-600">
                     Question {i + 1} ·{" "}
                     {r.unmarked ? (
@@ -135,7 +136,6 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
                     </p>
                   )}
                   {r.feedback && <p className="mt-1 text-sm text-zinc-700"><Science text={r.feedback} /></p>}
-                  <FlagQuestion questionId={r.question_id} place="results" answerShown />
                 </li>
               );
             })}

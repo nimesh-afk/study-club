@@ -179,6 +179,7 @@ export function QuizForm({
             Question {i + 1} of {questions.length}
             {q.marks ? ` · ${q.marks} mark${q.marks > 1 ? "s" : ""}` : ""}
           </legend>
+          <FlagQuestion questionId={q.id} place="quiz" answerShown={false} />
           <ExamLabel label={q.examLabel} />
           {q.context && <p className="mb-2 whitespace-pre-line text-zinc-700"><Science text={q.context} /></p>}
           <QuestionFigure url={q.figureUrl} />
@@ -210,7 +211,6 @@ export function QuizForm({
               <AnswerBox label="Your answer" subjectCode={subjectCode} name={`q_${q.id}`} rows={3} />
             </div>
           )}
-          <FlagQuestion questionId={q.id} place="quiz" answerShown={false} />
         </fieldset>
       ))}
 
