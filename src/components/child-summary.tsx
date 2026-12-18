@@ -1,28 +1,47 @@
 // The top of the parent page for one child: this week at a glance, and topics a
 // parent could help with. Counts and topic names only, never answers (CLAUDE.md 6.2).
-import { StudyWeekStrip } from "@/components/study-week";
+import { SubjectWeek } from "@/components/study-week";
 import { percent, type Score } from "@/lib/progress/scores";
-import type { StudyWeek } from "@/lib/progress/week";
+import { PLAN } from "@/lib/progress/plan";
+import { weekTotal, type StudyWeek } from "@/lib/progress/week";
 
 export type PassedTopic = { title: string; subject: string };
 export type HelpTopic = PassedTopic & { score: Score };
 
 export function ChildSummary({
   name,
-  week,
+  weeks,
   reviewed,
   passed,
   help,
 }: {
   name: string;
-  week: StudyWeek;
+  weeks: { subjectId: string; name: string; week: StudyWeek }[]; // study days in each subject
   reviewed: { thisWeek: number; lastWeek: number }; // daily review questions answered
   passed: PassedTopic[]; // quizzes passed this week
   help: HelpTopic[]; // topics that need practice, weakest first
 }) {
+  const total = weekTotal(weeks.map((w) => w.week));
   return (
     <div className="flex flex-col gap-3">
-      <StudyWeekStrip week={week} note="Counts days with daily review or a passed quiz." />
+      {weeks.length > 0 && (
+        <div className="rounded-xl border border-zinc-200 p-4">
+          <p className="font-medium">
+            {total.studied} of {total.goal} study days this week
+          </p>
+          <p className="mt-1 text-sm text-zinc-600">
+            The goal is {PLAN.studyDaysPerWeek} days in each subject. Counts days with daily review or a passed quiz.
+          </p>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+            {weeks.map(({ subjectId, name: subject, week }) => (
+              <li key={subjectId}>
+                <h3 className="text-sm font-medium">{subject}</h3>
+                <SubjectWeek week={week} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-zinc-200 p-4">

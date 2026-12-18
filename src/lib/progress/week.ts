@@ -46,6 +46,15 @@ export function studyWeek(times: string[], now: Date): StudyWeek {
   };
 }
 
+// Something a student did on a topic, and when.
+export type Studied = { topicId: string; at: string };
+
+// The study week in one subject: only what was done on that subject's topics counts.
+export function subjectWeek(studied: Studied[], subjectTopics: { id: string }[], now: Date): StudyWeek {
+  const ids = new Set(subjectTopics.map((t) => t.id));
+  return studyWeek(studied.filter((s) => ids.has(s.topicId)).map((s) => s.at), now);
+}
+
 // All subjects together, each with its own goal. Extra days in one subject don't
 // make up for another, so the total only reaches the goal when every subject has.
 export function weekTotal(weeks: StudyWeek[]): { studied: number; goal: number } {

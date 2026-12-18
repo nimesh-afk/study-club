@@ -5,15 +5,16 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { AttemptResult } from "@/lib/checkpoint/service";
 import { topicScores, type AnswerRecord, type Score } from "./scores";
+import type { Studied } from "./week";
 
 const PAGE = 1000; // Supabase returns at most 1,000 rows at a time.
 const GOOD = 3; // Written answers rate themselves: Good or Easy counts as right.
 
 export type StudentAnswers = {
   scores: Map<string, Score>; // by topic
-  // For study days: when each quiz was marked or review question answered, and on which topic.
-  studied: { topicId: string; at: string }[];
-  reviewTimes: string[];
+  // For study days: every quiz marked, and every review question answered.
+  quizzes: Studied[];
+  reviews: Studied[];
 };
 
 export async function loadStudentAnswers(
@@ -21,8 +22,8 @@ export async function loadStudentAnswers(
   studentId: string,
 ): Promise<StudentAnswers> {
   const answers: AnswerRecord[] = [];
-  const studied: StudentAnswers["studied"] = [];
-  const reviewTimes: string[] = [];
+  const quizzes: Studied[] = [];
+  const reviews: Studied[] = [];
 
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await admin
@@ -34,7 +35,7 @@ export async function loadStudentAnswers(
       .range(from, from + PAGE - 1);
     if (error) throw new Error("Could not load quiz scores.");
     for (const attempt of data) {
-      studied.push({ topicId: attempt.objective_id, at: attempt.marked_at });
+      quizzes.push({ topicId: attempt.objective_id, at: attempt.marked_at });
       for (const r of (attempt.results ?? []) as AttemptResult[])
         if (!r.unmarked)
           answers.push({ questionId: r.question_id, topicId: attempt.objective_id, right: r.correct, at: attempt.marked_at });
@@ -51,10 +52,9 @@ export async function loadStudentAnswers(
       .range(from, from + PAGE - 1);
     if (error) throw new Error("Could not load review scores.");
     for (const log of data) {
-      reviewTimes.push(log.reviewed_at);
       const card = log.cards as unknown as { question_id: string; objective_id: string } | null;
       if (card) {
-        studied.push({ topicId: card.objective_id, at: log.reviewed_at });
+        reviews.push({ topicId: card.objective_id, at: log.reviewed_at });
         answers.push({
           questionId: card.question_id,
           topicId: card.objective_id,
@@ -65,5 +65,5 @@ export async function loadStudentAnswers(
     }
     if (data.length < PAGE) break;
   }
-  return { scores: topicScores(answers), studied, reviewTimes };
+  return { scores: topicScores(answers), quizzes, reviews };
 }

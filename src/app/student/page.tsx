@@ -6,7 +6,7 @@ import { MyRatings } from "@/components/my-ratings";
 import { SubjectCard } from "@/components/subject-card";
 import { PLAN } from "@/lib/progress/plan";
 import { loadStudentAnswers } from "@/lib/progress/service";
-import { studyWeek, weekTotal } from "@/lib/progress/week";
+import { subjectWeek, weekTotal } from "@/lib/progress/week";
 import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ownRating } from "@/lib/ratings/service";
@@ -40,9 +40,7 @@ export default async function StudentHome() {
   const now = new Date();
   const cards = readySubjects.map((subject) => {
     const list = (topics ?? []).filter((t) => t.subject_id === subject.id);
-    const ids = new Set(list.map((t) => t.id));
-    const times = answers.studied.filter((a) => ids.has(a.topicId)).map((a) => a.at);
-    return { subject, list, week: studyWeek(times, now) };
+    return { subject, list, week: subjectWeek([...answers.quizzes, ...answers.reviews], list, now) };
   });
   const total = weekTotal(cards.map((c) => c.week));
 

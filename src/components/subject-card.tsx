@@ -47,7 +47,9 @@ export function SubjectCard({
         </div>
       </div>
 
-      <SubjectWeek week={week} />
+      <div className="mt-4">
+        <SubjectWeek week={week} />
+      </div>
 
       <div className="mt-4 flex flex-col gap-2">
         {queue ? (
