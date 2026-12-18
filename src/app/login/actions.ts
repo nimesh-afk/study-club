@@ -103,3 +103,19 @@ export async function loginAction(
     isError: false,
   };
 }
+
+// "Continue with Google". Invite-only still holds: Supabase has sign-ups switched off, so
+// it only lets in a Google account whose email already belongs to a member (it links the two).
+export async function googleLogin(): Promise<void> {
+  const supabase = await createClient();
+  const origin = (await headers()).get("origin") ?? "";
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: `${origin}/auth/callback`,
+      // Always ask which account: families share devices.
+      queryParams: { prompt: "select_account" },
+    },
+  });
+  redirect(error || !data.url ? "/login?link=google-failed" : data.url);
+}
