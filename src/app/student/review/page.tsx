@@ -71,7 +71,7 @@ export default async function ReviewPage(props: PageProps<"/student/review">) {
       {current ? (
         <div className="mt-6">
           {/* key: a fresh card each time, so nothing from the last answer stays on screen. */}
-          <ReviewCard key={`${current.cardId}-${current.reps}`} question={current} />
+          <ReviewCard key={`${current.cardId}-${current.reps}`} question={current} subjectCode={subject.code} />
         </div>
       ) : (
         <section className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4">
