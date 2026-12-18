@@ -6,27 +6,40 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 **Goal for 1 January 2027:** five VCE subjects ready, students have reasons to come back, and parents can see how it's going.
 **Goal for 2027:** fix what real use shows, then make the app fit for paying families.
 
-## Last night (18 December 2026)
+## Last night (night of 18 to 19 December 2026)
 
-**Merged:** #57 to #66 (Nimesh's yes). **Loaded, with his yes:** General Maths, its 20 topics and 142 questions; 38 more Methods questions. Every row was compared with its file and matched.
-**Built:** #67, the Feynman step in writing. Drafts of all 40 questions from the VCAA 2025 General Maths Exam 1 (on the Mac, `Claude outputs/general maths/drafts/past exams/`).
-**Checked:** 306 original answers worked again without looking at the saved one: 100 Chemistry number questions, 101 Chemistry multiple choice and all 105 Psychology multiple choice. All match. One question needs a small fix (below).
-**Not tested:** #67's database change and its AI prompt; anything on a real iPhone or iPad; the parent and mentor pages signed in.
-**Fixed:** General Maths draft 1207 had $935 as its answer. It was loaded with the right one, $936.
+**Built**
+- #79: after a quiz, a wrong multiple choice answer shows *why* the right option is right. The explanations were already saved but only the daily review showed them. Waiting for a yes.
+- 157 new questions, as drafts in files, so that every topic has at least 16 quiz questions (job 3): 138 General Maths, 8 Methods, 10 Psychology, 1 Biology. Two files are attached to the nightly build chat of 18 December: `study-club-drafts-2026-12-18.html` to read and `.json` to load. Nothing is in the database.
 
-**Approved and done later that night (Nimesh: "approve all"):** #67 merged and its database change applied; the 40 questions from 2025 Exam 1 loaded with their figures; Chemistry question 2031 fixed; Test Student enrolled in General Maths.
+**Checked**
+- The last 198 original Chemistry multiple choice and 6 Psychology number questions were answered without looking at the saved answer: all match. Every original multiple choice and number question in Chemistry, Biology and Psychology has now been worked twice.
+- All 661 original written answers in those subjects were read through (346 Chemistry, 165 Biology, 150 Psychology) and the equations and calculations worked again: no errors found. The saved answers were on screen for these, so it is a weaker check than the one above.
+- The 157 drafts: the General Maths and Methods number answers are worked out by code, and a second Claude worked all 157 without seeing the answers. It found no wrong answers; six questions were reworded. Every number answer was also run through the app's own marking.
+- The code merged on 18 December (quiz, flags, feedback, shared dashboard) was read through. No faults found. Reading is not the same as using it.
 
-**Feynman, tested live as Test Student:** a weak explanation (both planted mistakes found, not passed), a strong one (5 of 5, Explained), a good Psychology answer about stress (passed, no flag), and one with a student's own distress inside it (help shown, flag raised, not passed). About 1.0 to 1.4 US cents a try. Reading access was checked for each role.
-**General Maths, tested live:** Test Student passed the T19 quiz 8 out of 8 at phone width, with exam figures and labels showing, and its questions went into the daily review.
+**Not tested:** #79 in a real quiz while signed in; anything on a real iPhone or iPad; the drafts in the app; the pages from #70 to #78 while signed in.
 
-**Merged later that day (Nimesh's yes):** #70, the student home page with one card per subject, and study days per subject on the parent page; and #71, app feedback, with its database change applied and the privacy page updated. Not tried signed in yet. Also #72 (a symbol and tint for each subject) and #73 (quiz one question at a time, help with typing equations). And #76, feedback pins and a board, with its database change applied and the privacy page updated. Not tried signed in yet. And #77, one dashboard for parents and mentors (also not tried signed in yet). And #78, students can flag a question, with its database change applied and the privacy page updated (also not tried signed in yet).
+**Merged:** only these notes.
+
+**Choices Nimesh might have made differently**
+- #79 wasn't on the roadmap. It was found while checking answers and is a few lines long.
+- The new questions are mostly number answers (87) and multiple choice (62), with 8 written, so marking them costs almost nothing.
+- Graphs and networks are described in words, so no figures are needed.
+
+**Stuck:** nothing. Skipped because they need the Mac, a device or Nimesh: jobs 5 to 7 and 9.
+
+**Money:** the app's AI has cost 32 US cents so far in December.
+
+**To know:** 1 new note is waiting on the feedback board. There are no open question flags or safety flags.
 
 **Waiting for Nimesh's yes**
-1. Put Test Student's topics back after the test: Chemistry T01 to Practising, and remove the Psychology T04 progress row and its review cards. Test data only. The database tool asks for a confirmation, and nobody was there to give it.
+1. Merge #79 (reasons after a wrong multiple choice answer).
+2. Load the 157 draft questions (read them in the .html file first; each has a number, so single ones can be left out).
+3. Put Test Student's topics back after the Feynman test: Chemistry T01 to Practising, and remove the Psychology T04 progress row and its 31 review cards. Test data only.
 
-**To know:** the mentor page shows one "Please check in" flag from this test (Test Student, 18 December, source `explain`). It isn't a real student.
-
-Merged on 18 December, still to be seen working by a person:
+**Merged on 18 December, still to be seen working by a person**
+- The home page with one card per subject, the quiz one question at a time, help with typing equations, the Feedback button and board, the shared dashboard for parents and mentors, and flags on questions (#70 to #78).
 - The daily review changes topic with each new card, and `19/20` is marked right for 0.95 (live site).
 - The next review question shows from its first line, and the app opens from a home screen icon without browser bars (real iPhone).
 - The parent page shows Test Student's week, with no answers or failed tries (as Test Parent).
@@ -35,10 +48,9 @@ Merged on 18 December, still to be seen working by a person:
 
 1. ☑ **General Maths: topics loaded** (18 December 2026, 20 approved).
 2. ☑ **General Maths: tried as a student** (18 December 2026): quiz passed, review opens.
-3. ☐ **More questions for thin topics,** so a second try can be all new. Under 16 quiz questions: every General Maths topic (the past exams in job 9 will help); Methods T01, T07, T14, T17; Psychology T08, T11, T18; Biology T01.
+3. ☐ **More questions for thin topics,** so a second try can be all new. *157 drafted and checked on 18 December 2026; waiting for Nimesh's yes to load them. Once loaded, every topic in the five subjects has at least 16.*
    Done when: every topic has at least 16 quiz questions.
-4. ☐ **Re-check the original questions' answers** in Chemistry, Biology and Psychology (1,327), without looking at the saved answer first. Make a list for a teacher to sample. *Done so far, all matching: Chemistry number questions (100) and multiple choice up to `source_seq` 5014 (101); all Psychology multiple choice (105); Biology multiple choice and number questions (17 December). Left: Chemistry multiple choice after 5014 (198), Psychology number questions (6), and the written answers in all three.*
-   Done when: every original has been worked twice, and each mismatch is fixed or listed for Nimesh.
+4. ☑ **Re-check the original questions' answers** in Chemistry, Biology and Psychology (18 December 2026): one fault found and fixed. The written answers were checked with the saved answer in view. The list for a teacher to sample is `docs/TEACHER-CHECK.md`; *finding a teacher needs Nimesh.*
 5. ☐ **Three-account test on real devices** (student, parent, mentor; phone, iPad, laptop). *Needs Nimesh for the devices.*
    Done when: each account has been used on each device, and every fault has a pull request.
 6. ☐ **Confirm people and subjects** on the People page. *Needs Nimesh.*
