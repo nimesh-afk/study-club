@@ -19,7 +19,7 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 **Feynman, tested live as Test Student:** a weak explanation (both planted mistakes found, not passed), a strong one (5 of 5, Explained), a good Psychology answer about stress (passed, no flag), and one with a student's own distress inside it (help shown, flag raised, not passed). About 1.0 to 1.4 US cents a try. Reading access was checked for each role.
 **General Maths, tested live:** Test Student passed the T19 quiz 8 out of 8 at phone width, with exam figures and labels showing, and its questions went into the daily review.
 
-**Merged later that day (Nimesh's yes):** #70, the student home page with one card per subject, and study days per subject on the parent page; and #71, app feedback, with its database change applied and the privacy page updated. Not tried signed in yet.
+**Merged later that day (Nimesh's yes):** #70, the student home page with one card per subject, and study days per subject on the parent page; and #71, app feedback, with its database change applied and the privacy page updated. Not tried signed in yet. Also #72 (a symbol and tint for each subject) and #73 (quiz one question at a time, help with typing equations).
 
 **Waiting for Nimesh's yes**
 1. Put Test Student's topics back after the test: Chemistry T01 to Practising, and remove the Psychology T04 progress row and its review cards. Test data only. The database tool asks for a confirmation, and nobody was there to give it.
@@ -79,6 +79,7 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
 
 ## Later
 
+- **Google sign-in: parked by Nimesh, 18 December 2026.** Built in #74; don't merge it, and don't list it as waiting for approval until he brings it up. Still to do: finish the setup in Google Cloud, switch Google on in Supabase (the steps are in #74), then his yes to the log-in and privacy page changes.
 - Reminders (needs a choice about how, and new privacy wording).
 - Tune the review timing from real results.
 - More subjects; English 3&4 needs its own design first.
