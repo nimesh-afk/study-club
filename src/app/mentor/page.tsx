@@ -52,7 +52,7 @@ export default async function MentorHome() {
           </ul>
         </section>
       )}
-      <FeedbackNews userId={profile.id} />
+      {profile.role !== "admin" && <FeedbackNews userId={profile.id} />}
       <p className="mt-2 text-zinc-600">
         Source documents, topics, the question bank and student progress.
       </p>
@@ -118,7 +118,7 @@ export default async function MentorHome() {
             href="/mentor/feedback"
             className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
           >
-            Feedback{waiting ? ` (${waiting} waiting)` : ""} →
+            Feedback board{waiting ? ` (${waiting} new)` : ""} →
           </Link>
         </div>
       )}
