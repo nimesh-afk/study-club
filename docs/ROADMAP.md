@@ -9,7 +9,7 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 ## Last night (night of 18 to 19 December 2026)
 
 **Built**
-- #79: after a quiz, a wrong multiple choice answer shows *why* the right option is right. The explanations were already saved but only the daily review showed them. Waiting for a yes.
+- #79: after a quiz, a wrong multiple choice answer shows *why* the right option is right. The explanations were already saved but only the daily review showed them. Merged 19 December.
 - 157 new questions, as drafts in files, so that every topic has at least 16 quiz questions (job 3): 138 General Maths, 8 Methods, 10 Psychology, 1 Biology. Two files are attached to the nightly build chat of 18 December: `study-club-drafts-2026-12-18.html` to read and `.json` to load. Nothing is in the database.
 
 **Checked**
@@ -34,9 +34,11 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 **To know:** 1 new note is waiting on the feedback board. There are no open question flags or safety flags.
 
 **Waiting for Nimesh's yes**
-1. Merge #79 (reasons after a wrong multiple choice answer).
-2. Load the 157 draft questions (read them in the .html file first; each has a number, so single ones can be left out).
-3. Put Test Student's topics back after the Feynman test: Chemistry T01 to Practising, and remove the Psychology T04 progress row and its 31 review cards. Test data only.
+1. Load the 157 draft questions (read them in the .html file first; each has a number, so single ones can be left out). *Nimesh said yes on 19 December. Not loaded yet: the .json file is only in the nightly build chat of 18 December, so it has to be attached to another chat or loaded from that one.*
+
+**Answered by Nimesh on 19 December**
+- #79 merged; the live deployment succeeded. Still to be seen in a real quiz.
+- Putting Test Student's topics back after the Feynman test: left for now, so don't list it as waiting for approval until he brings it up. Nothing was changed: Chemistry T01 and Psychology T04 (with 31 unused cards) still show Explained. Test data only.
 
 **Merged on 18 December, still to be seen working by a person**
 - The home page with one card per subject, the quiz one question at a time, help with typing equations, the Feedback button and board, the shared dashboard for parents and mentors, and flags on questions (#70 to #78).
@@ -48,7 +50,7 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 
 1. ☑ **General Maths: topics loaded** (18 December 2026, 20 approved).
 2. ☑ **General Maths: tried as a student** (18 December 2026): quiz passed, review opens.
-3. ☐ **More questions for thin topics,** so a second try can be all new. *157 drafted and checked on 18 December 2026; waiting for Nimesh's yes to load them. Once loaded, every topic in the five subjects has at least 16.*
+3. ☐ **More questions for thin topics,** so a second try can be all new. *157 drafted and checked on 18 December 2026; approved by Nimesh on 19 December, not loaded yet. Once loaded, every topic in the five subjects has at least 16.*
    Done when: every topic has at least 16 quiz questions.
 4. ☑ **Re-check the original questions' answers** in Chemistry, Biology and Psychology (18 December 2026): one fault found and fixed. The written answers were checked with the saved answer in view. The list for a teacher to sample is `docs/TEACHER-CHECK.md`; *finding a teacher needs Nimesh.*
 5. ☐ **Three-account test on real devices** (student, parent, mentor; phone, iPad, laptop). *Needs Nimesh for the devices.*
