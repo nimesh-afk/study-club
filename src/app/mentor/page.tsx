@@ -2,12 +2,18 @@ import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { FeedbackNews } from "@/components/feedback-news";
 import { SignedInShell } from "@/components/signed-in-shell";
+import { StudentDashboard, StudentList } from "@/components/student-dashboard";
 import { showDateTime } from "@/lib/dates";
+import { loadDashboards } from "@/lib/progress/dashboards";
 import { createClient } from "@/lib/supabase/server";
 import { reviewSafetyFlag } from "./actions";
 
-export default async function MentorHome() {
+// Mentors (and the admin): safety flags, their students' dashboard, then the tools.
+export default async function MentorHome({ searchParams }: PageProps<"/mentor">) {
   const profile = await requireRole(["mentor", "admin"]);
+  const { student: id } = await searchParams;
+  const students = await loadDashboards();
+  const shown = students.find((s) => s.id === id);
   const supabase = await createClient();
   // RLS: linked mentors and admins only.
   const { data: flags } = await supabase
@@ -26,6 +32,18 @@ export default async function MentorHome() {
       ? await supabase.from("app_feedback").select("id", { count: "exact", head: true }).eq("status", "new")
       : { count: 0 };
   const nameOf = new Map((people ?? []).map((p) => [p.id, p.display_name]));
+
+  if (shown)
+    return (
+      <SignedInShell profile={profile}>
+        <Link href="/mentor" className="text-sm text-zinc-600">
+          ← All students
+        </Link>
+        <div className="mt-2">
+          <StudentDashboard student={shown} />
+        </div>
+      </SignedInShell>
+    );
 
   return (
     <SignedInShell profile={profile}>
@@ -53,10 +71,16 @@ export default async function MentorHome() {
         </section>
       )}
       {profile.role !== "admin" && <FeedbackNews userId={profile.id} />}
-      <p className="mt-2 text-zinc-600">
-        Source documents, topics, the question bank and student progress.
-      </p>
-      <div className="mt-6 flex flex-wrap gap-3">
+      <section className="mt-6">
+        <h2 className="mb-3 text-lg font-semibold">{profile.role === "admin" ? "Every student" : "Your students"}</h2>
+        {students.length > 0 ? (
+          <StudentList students={students} href="/mentor" />
+        ) : (
+          <p className="text-zinc-600">No students yet.</p>
+        )}
+      </section>
+      <h2 className="mt-8 text-lg font-semibold">Tools</h2>
+      <div className="mt-3 flex flex-wrap gap-3">
         <Link
           href="/mentor/sources"
           className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
@@ -74,12 +98,6 @@ export default async function MentorHome() {
           className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
         >
           Question bank →
-        </Link>
-        <Link
-          href="/mentor/students"
-          className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
-        >
-          Students →
         </Link>
         <Link
           href="/mentor/ranking"

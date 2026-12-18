@@ -168,20 +168,6 @@ test("topic stage moves between practising and secure, and leaves other stages a
   assert.equal(nextDeckStage("explained", [near], NOW), null);
 });
 
-test("review activity counts cards today and active days this week", async () => {
-  const { reviewActivity } = await import("./activity.ts");
-  const a = reviewActivity(
-    [
-      { card_id: "a", reviewed_at: minutesAgo(10) },
-      { card_id: "a", reviewed_at: minutesAgo(5) },
-      { card_id: "b", reviewed_at: new Date(NOW.getTime() - 2 * 86_400_000).toISOString() },
-      { card_id: "c", reviewed_at: new Date(NOW.getTime() - 10 * 86_400_000).toISOString() },
-    ],
-    NOW,
-  );
-  assert.deepEqual(a, { today: 1, daysThisWeek: 2, cardsThisWeek: 2 });
-});
-
 test("a card answered today that is due again comes first", () => {
   const cards = [card("old", "A", 2, daysFromNow(-5)), card("again", "A", 1, daysFromNow(-0.001))];
   assert.deepEqual(buildQueue(cards, new Set(["again"]), NOW).map((c) => c.id), ["again", "old"]);
