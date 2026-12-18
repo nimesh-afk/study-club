@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Revealed, ReviewQuestion } from "@/lib/srs/service";
 import { answerCard, rateCard, showAnswer } from "./actions";
+import { AnswerBox } from "@/components/answer-box";
 import { ExamLabel } from "@/components/exam-label";
 import { QuestionFigure } from "@/components/question-figure";
 import { Science } from "@/components/science";
@@ -22,7 +23,7 @@ const RATINGS = [
 // One review card. MCQ and numeric: answer → marked by the app.
 // Written: think or type an answer → see the model answer → rate yourself.
 // Typed written answers stay in the browser; they aren't saved or sent anywhere.
-export function ReviewCard({ question }: { question: ReviewQuestion }) {
+export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion; subjectCode: string }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [revealed, setRevealed] = useState<Revealed | null>(null);
@@ -135,10 +136,12 @@ export function ReviewCard({ question }: { question: ReviewQuestion }) {
 
         {written && (
           <div className="mt-3 flex flex-col gap-3">
-            <label className="flex flex-col gap-1 text-sm">
-              {revealed ? "Your answer" : "Your answer (optional: write it here or in your head; it isn't saved)"}
-              <textarea rows={4} maxLength={3000} readOnly={!!revealed} className={inputClass} />
-            </label>
+            <AnswerBox
+              label={revealed ? "Your answer" : "Your answer (optional: write it here or in your head; it isn't saved)"}
+              subjectCode={subjectCode}
+              rows={4}
+              readOnly={!!revealed}
+            />
             {!revealed && (
               <button
                 type="button"

@@ -1,8 +1,9 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import type { StudentQuestion } from "@/lib/checkpoint/service";
 import { submitCheckpoint, type CheckpointState } from "./actions";
+import { AnswerBox } from "@/components/answer-box";
 import { ExamLabel } from "@/components/exam-label";
 import { QuestionFigure } from "@/components/question-figure";
 import { Science } from "@/components/science";
@@ -29,7 +30,10 @@ function restoreDraft(attemptId: string, form: HTMLFormElement) {
       const answer = answers[field.name];
       if (typeof answer !== "string") continue;
       if (field.type === "radio") (field as HTMLInputElement).checked = field.value === answer;
-      else if (!field.value) field.value = answer;
+      else if (!field.value) {
+        field.value = answer;
+        field.dispatchEvent(new Event("input", { bubbles: true })); // for the preview in AnswerBox
+      }
     }
   } catch {
     // As above.
@@ -39,25 +43,49 @@ function restoreDraft(attemptId: string, form: HTMLFormElement) {
 const inputClass =
   "w-full rounded-lg border border-zinc-300 px-3 py-2.5 text-base outline-none focus:border-zinc-900";
 
+// One question on screen at a time. They all stay in one form (the others are only
+// hidden), so going back keeps the answers and everything is marked together at the end.
 export function QuizForm({
   attemptId,
   objectiveId,
+  subjectCode,
   questions,
 }: {
   attemptId: string;
   objectiveId: string;
+  subjectCode: string;
   questions: StudentQuestion[];
 }) {
   const [state, formAction, pending] = useActionState(submitCheckpoint, initialState);
-  // Time goes to the question whose answer changes: reading and thinking come before that.
+  const [step, setStep] = useState(0);
+  const [answered, setAnswered] = useState<ReadonlySet<string>>(new Set());
+  const [gap, setGap] = useState(""); // which questions still need an answer
   const lap = useAnswerClock();
   const times = useRef(new Map<string, number>());
   const formRef = useRef<HTMLFormElement>(null);
   const sent = useRef(false);
+  const last = questions.length - 1;
+
+  function answeredNow(form: HTMLFormElement): Set<string> {
+    const data = new FormData(form);
+    return new Set(questions.filter((q) => String(data.get(`q_${q.id}`) ?? "").trim()).map((q) => q.id));
+  }
+
   useEffect(() => {
-    if (formRef.current) restoreDraft(attemptId, formRef.current);
+    const form = formRef.current;
+    // After the page reloads: put the answers back and carry on at the first question without one.
+    const frame = requestAnimationFrame(() => {
+      if (!form) return;
+      restoreDraft(attemptId, form);
+      const done = answeredNow(form);
+      if (done.size === 0) return;
+      setAnswered(done);
+      const next = questions.findIndex((q) => !done.has(q.id));
+      setStep(next === -1 ? questions.length - 1 : next);
+    });
     // After marking, this form is replaced by the results. If marking fails it stays.
     return () => {
+      cancelAnimationFrame(frame);
       if (!sent.current) return;
       try {
         sessionStorage.removeItem(draftKey(attemptId));
@@ -65,14 +93,46 @@ export function QuizForm({
         // As above.
       }
     };
+    // Once per attempt: `questions` is a new list on every render from the server.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attemptId]);
+
+  // The time since the last move belongs to the question that was on screen.
+  function saveTime() {
+    const id = questions[step].id;
+    times.current.set(id, (times.current.get(id) ?? 0) + lap());
+  }
+
+  function goTo(next: number) {
+    if (next === step) return;
+    saveTime();
+    setStep(next);
+    // Start at the top of the new question, for eyes and for screen readers.
+    requestAnimationFrame(() => {
+      const form = formRef.current;
+      if (form && form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: "start" });
+      form?.querySelector<HTMLElement>("fieldset:not([hidden]) legend")?.focus({ preventScroll: true });
+    });
+  }
+
   return (
     <form
       ref={formRef}
+      // Checked below instead: the browser can't point at an empty box on a hidden question.
+      noValidate
       // Submitted by hand (not action=) so React doesn't clear the answers if
       // marking fails and the student needs to submit again.
       onSubmit={(e) => {
         e.preventDefault();
+        if (pending) return;
+        if (step < last) return goTo(step + 1); // "Next", or Enter in a number box
+        const done = answeredNow(e.currentTarget);
+        const empty = questions.flatMap((q, i) => (done.has(q.id) ? [] : [i]));
+        if (empty.length > 0) {
+          setGap(`Still to answer: question ${empty.map((i) => i + 1).join(", ")}.`);
+          return goTo(empty[0]);
+        }
+        saveTime();
         const data = new FormData(e.currentTarget);
         for (const [id, ms] of times.current) data.set(`t_${id}`, String(Math.round(ms)));
         sent.current = true;
@@ -83,16 +143,38 @@ export function QuizForm({
         if (!name?.startsWith("q_")) return;
         sent.current = false;
         saveDraft(attemptId, e.currentTarget);
-        const id = name.slice(2);
-        times.current.set(id, (times.current.get(id) ?? 0) + lap());
+        setAnswered(answeredNow(e.currentTarget));
+        setGap("");
       }}
-      className="flex flex-col gap-6"
+      className="flex scroll-mt-4 flex-col gap-4"
     >
       <input type="hidden" name="attempt_id" value={attemptId} />
       <input type="hidden" name="objective_id" value={objectiveId} />
+
+      <nav aria-label="Questions" className="flex flex-wrap gap-1.5">
+        {questions.map((q, i) => {
+          const done = answered.has(q.id);
+          return (
+            <button
+              key={q.id}
+              type="button"
+              onClick={() => goTo(i)}
+              disabled={pending}
+              aria-current={i === step ? "step" : undefined}
+              aria-label={`Question ${i + 1}${done ? ", answered" : ""}`}
+              className={`h-9 w-9 rounded-full border text-sm font-medium ${
+                done ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 text-zinc-700"
+              } ${i === step ? "ring-2 ring-zinc-900 ring-offset-2" : ""}`}
+            >
+              {i + 1}
+            </button>
+          );
+        })}
+      </nav>
+
       {questions.map((q, i) => (
-        <fieldset key={q.id} className="rounded-xl border border-zinc-200 p-4">
-          <legend className="px-1 text-sm font-medium text-zinc-600">
+        <fieldset key={q.id} hidden={i !== step} className="min-w-0 rounded-xl border border-zinc-200 p-4">
+          <legend tabIndex={-1} className="px-1 text-sm font-medium text-zinc-600 outline-none">
             Question {i + 1} of {questions.length}
             {q.marks ? ` · ${q.marks} mark${q.marks > 1 ? "s" : ""}` : ""}
           </legend>
@@ -103,8 +185,11 @@ export function QuizForm({
           {q.kind === "mcq" && q.options && (
             <div className="mt-3 flex flex-col gap-2">
               {q.options.map((o) => (
-                <label key={o.label} className="flex items-start gap-3 rounded-lg border border-zinc-200 p-3">
-                  <input type="radio" name={`q_${q.id}`} value={o.label} required className="mt-1" />
+                <label
+                  key={o.label}
+                  className="flex items-start gap-3 rounded-lg border border-zinc-200 p-3 has-checked:border-zinc-900 has-checked:bg-zinc-50"
+                >
+                  <input type="radio" name={`q_${q.id}`} value={o.label} className="mt-1" />
                   <span>
                     <span className="font-medium">{o.label}.</span> <Science text={o.text} />
                   </span>
@@ -116,24 +201,41 @@ export function QuizForm({
             <label className="mt-3 flex flex-col gap-1 text-sm">
               Your answer (a number{q.unit && <>, in <Science text={q.unit} /></>}; e.g. 0.025, -3/8 or 2.5 x 10^-2)
               {/* Not "decimal": the iPhone number pad has no minus sign, slash or ^. */}
-              <input name={`q_${q.id}`} inputMode="text" autoComplete="off" required className={inputClass} />
+              <input name={`q_${q.id}`} inputMode="text" autoComplete="off" className={inputClass} />
             </label>
           )}
           {q.kind === "short" && (
-            <label className="mt-3 flex flex-col gap-1 text-sm">
-              Your answer
-              <textarea name={`q_${q.id}`} rows={3} maxLength={3000} required className={inputClass} />
-            </label>
+            <div className="mt-3">
+              <AnswerBox label="Your answer" subjectCode={subjectCode} name={`q_${q.id}`} rows={3} />
+            </div>
           )}
         </fieldset>
       ))}
-      <button
-        type="submit"
-        disabled={pending}
-        className="self-start rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
-      >
-        {pending ? "Marking…" : "Submit answers"}
-      </button>
+
+      {gap && (
+        <p role="alert" className="text-sm text-red-700">
+          {gap}
+        </p>
+      )}
+      <div className="flex gap-3">
+        {step > 0 && (
+          <button
+            type="button"
+            onClick={() => goTo(step - 1)}
+            disabled={pending}
+            className="rounded-lg border border-zinc-300 px-4 py-2.5 font-medium disabled:opacity-50"
+          >
+            Back
+          </button>
+        )}
+        <button
+          type="submit"
+          disabled={pending}
+          className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
+        >
+          {pending ? "Marking…" : step < last ? "Next" : "Submit answers"}
+        </button>
+      </div>
       {state.message && (
         <p role="status" className={state.isError ? "text-red-700" : "text-green-700"}>
           {state.message}

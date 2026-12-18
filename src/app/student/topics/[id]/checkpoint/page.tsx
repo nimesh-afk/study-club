@@ -86,7 +86,7 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
 
       {shown?.status === "open" && (
         <section className="mt-6">
-          <QuizForm attemptId={shown.id} objectiveId={id} questions={questions} />
+          <QuizForm attemptId={shown.id} objectiveId={id} subjectCode={subjectCode} questions={questions} />
         </section>
       )}
 
