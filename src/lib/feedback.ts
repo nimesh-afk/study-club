@@ -24,7 +24,7 @@ export function areaFromPath(role: Role, path: string): string {
   if (role === "mentor" || role === "admin") {
     if (path === "/mentor") return "Mentor home";
     if (path.startsWith("/mentor/people")) return "People";
-    if (/^\/mentor\/(objectives|questions|sources)/.test(path)) return "Topics and questions";
+    if (/^\/mentor\/(objectives|questions|sources|flags)/.test(path)) return "Topics and questions";
     if (/^\/mentor\/(students|ranking)/.test(path)) return "Students and ranking";
     if (/^\/mentor\/(notes|explanations)/.test(path)) return "Notes and explanations";
   }

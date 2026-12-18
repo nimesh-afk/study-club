@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useRef, useState } from "re
 import type { StudentQuestion } from "@/lib/checkpoint/service";
 import { submitCheckpoint, type CheckpointState } from "./actions";
 import { AnswerBox } from "@/components/answer-box";
+import { FlagQuestion } from "@/components/flag-question";
 import { ExamLabel } from "@/components/exam-label";
 import { QuestionFigure } from "@/components/question-figure";
 import { Science } from "@/components/science";
@@ -209,6 +210,7 @@ export function QuizForm({
               <AnswerBox label="Your answer" subjectCode={subjectCode} name={`q_${q.id}`} rows={3} />
             </div>
           )}
+          <FlagQuestion questionId={q.id} place="quiz" answerShown={false} />
         </fieldset>
       ))}
 

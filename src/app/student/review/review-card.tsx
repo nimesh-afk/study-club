@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { Revealed, ReviewQuestion } from "@/lib/srs/service";
 import { answerCard, rateCard, showAnswer } from "./actions";
 import { AnswerBox } from "@/components/answer-box";
+import { FlagQuestion } from "@/components/flag-question";
 import { ExamLabel } from "@/components/exam-label";
 import { QuestionFigure } from "@/components/question-figure";
 import { Science } from "@/components/science";
@@ -216,6 +217,7 @@ export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion
         </section>
       )}
 
+      <FlagQuestion questionId={question.questionId} place="review" answerShown={revealed !== null} />
       {message && <p role="status" className="text-sm text-zinc-600">{message}</p>}
     </div>
   );
