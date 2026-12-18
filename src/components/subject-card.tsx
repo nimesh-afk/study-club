@@ -5,6 +5,7 @@ import { Collapsible } from "@/components/collapsible";
 import { SubjectTopics, type DashboardSubject, type DashboardTopic } from "@/components/progress-dashboard";
 import { ProgressRing } from "@/components/progress-ring";
 import { ReviewLink } from "@/components/review-links";
+import { SubjectSymbol, subjectLook } from "@/components/subject-look";
 import { SubjectWeek } from "@/components/study-week";
 import { topicPace } from "@/lib/progress/plan";
 import { percent, type Score } from "@/lib/progress/scores";
@@ -35,50 +36,55 @@ export function SubjectCard({
   const pace = topicPace(done, topics.length, new Date());
   const next = nextQuizTopic(topics, stageOf);
   return (
-    <section className="rounded-xl border border-zinc-200 p-4">
-      <div className="flex items-center gap-4">
-        <ProgressRing value={percent(done, topics.length)} />
-        <div className="min-w-0">
-          <h2 className="text-lg font-semibold">{subject.name}</h2>
-          <p className="text-sm">
-            {done} of {topics.length} topics complete
-          </p>
-          {pace && <p className={`text-sm ${pace.behind ? "font-medium text-amber-800" : "text-zinc-600"}`}>{pace.text}</p>}
+    <section className="overflow-hidden rounded-xl border border-zinc-200">
+      <div className={`flex items-center gap-3 px-4 py-3 ${subjectLook(subject.code).tint}`}>
+        <SubjectSymbol code={subject.code} />
+        <h2 className="text-lg font-semibold">{subject.name}</h2>
+      </div>
+      <div className="p-4">
+        <div className="flex items-center gap-4">
+          <ProgressRing value={percent(done, topics.length)} />
+          <div className="min-w-0">
+            <p className="font-medium">
+              {done} of {topics.length} topics complete
+            </p>
+            {pace && <p className={`text-sm ${pace.behind ? "font-medium text-amber-800" : "text-zinc-600"}`}>{pace.text}</p>}
+          </div>
         </div>
-      </div>
 
-      <div className="mt-4">
-        <SubjectWeek week={week} />
-      </div>
+        <div className="mt-4">
+          <SubjectWeek week={week} />
+        </div>
 
-      <div className="mt-4 flex flex-col gap-2">
-        {queue ? (
-          <ReviewLink subject={subject} queue={queue} title="Daily review" questions={questions} />
-        ) : (
-          <p className="text-sm text-zinc-600">Daily review starts after your first quiz in this subject.</p>
-        )}
-        {next && (
-          <Link
-            href={`/student/topics/${next.id}`}
-            className="flex items-center justify-between gap-3 rounded-xl border border-zinc-300 p-4 hover:bg-zinc-50"
-          >
-            <span>
-              <span className="block font-semibold">Next quiz</span>
-              <span className="block text-sm text-zinc-600">{next.title ?? next.statement}</span>
-            </span>
-            <span aria-hidden>→</span>
-          </Link>
-        )}
-      </div>
+        <div className="mt-4 flex flex-col gap-2">
+          {queue ? (
+            <ReviewLink subject={subject} queue={queue} title="Daily review" questions={questions} />
+          ) : (
+            <p className="text-sm text-zinc-600">Daily review starts after your first quiz in this subject.</p>
+          )}
+          {next && (
+            <Link
+              href={`/student/topics/${next.id}`}
+              className="flex items-center justify-between gap-3 rounded-xl border border-zinc-300 p-4 hover:bg-zinc-50"
+            >
+              <span>
+                <span className="block font-semibold">Next quiz</span>
+                <span className="block text-sm text-zinc-600">{next.title ?? next.statement}</span>
+              </span>
+              <span aria-hidden>→</span>
+            </Link>
+          )}
+        </div>
 
-      <Collapsible
-        id={`${studentId}:${subject.id}:topics`}
-        defaultOpen={false}
-        className="mt-2 rounded-xl border border-zinc-200"
-        summary={<h3 className="font-semibold">All topics and scores</h3>}
-      >
-        <SubjectTopics studentId={studentId} subject={subject} topics={topics} stageOf={stageOf} scores={scores} linkTopics />
-      </Collapsible>
+        <Collapsible
+          id={`${studentId}:${subject.id}:topics`}
+          defaultOpen={false}
+          className="mt-2 rounded-xl border border-zinc-200"
+          summary={<h3 className="font-semibold">All topics and scores</h3>}
+        >
+          <SubjectTopics studentId={studentId} subject={subject} topics={topics} stageOf={stageOf} scores={scores} linkTopics />
+        </Collapsible>
+      </div>
     </section>
   );
 }
