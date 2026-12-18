@@ -1,15 +1,20 @@
-// The progress dashboard: how much of each subject is done, and how the
-// student is going on each topic's questions. The whole dashboard is on the
-// parent page; the student's home page uses SubjectTopics inside its own cards
-// (subject-card.tsx). Subjects and areas of study open and close. The caller
-// fetches the data and checks access.
+// One subject's topics with the student's stage and score on each. Used on the
+// student's home page (topics are links) and the dashboard for parents and mentors
+// (no links). The caller fetches the data and checks access.
 import Link from "next/link";
 import { Collapsible } from "@/components/collapsible";
 import { groupByArea } from "@/lib/areas";
-import { STAGE_STYLE } from "@/components/student-progress";
 import { STAGE_LABEL, canStartTopic, reached, type Stage } from "@/lib/progress/stages";
-import { topicPace } from "@/lib/progress/plan";
 import { addScores, needsPractice, percent, type Score } from "@/lib/progress/scores";
+
+const STAGE_STYLE: Record<Stage, string> = {
+  locked: "bg-zinc-100 text-zinc-700",
+  notes_in: "bg-blue-100 text-blue-900",
+  checkpoint_passed: "bg-indigo-100 text-indigo-900",
+  practising: "bg-amber-100 text-amber-900",
+  secure: "bg-green-100 text-green-900",
+  explained: "bg-green-200 text-green-950",
+};
 
 export type DashboardSubject = { id: string; name: string; grouping_label: string };
 export type DashboardTopic = {
@@ -24,9 +29,9 @@ export type DashboardTopic = {
 };
 
 // The numbers are always written next to the bar, so the bar itself is hidden from screen readers.
-function Bar({ value, thick }: { value: number; thick?: boolean }) {
+function Bar({ value }: { value: number }) {
   return (
-    <div aria-hidden className={`overflow-hidden rounded bg-zinc-200 ${thick ? "h-3" : "h-1.5"}`}>
+    <div aria-hidden className="h-1.5 overflow-hidden rounded bg-zinc-200">
       <div className="h-full rounded bg-zinc-900" style={{ width: `${value}%` }} />
     </div>
   );
@@ -37,66 +42,6 @@ function Stat({ value, label }: { value: string; label: string }) {
     <div className="rounded-lg bg-zinc-50 p-3">
       <p className="text-xl font-semibold">{value}</p>
       <p className="text-sm text-zinc-600">{label}</p>
-    </div>
-  );
-}
-
-export function ProgressDashboard({
-  studentId,
-  subjects,
-  topics,
-  stageOf,
-  scores,
-}: {
-  studentId: string;
-  subjects: DashboardSubject[];
-  topics: DashboardTopic[];
-  stageOf: (topicId: string) => Stage;
-  scores: Map<string, Score>;
-}) {
-  const withTopics = subjects.filter((s) => topics.some((t) => t.subject_id === s.id));
-  if (withTopics.length === 0) return <p className="text-zinc-600">No topics are ready yet.</p>;
-  const started = (t: DashboardTopic) => stageOf(t.id) !== "locked" || scores.has(t.id);
-  const nothingStarted = !topics.some(started);
-
-  return (
-    <div className="flex flex-col gap-4">
-      {withTopics.map((subject, subjectIndex) => {
-        const list = topics.filter((t) => t.subject_id === subject.id);
-        const done = list.filter((t) => reached(stageOf(t.id), "checkpoint_passed")).length;
-        const pace = topicPace(done, list.length, new Date());
-        const subjectStarted = list.some(started);
-        return (
-          <Collapsible
-            key={subject.id}
-            id={`${studentId}:${subject.id}`}
-            // Open what the student is working on; for a new student, the first subject.
-            defaultOpen={subjectStarted || (nothingStarted && subjectIndex === 0)}
-            className="rounded-xl border border-zinc-200"
-            summary={
-              <>
-                <h2 className="text-lg font-semibold">{subject.name}</h2>
-                <p className="mt-1 mb-1.5 text-sm">
-                  <strong>{percent(done, list.length)}% complete</strong> · {done} of {list.length} topics
-                </p>
-                <Bar value={percent(done, list.length)} thick />
-                {pace && (
-                  <p className={`mt-1.5 text-sm ${pace.behind ? "font-medium text-amber-800" : "text-zinc-600"}`}>{pace.text}</p>
-                )}
-              </>
-            }
-          >
-            <SubjectTopics
-              studentId={studentId}
-              subject={subject}
-              topics={list}
-              stageOf={stageOf}
-              scores={scores}
-            />
-          </Collapsible>
-        );
-      })}
-      <ScoresNote />
     </div>
   );
 }
