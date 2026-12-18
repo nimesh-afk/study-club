@@ -400,8 +400,8 @@ npm test           # once tests are set up
 - **Approved questions:** CHEM34 1,067 · BIOL34 615 · PSYC34 474 · METH34 358 · GENM34 182 (2,696 in total). No drafts in the database, and none waiting for a figure.
 - **Nightly runs:** two scheduled tasks in Nimesh's Claude account, "Study Club nightly build" (10:38 pm Melbourne) and "Study Club morning report" (6:22 am). They run in the cloud and can't reach the Mac. Each build updates "Last night" in the roadmap, and the report is written from it.
 - **Tested 18 Dec 2026 on the live site as Test Student, at phone width:** a full daily review session (Chemistry), a quiz (Methods, Normal distribution) and the home page. They work; the faults found are fixed in #57 to #59. The year plan's messages were checked by running its code at ten dates in 2027, because it only starts on 1 January.
-- **Not checked yet:** no person has checked the original questions' answers (`ai_suggested`: 745 CHEM34, 321 BIOL34, 261 PSYC34, 142 GENM34, 38 METH34). Nothing has been tested on a real iPhone or iPad. The new parent page has only been seen with made-up data.
-- **Thin topics:** General Maths has 7 to 12 quiz questions for each topic, so many tries at a quiz show the same ones.
+- **Not checked yet:** Claude has worked the Chemistry, Biology and Psychology originals twice (finished 18 December), but no person has checked any original question's answer; a teacher could start with `docs/TEACHER-CHECK.md` (`ai_suggested`: 745 CHEM34, 321 BIOL34, 261 PSYC34, 142 GENM34, 38 METH34). Nothing has been tested on a real iPhone or iPad. The new parent page has only been seen with made-up data.
+- **Thin topics:** General Maths has 7 to 12 quiz questions for each topic, so many tries at a quiz show the same ones. 157 drafts that bring every topic to 16 are in the nightly build chat of 18 December, waiting for a yes (when loaded: `source_seq` and `source_ref` are already in the file).
 
 **Live:** https://study-club-dun.vercel.app · Vercel team `mithuru`, Hobby plan, functions in `syd1`.
 Preview links look like `https://study-club-git-<branch>-mithuru.vercel.app` (Vercel login required to view).
