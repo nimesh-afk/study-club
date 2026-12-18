@@ -1,19 +1,19 @@
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
-import { ProgressDashboard } from "@/components/progress-dashboard";
+import { ScoresNote } from "@/components/progress-dashboard";
 import { MyRatings } from "@/components/my-ratings";
-import { ReviewLinks } from "@/components/review-links";
-import { NextQuizzes } from "@/components/next-quizzes";
-import { StudyWeekStrip } from "@/components/study-week";
+import { SubjectCard } from "@/components/subject-card";
+import { PLAN } from "@/lib/progress/plan";
 import { loadStudentAnswers } from "@/lib/progress/service";
-import { studyWeek } from "@/lib/progress/week";
+import { subjectWeek, weekTotal } from "@/lib/progress/week";
 import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ownRating } from "@/lib/ratings/service";
 import { countQuestions, ensureDeck, loadQueues } from "@/lib/srs/service";
 
-// The student's home: daily review, then every topic with their progress on it.
+// The student's home: one card per subject (progress, study days, daily review,
+// next quiz, topics), then their ratings.
 export default async function StudentHome() {
   const profile = await requireRole(["student"]);
   const supabase = await createClient();
@@ -35,9 +35,14 @@ export default async function StudentHome() {
   ]);
   const stages = new Map((progress ?? []).map((p) => [p.objective_id, p.stage as Stage]));
   const stageOf = (id: string) => stages.get(id) ?? "locked";
-  const week = studyWeek([...answers.quizTimes, ...answers.reviewTimes], new Date());
   // A subject with no topics yet (still being set up) has nothing to rate.
   const readySubjects = (subjects ?? []).filter((s) => (topics ?? []).some((t) => t.subject_id === s.id));
+  const now = new Date();
+  const cards = readySubjects.map((subject) => {
+    const list = (topics ?? []).filter((t) => t.subject_id === subject.id);
+    return { subject, list, week: subjectWeek([...answers.quizzes, ...answers.reviews], list, now) };
+  });
+  const total = weekTotal(cards.map((c) => c.week));
 
   // RLS: only the subjects this student is enrolled in. Only their own rating leaves the server.
   const ratings = await Promise.all(
@@ -45,7 +50,7 @@ export default async function StudentHome() {
   );
 
   const questionCounts = new Map(
-    await Promise.all((subjects ?? []).map(async (s) => [s.id, await countQuestions(admin, s.id)] as const)),
+    await Promise.all(readySubjects.map(async (s) => [s.id, await countQuestions(admin, s.id)] as const)),
   );
 
   return (
@@ -60,33 +65,38 @@ export default async function StudentHome() {
           : "Written quiz answers are marked by an AI, not a person."}
       </p>
 
-      <section className="mt-6">
-        <h2 className="mb-2 font-semibold">This week</h2>
-        <StudyWeekStrip week={week} />
-      </section>
-
-      <section className="mt-8">
-        <h2 className="mb-2 font-semibold">Daily review</h2>
-        {queues.size > 0 ? (
-          <ReviewLinks subjects={subjects ?? []} queues={queues} questionCounts={questionCounts} />
-        ) : (
-          <p className="text-sm text-zinc-600">Nothing yet. Your first checkpoint quiz adds questions here.</p>
-        )}
-      </section>
-
-      <NextQuizzes subjects={subjects ?? []} topics={topics ?? []} stageOf={stageOf} />
+      {cards.length > 0 ? (
+        <>
+          <p className="mt-4 rounded-xl bg-zinc-50 p-4">
+            <strong>
+              {total.studied} of {total.goal} study days this week
+            </strong>
+            <span className="mt-1 block text-sm text-zinc-600">
+              Aim for {PLAN.studyDaysPerWeek} days in each subject. A day counts when you do a quiz or daily review in it.
+            </span>
+          </p>
+          <div className="mt-4 mb-4 flex flex-col gap-4">
+            {cards.map(({ subject, list, week }) => (
+              <SubjectCard
+                key={subject.id}
+                studentId={profile.id}
+                subject={subject}
+                topics={list}
+                stageOf={stageOf}
+                scores={answers.scores}
+                week={week}
+                queue={queues.get(subject.id)}
+                questions={questionCounts.get(subject.id) ?? 0}
+              />
+            ))}
+          </div>
+          <ScoresNote />
+        </>
+      ) : (
+        <p className="mt-6 text-zinc-600">No topics are ready yet.</p>
+      )}
 
       {ratings.length > 0 && <MyRatings ratings={ratings} />}
-
-      <h2 className="mt-8 mb-2 font-semibold">My progress</h2>
-      <ProgressDashboard
-        studentId={profile.id}
-        linkTopics
-        subjects={subjects ?? []}
-        topics={topics ?? []}
-        stageOf={stageOf}
-        scores={answers.scores}
-      />
     </SignedInShell>
   );
 }

@@ -1,5 +1,5 @@
 // Study days: which days this week a student studied, against the year plan's
-// goal (5 days a week). A weekly goal, not a daily streak: a day off never
+// goal (5 days a week in each subject). A weekly goal, not a daily streak: a day off never
 // "breaks" anything. Pure functions, no I/O. Weeks run Monday to Sunday, Melbourne time.
 import { PLAN, melbourneDate } from "./plan.ts";
 
@@ -43,6 +43,24 @@ export function studyWeek(times: string[], now: Date): StudyWeek {
     studied,
     goal,
     weeksInARow,
+  };
+}
+
+// Something a student did on a topic, and when.
+export type Studied = { topicId: string; at: string };
+
+// The study week in one subject: only what was done on that subject's topics counts.
+export function subjectWeek(studied: Studied[], subjectTopics: { id: string }[], now: Date): StudyWeek {
+  const ids = new Set(subjectTopics.map((t) => t.id));
+  return studyWeek(studied.filter((s) => ids.has(s.topicId)).map((s) => s.at), now);
+}
+
+// All subjects together, each with its own goal. Extra days in one subject don't
+// make up for another, so the total only reaches the goal when every subject has.
+export function weekTotal(weeks: StudyWeek[]): { studied: number; goal: number } {
+  return {
+    studied: weeks.reduce((sum, w) => sum + Math.min(w.studied, w.goal), 0),
+    goal: weeks.reduce((sum, w) => sum + w.goal, 0),
   };
 }
 

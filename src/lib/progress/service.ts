@@ -5,15 +5,16 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { AttemptResult } from "@/lib/checkpoint/service";
 import { topicScores, type AnswerRecord, type Score } from "./scores";
+import type { Studied } from "./week";
 
 const PAGE = 1000; // Supabase returns at most 1,000 rows at a time.
 const GOOD = 3; // Written answers rate themselves: Good or Easy counts as right.
 
 export type StudentAnswers = {
   scores: Map<string, Score>; // by topic
-  // When things were answered, for study days: one time per quiz and per review answer.
-  quizTimes: string[];
-  reviewTimes: string[];
+  // For study days: every quiz marked, and every review question answered.
+  quizzes: Studied[];
+  reviews: Studied[];
 };
 
 export async function loadStudentAnswers(
@@ -21,8 +22,8 @@ export async function loadStudentAnswers(
   studentId: string,
 ): Promise<StudentAnswers> {
   const answers: AnswerRecord[] = [];
-  const quizTimes: string[] = [];
-  const reviewTimes: string[] = [];
+  const quizzes: Studied[] = [];
+  const reviews: Studied[] = [];
 
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await admin
@@ -34,7 +35,7 @@ export async function loadStudentAnswers(
       .range(from, from + PAGE - 1);
     if (error) throw new Error("Could not load quiz scores.");
     for (const attempt of data) {
-      quizTimes.push(attempt.marked_at);
+      quizzes.push({ topicId: attempt.objective_id, at: attempt.marked_at });
       for (const r of (attempt.results ?? []) as AttemptResult[])
         if (!r.unmarked)
           answers.push({ questionId: r.question_id, topicId: attempt.objective_id, right: r.correct, at: attempt.marked_at });
@@ -51,17 +52,18 @@ export async function loadStudentAnswers(
       .range(from, from + PAGE - 1);
     if (error) throw new Error("Could not load review scores.");
     for (const log of data) {
-      reviewTimes.push(log.reviewed_at);
       const card = log.cards as unknown as { question_id: string; objective_id: string } | null;
-      if (card)
+      if (card) {
+        reviews.push({ topicId: card.objective_id, at: log.reviewed_at });
         answers.push({
           questionId: card.question_id,
           topicId: card.objective_id,
           right: log.correct ?? log.rating >= GOOD,
           at: log.reviewed_at,
         });
+      }
     }
     if (data.length < PAGE) break;
   }
-  return { scores: topicScores(answers), quizTimes, reviewTimes };
+  return { scores: topicScores(answers), quizzes, reviews };
 }

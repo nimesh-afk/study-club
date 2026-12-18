@@ -48,3 +48,12 @@ export function canStartTopic(
     .filter((t) => t.sort_order < topic.sort_order)
     .every((t) => reached(stageOf(t.id), "checkpoint_passed"));
 }
+
+// The next quiz to suggest in a subject: the first topic, in topic order, that is
+// open and not passed yet. Any open topic can still be taken.
+export function nextQuizTopic<T extends Parameters<typeof canStartTopic>[0]>(
+  topics: T[],
+  stageOf: (topicId: string) => Stage,
+): T | undefined {
+  return topics.find((t) => !reached(stageOf(t.id), "checkpoint_passed") && canStartTopic(t, topics, stageOf));
+}

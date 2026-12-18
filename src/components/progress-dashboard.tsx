@@ -1,7 +1,8 @@
 // The progress dashboard: how much of each subject is done, and how the
-// student is going on each topic's questions. It is the student's home page
-// (topics are links) and the parent page (no links). Subjects and areas of
-// study open and close. The caller fetches the data and checks access.
+// student is going on each topic's questions. The whole dashboard is on the
+// parent page; the student's home page uses SubjectTopics inside its own cards
+// (subject-card.tsx). Subjects and areas of study open and close. The caller
+// fetches the data and checks access.
 import Link from "next/link";
 import { Collapsible } from "@/components/collapsible";
 import { groupByArea } from "@/lib/areas";
@@ -42,14 +43,12 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 export function ProgressDashboard({
   studentId,
-  linkTopics = false,
   subjects,
   topics,
   stageOf,
   scores,
 }: {
   studentId: string;
-  linkTopics?: boolean;
   subjects: DashboardSubject[];
   topics: DashboardTopic[];
   stageOf: (topicId: string) => Stage;
@@ -64,10 +63,7 @@ export function ProgressDashboard({
     <div className="flex flex-col gap-4">
       {withTopics.map((subject, subjectIndex) => {
         const list = topics.filter((t) => t.subject_id === subject.id);
-        const isDone = (t: DashboardTopic) => reached(stageOf(t.id), "checkpoint_passed");
-        const done = list.filter(isDone).length;
-        const secure = list.filter((t) => reached(stageOf(t.id), "secure")).length;
-        const total = addScores(list.map((t) => scores.get(t.id)));
+        const done = list.filter((t) => reached(stageOf(t.id), "checkpoint_passed")).length;
         const pace = topicPace(done, list.length, new Date());
         const subjectStarted = list.some(started);
         return (
@@ -90,63 +86,101 @@ export function ProgressDashboard({
               </>
             }
           >
-            <div className="px-3 pb-3 sm:px-4 sm:pb-4">
-              <div className="grid grid-cols-2 gap-2">
-                <Stat
-                  value={total.tried ? `${percent(total.right, total.tried)}%` : "–"}
-                  label={total.tried ? `questions right (${total.right} of ${total.tried} tried)` : "no questions tried yet"}
-                />
-                <Stat value={`${secure} of ${list.length}`} label="topics secure (remembered over weeks)" />
-              </div>
-
-              {groupByArea(list, subject.grouping_label).map((group, groupIndex) => (
-                <Collapsible
-                  key={group.topics[0].id}
-                  id={`${studentId}:${group.topics[0].id}`}
-                  defaultOpen={group.topics.some(started) || (!subjectStarted && groupIndex === 0)}
-                  className="mt-3 rounded-xl border border-zinc-200"
-                  summary={
-                    <>
-                      <h3 className="text-sm font-medium">{group.label}</h3>
-                      <p className="mt-0.5 text-sm text-zinc-600">
-                        {group.topics.filter(isDone).length} of {group.topics.length} complete
-                      </p>
-                    </>
-                  }
-                >
-                  <ul className="divide-y divide-zinc-200 border-t border-zinc-200">
-                    {group.topics.map((t) => {
-                      const row = (
-                        <TopicRow
-                          topic={t}
-                          stage={stageOf(t.id)}
-                          open={canStartTopic(t, list, stageOf)}
-                          score={scores.get(t.id)}
-                        />
-                      );
-                      return (
-                        <li key={t.id}>
-                          {linkTopics ? (
-                            <Link href={`/student/topics/${t.id}`} className="block px-4 py-3 hover:bg-zinc-50">
-                              {row}
-                            </Link>
-                          ) : (
-                            <div className="px-4 py-3">{row}</div>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </Collapsible>
-              ))}
-            </div>
+            <SubjectTopics
+              studentId={studentId}
+              subject={subject}
+              topics={list}
+              stageOf={stageOf}
+              scores={scores}
+            />
           </Collapsible>
         );
       })}
-      <p className="text-sm text-zinc-600">
-        A topic is complete once its checkpoint quiz is passed. Each question counts once, by the latest answer in a quiz
-        or daily review. In daily review, students rate their own written answers.
-      </p>
+      <ScoresNote />
+    </div>
+  );
+}
+
+export function ScoresNote() {
+  return (
+    <p className="text-sm text-zinc-600">
+      A topic is complete once its checkpoint quiz is passed. Each question counts once, by the latest answer in a quiz or
+      daily review. In daily review, students rate their own written answers.
+    </p>
+  );
+}
+
+// One subject's topics under their areas of study, with scores. The caller draws what goes around it.
+export function SubjectTopics({
+  studentId,
+  subject,
+  topics,
+  stageOf,
+  scores,
+  linkTopics = false,
+}: {
+  studentId: string;
+  subject: DashboardSubject;
+  topics: DashboardTopic[]; // this subject's topics, in order
+  stageOf: (topicId: string) => Stage;
+  scores: Map<string, Score>;
+  linkTopics?: boolean;
+}) {
+  const started = (t: DashboardTopic) => stageOf(t.id) !== "locked" || scores.has(t.id);
+  const isDone = (t: DashboardTopic) => reached(stageOf(t.id), "checkpoint_passed");
+  const subjectStarted = topics.some(started);
+  const secure = topics.filter((t) => reached(stageOf(t.id), "secure")).length;
+  const total = addScores(topics.map((t) => scores.get(t.id)));
+  return (
+    <div className="px-3 pb-3 sm:px-4 sm:pb-4">
+      <div className="grid grid-cols-2 gap-2">
+        <Stat
+          value={total.tried ? `${percent(total.right, total.tried)}%` : "–"}
+          label={total.tried ? `questions right (${total.right} of ${total.tried} tried)` : "no questions tried yet"}
+        />
+        <Stat value={`${secure} of ${topics.length}`} label="topics secure (remembered over weeks)" />
+      </div>
+
+      {groupByArea(topics, subject.grouping_label).map((group, groupIndex) => (
+        <Collapsible
+          key={group.topics[0].id}
+          id={`${studentId}:${group.topics[0].id}`}
+          defaultOpen={group.topics.some(started) || (!subjectStarted && groupIndex === 0)}
+          className="mt-3 rounded-xl border border-zinc-200"
+          summary={
+            <>
+              <h3 className="text-sm font-medium">{group.label}</h3>
+              <p className="mt-0.5 text-sm text-zinc-600">
+                {group.topics.filter(isDone).length} of {group.topics.length} complete
+              </p>
+            </>
+          }
+        >
+          <ul className="divide-y divide-zinc-200 border-t border-zinc-200">
+            {group.topics.map((t) => {
+              const row = (
+                <TopicRow
+                  topic={t}
+                  stage={stageOf(t.id)}
+                  open={canStartTopic(t, topics, stageOf)}
+                  score={scores.get(t.id)}
+                />
+              );
+              return (
+                <li key={t.id}>
+                  {linkTopics ? (
+                    <Link href={`/student/topics/${t.id}`} className="block px-4 py-3 hover:bg-zinc-50">
+                      {row}
+                    </Link>
+                  ) : (
+                    <div className="px-4 py-3">{row}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </Collapsible>
+      ))}
     </div>
   );
 }

@@ -7,7 +7,7 @@ import { ProgressDashboard } from "@/components/progress-dashboard";
 import { loadStudentAnswers } from "@/lib/progress/service";
 import { weakestTopics } from "@/lib/progress/scores";
 import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
-import { countByWeek, isThisWeek, studyWeek } from "@/lib/progress/week";
+import { countByWeek, isThisWeek, subjectWeek } from "@/lib/progress/week";
 import { refreshDeckStages } from "@/lib/srs/service";
 
 // Parents see a progress summary for each linked child (CLAUDE.md 6.2):
@@ -73,9 +73,15 @@ export default async function ParentHome() {
         const myProgress = (progress ?? []).filter((p) => p.student_id === child.id);
         const answers = answersOf.get(child.id);
         const scores = answers?.scores ?? new Map();
-        const reviewTimes = answers?.reviewTimes ?? [];
-        // Not answers.quizTimes: parents are told about quizzes passed, not every try (privacy page).
-        const passedTimes = myProgress.flatMap((p) => (p.checkpoint_passed_at ? [p.checkpoint_passed_at] : []));
+        const reviews = answers?.reviews ?? [];
+        // Not answers.quizzes: parents are told about quizzes passed, not every try (privacy page).
+        const passes = myProgress.flatMap((p) =>
+          p.checkpoint_passed_at ? [{ topicId: p.objective_id, at: p.checkpoint_passed_at }] : [],
+        );
+        const weeks = mySubjects.flatMap((s) => {
+          const list = (topics ?? []).filter((t) => t.subject_id === s.id);
+          return list.length > 0 ? [{ subjectId: s.id, name: s.name, week: subjectWeek([...reviews, ...passes], list, now) }] : [];
+        });
         // A topic's name and subject, for topics of subjects the child takes.
         const named = (topicId: string) => {
           const topic = (topics ?? []).find((t) => t.id === topicId);
@@ -90,8 +96,8 @@ export default async function ParentHome() {
             </h2>
             <ChildSummary
               name={child.display_name}
-              week={studyWeek([...reviewTimes, ...passedTimes], now)}
-              reviewed={countByWeek(reviewTimes, now)}
+              weeks={weeks}
+              reviewed={countByWeek(reviews.map((r) => r.at), now)}
               passed={myProgress.flatMap((p) => {
                 const topic = p.checkpoint_passed_at && isThisWeek(p.checkpoint_passed_at, now) ? named(p.objective_id) : null;
                 return topic ? [topic] : [];
