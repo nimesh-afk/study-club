@@ -44,6 +44,10 @@ export default function PrivacyPage() {
               their maker to do this). The app never receives a recording.
             </li>
             <li>
+              Questions a student flags as wrong or confusing: the reason, any note they write, and a mentor&apos;s reply.
+              These are kept while the student is in the club, unless you ask us to delete them.
+            </li>
+            <li>
               Feedback you send about the app, and the replies to it. With it we keep which page you were on, the name of what you
               tapped and where it was on the screen, your screen size, and your type of device and browser. We don&apos;t take a
               picture of your screen. It&apos;s all kept while you&apos;re in the club,
@@ -60,12 +64,12 @@ export default function PrivacyPage() {
           <h2 className="font-semibold">Who can see it</h2>
           <ul className="mt-1 list-disc pl-5">
             <li>Students see their own work and their own rating, never anyone else&apos;s.</li>
-            <li>Mentors linked to a student see that student&apos;s answers, explanations, notes photos and progress, and how
+            <li>Mentors linked to a student see that student&apos;s answers, flagged questions, explanations, notes photos and progress, and how
               their linked students&apos; ratings compare.</li>
             <li>
               Parents linked to a student see a progress summary (topic stages, how many questions were right in each
               topic, and how much daily review was done),
-              not the student&apos;s answers, explanations, notes or rating.
+              not the student&apos;s answers, flagged questions, explanations, notes or rating.
             </li>
             <li>Only you and the club admin see the feedback you send about the app. It isn&apos;t sent to the AI.</li>
             <li>The club admin can see everything, to run the app.</li>

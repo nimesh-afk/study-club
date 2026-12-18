@@ -31,6 +31,8 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
     profile.role === "admin"
       ? await supabase.from("app_feedback").select("id", { count: "exact", head: true }).eq("status", "new")
       : { count: 0 };
+  // Questions students flagged that still need a decision (RLS: linked students, or all for an admin).
+  const { count: flagged } = await supabase.from("question_flags").select("id", { count: "exact", head: true }).eq("status", "open");
   const nameOf = new Map((people ?? []).map((p) => [p.id, p.display_name]));
 
   if (shown)
@@ -71,6 +73,15 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
         </section>
       )}
       {profile.role !== "admin" && <FeedbackNews userId={profile.id} />}
+      {!!flagged && (
+        <Link
+          href="/mentor/flags"
+          className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 hover:bg-amber-100"
+        >
+          <span>{flagged === 1 ? "1 question flag to check" : `${flagged} question flags to check`}</span>
+          <span aria-hidden>→</span>
+        </Link>
+      )}
       <section className="mt-6">
         <h2 className="mb-3 text-lg font-semibold">{profile.role === "admin" ? "Every student" : "Your students"}</h2>
         {students.length > 0 ? (
@@ -98,6 +109,12 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
           className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
         >
           Question bank →
+        </Link>
+        <Link
+          href="/mentor/flags"
+          className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+        >
+          Flagged questions →
         </Link>
         <Link
           href="/mentor/ranking"

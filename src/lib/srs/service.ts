@@ -165,6 +165,7 @@ export async function countQuestions(admin: Admin, subjectId: string): Promise<n
 
 export type ReviewQuestion = {
   cardId: string;
+  questionId: string; // for flagging it
   reps: number;
   kind: "mcq" | "numeric" | "short" | "extended";
   context: string | null;
@@ -197,6 +198,7 @@ export async function questionForCard(admin: Admin, studentId: string, cardId: s
   const figureUrl = figurePath ? ((await signedFigureUrls(admin, [figurePath])).get(figurePath) ?? null) : null;
   return {
     cardId: card.id as string,
+    questionId: card.question_id as string,
     reps: card.reps as number,
     kind: q.kind as ReviewQuestion["kind"],
     context: (q.context as string | null) ?? null,

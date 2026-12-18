@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { Revealed, ReviewQuestion } from "@/lib/srs/service";
 import { answerCard, rateCard, showAnswer } from "./actions";
 import { AnswerBox } from "@/components/answer-box";
+import { FlagQuestion } from "@/components/flag-question";
 import { ExamLabel } from "@/components/exam-label";
 import { QuestionFigure } from "@/components/question-figure";
 import { Science } from "@/components/science";
@@ -90,6 +91,7 @@ export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion
   return (
     <div ref={cardRef} className="flex scroll-mt-4 flex-col gap-4">
       <section className="rounded-xl border border-zinc-200 p-4">
+        <FlagQuestion questionId={question.questionId} place="review" answerShown={revealed !== null} />
         <p className="text-sm text-zinc-600">
           {question.topicTitle}
           {question.marks ? ` · ${question.marks} mark${question.marks > 1 ? "s" : ""}` : ""}
