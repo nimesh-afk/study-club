@@ -75,3 +75,9 @@ export function numericCorrect(expected: number, tolerancePct: number, response:
 export function mcqCorrect(correctOption: string, response: string): boolean {
   return response.trim().toUpperCase() === correctOption.trim().toUpperCase();
 }
+
+// After a wrong choice, the results say why the right option is right (the daily
+// review does too). Number answers already show their working with the answer.
+export function mcqFeedback(correct: boolean, explanation: string | undefined): string {
+  return correct ? "" : (explanation ?? "").trim();
+}
