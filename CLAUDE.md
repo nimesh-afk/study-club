@@ -15,7 +15,7 @@ An adaptive learning app for a small, private family study club, covering **any 
 - **Subjects:** any subject a mentor sets up from its curriculum document: Victorian Curriculum 2.0 (Years 7–10) or a VCE study design (Units 1–4). **Pilot subject: VCE Chemistry Units 3&4** (study design 2024–2027). The order of what comes next is in `docs/ROADMAP.md`.
 - **Users:** students (Year 7–12, about 12–18 years old, **all under 18**), mentors (adults who teach and approve content), parents (adults who watch progress).
 - **Devices:** iPad, laptop, phone. Every screen must work on a phone-width screen first.
-- **Access:** invite-only. Everyone logs in by email (one-time code). There is no public sign-up.
+- **Access:** invite-only. Everyone logs in by email (one-time code) or with the Google account for that email. There is no public sign-up.
 
 ### Topics
 Each subject (per year level or unit pair) is split into **10–20 topics**. The AI proposes them from the curriculum document; a mentor reviews and approves them. Each topic has:
@@ -320,6 +320,7 @@ npm test           # once tests are set up
 - **15 Dec 2026: Supabase stays on the Free plan until January 2027, then upgrades to Pro** (no inactivity pausing, 7 days of daily backups). Until then the project can pause after a week without use.
 - **15 Dec 2026: Anthropic Console monthly spend limit set to US$30** (backstop to `AI_MONTHLY_BUDGET_CENTS`).
 - Login: one-time email code (8 digits as set in Supabase; the app accepts 6 to 10), no magic links. Emails sent via Resend from `studyclub@mail.piyatissa.com` (Supabase custom SMTP). Code verified with `verifyOtp({ type: "email" })`.
+- **18 Dec 2026: Google sign-in added** (Nimesh's choice) next to the emailed code. Still invite-only: public sign-ups stay OFF in Supabase, so only a Google account whose email belongs to a member gets in (Supabase links them). Refused accounts see why on the log-in page. Google sends the log-in system a name, email and profile picture link; the app uses none of them except the email. Set up in Google Cloud and in Supabase (Authentication → Providers → Google); no keys in this repo or in Vercel. It only works on the live site, because preview links aren't on Supabase's redirect list.
 - No `invites` table: an admin creates people directly (People page); guardian consent is stored on the student's profile (`guardian_consent_at`, required by a CHECK constraint).
 - Light theme only for V1.
 - **Topics are set up once a year per subject** (new curriculum/textbook upload → extract → AI proposes → mentor reviews and approves). So the review screen is deliberately simple: edit, delete drafts, approve one or all, retire. No merge/split tools: edit, delete or propose again instead.

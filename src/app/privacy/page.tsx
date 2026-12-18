@@ -29,6 +29,11 @@ export default function PrivacyPage() {
           <ul className="mt-1 list-disc pl-5">
             <li>Your email address (to send you a log-in code), a display name, your role and, for students, your year level and subjects.</li>
             <li>
+              If you choose to sign in with Google: your name, your email address and a link to your Google profile
+              picture, which Google sends to our log-in system. The app doesn&apos;t show or use that name or picture.
+              Google knows you signed in to Study Club, but not what you do here. You can always use an emailed code instead.
+            </li>
+            <li>
               Your study progress: which topics you&apos;ve started, checkpoint quiz answers and scores, and your daily
               review history (which questions, when, and how you rated them), and how long answers took. From these the app works out how hard each
               question is, and a rating for each student in each subject.

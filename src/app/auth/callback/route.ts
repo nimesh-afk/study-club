@@ -1,4 +1,5 @@
-// Fallback for sign-in links. Our login email now shows a one-time code
+// Where Google sends people back after "Continue with Google" (?code=..., or ?error=...
+// if it was refused). Also a fallback for sign-in links. Our login email now shows a one-time code
 // (custom SMTP via Resend + edited template), so this is only used if an
 // email template ever contains a link again. Handles both link styles:
 //   ?code=...                 (default link, PKCE flow)
@@ -12,6 +13,12 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
+
+  // Refused: "signup_disabled" means no member has that Google account's email.
+  if (searchParams.has("error")) {
+    const reason = searchParams.get("error_code") === "signup_disabled" ? "not-member" : "google-failed";
+    return NextResponse.redirect(new URL(`/login?link=${reason}`, origin));
+  }
 
   const supabase = await createClient();
   let ok = false;
