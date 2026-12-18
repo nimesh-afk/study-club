@@ -1,4 +1,4 @@
-// On the home page: says when a suggestion was answered in the last few days,
+// On the home page: says when a suggestion moved or got a reply in the last few days,
 // so people know their idea was heard. Shows nothing otherwise.
 import Link from "next/link";
 import { ANSWER_NEWS_DAYS } from "@/lib/feedback";
@@ -22,7 +22,7 @@ export function FeedbackNewsLink({ count }: { count: number }) {
       href="/feedback"
       className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-green-200 bg-green-50 p-4 hover:bg-green-100"
     >
-      <span>{count === 1 ? "Your suggestion has an answer" : `${count} of your suggestions have an answer`}</span>
+      <span>{count === 1 ? "There's news on your feedback" : `There's news on ${count} of your notes`}</span>
       <span aria-hidden>→</span>
     </Link>
   );

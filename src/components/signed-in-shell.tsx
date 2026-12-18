@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Profile } from "@/lib/auth";
 import { signOut } from "@/lib/auth-actions";
-import { FeedbackLink } from "@/components/feedback-link";
+import { FeedbackButton } from "@/components/feedback-button";
 
 const roleLabel: Record<Profile["role"], string> = {
   student: "Student",
@@ -14,11 +14,14 @@ const roleLabel: Record<Profile["role"], string> = {
 // Header + page frame for everyone who is logged in.
 export function SignedInShell({
   profile,
+  wide = false,
   children,
 }: {
   profile: Profile;
+  wide?: boolean; // for a board that needs the whole screen
   children: ReactNode;
 }) {
+  const feedbackHref = profile.role === "admin" ? "/mentor/feedback" : "/feedback";
   return (
     <div className="flex flex-1 flex-col">
       <header className="flex items-center justify-between gap-3 border-b border-zinc-200 px-4 py-3">
@@ -32,8 +35,6 @@ export function SignedInShell({
               People
             </Link>
           )}
-          {/* Admins answer suggestions instead: the button is in the mentor area. */}
-          {profile.role !== "admin" && <FeedbackLink />}
         </nav>
         <div className="flex min-w-0 items-center gap-3 text-sm">
           <span className="truncate text-zinc-600">
@@ -51,12 +52,17 @@ export function SignedInShell({
           </form>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">{children}</main>
-      <footer className="border-t border-zinc-200 px-4 py-4 text-center text-sm text-zinc-600">
+      <main className={`mx-auto w-full flex-1 px-4 py-8 ${wide ? "max-w-7xl" : "max-w-3xl"}`}>{children}</main>
+      <footer className="border-t border-zinc-200 px-4 pt-4 pb-20 text-center text-sm text-zinc-600">
         <Link href="/privacy" className="hover:text-zinc-900">
           Privacy and safety
         </Link>
+        {" · "}
+        <Link href={feedbackHref} className="hover:text-zinc-900">
+          {profile.role === "admin" ? "Feedback board" : "Your feedback"}
+        </Link>
       </footer>
+      <FeedbackButton isStudent={profile.role === "student"} listHref={feedbackHref} />
     </div>
   );
 }

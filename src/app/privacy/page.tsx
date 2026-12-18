@@ -44,8 +44,10 @@ export default function PrivacyPage() {
               their maker to do this). The app never receives a recording.
             </li>
             <li>
-              Suggestions you send about the app, and the answers to them. They&apos;re kept while you&apos;re in the club,
-              unless you ask us to delete them.
+              Feedback you send about the app, and the replies to it. With it we keep which page you were on, the name of what you
+              tapped and where it was on the screen, your screen size, and your type of device and browser. We don&apos;t take a
+              picture of your screen. It&apos;s all kept while you&apos;re in the club,
+              unless you ask us to delete it.
             </li>
           </ul>
           <p className="mt-2">
@@ -65,7 +67,7 @@ export default function PrivacyPage() {
               topic, and how much daily review was done),
               not the student&apos;s answers, explanations, notes or rating.
             </li>
-            <li>Only you and the club admin see the suggestions you send about the app. They aren&apos;t sent to the AI.</li>
+            <li>Only you and the club admin see the feedback you send about the app. It isn&apos;t sent to the AI.</li>
             <li>The club admin can see everything, to run the app.</li>
           </ul>
         </section>
