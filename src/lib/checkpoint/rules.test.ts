@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { numericCorrect, parseStudentNumber } from "./rules.ts";
+import { mcqFeedback, numericCorrect, parseStudentNumber } from "./rules.ts";
 
 test("numbers are read however a student types them", () => {
   const cases: [string, number][] = [
@@ -47,4 +47,10 @@ test("marking allows the question's tolerance and no more", () => {
   assert.ok(numericCorrect(-124, 2, "-124"));
   assert.ok(!numericCorrect(-124, 2, "124"));
   assert.ok(numericCorrect(0, 0, "0"));
+});
+
+test("a wrong choice gets the saved explanation, a right one doesn't", () => {
+  assert.equal(mcqFeedback(false, " Silver has the higher E0. "), "Silver has the higher E0.");
+  assert.equal(mcqFeedback(true, "Silver has the higher E0."), "");
+  assert.equal(mcqFeedback(false, undefined), "");
 });

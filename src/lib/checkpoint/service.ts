@@ -12,7 +12,7 @@ import {
   type MarkedAnswer,
 } from "@/lib/ai/prompts/mark-answers";
 import { markWritten } from "./mark-written";
-import { CHECKPOINT_KINDS, mcqCorrect, numericCorrect, pickCheckpoint } from "./rules";
+import { CHECKPOINT_KINDS, mcqCorrect, mcqFeedback, numericCorrect, pickCheckpoint } from "./rules";
 import { reached, type Stage } from "@/lib/progress/stages";
 import { examLabel } from "@/lib/exam-label";
 import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
@@ -175,8 +175,10 @@ export async function markAttempt(input: {
     };
     const ms = times.get(id);
     if (ms !== undefined) result.ms = ms;
-    if (q.kind === "mcq") result.correct = mcqCorrect(answer.correct_option ?? "", response);
-    else if (q.kind === "numeric")
+    if (q.kind === "mcq") {
+      result.correct = mcqCorrect(answer.correct_option ?? "", response);
+      result.feedback = mcqFeedback(result.correct, answer.model_answer);
+    } else if (q.kind === "numeric")
       result.correct = numericCorrect(Number(answer.value), Number(answer.tolerance_pct ?? 2), response);
     else if (response)
       written.push({ index: results.length, context: q.context as string | null, stem: q.stem as string, answer, response });
