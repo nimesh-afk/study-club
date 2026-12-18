@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { countByWeek, isThisWeek, studyWeek } from "./week.ts";
+import { countByWeek, isThisWeek, studyWeek, weekTotal } from "./week.ts";
 
 // Wednesday 10 March 2027, 1 pm in Melbourne (UTC+11).
 const NOW = new Date("2027-03-10T02:00:00Z");
@@ -51,4 +51,12 @@ test("questions this week and last week", () => {
 test("this week starts on Monday", () => {
   assert.equal(isThisWeek(noon(8), NOW), true);
   assert.equal(isThisWeek(noon(7), NOW), false);
+});
+
+test("each subject has its own goal, and extra days in one don't count for another", () => {
+  const sunday = new Date("2027-03-14T02:00:00Z");
+  const everyDay = studyWeek([8, 9, 10, 11, 12, 13, 14].map((d) => noon(d)), sunday);
+  const oneDay = studyWeek([noon(8)], sunday);
+  assert.deepEqual(weekTotal([everyDay, oneDay]), { studied: 6, goal: 10 });
+  assert.deepEqual(weekTotal([]), { studied: 0, goal: 0 });
 });

@@ -1,4 +1,5 @@
-// This week's study days against the goal. Used on the student's home page and the parent page.
+// This week's study days against the goal. StudyWeekStrip: all subjects together, on the
+// parent page. SubjectWeek: one subject, on the student's home page.
 import type { StudyWeek } from "@/lib/progress/week";
 
 export function StudyWeekStrip({ week, note }: { week: StudyWeek; note?: string }) {
@@ -39,6 +40,40 @@ export function StudyWeekStrip({ week, note }: { week: StudyWeek; note?: string 
         {weeksInARow > 1 ? ` Goal reached ${weeksInARow} weeks in a row.` : ""}
       </p>
       {note && <p className="mt-1 text-sm text-zinc-600">{note}</p>}
+    </div>
+  );
+}
+
+export function SubjectWeek({ week }: { week: StudyWeek }) {
+  const { days, studied, goal, weeksInARow } = week;
+  return (
+    <div className="mt-4">
+      <p className="text-sm">
+        <strong>
+          {studied} of {goal}
+        </strong>{" "}
+        study days this week
+        {studied >= goal ? " · Goal reached" : ""}
+        {weeksInARow > 1 ? ` · ${weeksInARow} weeks in a row` : ""}
+      </p>
+      <ul className="mt-2 flex gap-1.5">
+        {days.map((d) => (
+          <li key={d.name}>
+            <span
+              aria-hidden
+              className={`flex h-7 w-7 items-center justify-center rounded-full text-xs ${
+                d.studied ? "bg-green-700 text-white" : d.isToday ? "border-2 border-zinc-900 font-semibold" : "border border-zinc-300 text-zinc-600"
+              }`}
+            >
+              {d.studied ? "✓" : d.name[0]}
+            </span>
+            <span className="sr-only">
+              {d.name}
+              {d.isToday ? " (today)" : ""}: {d.studied ? "studied" : "no study"}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

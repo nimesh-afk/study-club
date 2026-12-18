@@ -21,6 +21,7 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 
 **Waiting for Nimesh's yes**
 1. Put Test Student's topics back after the test: Chemistry T01 to Practising, and remove the Psychology T04 progress row and its review cards. Test data only. The database tool asks for a confirmation, and nobody was there to give it.
+2. The new student home page, one card per subject (branch `feat/home-by-subject`).
 
 **To know:** the mentor page shows one "Please check in" flag from this test (Test Student, 18 December, source `explain`). It isn't a real student.
 

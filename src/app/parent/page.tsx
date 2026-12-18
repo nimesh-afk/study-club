@@ -74,7 +74,7 @@ export default async function ParentHome() {
         const answers = answersOf.get(child.id);
         const scores = answers?.scores ?? new Map();
         const reviewTimes = answers?.reviewTimes ?? [];
-        // Not answers.quizTimes: parents are told about quizzes passed, not every try (privacy page).
+        // Not answers.studied: parents are told about quizzes passed, not every try (privacy page).
         const passedTimes = myProgress.flatMap((p) => (p.checkpoint_passed_at ? [p.checkpoint_passed_at] : []));
         // A topic's name and subject, for topics of subjects the child takes.
         const named = (topicId: string) => {
