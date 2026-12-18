@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
+import { FeedbackNews } from "@/components/feedback-news";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { showDateTime } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
@@ -19,6 +20,11 @@ export default async function MentorHome() {
   const { data: people } = studentIds.length
     ? await supabase.from("profiles").select("id, display_name").in("id", studentIds)
     : { data: [] };
+  // Suggestions about the app that still need an answer (admins answer them).
+  const { count: waiting } =
+    profile.role === "admin"
+      ? await supabase.from("app_feedback").select("id", { count: "exact", head: true }).eq("status", "new")
+      : { count: 0 };
   const nameOf = new Map((people ?? []).map((p) => [p.id, p.display_name]));
 
   return (
@@ -46,6 +52,7 @@ export default async function MentorHome() {
           </ul>
         </section>
       )}
+      <FeedbackNews userId={profile.id} />
       <p className="mt-2 text-zinc-600">
         Source documents, topics, the question bank and student progress.
       </p>
@@ -106,6 +113,12 @@ export default async function MentorHome() {
             className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
           >
             AI check →
+          </Link>
+          <Link
+            href="/mentor/feedback"
+            className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+          >
+            Feedback{waiting ? ` (${waiting} waiting)` : ""} →
           </Link>
         </div>
       )}

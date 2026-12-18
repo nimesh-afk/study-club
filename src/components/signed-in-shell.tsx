@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Profile } from "@/lib/auth";
 import { signOut } from "@/lib/auth-actions";
+import { FeedbackLink } from "@/components/feedback-link";
 
 const roleLabel: Record<Profile["role"], string> = {
   student: "Student",
@@ -20,8 +21,8 @@ export function SignedInShell({
 }) {
   return (
     <div className="flex flex-1 flex-col">
-      <header className="flex items-center justify-between border-b border-zinc-200 px-4 py-3">
-        <nav className="flex items-center gap-4">
+      <header className="flex items-center justify-between gap-3 border-b border-zinc-200 px-4 py-3">
+        <nav className="flex shrink-0 items-center gap-4">
           {/* "/" sends each person to their own home page. */}
           <Link href="/" className="font-semibold">
             Study Club
@@ -31,15 +32,19 @@ export function SignedInShell({
               People
             </Link>
           )}
+          {/* Admins answer suggestions instead: the button is in the mentor area. */}
+          {profile.role !== "admin" && <FeedbackLink />}
         </nav>
-        <div className="flex items-center gap-3 text-sm">
-          <span className="text-zinc-600">
-            {profile.display_name} · {roleLabel[profile.role]}
+        <div className="flex min-w-0 items-center gap-3 text-sm">
+          <span className="truncate text-zinc-600">
+            {profile.display_name}
+            {/* No room for the role on a phone. */}
+            <span className="hidden sm:inline"> · {roleLabel[profile.role]}</span>
           </span>
           <form action={signOut}>
             <button
               type="submit"
-              className="rounded-md border border-zinc-300 px-3 py-1.5"
+              className="rounded-md border border-zinc-300 px-3 py-1.5 whitespace-nowrap"
             >
               Sign out
             </button>

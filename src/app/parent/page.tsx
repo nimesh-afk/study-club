@@ -2,6 +2,7 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SignedInShell } from "@/components/signed-in-shell";
+import { FeedbackNews } from "@/components/feedback-news";
 import { ChildSummary } from "@/components/child-summary";
 import { ProgressDashboard } from "@/components/progress-dashboard";
 import { loadStudentAnswers } from "@/lib/progress/service";
@@ -56,6 +57,7 @@ export default async function ParentHome() {
         Each topic goes: {NOTES_REQUIRED ? "notes in → " : ""}checkpoint passed → practising → secure. You see progress, not
         your child&apos;s notes or answers.
       </p>
+      <FeedbackNews userId={profile.id} />
       {(children ?? []).length === 0 && <p className="mt-6 text-zinc-600">No children are linked to your account yet.</p>}
       {(children ?? []).length > 1 && (
         <nav aria-label="Your children" className="mt-4 flex flex-wrap gap-2">

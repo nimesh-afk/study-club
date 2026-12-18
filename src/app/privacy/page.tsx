@@ -43,6 +43,10 @@ export default function PrivacyPage() {
               typing, their own device turns the speech into text under its own settings (some devices send speech to
               their maker to do this). The app never receives a recording.
             </li>
+            <li>
+              Suggestions you send about the app, and the answers to them. They&apos;re kept while you&apos;re in the club,
+              unless you ask us to delete them.
+            </li>
           </ul>
           <p className="mt-2">
             We don&apos;t collect dates of birth, addresses, phone numbers, school ID numbers or photos of people. We
@@ -61,6 +65,7 @@ export default function PrivacyPage() {
               topic, and how much daily review was done),
               not the student&apos;s answers, explanations, notes or rating.
             </li>
+            <li>Only you and the club admin see the suggestions you send about the app. They aren&apos;t sent to the AI.</li>
             <li>The club admin can see everything, to run the app.</li>
           </ul>
         </section>

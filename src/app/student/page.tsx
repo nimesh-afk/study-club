@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { ScoresNote } from "@/components/progress-dashboard";
 import { MyRatings } from "@/components/my-ratings";
+import { FeedbackNews } from "@/components/feedback-news";
 import { SubjectCard } from "@/components/subject-card";
 import { PLAN } from "@/lib/progress/plan";
 import { loadStudentAnswers } from "@/lib/progress/service";
@@ -64,6 +65,8 @@ export default async function StudentHome() {
           ? "Notes checks and written-answer marking are done by an AI, not a person."
           : "Written quiz answers are marked by an AI, not a person."}
       </p>
+
+      <FeedbackNews userId={profile.id} />
 
       {cards.length > 0 ? (
         <>
