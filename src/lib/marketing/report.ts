@@ -1,5 +1,5 @@
 // Adds up the landing page's numbers for the Marketing page. Pure functions.
-import type { MarketingEvent, Variant } from "./config.ts";
+import { STUDENT_PAGE, type MarketingEvent, type Variant } from "./config.ts";
 
 export type CountRow = { day: string; page: string; variant: string; source: string; event: MarketingEvent; n: number };
 export type SignupRow = {
@@ -27,12 +27,14 @@ function tally(values: (string | null)[]): [string, number][] {
 }
 
 export function summarise(
-  counts: CountRow[],
+  allCounts: CountRow[],
   signups: SignupRow[],
   headlineTest: { started: string; variants: Variant[] },
   now: Date,
 ) {
   const today = melbourneDay(now);
+  // Students can't join the waitlist, so their page would only make the parents' page look worse.
+  const counts = allCounts.filter((r) => r.page !== STUDENT_PAGE);
   const add = (rows: CountRow[], event: CountRow["event"]) => rows.filter((r) => r.event === event).reduce((sum, r) => sum + r.n, 0);
   const joined = signups.map((s) => ({ ...s, day: melbourneDay(new Date(s.created_at)) }));
   // "Last 7 days" is today and the six days before it.
@@ -60,7 +62,13 @@ export function summarise(
     }))
     .sort((a, b) => b.joins - a.joins || b.visits - a.visits);
 
+  const studentVisits = add(
+    allCounts.filter((r) => r.page === STUDENT_PAGE && daysBetween(r.day, today) < 7),
+    "visit",
+  );
+
   return {
+    studentVisits,
     pages,
     week: week(0),
     weekBefore: week(1),

@@ -36,7 +36,9 @@ export const HEADLINE_TEST: { id: string; started: string; variants: [Variant, .
 // visit = the first page of a visit, view = each page once, form_start = began the form.
 export const EVENTS = ["visit", "view", "form_start"] as const;
 export type MarketingEvent = (typeof EVENTS)[number];
-// Guides have no headline test.
+// The students' page. Counted apart, so it never changes the parents' numbers.
+export const STUDENT_PAGE = "/try";
+// Guides and the students' page have no headline test.
 export const NO_VARIANT = "none";
 
 // Channels: ?from=<id> on a link. Anything else is counted as "other".
@@ -45,6 +47,7 @@ export const SOURCES = [
   "search",
   "guide",
   "share",
+  "friend", // a student sent /try to a friend
   "facebook",
   "instagram",
   "linkedin",
