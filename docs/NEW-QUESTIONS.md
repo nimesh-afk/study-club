@@ -1,0 +1,56 @@
+# New questions we can sell
+
+**Goal (Nimesh, 19 December 2026):** write new questions for every subject, then take out the old ones that need someone else's permission.
+Read this with CLAUDE.md sections 5, 6 and 9 (the subject writing rules are in section 9).
+
+## Where a new question may come from
+The permission problem only goes away if a question isn't based on one particular VCAA or Edrolo question. A reworded or "same skill, new numbers" version of theirs still carries the problem. This is a cautious working rule, not legal advice.
+
+| Use | Don't use |
+|---|---|
+| The course content: what the topic's key points say students must know. Facts and skills are free to test | VCAA exam questions, stems, diagrams, data, options or marking guides as a starting point |
+| General subject knowledge | Edrolo questions, worked answers, scenarios or chapter order |
+| The weak spots listed in CLAUDE.md section 9, as skills to test | Our questions with `Edrolo` in `source_ref`, or any `VCAA …` question. Don't open them while writing |
+| Ordinary exam words such as "explain", "compare" and "calculate" | Wording copied from the study design. Say it in our own words |
+
+So: choose a key point and a skill, invent a scenario and numbers, write the question, then work out the answer.
+
+## How many
+Counted on 19 December 2026: approved questions from neither VCAA nor Edrolo. Target for each topic: **16 for quizzes** (multiple choice, number, short answer), so a second try is all new, and **3 extended** in the sciences for the daily review. Quiz kinds: about half multiple choice, the rest number or short answer. Cover every key point at least once and spread the difficulty.
+
+| Subject | Quiz questions to write | Extended to write | Have now, for quizzes |
+|---|---|---|---|
+| CHEM34 | 260 | 60 | T02 4, T04 3, T07 1, T08 3, T09 12, T14 7, T15 1, T16 7, T17 7, T19 5, T20 10, others 0 |
+| BIOL34 | 288 | 55 | 0 to 3 in every topic |
+| PSYC34 | 278 | 55 | T11 9, T18 5, T20 9, others 0 to 3 |
+| METH34 | 226 | – | T02 5, T04 6, T06 5, T08 8, T11 6, T14 4, T16 8, others 0 to 2 |
+| GENM34 | 40 | – | 11 to 16: every topic can already fill a quiz |
+
+Order: Chemistry, Biology, Psychology, Methods, then the General Maths top-up. One topic at a time, one subject per batch.
+
+## Writing each batch
+1. Read the topic's title, statement and key points from the database (`objectives`, read only).
+2. Write the questions in the database's format (CLAUDE.md section 4, `questions`). Describe graphs and tables in words, so no figures are needed.
+3. `source_ref`: `Original T05, from the course 1`, then 2, 3 and so on. It must start `Original ` and must never contain `Edrolo` or `VCAA`: that's how the app tells which questions can be sold.
+4. `status` is `draft` and `answer.ai_suggested` is `true`. Number answers are worked out by code, with a sensible tolerance.
+5. Give each subject its own unused range of `source_seq`.
+
+## Checking each batch
+- A second Claude, which hasn't seen the answers, works every question. Any mismatch is fixed or dropped.
+- Number answers go through the app's own marking (`src/lib/checkpoint/rules.ts`).
+- Only after writing is finished, compare each question with the VCAA and Edrolo-modelled ones in the database. Same scenario, same data or close wording: drop it and write another.
+- Check against the subject's rules in CLAUDE.md section 9. For Psychology, also the content safety rules.
+- Then Nimesh reviews. A teacher sampling some is still worth having: no person has checked any original yet (`docs/TEACHER-CHECK.md`).
+
+**Never put questions or answers in this repo:** it's public, so anyone could copy what we sell. Send the drafts as a file in the chat. Load them only after Nimesh's yes.
+
+## Key points
+Students see each topic's `key_points`, which are copied from VCAA's study designs. Rewrite them in our own words, same meaning and same order, because the AI checks explanations against them. Start with General Maths. Needs Nimesh's yes before loading.
+
+## Taking out the old ones
+Only when a subject's new questions are loaded, approved and have been tried in a real quiz, and with Nimesh's yes for that subject:
+1. **Retire** its `VCAA …` and `… modelled on Edrolo …` questions (set `status` to `retired`). Students stop getting them, and their results and progress stay.
+2. Check that every topic still has at least 16 quiz questions, and that a quiz and a daily review work.
+3. Deleting them for good is a separate yes. Retired questions still show in students' old quiz results.
+
+On 19 December that was 1,189 VCAA and 1,194 Edrolo-modelled questions. #90 lets an account be kept to original questions, but it still lets the Edrolo-modelled ones through.

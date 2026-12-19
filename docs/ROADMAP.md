@@ -34,7 +34,7 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | Parents download and ask to delete (#89) | Claude: done | 19b |
 | A version without VCAA questions (#90). Nimesh said yes on 19 December, but Claude's safety check blocked the live database change `20261219140000_exam_questions_setting`. **Don't merge #90 before that change is in:** current students would lose the VCAA questions | Nimesh to let it run, then Claude | 13 |
 | General Maths key points in our own words: they're VCAA's text now | Claude | 13 |
-| New Chemistry, Biology, Psychology and Methods questions from neither VCAA nor Edrolo. General Maths already has enough | Claude | 13, 14 |
+| New questions from neither VCAA nor Edrolo, then retire the old ones. Brief and counts: `docs/NEW-QUESTIONS.md`. **Being done in its own chat** (Nimesh, 19 December) | Claude, then Nimesh's yes for each subject | 13, 14 |
 | Parent sign-up and consent, terms page | Claude | 19 |
 | Payments: **parked by Nimesh, 19 December** (#91, test mode). Don't merge it or list it as waiting until he brings it up | Later | 19 |
 
