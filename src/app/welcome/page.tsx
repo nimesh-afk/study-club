@@ -35,8 +35,8 @@ export default async function WelcomePage() {
           be processed outside Australia, without your name.
         </li>
         <li>
-          <strong>If you write that you or someone else isn&apos;t safe,</strong> a mentor or the person who runs the club is told, so they
-          can check in.
+          <strong>If you write that you or someone else isn&apos;t safe,</strong> a mentor or the person who runs the club can see it, so
+          they can check in. Nobody watches it around the clock. For help now, call Kids Helpline on 1800 55 1800, or 000 in an emergency.
         </li>
         <li>
           <strong>You can change your mind.</strong> Ask the person who added you, and your account and everything in it is deleted.
