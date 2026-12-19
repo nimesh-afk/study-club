@@ -1,5 +1,7 @@
 # New questions we can sell
 
+**Done on 19 December 2026.** 1,266 new questions are live in all five subjects, and every topic meets the targets below. The counts under "How many" are from before that. Use this page as the rules for writing any more. Still to do: the key points in our own words, a teacher's sample, and a try in a real quiz.
+
 **Goal (Nimesh, 19 December 2026):** write new questions for every subject, so the app can be sold without anyone else's permission. **The VCAA questions all stay in the database** and Nimesh will switch them on later: never retire or delete them.
 Read this with CLAUDE.md sections 5, 6 and 9 (the subject writing rules are in section 9).
 
@@ -48,11 +50,8 @@ Order: Chemistry, Biology, Psychology, Methods, then the General Maths top-up. O
 Students see each topic's `key_points`, which are copied from VCAA's study designs. Rewrite them in our own words, same meaning and same order, because the AI checks explanations against them. Start with General Maths. Needs Nimesh's yes before loading.
 
 ## The old questions
-**VCAA's (1,189): keep every one, approved as they are.** They're kept away from an account by its setting in #90 (`profiles.exam_questions`), not by retiring them. Nimesh turns that on when he's ready. #90 isn't live yet, so until then every account still gets them: don't add a paying family before it is.
+**VCAA's (1,189): keep every one, approved as they are.** They're kept away from an account by its setting in #90 (`profiles.exam_questions`), not by retiring them. Nimesh turns that on when he's ready. #90 was merged on 19 December.
 
-**Edrolo-modelled (1,194): retire them, subject by subject.** Only when a subject's new questions are loaded, approved and have been tried in a real quiz, and with Nimesh's yes for that subject:
-1. **Retire** its `… modelled on Edrolo …` questions (set `status` to `retired`). Students stop getting them, and their results and progress stay.
-2. Check that every topic still has at least 16 quiz questions without counting VCAA's, and that a quiz and a daily review work.
-3. Deleting them for good is a separate yes. Retired questions still show in students' old quiz results.
+**Edrolo-modelled (1,194): the 510 too close to the book are retired; the other 684 stay live** (Nimesh, 19 December 2026). By the working rule at the top of this page, those 684 still carry the permission problem, so keep them away from paying families until there is written advice or permission (roadmap job 14). Every topic has at least 16 quiz questions without them, so they can be retired at any time, with his yes. Deleting retired ones for good is a separate yes: they still show in students' old quiz results.
 
-#90 doesn't hide the Edrolo-modelled questions, so they need retiring.
+#90 doesn't hide the Edrolo-modelled questions, so before anyone pays they need retiring, permission, or a setting of their own.

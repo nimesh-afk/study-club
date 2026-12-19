@@ -34,11 +34,12 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | Parents download and ask to delete (#89) | Claude: done | 19b |
 | A version without VCAA questions (#90): new accounts don't see them unless the admin switches them on | Claude: done | 13 |
 | General Maths key points in our own words: they're VCAA's text now | Claude | 13 |
-| New questions from neither VCAA nor Edrolo, then retire the Edrolo-modelled ones. **Keep every VCAA question: Nimesh will switch them on later.** Brief and counts: `docs/NEW-QUESTIONS.md`. **Being done in its own chat** (Nimesh, 19 December) | Claude, then Nimesh's yes for each subject | 13, 14 |
+| New questions from neither VCAA nor Edrolo (1,266 live, 19 December). **Keep every VCAA question: Nimesh will switch them on later.** Rules: `docs/NEW-QUESTIONS.md` | Claude: done | 13, 14 |
+| The 684 Edrolo-modelled questions still live (510 too-close ones are retired): retire them, get permission, or hide them from paying accounts. Nimesh chose to keep them live for the club | Nimesh | 14 |
 | Parent sign-up and consent, terms page | Claude | 19 |
 | Payments: **parked by Nimesh, 19 December** (#91, test mode). Don't merge it or list it as waiting until he brings it up | Later | 19 |
 
-Checked on 19 December: VCAA needs a permission form for commercial use, may charge a fee, and gives no time limit, so it may not arrive by 1 January. Without VCAA questions Methods has 46 questions, too few to sell. In Victoria, tutoring children needs a Working with Children Check. The Children's Online Privacy Code starts in December 2027. Not legal advice.
+Checked on 19 December: VCAA needs a permission form for commercial use, may charge a fee, and gives no time limit, so it may not arrive by 1 January. Without VCAA or Edrolo-modelled questions, every topic in all five subjects has at least 16 quiz questions. In Victoria, tutoring children needs a Working with Children Check. The Children's Online Privacy Code starts in December 2027. Not legal advice.
 
 ## Last night (night of 18 to 19 December 2026)
 
@@ -78,6 +79,7 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
 - Already on the landing page at his request (19 December): he has mentored Year 12 kids for 20 years; mentors are real people with a passion for teaching, at least 20 years of tutoring and at most 20 students each a year. Still open: will he be one of the mentors himself?
 
 **Answered by Nimesh on 19 December**
+- 1,266 new questions are loaded and approved, and 510 Edrolo-modelled ones too close to the book are retired; the other 684 stay. To test: a quiz and a daily review in each subject as Test Student.
 - The 157 new questions are loaded and approved. Not seen in the app by a person yet.
 - #79 merged; the live deployment succeeded. Still to be seen in a real quiz.
 - Putting Test Student's topics back after the Feynman test: left for now, so don't list it as waiting for approval until he brings it up. Nothing was changed: Chemistry T01 and Psychology T04 (with 31 unused cards) still show Explained. Test data only.
