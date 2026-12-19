@@ -48,7 +48,13 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 **To know:** 1 new note is waiting on the feedback board. There are no open question flags or safety flags.
 
 **Waiting for Nimesh's yes**
-Nothing at the moment.
+- **#87, landing page and waitlist (job 21a).** In this order:
+    1. Nimesh moves Vercel to Pro (the free plan doesn't allow commercial use). Don't merge before this.
+    2. His yes to: the database change (`20261219120000_marketing`), the new privacy wording, the words about him on the page, merging, and the nightly marketing run.
+    3. Then: rehearse the database change with a rollback and a check for each role, apply and record it, merge, and try the live form with a test address and leave the list again.
+    4. Set up the nightly marketing run (a scheduled task following `docs/MARKETING.md` (on the branch `feat/marketing` until it's merged)), and add its results to the morning report.
+    5. He chooses a web address. Free on 19 December: `studyclubvic.com`, `thestudyclub.app`.
+- Already in #87 at his request (19 December): he has mentored Year 12 kids for 20 years; mentors are real people with a passion for teaching, at least 20 years of tutoring and at most 20 students each a year. Still open: will he be one of the mentors himself?
 
 **Answered by Nimesh on 19 December**
 - The 157 new questions are loaded and approved. Not seen in the app by a person yet.
