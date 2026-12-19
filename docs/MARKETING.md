@@ -38,7 +38,7 @@ Links we hand out carry a label, such as `/?from=school`, so we know which chann
 7. **Don't mention past exam questions or textbooks** until the rights are in writing (roadmap jobs 13 and 14).
 8. **Facts need a source** we've opened and read, linked at the end. Say when AI helped write it.
 9. **Being a doctor** explains who Nimesh is. It's never used as proof that the app works, or to give health advice.
-10. **Mentors** (Nimesh, 19 December 2026): real people with a passion for teaching who have been tutoring for at least 20 years. It's a promise to parents, so nobody becomes a mentor without it. Don't name or count mentors until Nimesh says who they are.
+10. **Mentors** (Nimesh, 19 December 2026): real people with a passion for teaching who have been tutoring for at least 20 years, with at most 30 students each a year. These are promises to parents, so the Mentor tier must keep them. The limit is there for attention, not to hurry anyone (rule 4). Don't name or count mentors until Nimesh says who they are.
 11. Plain words, short sentences, Australian spelling.
 
 ## Tests
