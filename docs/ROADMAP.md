@@ -30,10 +30,13 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | Vercel Pro and Supabase Pro (over A$60 a month together, so check the A$100 limit) | Nimesh | 7, 18 |
 | Privacy and child safety review by someone qualified | Nimesh | 15 |
 | Who answers safety alerts, and how fast | Nimesh | 17 |
-| Prices, refund rule, business name and ABN for the terms | Nimesh | 19 |
+| ABN, GST or not, and refund rule for the terms (seller: Geval Pty Ltd, trading as Study Club; A$20 a month for each subject) | Nimesh | 19 |
 | Parents download and ask to delete (#89) | Claude: done | 19b |
-| A paid version that can leave out VCAA questions, in case permission is late | Claude | 13 |
-| Parent sign-up and consent, terms page, payments in test mode | Claude | 19 |
+| A version without VCAA questions (#90). Nimesh said yes on 19 December, but Claude's safety check blocked the live database change `20261219140000_exam_questions_setting`. **Don't merge #90 before that change is in:** current students would lose the VCAA questions | Nimesh to let it run, then Claude | 13 |
+| General Maths key points in our own words: they're VCAA's text now | Claude | 13 |
+| New Chemistry, Biology, Psychology and Methods questions from neither VCAA nor Edrolo. General Maths already has enough | Claude | 13, 14 |
+| Parent sign-up and consent, terms page | Claude | 19 |
+| Payments: **parked by Nimesh, 19 December** (#91, test mode). Don't merge it or list it as waiting until he brings it up | Later | 19 |
 
 Checked on 19 December: VCAA needs a permission form for commercial use, may charge a fee, and gives no time limit, so it may not arrive by 1 January. Without VCAA questions Methods has 46 questions, too few to sell. In Victoria, tutoring children needs a Working with Children Check. The Children's Online Privacy Code starts in December 2027. Not legal advice.
 
