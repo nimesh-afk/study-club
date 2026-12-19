@@ -6,6 +6,8 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 **Goal for 1 January 2027:** five VCE subjects ready, students have reasons to come back, and parents can see how it's going.
 **Goal for 2027:** fix what real use shows, then turn the app into a business that can grow, in three tiers (Nimesh, 19 December 2026).
 
+**First in 2027 (Nimesh, 19 December 2026): the student audience.** Aim for 20 students who practise on 3 or more days a week by the end of Term 1. They arrive through friends' invite links. Parents and the mentor waitlist come second; tutors bringing their own students, third.
+
 ## The three tiers (Nimesh, 19 December 2026)
 
 | Tier | What they get | Rough cost per student each month |

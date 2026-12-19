@@ -7,6 +7,8 @@ import type { Tier } from "@/lib/tiers";
 import { TierForm } from "./tier-form";
 import { showDate } from "@/lib/dates";
 import { stillHasToAgree } from "@/lib/consent";
+import { deleteOldRequests } from "@/lib/invites/service";
+import { JoinRequests } from "./join-requests";
 import { DeleteForm } from "./delete-form";
 import { ExamQuestionsForm } from "./exam-questions-form";
 import { LinksForm } from "./links-form";
@@ -23,9 +25,10 @@ const roleLabel: Record<PersonOption["role"], string> = {
 export default async function PeoplePage() {
   const profile = await requireRole(["admin"]);
 
+  await deleteOldRequests();
   // Normal session: RLS lets an admin read every profile and link.
   const supabase = await createClient();
-  const [{ data: people }, { data: links }, { data: subjects }, { data: enrolments }, { data: requests }, { data: alerts }] = await Promise.all([
+  const [{ data: people }, { data: links }, { data: subjects }, { data: enrolments }, { data: requests }, { data: alerts }, { data: asking }] = await Promise.all([
     supabase
       .from("profiles")
       .select("id, display_name, role, year_level, tier, exam_questions, agrees_for_self, self_agreed_at")
@@ -36,6 +39,7 @@ export default async function PeoplePage() {
     supabase.from("student_subjects").select("student_id, subject_id"),
     supabase.from("deletion_requests").select("student_id, requested_by, created_at"),
     supabase.from("safety_flags").select("student_id").is("reviewed_at", null),
+    supabase.from("join_requests").select("id, display_name, email, year_level, subjects, invited_by, created_at").order("created_at"),
   ]);
   const enrolledIn = (id: string) => (enrolments ?? []).filter((e) => e.student_id === id).map((e) => e.subject_id);
   const subjectNames = (id: string) =>
@@ -73,6 +77,14 @@ export default async function PeoplePage() {
         ← Back to mentor area
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">People</h1>
+
+      <JoinRequests
+        waiting={(asking ?? []).map(({ invited_by, created_at, ...r }) => ({
+          ...r,
+          by: nameById.get(invited_by) ?? "a student",
+          on: showDate(created_at),
+        }))}
+      />
 
       <section className="mt-6">
         <h2 className="text-lg font-semibold">Add a person</h2>

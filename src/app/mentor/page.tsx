@@ -34,6 +34,8 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
       : { count: 0 };
   // Parents who asked for an account to be deleted (RLS: admins, and the parents themselves).
   const { count: deletions } = await supabase.from("deletion_requests").select("student_id", { count: "exact", head: true });
+  // Friends waiting for a yes (RLS: admins only).
+  const { count: asking } = await supabase.from("join_requests").select("id", { count: "exact", head: true });
   // Questions students flagged that still need a decision (RLS: linked students, or all for an admin).
   const { count: flagged } = await supabase.from("question_flags").select("id", { count: "exact", head: true }).eq("status", "open");
   const nameOf = new Map((people ?? []).map((p) => [p.id, p.display_name]));
@@ -53,6 +55,13 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
   return (
     <SignedInShell profile={profile}>
       <h1 className="text-2xl font-semibold">Mentor area</h1>
+      {(asking ?? 0) > 0 && (
+        <p className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
+          <Link href="/mentor/people" className="font-medium underline">
+            {asking === 1 ? "1 person is" : `${asking} people are`} asking to join
+          </Link>
+        </p>
+      )}
       {(flags ?? []).length > 0 && (
         <section className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4">
           <h2 className="font-semibold text-red-900">Please check in</h2>
