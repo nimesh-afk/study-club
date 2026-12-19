@@ -69,21 +69,17 @@ alter policy "chunk_objectives: mentors read" on public.chunk_objectives rename 
 alter policy "chunk_objectives: mentors add" on public.chunk_objectives rename to "chunk_objectives: admins add";
 alter policy "chunk_objectives: mentors remove" on public.chunk_objectives rename to "chunk_objectives: admins remove";
 
+-- These keep their old names ("mentors …"): Supabase owns storage.objects and refuses
+-- renaming its policies. What they allow is admins only.
 alter policy "sources bucket: mentors read" on storage.objects
   using (bucket_id = 'sources' and (select private.is_admin()));
 alter policy "sources bucket: mentors upload" on storage.objects
   with check (bucket_id = 'sources' and (select private.is_admin()));
 alter policy "sources bucket: mentors delete" on storage.objects
   using (bucket_id = 'sources' and (select private.is_admin()));
-alter policy "sources bucket: mentors read" on storage.objects rename to "sources bucket: admins read";
-alter policy "sources bucket: mentors upload" on storage.objects rename to "sources bucket: admins upload";
-alter policy "sources bucket: mentors delete" on storage.objects rename to "sources bucket: admins delete";
 alter policy "figures bucket: mentors read" on storage.objects
   using (bucket_id = 'figures' and (select private.is_admin()));
 alter policy "figures bucket: mentors upload" on storage.objects
   with check (bucket_id = 'figures' and (select private.is_admin()));
 alter policy "figures bucket: mentors delete" on storage.objects
   using (bucket_id = 'figures' and (select private.is_admin()));
-alter policy "figures bucket: mentors read" on storage.objects rename to "figures bucket: admins read";
-alter policy "figures bucket: mentors upload" on storage.objects rename to "figures bucket: admins upload";
-alter policy "figures bucket: mentors delete" on storage.objects rename to "figures bucket: admins delete";

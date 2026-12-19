@@ -48,7 +48,7 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 **To know:** 1 new note is waiting on the feedback board. There are no open question flags or safety flags.
 
 **Waiting for Nimesh's yes**
-1. Separate accounts (branch `feat/separate-accounts`): the database change `20261219100000_separate_accounts`, who can see the question bank, and merging.
+Nothing at the moment.
 
 **Answered by Nimesh on 19 December**
 - The 157 new questions are loaded and approved. Not seen in the app by a person yet.
@@ -100,7 +100,7 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: there is written advice or permission, and any question in doubt is kept out of the paid version.
 15. ☐ **Privacy and safety review** by someone qualified, including the Children's Online Privacy Code.
     Done when: the advice is in writing and each point is done or has a job here.
-16. ☐ **Separate accounts** (Nimesh, 19 December 2026: each account, not just each family). *Built (branch `feat/separate-accounts`), waiting for Nimesh's yes.* Students' data was already separate; this closes the question bank and source documents to mentors, and lets the admin remove a link.
+16. ☑ **Separate accounts** (Nimesh, 19 December 2026: each account, not just each family; #85). *Not tried signed in yet.* Students' data was already separate; this closes the question bank and source documents to mentors, and lets the admin remove a link.
     Done when: access tests with two unrelated sets of accounts show no shared rows for any role, and it's live.
 17. ☐ **Someone responsible for safety flags** in every club, and what happens if nobody looks.
     Done when: a flag in a test club is seen by the right adult within the agreed time.
