@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
+import { LinksForm } from "./links-form";
 import { SubjectsForm } from "./subjects-form";
 import { InviteForm, type PersonOption } from "./invite-form";
 
@@ -43,6 +44,9 @@ export default async function PeoplePage() {
       .filter(Boolean)
       .join(", ");
 
+  const adults = (people ?? []).filter((p) => p.role === "parent" || p.role === "mentor");
+  const linksOf = (id: string) => (links ?? []).filter((l) => l.student_id === id);
+
   return (
     <SignedInShell profile={profile}>
       <Link href="/mentor" className="text-sm text-zinc-600 hover:text-zinc-900">
@@ -78,6 +82,10 @@ export default async function PeoplePage() {
                 <>
                   <p className="mt-1 text-sm">{subjectNames(p.id) || "No subjects yet: they won't see anything."}</p>
                   <SubjectsForm studentId={p.id} subjects={subjects ?? []} enrolled={enrolledIn(p.id)} />
+                  {!linksOf(p.id).some((l) => l.relationship === "mentor") && (
+                    <p className="mt-1 text-sm text-amber-900">No mentor: only admins see this student&apos;s safety alerts.</p>
+                  )}
+                  <LinksForm studentId={p.id} adults={adults} linked={linksOf(p.id).map((l) => l.linked_user_id)} />
                 </>
               )}
             </li>

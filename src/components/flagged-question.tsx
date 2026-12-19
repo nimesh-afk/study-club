@@ -21,7 +21,8 @@ export type FlaggedQuestion = {
 };
 
 // One flagged question for a mentor: what it says, what students said, and the decision.
-export function FlaggedQuestionCard({ question: q }: { question: FlaggedQuestion }) {
+// `canFix`: only an admin can edit the question.
+export function FlaggedQuestionCard({ question: q, canFix }: { question: FlaggedQuestion; canFix: boolean }) {
   const [reply, setReply] = useState("");
   const [done, setDone] = useState("");
   const [problem, setProblem] = useState("");
@@ -116,12 +117,16 @@ export function FlaggedQuestionCard({ question: q }: { question: FlaggedQuestion
         </p>
       )}
       <div className="mt-2 flex flex-wrap gap-2">
-        <Link href={`/mentor/questions/${q.id}`} className="rounded-lg border border-zinc-300 px-4 py-2.5 font-medium">
-          Edit question
-        </Link>
-        <button type="button" disabled={busy} onClick={() => decide(true)} className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50">
-          I&apos;ve fixed it
-        </button>
+        {canFix && (
+          <>
+            <Link href={`/mentor/questions/${q.id}`} className="rounded-lg border border-zinc-300 px-4 py-2.5 font-medium">
+              Edit question
+            </Link>
+            <button type="button" disabled={busy} onClick={() => decide(true)} className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50">
+              I&apos;ve fixed it
+            </button>
+          </>
+        )}
         <button type="button" disabled={busy} onClick={() => decide(false)} className="rounded-lg border border-zinc-300 px-4 py-2.5 font-medium disabled:opacity-50">
           No change needed
         </button>

@@ -28,7 +28,7 @@ export async function recordUpload(input: {
   title: string;
   type: string;
 }): Promise<RecordState> {
-  const profile = await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["admin"]);
   const supabase = await createClient();
 
   const title = input.title.trim();
@@ -81,7 +81,7 @@ export async function extractDocument(
   _previous: ExtractState,
   formData: FormData,
 ): Promise<ExtractState> {
-  await requireRole(["mentor", "admin"]);
+  await requireRole(["admin"]);
   const documentId = String(formData.get("document_id") ?? "");
 
   // Read the document through the mentor's own session (RLS applies).

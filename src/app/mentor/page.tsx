@@ -93,24 +93,6 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
       <h2 className="mt-8 text-lg font-semibold">Tools</h2>
       <div className="mt-3 flex flex-wrap gap-3">
         <Link
-          href="/mentor/sources"
-          className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
-        >
-          Source documents →
-        </Link>
-        <Link
-          href="/mentor/objectives"
-          className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
-        >
-          Topics →
-        </Link>
-        <Link
-          href="/mentor/questions"
-          className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
-        >
-          Question bank →
-        </Link>
-        <Link
           href="/mentor/flags"
           className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
         >
@@ -137,6 +119,24 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
       </div>
       {profile.role === "admin" && (
         <div className="mt-3 flex flex-wrap gap-3">
+          <Link
+            href="/mentor/sources"
+            className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+          >
+            Source documents →
+          </Link>
+          <Link
+            href="/mentor/objectives"
+            className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+          >
+            Topics →
+          </Link>
+          <Link
+            href="/mentor/questions"
+            className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+          >
+            Question bank →
+          </Link>
           <Link
             href="/mentor/people"
             className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"

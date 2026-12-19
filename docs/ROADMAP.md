@@ -48,7 +48,7 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 **To know:** 1 new note is waiting on the feedback board. There are no open question flags or safety flags.
 
 **Waiting for Nimesh's yes**
-Nothing at the moment.
+1. Separate accounts (branch `feat/separate-accounts`): the database change `20261219100000_separate_accounts`, who can see the question bank, and merging.
 
 **Answered by Nimesh on 19 December**
 - The 157 new questions are loaded and approved. Not seen in the app by a person yet.
@@ -100,15 +100,15 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: there is written advice or permission, and any question in doubt is kept out of the paid version.
 15. ☐ **Privacy and safety review** by someone qualified, including the Children's Online Privacy Code.
     Done when: the advice is in writing and each point is done or has a job here.
-16. ☐ **Separate clubs:** one family's or group's people, progress and flags can't be seen by another's.
-    Done when: access tests with two clubs show no shared rows for any role.
+16. ☐ **Separate accounts** (Nimesh, 19 December 2026: each account, not just each family). *Built (branch `feat/separate-accounts`), waiting for Nimesh's yes.* Students' data was already separate; this closes the question bank and source documents to mentors, and lets the admin remove a link.
+    Done when: access tests with two unrelated sets of accounts show no shared rows for any role, and it's live.
 17. ☐ **Someone responsible for safety flags** in every club, and what happens if nobody looks.
     Done when: a flag in a test club is seen by the right adult within the agreed time.
 18. ☐ **Paid hosting and a private code repository** (the current hosting plan is for non-commercial use).
     Done when: hosting is on a commercial plan, and the total is still under the monthly limit.
 19. ☐ **Sign-up, consent, terms, refunds and payments.**
     Done when: a test family can join, pay in test mode, leave, and have its data deleted.
-20. ☐ **Tiers in the app, and a small paid trial.** Each family has a tier, and the app follows it. *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
+20. ☐ **Tiers in the app, and a small paid trial.** Each student account has a tier, and the app follows it. Each account also gets its own monthly AI limit, so one can't use up everyone's. *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
     Done when: a test family on each tier sees only what that tier includes, and safety help works the same in all of them.
 21. ☐ **Mentor tier waitlist.** A parent (not the student) can ask to join. Before any mentor starts: a Working with Children Check, contact rules, and notes a parent can read. *New data and new privacy wording: needs Nimesh.*
     Done when: a parent can join and leave the list, and Nimesh can see how many are waiting.

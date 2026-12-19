@@ -22,7 +22,7 @@ type Answer = {
 };
 
 export default async function QuestionPage(props: PageProps<"/mentor/questions/[id]">) {
-  const profile = await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["admin"]);
   const { id } = await props.params;
   const supabase = await createClient();
 

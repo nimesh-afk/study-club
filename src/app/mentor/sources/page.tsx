@@ -25,7 +25,7 @@ const statusLabel: Record<string, string> = {
 };
 
 export default async function SourcesPage() {
-  const profile = await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["admin"]);
 
   // Mentor's own session: RLS lets mentors read subjects and documents.
   const supabase = await createClient();

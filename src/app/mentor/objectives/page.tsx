@@ -28,7 +28,7 @@ const statusStyle: Record<Topic["status"], string> = {
 };
 
 export default async function TopicsPage(props: PageProps<"/mentor/objectives">) {
-  const profile = await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["admin"]);
   const supabase = await createClient();
   const { subject: wanted } = await props.searchParams;
 

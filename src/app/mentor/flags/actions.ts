@@ -7,7 +7,9 @@ import { createClient } from "@/lib/supabase/server";
 // Records the decision on the flags that were on screen (a newer one stays open).
 // The mentor's own session (RLS: only their linked students' flags).
 export async function decideFlags(flagIds: string[], fixed: boolean, reply: string): Promise<boolean> {
-  await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["mentor", "admin"]);
+  // Only an admin can change a question, so only an admin can say it's fixed.
+  if (fixed === true && profile.role !== "admin") return false;
   const text = String(reply ?? "").trim();
   if (!Array.isArray(flagIds) || flagIds.length === 0 || flagIds.length > 200 || !flagIds.every(isId) || text.length > FLAG_NOTE_MAX)
     return false;

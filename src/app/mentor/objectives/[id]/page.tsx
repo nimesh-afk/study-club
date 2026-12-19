@@ -9,7 +9,7 @@ import { EditForm } from "./edit-form";
 import { DeleteDraftButton } from "./delete-draft-button";
 
 export default async function EditTopicPage(props: PageProps<"/mentor/objectives/[id]">) {
-  const profile = await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["admin"]);
   const { id } = await props.params;
   const supabase = await createClient();
 

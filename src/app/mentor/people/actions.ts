@@ -178,3 +178,38 @@ export async function updateSubjects(_previous: InviteState, formData: FormData)
   revalidatePath("/mentor/people");
   return { message: "Subjects saved.", isError: false };
 }
+
+// Changes which parents and mentors are linked to a student. Admin only. A link is the
+// only way to see a student, so taking one away ends that person's access at once.
+export async function updateLinks(_previous: InviteState, formData: FormData): Promise<InviteState> {
+  await requireRole(["admin"]);
+  const studentId = String(formData.get("student_id") ?? "");
+  const wanted = [...new Set(formData.getAll("link_ids").map(String))].filter((id) => UUID_PATTERN.test(id));
+  if (!UUID_PATTERN.test(studentId)) return fail("Student not found.");
+
+  const admin = createAdminClient();
+  const { data: people, error: readError } = await admin
+    .from("profiles")
+    .select("id, role")
+    .in("id", [studentId, ...wanted]);
+  if (readError) return fail("Couldn't check those people. Please try again.");
+  if (people.find((p) => p.id === studentId)?.role !== "student") return fail("Student not found.");
+  const adults = people.filter((p) => p.role === "parent" || p.role === "mentor");
+  if (adults.length !== wanted.length) return fail("One of the selected people can't be linked to a student.");
+
+  // Remove first: if something fails, nobody keeps access they should have lost.
+  let removal = admin.from("student_links").delete().eq("student_id", studentId);
+  if (wanted.length > 0) removal = removal.not("linked_user_id", "in", `(${wanted.join(",")})`);
+  const { error: removeError } = await removal;
+  if (removeError) return fail("Couldn't save. Please try again.");
+  if (adults.length > 0) {
+    const { error } = await admin.from("student_links").upsert(
+      adults.map((p) => ({ student_id: studentId, linked_user_id: p.id, relationship: p.role })),
+      { onConflict: "student_id,linked_user_id", ignoreDuplicates: true },
+    );
+    if (error) return fail("Couldn't add the new links. Please try again.");
+  }
+
+  revalidatePath("/mentor/people");
+  return { message: "Saved.", isError: false };
+}
