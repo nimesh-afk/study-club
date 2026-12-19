@@ -48,7 +48,7 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 **To know:** 1 new note is waiting on the feedback board. There are no open question flags or safety flags.
 
 **Waiting for Nimesh's yes**
-1. Tiers (branch `feat/tiers`): the database change `20261219110000_tiers` (everyone on Premium), one word on the privacy page, and merging.
+Nothing at the moment.
 
 **Answered by Nimesh on 19 December**
 - The 157 new questions are loaded and approved. Not seen in the app by a person yet.
@@ -108,7 +108,7 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: hosting is on a commercial plan, and the total is still under the monthly limit.
 19. ☐ **Sign-up, consent, terms, refunds and payments.**
     Done when: a test family can join, pay in test mode, leave, and have its data deleted.
-20a. ☐ **Tiers in the app:** each student account has a tier and its own monthly AI limit. *Built 19 December 2026 (branch `feat/tiers`), waiting for Nimesh's yes.*
+20a. ☐ **Tiers in the app:** each student account has a tier and its own monthly AI limit. *Merged 19 December 2026 (#86, Nimesh's yes), database change applied. Not tried signed in yet.*
     Done when: it's live, and Test Student has been seen on Free and on Premium.
 20. ☐ **A small paid trial.** *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
     Done when: a test family on each tier sees only what that tier includes, and safety help works the same in all of them.
