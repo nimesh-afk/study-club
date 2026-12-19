@@ -9,7 +9,7 @@ export const SITE_URL = "https://study-club-dun.vercel.app";
 export type Variant = { id: string; headline: string; intro: string };
 export const HEADLINE_TEST: { id: string; started: string; variants: [Variant, ...Variant[]] } = {
   id: "h1",
-  started: "2026-12-20",
+  started: "2027-01-01",
   variants: [
     {
       id: "h1-know",
