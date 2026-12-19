@@ -120,7 +120,7 @@ export function Landing({ variant, display }: { variant: Variant; display: strin
         </section>
 
         <section className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-          <h2 className={`${h2} max-w-2xl`}>Five Units 3 and 4 subjects, 20 topics in each</h2>
+          <h2 className={`${h2} max-w-2xl`}>Five Units 3 and 4 subjects, 17 to 20 topics in each</h2>
           <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {WAITLIST_SUBJECTS.map((s) => (
               <li key={s.code} className="flex items-center gap-3 border-b border-[#b9cbe6] py-4 text-lg font-medium">
