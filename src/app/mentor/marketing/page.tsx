@@ -62,6 +62,11 @@ export default async function MarketingPage() {
         ))}
       </div>
 
+      <p className="mt-4 text-zinc-600">
+        Students&apos; page (/try): {s.studentVisits} {s.studentVisits === 1 ? "visit" : "visits"} in the last 7 days, not counted above. Parents
+        sent here by a student show below as the channel &quot;student&quot;.
+      </p>
+
       <h2 className="mt-10 text-lg font-semibold">Where they come from</h2>
       {s.sources.length === 0 ? (
         <p className="mt-2 text-zinc-600">No visits yet.</p>

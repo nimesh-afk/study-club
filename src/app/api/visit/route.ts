@@ -1,11 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { EVENTS, HEADLINE_TEST, NO_VARIANT, PUBLIC_PAGES_OPEN, SOURCES } from "@/lib/marketing/config";
+import { EVENTS, HEADLINE_TEST, NO_VARIANT, PUBLIC_PAGES_OPEN, SOURCES, STUDENT_PAGE } from "@/lib/marketing/config";
 import { GUIDES } from "@/lib/marketing/guides";
 import { countEvent } from "@/lib/marketing/service";
 
 // Adds one to today's totals for a public page. Only known values get in, and
 // nothing about the visitor is kept (docs/MARKETING.md).
-const PAGES = ["/", ...GUIDES.map((g) => `/guides/${g.slug}`)];
+const PAGES = ["/", STUDENT_PAGE, ...GUIDES.map((g) => `/guides/${g.slug}`)];
 
 export async function POST(request: NextRequest) {
   if (!PUBLIC_PAGES_OPEN) return new NextResponse(null, { status: 404 });

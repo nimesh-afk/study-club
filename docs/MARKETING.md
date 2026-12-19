@@ -7,6 +7,7 @@ Nimesh reviews once a day. AI does the work in between, inside the rules here.
 | Part | Where |
 |---|---|
 | Landing page with the waitlist form | `/` when signed out, `src/components/landing/` |
+| Students' page, passed on by word of mouth | `/try`, `src/components/landing/student-page.tsx`, questions in `src/lib/marketing/try-questions.ts` |
 | Guides for parents | `/guides`, written in `src/lib/marketing/guides.ts` |
 | Headline test, channels, form choices | `src/lib/marketing/config.ts` |
 | When a test has a winner | `testVerdict` in `src/lib/marketing/rules.ts` |
@@ -35,7 +36,7 @@ Links we hand out carry a label, such as `/?from=school`, so we know which chann
 2. **No promises about marks,** scores or the ATAR. We have no results to show yet.
 3. **No made-up people as real ones.** No testimonials, reviews, ratings or user numbers unless they're real and the person agreed. An example student is labelled as an example.
 4. **No pressure:** no countdowns, "only 3 places", or playing on fear about Year 12.
-5. **Talk to parents, not students.** No ads or posts aimed at under-18s. Never collect a student's details.
+5. **Students hear about it from each other, not from us.** They have one page, `/try`: three questions, nothing asked, nothing saved, and a button to send it to a parent. No ads, posts or messages aimed at under-18s, no rewards for inviting friends, no prices or Mentor tier on that page, and it stays out of search engines. Never collect a student's details.
 6. **VCE® and VCAA:** use VCE only to describe the subjects, with ® the first time on a page, and keep the footer note. Don't use their logos, and don't put VCE in the name or web address.
 7. **Don't mention past exam questions or textbooks** until the rights are in writing (roadmap jobs 13 and 14).
 8. **Facts need a source** we've opened and read, linked at the end. Say when AI helped write it.

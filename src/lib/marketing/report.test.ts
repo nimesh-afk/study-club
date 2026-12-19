@@ -29,6 +29,16 @@ test("weeks, channels and wordings add up, by Melbourne days", () => {
   assert.deepEqual(s.subjects, [["CHEM34", 2], ["METH34", 2]]);
 });
 
+test("the students' page is counted apart from the parents' numbers", () => {
+  const s = summarise(
+    [visit("2027-01-20", "a", "direct", 10), { ...visit("2027-01-20", "none", "friend", 25), page: "/try" }, { ...visit("2027-01-01", "none", "friend", 9), page: "/try" }],
+    [],
+    plan,
+    new Date("2027-01-20T02:00:00Z"),
+  );
+  assert.deepEqual([s.week.visits, s.studentVisits, s.sources.length, s.pages.length], [10, 25, 1, 1]);
+});
+
 test("nothing yet is all zeros", () => {
   const s = summarise([], [], plan, new Date("2027-01-01T00:00:00Z"));
   assert.deepEqual([s.week, s.sources, s.testDays, s.needs], [{ visits: 0, joins: 0 }, [], 0, []]);
