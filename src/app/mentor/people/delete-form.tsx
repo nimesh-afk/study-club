@@ -53,7 +53,9 @@ export function DeleteForm({
             </p>
           )}
           <label className="flex flex-col gap-1">
-            Type <strong>{name}</strong> to confirm
+            <span>
+              Type <strong>{name}</strong> to confirm
+            </span>
             <input name="confirm_name" autoComplete="off" required className="rounded-lg border border-zinc-300 px-3 py-2 text-base" />
           </label>
           <button disabled={pending} className="self-start rounded-lg bg-red-700 px-4 py-2 font-medium text-white disabled:opacity-50">

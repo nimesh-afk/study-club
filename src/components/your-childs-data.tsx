@@ -24,7 +24,7 @@ export function YourChildsData({ studentId, name, requestedOn }: { studentId: st
         <form action={action} className="mt-4 rounded-lg bg-amber-50 p-3 text-sm">
           <input type="hidden" name="student_id" value={studentId} />
           <p>
-            <strong>You asked for this account to be deleted on {requestedOn}.</strong> Nothing has been deleted yet. The club
+            <strong>A parent asked on {requestedOn} for this account to be deleted.</strong> Nothing has been deleted yet. The club
             admin will do it, and {name} can use the app until then.
           </p>
           <button disabled={busy} className="mt-2 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 font-medium disabled:opacity-50">
