@@ -96,6 +96,17 @@ export default function PrivacyPage() {
         </section>
 
         <section>
+          <h2 className="font-semibold">Paying for a plan</h2>
+          <p className="mt-1">
+            Parents pay on a page run by Stripe, a payments company, which may process details outside Australia. We send
+            Stripe the parent&apos;s email, the number of subjects, and code numbers for the accounts and subjects, but never
+            the student&apos;s name, email or work. Card details go straight to Stripe: we never see or keep them. We keep which
+            subjects are paid for, until when, and Stripe&apos;s reference numbers. Stripe keeps its own payment records, even
+            after an account here is deleted.
+          </p>
+        </section>
+
+        <section>
           <h2 className="font-semibold">Where it&apos;s stored</h2>
           <p className="mt-1">
             The app and its database run in Sydney (Vercel and Supabase). Log-in emails are sent through Resend.
