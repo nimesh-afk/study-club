@@ -27,7 +27,16 @@ const RATINGS = [
 // Written: think or type an answer → see the model answer, or have the AI check
 // yours first → rate yourself. A typed answer is never saved, and only leaves the
 // browser if the student presses "Check with AI".
-export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion; subjectCode: string }) {
+// aiCheck: the student's tier includes "Check with AI".
+export function ReviewCard({
+  question,
+  subjectCode,
+  aiCheck,
+}: {
+  question: ReviewQuestion;
+  subjectCode: string;
+  aiCheck: boolean;
+}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [revealed, setRevealed] = useState<Revealed | null>(null);
@@ -175,26 +184,30 @@ export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion
             {!revealed && (
               <>
                 <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={askAi}
-                    disabled={pending}
-                    className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
-                  >
-                    {checking ? "The AI is reading it…" : "Check with AI"}
-                  </button>
+                  {aiCheck && (
+                    <button
+                      type="button"
+                      onClick={askAi}
+                      disabled={pending}
+                      className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
+                    >
+                      {checking ? "The AI is reading it…" : "Check with AI"}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={reveal}
                     disabled={pending}
-                    className="rounded-lg border border-zinc-300 px-4 py-2.5 font-medium disabled:opacity-50"
+                    className={`rounded-lg px-4 py-2.5 font-medium disabled:opacity-50 ${aiCheck ? "border border-zinc-300" : "bg-zinc-900 text-white"}`}
                   >
                     {pending && !checking ? "Loading…" : "Show the answer"}
                   </button>
                 </div>
-                <p className="text-sm text-zinc-600">
-                  Check with AI sends your answer to an AI, not a person. Please leave out names and anything personal.
-                </p>
+                {aiCheck && (
+                  <p className="text-sm text-zinc-600">
+                    Check with AI sends your answer to an AI, not a person. Please leave out names and anything personal.
+                  </p>
+                )}
               </>
             )}
           </div>

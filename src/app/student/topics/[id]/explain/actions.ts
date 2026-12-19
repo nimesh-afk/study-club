@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AI_PAUSED_MESSAGE } from "@/lib/ai/budget";
 import { checkExplanation } from "@/lib/explain/service";
+import { TIER_RULES } from "@/lib/tiers";
 import { explanationProblem } from "@/lib/explain/rules";
 import { reached, type Stage } from "@/lib/progress/stages";
 
@@ -16,6 +17,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // only if something went wrong (the student's text stays in the box).
 export async function submitExplanation(_previous: string, formData: FormData): Promise<string> {
   const profile = await requireRole(["student"]);
+  if (!TIER_RULES[profile.tier].teach) return "This isn't part of your plan.";
   const topicId = String(formData.get("objective_id") ?? "");
   const text = String(formData.get("explanation") ?? "").trim();
   if (!UUID.test(topicId)) return "Topic not found.";

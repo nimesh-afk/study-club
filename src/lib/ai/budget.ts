@@ -1,15 +1,17 @@
 // Spend control for Claude calls (CLAUDE.md 6.4).
-//   * checkBudget()  runs BEFORE every call: monthly cap + per-student daily cap.
+//   * checkBudget()  runs BEFORE every call: monthly cap for everyone, then each
+//     student's own monthly cap (their tier) and daily cap.
 //   * recordUsage()  runs AFTER every call: one row in ai_usage.
 // Uses the admin client because usage logging is a server-only job (CLAUDE.md 6.2).
 // Server code only.
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Role } from "@/lib/auth";
+import { TIER_RULES, type Tier } from "@/lib/tiers";
 
 // Max Claude calls per student in any rolling 24 hours. Catches loops and bugs.
 export const STUDENT_DAILY_CALL_LIMIT = 150;
 
-export type AiPauseReason = "monthly_budget" | "daily_limit" | "not_configured";
+export type AiPauseReason = "monthly_budget" | "account_budget" | "daily_limit" | "not_configured";
 
 // Thrown when AI is paused. Pages catch it and show AI_PAUSED_MESSAGE.
 export class AiPausedError extends Error {
@@ -36,6 +38,13 @@ export async function spendThisMonthCents(): Promise<number> {
   return Number(data ?? 0);
 }
 
+// One person's spend this calendar month (Melbourne time), in US cents.
+export async function personSpendThisMonthCents(userId: string): Promise<number> {
+  const { data, error } = await createAdminClient().rpc("ai_spend_this_month_cents_for", { person: userId });
+  if (error) throw new Error("Could not read AI spend.");
+  return Number(data ?? 0);
+}
+
 export async function checkBudget(user: { id: string; role: Role } | null) {
   const budget = monthlyBudgetCents();
   // No budget set (or no API key)? Stay paused rather than spend without a limit.
@@ -49,6 +58,13 @@ export async function checkBudget(user: { id: string; role: Role } | null) {
 
   if (user?.role === "student") {
     const admin = createAdminClient();
+    const [{ data: account }, spent] = await Promise.all([
+      admin.from("profiles").select("tier").eq("id", user.id).maybeSingle(),
+      personSpendThisMonthCents(user.id),
+    ]);
+    if (!account) throw new Error("Could not read the student's tier.");
+    if (spent >= TIER_RULES[account.tier as Tier].aiCentsPerMonth) throw new AiPausedError("account_budget");
+
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
     const { count, error } = await admin
       .from("ai_usage")

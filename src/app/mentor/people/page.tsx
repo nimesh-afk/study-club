@@ -2,6 +2,9 @@ import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
+import { personSpendThisMonthCents } from "@/lib/ai/budget";
+import type { Tier } from "@/lib/tiers";
+import { TierForm } from "./tier-form";
 import { LinksForm } from "./links-form";
 import { SubjectsForm } from "./subjects-form";
 import { InviteForm, type PersonOption } from "./invite-form";
@@ -21,7 +24,7 @@ export default async function PeoplePage() {
   const [{ data: people }, { data: links }, { data: subjects }, { data: enrolments }] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id, display_name, role, year_level")
+      .select("id, display_name, role, year_level, tier")
       .order("role")
       .order("display_name"),
     supabase.from("student_links").select("student_id, linked_user_id, relationship"),
@@ -44,6 +47,13 @@ export default async function PeoplePage() {
       .filter(Boolean)
       .join(", ");
 
+  const aiCents = new Map(
+    await Promise.all(
+      (people ?? [])
+        .filter((p) => p.role === "student")
+        .map(async (p) => [p.id as string, await personSpendThisMonthCents(p.id)] as const),
+    ),
+  );
   const adults = (people ?? []).filter((p) => p.role === "parent" || p.role === "mentor");
   const linksOf = (id: string) => (links ?? []).filter((l) => l.student_id === id);
 
@@ -85,6 +95,7 @@ export default async function PeoplePage() {
                   {!linksOf(p.id).some((l) => l.relationship === "mentor") && (
                     <p className="mt-1 text-sm text-amber-900">No mentor: only admins see this student&apos;s safety alerts.</p>
                   )}
+                  <TierForm studentId={p.id} tier={p.tier as Tier} aiCents={aiCents.get(p.id) ?? 0} />
                   <LinksForm studentId={p.id} adults={adults} linked={linksOf(p.id).map((l) => l.linked_user_id)} />
                 </>
               )}
