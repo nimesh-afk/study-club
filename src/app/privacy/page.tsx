@@ -145,7 +145,10 @@ export default function PrivacyPage() {
           <h2 className="font-semibold">Seeing, fixing or deleting your information</h2>
           <p className="mt-1">
             Ask your mentor or the club admin to see what we hold about you or your child, to correct it, or to have
-            it deleted. Parents can ask on behalf of their child.
+            it deleted. Parents can ask on behalf of their child. On their own page, parents can also download their child&apos;s
+            account details and progress, and ask for the account to be deleted. The club admin then deletes it, with the
+            student&apos;s progress, answers, explanations, notes photos and feedback. We keep what the AI cost us, with nothing
+            that says who it was for.
           </p>
         </section>
       </div>

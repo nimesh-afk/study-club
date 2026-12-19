@@ -20,6 +20,26 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 - Tiers are in the app from job 20a, set by the admin. Everyone in the club is on Premium, and nothing can be bought until jobs 13 to 19 are done.
 - Order: AI checking (job 8a) in January; jobs 15 to 17 in February and March; then a small paid trial (job 20) with the Mentor waitlist open (job 21).
 
+## Commercial from 1 January 2027 (Nimesh's aim, 19 December 2026)
+
+In this order. A parent can pay only when every line is done; until then, the waitlist is open and the club carries on.
+
+| What | Who | Job |
+|---|---|---|
+| Written permission for VCAA questions, and for selling the Edrolo-modelled ones | Nimesh | 13, 14 |
+| Vercel Pro and Supabase Pro (over A$60 a month together, so check the A$100 limit) | Nimesh | 7, 18 |
+| Privacy and child safety review by someone qualified | Nimesh | 15 |
+| Who answers safety alerts, and how fast | Nimesh | 17 |
+| ABN, GST or not, and refund rule for the terms (seller: Geval Pty Ltd, trading as Study Club; A$20 a month for each subject) | Nimesh | 19 |
+| Parents download and ask to delete (#89) | Claude: done | 19b |
+| A version without VCAA questions (#90). Nimesh said yes on 19 December, but Claude's safety check blocked the live database change `20261219140000_exam_questions_setting`. **Don't merge #90 before that change is in:** current students would lose the VCAA questions | Nimesh to let it run, then Claude | 13 |
+| General Maths key points in our own words: they're VCAA's text now | Claude | 13 |
+| New questions from neither VCAA nor Edrolo, then retire the Edrolo-modelled ones. **Keep every VCAA question: Nimesh will switch them on later.** Brief and counts: `docs/NEW-QUESTIONS.md`. **Being done in its own chat** (Nimesh, 19 December) | Claude, then Nimesh's yes for each subject | 13, 14 |
+| Parent sign-up and consent, terms page | Claude | 19 |
+| Payments: **parked by Nimesh, 19 December** (#91, test mode). Don't merge it or list it as waiting until he brings it up | Later | 19 |
+
+Checked on 19 December: VCAA needs a permission form for commercial use, may charge a fee, and gives no time limit, so it may not arrive by 1 January. Without VCAA questions Methods has 46 questions, too few to sell. In Victoria, tutoring children needs a Working with Children Check. The Children's Online Privacy Code starts in December 2027. Not legal advice.
+
 ## Last night (night of 18 to 19 December 2026)
 
 **Built**
@@ -114,6 +134,8 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: hosting is on a commercial plan, and the total is still under the monthly limit.
 19. ☐ **Sign-up, consent, terms, refunds and payments.**
     Done when: a test family can join, pay in test mode, leave, and have its data deleted.
+19b. ☐ **Parents can download their child's information and ask for the account to be deleted.** *Merged 19 December 2026 (#89, Nimesh's yes), database change applied. Not tried signed in yet.*
+    Done when: Test Parent has downloaded a file, asked and changed their mind, and a made-up account has been deleted with nothing left behind.
 20a. ☐ **Tiers in the app:** each student account has a tier and its own monthly AI limit. *Merged 19 December 2026 (#86, Nimesh's yes), database change applied. Not tried signed in yet.*
     Done when: it's live, and Test Student has been seen on Free and on Premium.
 20. ☐ **A small paid trial.** *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
