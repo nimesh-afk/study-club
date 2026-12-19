@@ -82,6 +82,10 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
 - #79 merged; the live deployment succeeded. Still to be seen in a real quiz.
 - Putting Test Student's topics back after the Feynman test: left for now, so don't list it as waiting for approval until he brings it up. Nothing was changed: Chemistry T01 and Psychology T04 (with 31 unused cards) still show Explained. Test data only.
 
+**Merged on 19 December, still to be seen working by a person**
+- Students of 16 or over agree for themselves (#98, Nimesh's yes; database change applied). To test: an admin adds a made-up student of Year 12 who agrees for themself, logs in, sees the welcome page and nothing else, agrees, and gets in.
+- The students' page `/try` (#97). It opens with the parents' page on 1 January, behind the same switch. A person should check its 15 answers first (`src/lib/marketing/try-questions.ts`).
+
 **Merged on 18 December, still to be seen working by a person**
 - The home page with one card per subject, the quiz one question at a time, help with typing equations, the Feedback button and board, the shared dashboard for parents and mentors, and flags on questions (#70 to #78).
 - The daily review changes topic with each new card, and `19/20` is marked right for 0.95 (live site).
