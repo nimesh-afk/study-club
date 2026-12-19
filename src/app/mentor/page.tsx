@@ -144,6 +144,12 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
             Manage people →
           </Link>
           <Link
+            href="/mentor/marketing"
+            className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+          >
+            Marketing →
+          </Link>
+          <Link
             href="/mentor/ai-check"
             className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
           >
