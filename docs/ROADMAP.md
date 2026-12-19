@@ -4,7 +4,21 @@ Work from the top. Each job is one branch and one pull request, and is finished 
 Who can approve what: CLAUDE.md section 7, "Who decides what". What was built before 18 December 2026 is in CLAUDE.md sections 9 and 10.
 
 **Goal for 1 January 2027:** five VCE subjects ready, students have reasons to come back, and parents can see how it's going.
-**Goal for 2027:** fix what real use shows, then make the app fit for paying families.
+**Goal for 2027:** fix what real use shows, then turn the app into a business that can grow, in three tiers (Nimesh, 19 December 2026).
+
+## The three tiers (Nimesh, 19 December 2026)
+
+| Tier | What they get | Rough cost per student each month |
+|---|---|---|
+| **Free** | One subject, quizzes, daily review, progress, parent view | A few cents of AI |
+| **Premium** | Every subject. AI checks every written answer and explains it. "Teach this topic" | About A$8 of AI for a heavy user |
+| **Mentor** (waitlist) | Premium, plus a weekly check-in with a real person who has seen their progress | About A$110 of a person's time |
+
+- Nimesh asked for three tiers, with AI checking in Premium and a weekly person in the waitlist tier. What goes in Free, and the rest of each list, is Claude's suggestion until he changes it.
+- Costs are estimates. Premium: 20 checks a day for 22 days at about 1.2 US cents each. Mentor: 30 minutes a week at A$50 an hour. No prices have been chosen.
+- Safety help and safety flags are the same in every tier, never a paid extra.
+- Until job 19 is done there are no tiers in the app: everyone in the club gets everything.
+- Order: AI checking (job 8a) in January; jobs 15 to 17 in February and March; then a small paid trial (job 20) with the Mentor waitlist open (job 21).
 
 ## Last night (night of 18 to 19 December 2026)
 
@@ -63,6 +77,9 @@ Nothing at the moment.
 
 ## January to March 2027: fix what real use shows
 
+8a. ☐ **AI checks written answers in the daily review** (Premium, part 1). *Being built, 19 December 2026. The daily review had no AI before this, so it needs Nimesh's yes and new privacy wording.*
+    Done when: a student can have a written answer checked and explained, still rates it themselves, and a worrying answer shows help and raises a flag.
+
 8. ☐ **Weekly look at real use:** days studied, quizzes tried, where students stop, faults in the logs. Counts only, no names in the report.
    Done when: the first four weekly summaries are in the daily report, each with the top three fixes.
 9. ☐ **General Maths past exam questions** from the papers on the Mac (2023 to 2026 and NHT). *2025 Exam 1 is drafted. The nightly run can't reach the Mac, so this needs a session with the Mac on. 2024 Exams 1 and 2 and both 2025 NHT papers are scans.*
@@ -77,9 +94,9 @@ Nothing at the moment.
 
 Nothing here is legal advice. None of it can be skipped: each one could stop the app or break a promise to a family. *All need Nimesh.*
 
-13. ☐ **Exam questions:** ask VCAA for permission for paid use, or build a version with original questions only.
+13. ☐ **Exam questions** (Nimesh is sorting the publishing rights, 19 December 2026; nothing in writing yet)**:** ask VCAA for permission for paid use, or build a version with original questions only.
     Done when: there is written permission, or no VCAA question can reach a paying family.
-14. ☐ **Textbook-modelled questions:** the Edrolo permission is for the club. Check that the originals can be sold.
+14. ☐ **Textbook-modelled questions** (Nimesh is sorting this too)**:** the Edrolo permission is for the club. Check that the originals can be sold.
     Done when: there is written advice or permission, and any question in doubt is kept out of the paid version.
 15. ☐ **Privacy and safety review** by someone qualified, including the Children's Online Privacy Code.
     Done when: the advice is in writing and each point is done or has a job here.
@@ -91,6 +108,10 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: hosting is on a commercial plan, and the total is still under the monthly limit.
 19. ☐ **Sign-up, consent, terms, refunds and payments.**
     Done when: a test family can join, pay in test mode, leave, and have its data deleted.
+20. ☐ **Tiers in the app, and a small paid trial.** Each family has a tier, and the app follows it. *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
+    Done when: a test family on each tier sees only what that tier includes, and safety help works the same in all of them.
+21. ☐ **Mentor tier waitlist.** A parent (not the student) can ask to join. Before any mentor starts: a Working with Children Check, contact rules, and notes a parent can read. *New data and new privacy wording: needs Nimesh.*
+    Done when: a parent can join and leave the list, and Nimesh can see how many are waiting.
 
 ## Later
 
