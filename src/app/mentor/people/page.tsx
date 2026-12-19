@@ -5,6 +5,8 @@ import { SignedInShell } from "@/components/signed-in-shell";
 import { personSpendThisMonthCents } from "@/lib/ai/budget";
 import type { Tier } from "@/lib/tiers";
 import { TierForm } from "./tier-form";
+import { showDate } from "@/lib/dates";
+import { DeleteForm } from "./delete-form";
 import { LinksForm } from "./links-form";
 import { SubjectsForm } from "./subjects-form";
 import { InviteForm, type PersonOption } from "./invite-form";
@@ -21,7 +23,7 @@ export default async function PeoplePage() {
 
   // Normal session: RLS lets an admin read every profile and link.
   const supabase = await createClient();
-  const [{ data: people }, { data: links }, { data: subjects }, { data: enrolments }] = await Promise.all([
+  const [{ data: people }, { data: links }, { data: subjects }, { data: enrolments }, { data: requests }, { data: alerts }] = await Promise.all([
     supabase
       .from("profiles")
       .select("id, display_name, role, year_level, tier")
@@ -30,6 +32,8 @@ export default async function PeoplePage() {
     supabase.from("student_links").select("student_id, linked_user_id, relationship"),
     supabase.from("subjects").select("id, name").order("name"),
     supabase.from("student_subjects").select("student_id, subject_id"),
+    supabase.from("deletion_requests").select("student_id, requested_by, created_at"),
+    supabase.from("safety_flags").select("student_id").is("reviewed_at", null),
   ]);
   const enrolledIn = (id: string) => (enrolments ?? []).filter((e) => e.student_id === id).map((e) => e.subject_id);
   const subjectNames = (id: string) =>
@@ -54,6 +58,10 @@ export default async function PeoplePage() {
         .map(async (p) => [p.id as string, await personSpendThisMonthCents(p.id)] as const),
     ),
   );
+  const requestFor = (id: string) => {
+    const r = (requests ?? []).find((x) => x.student_id === id);
+    return r ? { by: nameById.get(r.requested_by) ?? "A parent", on: showDate(r.created_at) } : null;
+  };
   const adults = (people ?? []).filter((p) => p.role === "parent" || p.role === "mentor");
   const linksOf = (id: string) => (links ?? []).filter((l) => l.student_id === id);
 
@@ -98,6 +106,15 @@ export default async function PeoplePage() {
                   <TierForm studentId={p.id} tier={p.tier as Tier} aiCents={aiCents.get(p.id) ?? 0} />
                   <LinksForm studentId={p.id} adults={adults} linked={linksOf(p.id).map((l) => l.linked_user_id)} />
                 </>
+              )}
+              {(p.role === "student" || p.role === "parent") && (
+                <DeleteForm
+                  personId={p.id}
+                  name={p.display_name}
+                  isStudent={p.role === "student"}
+                  openAlerts={(alerts ?? []).filter((a) => a.student_id === p.id).length}
+                  request={requestFor(p.id)}
+                />
               )}
             </li>
           ))}

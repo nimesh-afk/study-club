@@ -31,6 +31,8 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
     profile.role === "admin"
       ? await supabase.from("app_feedback").select("id", { count: "exact", head: true }).eq("status", "new")
       : { count: 0 };
+  // Parents who asked for an account to be deleted (RLS: admins, and the parents themselves).
+  const { count: deletions } = await supabase.from("deletion_requests").select("student_id", { count: "exact", head: true });
   // Questions students flagged that still need a decision (RLS: linked students, or all for an admin).
   const { count: flagged } = await supabase.from("question_flags").select("id", { count: "exact", head: true }).eq("status", "open");
   const nameOf = new Map((people ?? []).map((p) => [p.id, p.display_name]));
@@ -73,6 +75,15 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
         </section>
       )}
       {profile.role !== "admin" && <FeedbackNews userId={profile.id} />}
+      {!!deletions && (
+        <Link
+          href="/mentor/people"
+          className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 hover:bg-amber-100"
+        >
+          <span>{deletions === 1 ? "1 request to delete an account" : `${deletions} requests to delete accounts`}</span>
+          <span aria-hidden>→</span>
+        </Link>
+      )}
       {!!flagged && (
         <Link
           href="/mentor/flags"
