@@ -69,7 +69,7 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
 
 **Waiting for Nimesh's yes**
 - **#87, landing page and waitlist (job 21a).** In this order:
-    1. Nimesh moves Vercel to Pro (the free plan doesn't allow commercial use). Don't merge before this.
+    1. Nimesh moves Vercel to Pro **on 1 January 2027** (his decision, 19 December; the free plan doesn't allow commercial use). Don't merge before this, and don't list it as waiting for him until 1 January. He said "merge" on 19 December; confirm step 2 with him when Pro is on. Until then, keep #87 free of conflicts with main.
     2. His yes to: the database change (`20261219120000_marketing`), the new privacy wording, the words about him on the page, merging, and the nightly marketing run.
     3. Then: rehearse the database change with a rollback and a check for each role, apply and record it, merge, and try the live form with a test address and leave the list again.
     4. Set up the nightly marketing run (a scheduled task following `docs/MARKETING.md`), and add its results to the morning report.
