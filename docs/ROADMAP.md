@@ -31,7 +31,7 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | Privacy and child safety review by someone qualified | Nimesh | 15 |
 | Who answers safety alerts, and how fast | Nimesh | 17 |
 | Prices, refund rule, business name and ABN for the terms | Nimesh | 19 |
-| Parents download and ask to delete (branch `feat/your-data`) | Claude: built | 19b |
+| Parents download and ask to delete (#89) | Claude: done | 19b |
 | A paid version that can leave out VCAA questions, in case permission is late | Claude | 13 |
 | Parent sign-up and consent, terms page, payments in test mode | Claude | 19 |
 
@@ -131,7 +131,7 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: hosting is on a commercial plan, and the total is still under the monthly limit.
 19. ☐ **Sign-up, consent, terms, refunds and payments.**
     Done when: a test family can join, pay in test mode, leave, and have its data deleted.
-19b. ☐ **Parents can download their child's information and ask for the account to be deleted.** *Built (branch `feat/your-data`), waiting for Nimesh's yes to the database change `20261219130000_deletion_requests`, the privacy page wording and merging.*
+19b. ☐ **Parents can download their child's information and ask for the account to be deleted.** *Merged 19 December 2026 (#89, Nimesh's yes), database change applied. Not tried signed in yet.*
     Done when: Test Parent has downloaded a file, asked and changed their mind, and a made-up account has been deleted with nothing left behind.
 20a. ☐ **Tiers in the app:** each student account has a tier and its own monthly AI limit. *Merged 19 December 2026 (#86, Nimesh's yes), database change applied. Not tried signed in yet.*
     Done when: it's live, and Test Student has been seen on Free and on Premium.
