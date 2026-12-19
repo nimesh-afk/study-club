@@ -20,8 +20,8 @@ export default function PrivacyPage() {
           <h2 className="font-semibold">Who we are</h2>
           <p className="mt-1">
             Study Club is a small, private study app for one family study club. You can only use it
-            if an adult in the club has invited you. Most of our students are under 18, and a parent
-            or guardian agrees before a student is added.
+            if an adult in the club has invited you. Most of our students are under 18, and students
+            of 16 or over agree for themselves before they start. For anyone younger, a parent or guardian agrees first.
             {PUBLIC_PAGES_OPEN && " Our front page and guides are public, and parents can join a waitlist there."}
           </p>
         </section>

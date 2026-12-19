@@ -1,6 +1,7 @@
 // Server-side helpers for "who is logged in, and what are they allowed to see?".
 // Always use these in pages; never trust anything the browser says about roles.
 import { redirect } from "next/navigation";
+import { stillHasToAgree } from "@/lib/consent";
 import { createClient } from "@/lib/supabase/server";
 import type { Tier } from "@/lib/tiers";
 
@@ -12,6 +13,8 @@ export type Profile = {
   display_name: string;
   year_level: number | null;
   tier: Tier; // what a student's account includes; not used for adults
+  agrees_for_self: boolean; // a student of 16 or over who agrees without a parent
+  self_agreed_at: string | null;
 };
 
 // Returns the logged-in user's id (or null) and their profile (or null if
@@ -28,7 +31,7 @@ export async function getCurrentProfile(): Promise<{
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, role, display_name, year_level, tier")
+    .select("id, role, display_name, year_level, tier, agrees_for_self, self_agreed_at")
     .eq("id", userId)
     .maybeSingle();
 
@@ -54,6 +57,7 @@ export async function requireRole(allowed: Role[]): Promise<Profile> {
   const { userId, profile } = await getCurrentProfile();
   if (!userId) redirect("/login");
   if (!profile) redirect("/account-not-ready");
+  if (stillHasToAgree(profile)) redirect("/welcome");
   if (!allowed.includes(profile.role)) redirect(homeFor(profile.role));
   return profile;
 }

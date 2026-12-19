@@ -8,6 +8,7 @@ const base: SummaryInput = {
   plan: "Premium",
   addedOn: "1 Jan 2027",
   consentOn: "1 Jan 2027",
+  selfAgreedOn: null,
   madeOn: "2 Jan 2027",
   reviewQuestions: 30,
   studyDays: 4,
