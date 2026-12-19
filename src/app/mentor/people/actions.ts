@@ -251,3 +251,57 @@ export async function updateTier(_previous: InviteState, formData: FormData): Pr
   revalidatePath("/mentor/people");
   return { message: "Tier saved.", isError: false };
 }
+
+// Deletes a student's or parent's account and everything about them, for good. Admin only.
+// The database removes their rows with the log-in; AI costs stay, without their id.
+export async function deletePerson(_previous: InviteState, formData: FormData): Promise<InviteState> {
+  await requireRole(["admin"]);
+  const id = String(formData.get("person_id") ?? "");
+  const typed = String(formData.get("confirm_name") ?? "").trim();
+  if (!UUID_PATTERN.test(id)) return fail("Person not found.");
+
+  const admin = createAdminClient();
+  const { data: person } = await admin.from("profiles").select("role, display_name").eq("id", id).maybeSingle();
+  // Mentors and admins aren't deleted here: unlink a mentor from their students instead.
+  if (!person || (person.role !== "student" && person.role !== "parent")) return fail("Person not found.");
+  if (typed !== person.display_name.trim()) return fail("The name doesn't match. Nothing was deleted.");
+
+  if (person.role === "student") {
+    const { count, error } = await admin
+      .from("safety_flags")
+      .select("id", { count: "exact", head: true })
+      .eq("student_id", id)
+      .is("reviewed_at", null);
+    if (error) return fail("Couldn't check for safety alerts. Nothing was deleted; please try again.");
+    if (count) return fail("Follow up their safety alert on the mentor page first. Nothing was deleted.");
+    // Photos first: once the log-in is gone, nothing says whose they were.
+    if (!(await deleteNotesPhotos(admin, id))) return fail("Couldn't delete their notes photos. The account is still here; please try again.");
+  }
+
+  const { error } = await admin.auth.admin.deleteUser(id);
+  if (error) return fail("Couldn't delete the account. Please try again.");
+  revalidatePath("/mentor/people");
+  return { message: "Deleted.", isError: false };
+}
+
+// Every photo in the student's folder, including any left behind by an upload that stopped halfway.
+async function deleteNotesPhotos(admin: ReturnType<typeof createAdminClient>, studentId: string): Promise<boolean> {
+  const bucket = admin.storage.from("notes");
+  for (let round = 0; round < 50; round++) {
+    const { data: files, error } = await bucket.list(studentId, { limit: 100 });
+    if (error) return false;
+    if (files.length === 0) return true;
+    const { error: removeError } = await bucket.remove(files.map((f) => `${studentId}/${f.name}`));
+    if (removeError) return false;
+  }
+  return false;
+}
+
+// The parent changed their mind: closes the request and keeps the account. Admin only.
+export async function closeDeletionRequest(formData: FormData): Promise<void> {
+  await requireRole(["admin"]);
+  const studentId = String(formData.get("student_id") ?? "");
+  if (!UUID_PATTERN.test(studentId)) return;
+  await createAdminClient().from("deletion_requests").delete().eq("student_id", studentId);
+  revalidatePath("/mentor/people");
+}
