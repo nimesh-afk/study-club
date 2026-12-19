@@ -124,8 +124,8 @@ export function Landing({ variant, display }: { variant: Variant; display: strin
             <div className="max-w-2xl border-l-2 border-[#d9434f] pl-6 text-xl">
               {/* Nimesh approves these words himself. Don't change them in a test. */}
               <p>
-                I&apos;m Nimesh, a dad and an emergency doctor in Melbourne. I built Study Club for our own family&apos;s study club
-                for the 2027 school year.
+                I&apos;m Nimesh, a dad and an emergency doctor in Melbourne. I&apos;ve been mentoring Year 12 kids for the last 20
+                years. I built Study Club for our own family&apos;s study club for the 2027 school year.
               </p>
               <p className="mt-4">
                 An app can show a student what to practise. It can&apos;t notice that they&apos;ve had a rough week. That&apos;s why I want a

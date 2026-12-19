@@ -17,7 +17,7 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 - Nimesh asked for three tiers, with AI checking in Premium and a weekly person in the waitlist tier. What goes in Free, and the rest of each list, is Claude's suggestion until he changes it.
 - Costs are estimates. Premium: 20 checks a day for 22 days at about 1.2 US cents each. Mentor: 30 minutes a week at A$50 an hour. No prices have been chosen.
 - Safety help and safety flags are the same in every tier, never a paid extra.
-- Until job 19 is done there are no tiers in the app: everyone in the club gets everything.
+- Tiers are in the app from job 20a, set by the admin. Everyone in the club is on Premium, and nothing can be bought until jobs 13 to 19 are done.
 - Order: AI checking (job 8a) in January; jobs 15 to 17 in February and March; then a small paid trial (job 20) with the Mentor waitlist open (job 21).
 
 ## Last night (night of 18 to 19 December 2026)
@@ -48,7 +48,13 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 **To know:** 1 new note is waiting on the feedback board. There are no open question flags or safety flags.
 
 **Waiting for Nimesh's yes**
-Nothing at the moment.
+- **#87, landing page and waitlist (job 21a).** In this order:
+    1. Nimesh moves Vercel to Pro (the free plan doesn't allow commercial use). Don't merge before this.
+    2. His yes to: the database change (`20261219120000_marketing`), the new privacy wording, the words about him on the page, merging, and the nightly marketing run.
+    3. Then: rehearse the database change with a rollback and a check for each role, apply and record it, merge, and try the live form with a test address and leave the list again.
+    4. Set up the nightly marketing run (a scheduled task following `docs/MARKETING.md`), and add its results to the morning report.
+    5. He chooses a web address. Free on 19 December: `studyclubvic.com`, `thestudyclub.app`.
+- On 19 December he asked for "I've been mentoring Year 12 kids for the last 20 years" on the page; it's in #87.
 
 **Answered by Nimesh on 19 December**
 - The 157 new questions are loaded and approved. Not seen in the app by a person yet.
@@ -108,7 +114,9 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: hosting is on a commercial plan, and the total is still under the monthly limit.
 19. ☐ **Sign-up, consent, terms, refunds and payments.**
     Done when: a test family can join, pay in test mode, leave, and have its data deleted.
-20. ☐ **Tiers in the app, and a small paid trial.** Each student account has a tier, and the app follows it. Each account also gets its own monthly AI limit, so one can't use up everyone's. *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
+20a. ☐ **Tiers in the app:** each student account has a tier and its own monthly AI limit. *Merged 19 December 2026 (#86, Nimesh's yes), database change applied. Not tried signed in yet.*
+    Done when: it's live, and Test Student has been seen on Free and on Premium.
+20. ☐ **A small paid trial.** *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
     Done when: a test family on each tier sees only what that tier includes, and safety help works the same in all of them.
 21a. ☐ **Landing page and marketing results** (Nimesh, 19 December 2026). Built: landing page, waitlist, guides, headline test and results page. Plan and rules: `docs/MARKETING.md`. *Needs Nimesh: paid hosting first, then the database change, the privacy wording and his own words on the page.*
     Done when: the page is live, a test sign-up shows on `/mentor/marketing` and can leave the list, and the daily marketing run has reported once.

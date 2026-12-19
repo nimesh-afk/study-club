@@ -2,6 +2,7 @@
 // Always use these in pages; never trust anything the browser says about roles.
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import type { Tier } from "@/lib/tiers";
 
 export type Role = "student" | "mentor" | "parent" | "admin";
 
@@ -10,6 +11,7 @@ export type Profile = {
   role: Role;
   display_name: string;
   year_level: number | null;
+  tier: Tier; // what a student's account includes; not used for adults
 };
 
 // Returns the logged-in user's id (or null) and their profile (or null if
@@ -26,7 +28,7 @@ export async function getCurrentProfile(): Promise<{
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, role, display_name, year_level")
+    .select("id, role, display_name, year_level, tier")
     .eq("id", userId)
     .maybeSingle();
 

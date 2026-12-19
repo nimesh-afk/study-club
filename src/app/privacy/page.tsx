@@ -28,7 +28,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-semibold">What we keep</h2>
           <ul className="mt-1 list-disc pl-5">
-            <li>Your email address (to send you a log-in code), a display name, your role and, for students, your year level and subjects.</li>
+            <li>Your email address (to send you a log-in code), a display name, your role and, for students, your year level, subjects and plan (what your account includes).</li>
             <li>
               Your study progress: which topics you&apos;ve started, checkpoint quiz answers and scores, and your daily
               review history (which questions, when, and how you rated them), and how long answers took. From these the app works out how hard each

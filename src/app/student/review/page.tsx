@@ -7,6 +7,7 @@ import { ReviewLinks, questionCount, sessionLink } from "@/components/review-lin
 import { ensureDeck, loadQueues, questionForCard } from "@/lib/srs/service";
 import { reviewSession } from "@/lib/srs/queue";
 import { SESSION_SIZE, TIME_ZONE } from "@/lib/srs/config";
+import { TIER_RULES } from "@/lib/tiers";
 import { ReviewCard } from "./review-card";
 
 // An AI check can take up to a minute.
@@ -20,6 +21,7 @@ export const maxDuration = 60;
 // if the student asks for one.
 export default async function ReviewPage(props: PageProps<"/student/review">) {
   const profile = await requireRole(["student"]);
+  const aiCheck = TIER_RULES[profile.tier].aiReview;
   const { subject: wanted, after } = await props.searchParams;
   const supabase = await createClient();
   const admin = createAdminClient();
@@ -69,14 +71,14 @@ export default async function ReviewPage(props: PageProps<"/student/review">) {
         {done} done today
       </p>
       <p className="mt-1 text-sm text-zinc-600">
-        The app marks multiple-choice and number answers. You mark your own written answers, and an AI (not a
-        person) can check them first.
+        The app marks multiple-choice and number answers. You mark your own written answers
+        {aiCheck ? ", and an AI (not a person) can check them first" : ""}.
       </p>
 
       {current ? (
         <div className="mt-6">
           {/* key: a fresh card each time, so nothing from the last answer stays on screen. */}
-          <ReviewCard key={`${current.cardId}-${current.reps}`} question={current} subjectCode={subject.code} />
+          <ReviewCard key={`${current.cardId}-${current.reps}`} question={current} subjectCode={subject.code} aiCheck={aiCheck} />
         </div>
       ) : (
         <section className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4">

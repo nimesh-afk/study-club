@@ -8,6 +8,7 @@ import { ExplanationResult } from "@/components/explanation-result";
 import { EXPLANATION_COLUMNS, deleteOldExplanationText, type ExplanationRow } from "@/lib/explain/service";
 import { EXPLAIN_TEXT_DAYS } from "@/lib/explain/rules";
 import { reached, type Stage } from "@/lib/progress/stages";
+import { TIER_RULES } from "@/lib/tiers";
 import { ExplainForm } from "./explain-form";
 
 // The AI check can take up to a minute.
@@ -17,6 +18,7 @@ export const maxDuration = 60;
 export default async function ExplainPage(props: PageProps<"/student/topics/[id]/explain">) {
   const profile = await requireRole(["student"]);
   const { id } = await props.params;
+  if (!TIER_RULES[profile.tier].teach) redirect(`/student/topics/${id}`);
   const { try: tryId, care } = await props.searchParams;
   const supabase = await createClient();
 
