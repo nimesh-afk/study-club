@@ -29,7 +29,7 @@ Links we hand out carry a label, such as `/?from=school`, so we know which chann
 - new kinds of claims.
 
 ## Rules for every public word
-1. **True today.** Say "will" or "we're planning" for anything that isn't running. The Mentor tier isn't open, and no mentor has been chosen.
+1. **True today.** Say "will" or "we're planning" for anything that isn't running. The Mentor tier isn't open yet.
 2. **No promises about marks,** scores or the ATAR. We have no results to show yet.
 3. **No made-up people as real ones.** No testimonials, reviews, ratings or user numbers unless they're real and the person agreed. An example student is labelled as an example.
 4. **No pressure:** no countdowns, "only 3 places", or playing on fear about Year 12.
@@ -38,7 +38,8 @@ Links we hand out carry a label, such as `/?from=school`, so we know which chann
 7. **Don't mention past exam questions or textbooks** until the rights are in writing (roadmap jobs 13 and 14).
 8. **Facts need a source** we've opened and read, linked at the end. Say when AI helped write it.
 9. **Being a doctor** explains who Nimesh is. It's never used as proof that the app works, or to give health advice.
-10. Plain words, short sentences, Australian spelling.
+10. **Mentors** (Nimesh, 19 December 2026): real people with a passion for teaching who have been tutoring for at least 20 years. It's a promise to parents, so nobody becomes a mentor without it. Don't name or count mentors until Nimesh says who they are.
+11. Plain words, short sentences, Australian spelling.
 
 ## Tests
 - One at a time. A new test gets a new id and start date.

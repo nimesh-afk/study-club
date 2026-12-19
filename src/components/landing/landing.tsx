@@ -16,7 +16,7 @@ const QUESTIONS = [
   },
   {
     q: "Who will the mentors be?",
-    a: "Real people, not AI. Before any mentor meets a student, they'll need a current Working with Children Check, and parents will be able to read their notes.",
+    a: "Real people, not AI, with a passion for teaching and at least 20 years of tutoring behind them. Before any mentor meets a student, they'll need a current Working with Children Check, and parents will be able to read their notes.",
   },
   {
     q: "What does the AI do?",
@@ -73,6 +73,22 @@ export function Landing({ variant, display }: { variant: Variant; display: strin
             <p className="mt-3 max-w-md text-base text-[#5a6780]">Free to join. The Mentor tier isn&apos;t open yet.</p>
           </div>
           <WeeklyNote className={display} />
+        </section>
+
+        <section className="border-t border-[#b9cbe6]">
+          <div className="mx-auto grid w-full max-w-6xl gap-x-16 gap-y-6 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.6fr]">
+            <h2 className={h2}>Who the mentors will be</h2>
+            <div className="max-w-2xl text-xl">
+              {/* Nimesh's promise to parents (19 Dec 2026). Don't change it in a test. */}
+              <p>
+                Real people with a passion for teaching. Every mentor will have been tutoring for at least 20 years.
+              </p>
+              <p className="mt-4 text-lg">
+                Each one will need a current Working with Children Check before they meet a student, and you&apos;ll be able to read their
+                notes.
+              </p>
+            </div>
+          </div>
         </section>
 
         <section className="border-t border-[#b9cbe6] bg-[#f4f8fd]">

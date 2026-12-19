@@ -120,7 +120,7 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: a test family on each tier sees only what that tier includes, and safety help works the same in all of them.
 21a. ☐ **Landing page and marketing results** (Nimesh, 19 December 2026). Built: landing page, waitlist, guides, headline test and results page. Plan and rules: `docs/MARKETING.md`. *Needs Nimesh: paid hosting first, then the database change, the privacy wording and his own words on the page.*
     Done when: the page is live, a test sign-up shows on `/mentor/marketing` and can leave the list, and the daily marketing run has reported once.
-21. ☐ **Mentor tier waitlist.** *The form is built with job 21a.* A parent (not the student) can ask to join. Before any mentor starts: a Working with Children Check, contact rules, and notes a parent can read. *New data and new privacy wording: needs Nimesh.*
+21. ☐ **Mentor tier waitlist.** *The form is built with job 21a.* A parent (not the student) can ask to join. Before any mentor starts: at least 20 years of tutoring (promised on the landing page), a Working with Children Check, contact rules, and notes a parent can read. *New data and new privacy wording: needs Nimesh.*
     Done when: a parent can join and leave the list, and Nimesh can see how many are waiting.
 
 ## Later
