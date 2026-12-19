@@ -30,12 +30,18 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | Vercel Pro and Supabase Pro (over A$60 a month together, so check the A$100 limit) | Nimesh | 7, 18 |
 | Privacy and child safety review by someone qualified | Nimesh | 15 |
 | Who answers safety alerts, and how fast | Nimesh | 17 |
-| Prices, refund rule, business name and ABN for the terms | Nimesh | 19 |
+| ABN, GST or not, and refund rule for the terms (name: Geval Pty Ltd, trading as Study Club; price: A$20 a month for each subject) | Nimesh | 19 |
+| Make a Stripe account and put its test keys in Vercel | Nimesh | 19 |
 | Parents download and ask to delete (#89) | Claude: done | 19b |
 | A paid version that can leave out VCAA questions, in case permission is late | Claude | 13 |
-| Parent sign-up and consent, terms page, payments in test mode | Claude | 19 |
+| Payments in test mode (branch `feat/payments`; waiting for Nimesh's yes to the database change `20261219150000_subscriptions`, the privacy page and merging) | Claude: built | 19 |
+| General Maths key points in our own words: they're VCAA's text now | Claude | 13 |
+| Parent sign-up and consent, terms page | Claude | 19 |
+| New Chemistry, Biology, Psychology and Methods questions written straight from the course, with no VCAA or Edrolo source, so those subjects can be sold | Claude | 13, 14 |
 
 Checked on 19 December: VCAA needs a permission form for commercial use, may charge a fee, and gives no time limit, so it may not arrive by 1 January. Without VCAA questions Methods has 46 questions, too few to sell. In Victoria, tutoring children needs a Working with Children Check. The Children's Online Privacy Code starts in December 2027. Not legal advice.
+
+**What can be sold first: General Maths.** It's the only subject where every topic has enough questions from neither VCAA nor Edrolo (280 questions, all 20 topics). On that test Chemistry has 6 of 20 topics, Methods 6 of 17, Psychology 3 of 20 and Biology none.
 
 ## Last night (night of 18 to 19 December 2026)
 

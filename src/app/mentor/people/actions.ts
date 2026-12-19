@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
 import { isTier, subjectLimitProblem, type Tier } from "@/lib/tiers";
+import { givesAccess } from "@/lib/billing/rules";
+import { stripe } from "@/lib/billing/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export type InviteState = {
@@ -19,6 +21,16 @@ const UUID_PATTERN =
 function fail(message: string): InviteState {
   return { message, isError: true };
 }
+
+// The live subscriptions for a student, or paid for by a parent. Null if they couldn't be read.
+async function liveSubscriptions(column: "student_id" | "parent_id", id: string) {
+  const { data, error } = await createAdminClient()
+    .from("subscriptions")
+    .select("student_id, parent_id, stripe_subscription_id, status")
+    .eq(column, id);
+  return error ? null : data.filter((s) => givesAccess(s.status));
+}
+const PAID_PLAN = "A parent pays for this student's plan, so it changes when they change it on their own page.";
 
 // The ticked subjects. The database refuses ids that aren't real subjects.
 function readSubjectIds(formData: FormData): string[] {
@@ -169,6 +181,9 @@ export async function updateSubjects(_previous: InviteState, formData: FormData)
   const admin = createAdminClient();
   const { data: student } = await admin.from("profiles").select("role, tier").eq("id", studentId).maybeSingle();
   if (student?.role !== "student") return fail("Student not found.");
+  const paying = await liveSubscriptions("student_id", studentId);
+  if (!paying) return fail("Couldn't check their plan. Please try again.");
+  if (paying.length > 0) return fail(PAID_PLAN);
   const tooMany = subjectLimitProblem(student.tier as Tier, wanted.length);
   if (tooMany) return fail(tooMany);
 
@@ -206,6 +221,11 @@ export async function updateLinks(_previous: InviteState, formData: FormData): P
   if (people.find((p) => p.id === studentId)?.role !== "student") return fail("Student not found.");
   const adults = people.filter((p) => p.role === "parent" || p.role === "mentor");
   if (adults.length !== wanted.length) return fail("One of the selected people can't be linked to a student.");
+  // Unlinked, they couldn't reach the page to cancel.
+  const paying = await liveSubscriptions("student_id", studentId);
+  if (!paying) return fail("Couldn't check their plan. Please try again.");
+  if (paying.some((s) => !wanted.includes(s.parent_id)))
+    return fail("That parent pays for this student's plan. They need to cancel it before they're unlinked.");
 
   // Remove first: if something fails, nobody keeps access they should have lost.
   let removal = admin.from("student_links").delete().eq("student_id", studentId);
@@ -232,6 +252,9 @@ export async function updateTier(_previous: InviteState, formData: FormData): Pr
   if (!UUID_PATTERN.test(studentId) || !isTier(tier)) return fail("Please choose a tier.");
 
   const admin = createAdminClient();
+  const paying = await liveSubscriptions("student_id", studentId);
+  if (!paying) return fail("Couldn't check their plan. Please try again.");
+  if (paying.length > 0) return fail(PAID_PLAN);
   const { count, error: countError } = await admin
     .from("student_subjects")
     .select("subject_id", { count: "exact", head: true })
@@ -266,6 +289,11 @@ export async function deletePerson(_previous: InviteState, formData: FormData): 
   if (!person || (person.role !== "student" && person.role !== "parent")) return fail("Person not found.");
   if (typed !== person.display_name.trim()) return fail("The name doesn't match. Nothing was deleted.");
 
+  const paying = await liveSubscriptions(person.role === "student" ? "student_id" : "parent_id", id);
+  if (!paying) return fail("Couldn't check for a paid plan. Nothing was deleted; please try again.");
+  if (person.role === "parent" && paying.length > 0)
+    return fail("This parent pays for a plan. They need to cancel it first. Nothing was deleted.");
+
   if (person.role === "student") {
     const { count, error } = await admin
       .from("safety_flags")
@@ -274,6 +302,12 @@ export async function deletePerson(_previous: InviteState, formData: FormData): 
       .is("reviewed_at", null);
     if (error) return fail("Couldn't check for safety alerts. Nothing was deleted; please try again.");
     if (count) return fail("Follow up their safety alert on the mentor page first. Nothing was deleted.");
+    // Stop the payments before anything goes, so nobody is charged for a deleted account.
+    try {
+      for (const s of paying) await stripe("DELETE", `/subscriptions/${s.stripe_subscription_id}`);
+    } catch {
+      return fail("Couldn't stop the payments for this account. Nothing was deleted; please try again.");
+    }
     // Photos first: once the log-in is gone, nothing says whose they were.
     if (!(await deleteNotesPhotos(admin, id))) return fail("Couldn't delete their notes photos. The account is still here; please try again.");
   }
