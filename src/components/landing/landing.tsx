@@ -38,7 +38,7 @@ function Headline({ text }: { text: string }) {
   return (
     <>
       {before}
-      {after !== undefined && <sup className="text-[0.4em] leading-none">®</sup>}
+      {after !== undefined && <sup className="-top-[1.1em] text-[0.4em] leading-none">®</sup>}
       {after}
     </>
   );
