@@ -15,6 +15,7 @@ import { markWritten } from "./mark-written";
 import { CHECKPOINT_KINDS, mcqCorrect, mcqFeedback, numericCorrect, pickCheckpoint } from "./rules";
 import { reached, type Stage } from "@/lib/progress/stages";
 import { examLabel } from "@/lib/exam-label";
+import { ORIGINAL_REF, seesExamQuestions } from "@/lib/question-rights";
 import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
 
 type Admin = ReturnType<typeof createAdminClient>;
@@ -55,9 +56,9 @@ export type Answer = {
   marking_points?: string[];
 };
 
-// Approved, current questions of the topic that the checkpoint can use.
-export async function eligibleQuestionIds(admin: Admin, topicId: string): Promise<string[]> {
-  const { data } = await admin
+// Approved, current questions of the topic that this student's checkpoint can use.
+export async function eligibleQuestionIds(admin: Admin, studentId: string, topicId: string): Promise<string[]> {
+  const query = admin
     .from("questions")
     .select("id")
     .eq("objective_id", topicId)
@@ -65,6 +66,7 @@ export async function eligibleQuestionIds(admin: Admin, topicId: string): Promis
     .eq("is_current", true)
     .or(HAS_FIGURE_IF_NEEDED)
     .in("kind", [...CHECKPOINT_KINDS]);
+  const { data } = await ((await seesExamQuestions(admin, studentId)) ? query : query.like("source_ref", ORIGINAL_REF));
   return (data ?? []).map((q) => q.id as string);
 }
 
@@ -86,7 +88,7 @@ export async function openOrStartAttempt(
   if (last?.status === "open") return last.id as string;
 
   const picked = pickCheckpoint(
-    await eligibleQuestionIds(admin, topicId),
+    await eligibleQuestionIds(admin, studentId, topicId),
     (last?.question_ids as string[] | undefined) ?? [],
   );
   if (picked.length === 0) return null;

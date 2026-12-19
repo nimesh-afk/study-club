@@ -32,7 +32,8 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | Who answers safety alerts, and how fast | Nimesh | 17 |
 | Prices, refund rule, business name and ABN for the terms | Nimesh | 19 |
 | Parents download and ask to delete (#89) | Claude: done | 19b |
-| A paid version that can leave out VCAA questions, in case permission is late | Claude | 13 |
+| A version without VCAA questions, in case permission is late (branch `feat/original-questions-only`; waiting for Nimesh's yes to the database change `20261219140000_exam_questions_setting` and merging) | Claude: built | 13 |
+| More original Methods questions: 11 of its 17 topics have too few for a quiz without VCAA's | Claude | 13 |
 | Parent sign-up and consent, terms page, payments in test mode | Claude | 19 |
 
 Checked on 19 December: VCAA needs a permission form for commercial use, may charge a fee, and gives no time limit, so it may not arrive by 1 January. Without VCAA questions Methods has 46 questions, too few to sell. In Victoria, tutoring children needs a Working with Children Check. The Children's Online Privacy Code starts in December 2027. Not legal advice.

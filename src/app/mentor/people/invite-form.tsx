@@ -104,6 +104,13 @@ export function InviteForm({ people, subjects }: { people: PersonOption[]; subje
       )}
 
       {role === "student" && (
+        <label className="flex items-start gap-2 text-sm">
+          <input type="checkbox" name="exam_questions" value="yes" className="mt-1" />
+          <span>Show VCAA past exam questions (club members only: not for anyone who pays)</span>
+        </label>
+      )}
+
+      {role === "student" && (
         <label className="flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-sm">
           <input type="checkbox" name="guardian_consent" value="yes" required className="mt-1" />
           <span>

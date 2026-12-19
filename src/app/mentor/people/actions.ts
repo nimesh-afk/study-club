@@ -119,6 +119,7 @@ export async function inviteMember(
     display_name: displayName,
     year_level: yearLevel,
     tier,
+    exam_questions: role === "student" && formData.get("exam_questions") === "yes",
     guardian_consent_at: role === "student" ? new Date().toISOString() : null,
   });
   if (profileError) {
@@ -304,4 +305,28 @@ export async function closeDeletionRequest(formData: FormData): Promise<void> {
   if (!UUID_PATTERN.test(studentId)) return;
   await createAdminClient().from("deletion_requests").delete().eq("student_id", studentId);
   revalidatePath("/mentor/people");
+}
+
+// Whether a student may be shown VCAA past exam questions. Admin only.
+export async function updateExamQuestions(_previous: InviteState, formData: FormData): Promise<InviteState> {
+  await requireRole(["admin"]);
+  const studentId = String(formData.get("student_id") ?? "");
+  const allowed = formData.get("exam_questions") === "yes";
+  if (!UUID_PATTERN.test(studentId)) return fail("Student not found.");
+
+  const admin = createAdminClient();
+  const { data, error } = await admin
+    .from("profiles")
+    .update({ exam_questions: allowed })
+    .eq("id", studentId)
+    .eq("role", "student")
+    .select("id");
+  if (error || data.length === 0) return fail("Couldn't save that. Please try again.");
+  // A quiz they've started but not sent may hold past exam questions: the next one won't.
+  if (!allowed) {
+    const { error: quizError } = await admin.from("checkpoint_attempts").delete().eq("student_id", studentId).eq("status", "open");
+    if (quizError) return fail("Saved, but an unfinished quiz may still show past exam questions. Please save again.");
+  }
+  revalidatePath("/mentor/people");
+  return { message: "Saved.", isError: false };
 }
