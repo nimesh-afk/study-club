@@ -16,13 +16,15 @@ export default async function FlaggedQuestionsPage() {
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">Flagged questions</h1>
       <p className="mt-1 mb-6 text-zinc-600">
-        Edit or retire the question first if it needs it, then record what you decided. The student sees your decision and
-        reply. Scores already given don&apos;t change.
+        {profile.role === "admin"
+          ? "Edit or retire the question first if it needs it, then record what you decided."
+          : "From students linked to you. If the question is right, say so here. If it needs fixing, leave it: the club admin sees it too."}{" "}
+        The student sees the decision and reply. Scores already given don&apos;t change.
       </p>
       {questions.length > 0 ? (
         <ul className="flex flex-col gap-4">
           {questions.map((q) => (
-            <FlaggedQuestionCard key={q.id} question={q} />
+            <FlaggedQuestionCard key={q.id} question={q} canFix={profile.role === "admin"} />
           ))}
         </ul>
       ) : (

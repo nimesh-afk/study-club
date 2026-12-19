@@ -47,7 +47,7 @@ export async function extractQuestions(
   _previous: ExtractState,
   formData: FormData,
 ): Promise<ExtractState> {
-  const profile = await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["admin"]);
   const supabase = await createClient();
   const documentId = String(formData.get("document_id") ?? "");
   const answersId = String(formData.get("answers_document_id") ?? "");
@@ -213,7 +213,7 @@ export async function extractQuestions(
 
 // Approve, retire or delete one question; or change its topic.
 export async function changeQuestion(formData: FormData): Promise<void> {
-  const profile = await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["admin"]);
   const supabase = await createClient();
   const id = String(formData.get("id") ?? "");
   const action = String(formData.get("action") ?? "");
@@ -244,7 +244,7 @@ export async function changeQuestion(formData: FormData): Promise<void> {
 
 // Approve every draft of a subject (optionally one topic) that has a topic.
 export async function approveAllQuestions(formData: FormData): Promise<void> {
-  const profile = await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["admin"]);
   const supabase = await createClient();
   const subjectId = String(formData.get("subject_id") ?? "");
   const topicId = String(formData.get("objective_id") ?? "");
@@ -264,7 +264,7 @@ export type SaveState = { message: string; isError: boolean };
 
 // Save edits to one question. Options are one per line, "A. text".
 export async function saveQuestion(_previous: SaveState, formData: FormData): Promise<SaveState> {
-  await requireRole(["mentor", "admin"]);
+  await requireRole(["admin"]);
   const supabase = await createClient();
   const id = String(formData.get("id") ?? "");
   if (!UUID.test(id)) return { message: "Question not found.", isError: true };

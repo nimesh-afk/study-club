@@ -48,7 +48,9 @@ export async function loadOpenFlags(supabase: Session): Promise<FlaggedQuestion[
   const questionIds = [...new Set(flags.map((f) => f.question_id as string))];
   const studentIds = [...new Set(flags.map((f) => f.student_id as string))];
   const [{ data: questions }, { data: people }, { data: attempts }] = await Promise.all([
-    supabase
+    // Mentors can't read the question bank, so the server adds these questions only: ones
+    // their linked students flagged (the flags above came through the mentor's own session).
+    createAdminClient()
       .from("questions")
       .select("id, kind, context, stem, options, answer, source_ref, status, subjects(name), objectives(title, statement)")
       .in("id", questionIds),

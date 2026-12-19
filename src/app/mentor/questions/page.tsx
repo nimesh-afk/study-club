@@ -42,7 +42,7 @@ const statusStyle = {
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export default async function QuestionsPage(props: PageProps<"/mentor/questions">) {
-  const profile = await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["admin"]);
   const supabase = await createClient();
   const params = await props.searchParams;
   const status = (STATUSES as readonly string[]).includes(one(params.status) ?? "")

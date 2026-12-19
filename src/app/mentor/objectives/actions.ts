@@ -33,7 +33,7 @@ export async function proposeTopics(
   _previous: ProposeState,
   formData: FormData,
 ): Promise<ProposeState> {
-  const profile = await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["admin"]);
   const supabase = await createClient();
 
   const { data: subject } = await supabase
@@ -171,7 +171,7 @@ export async function saveTopic(
   _previous: ReviewState,
   formData: FormData,
 ): Promise<ReviewState> {
-  await requireRole(["mentor", "admin"]);
+  await requireRole(["admin"]);
   const supabase = await createClient();
 
   const id = String(formData.get("id") ?? "");
@@ -224,7 +224,7 @@ export async function saveTopic(
 // Approve, retire or delete one topic. Deleting only works on drafts
 // (enforced by RLS too); approved topics are retired instead.
 export async function changeObjectiveStatus(formData: FormData): Promise<void> {
-  const profile = await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["admin"]);
   const supabase = await createClient();
   const id = String(formData.get("id") ?? "");
   const action = String(formData.get("action") ?? "");
@@ -254,7 +254,7 @@ export async function changeObjectiveStatus(formData: FormData): Promise<void> {
 
 // Approve every draft topic of a subject at once, after a mentor has read them.
 export async function approveAllDrafts(formData: FormData): Promise<void> {
-  const profile = await requireRole(["mentor", "admin"]);
+  const profile = await requireRole(["admin"]);
   const supabase = await createClient();
   const subjectId = String(formData.get("subject_id") ?? "");
   if (!UUID.test(subjectId)) return;

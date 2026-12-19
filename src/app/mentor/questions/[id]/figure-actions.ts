@@ -13,7 +13,7 @@ export type FigureState = { message: string; isError: boolean };
 // bucket, record it on the question (and remove the old image, if any).
 // Uses the mentor's own session: RLS lets mentors update questions and the bucket.
 export async function recordFigure(questionId: string, path: string): Promise<FigureState> {
-  await requireRole(["mentor", "admin"]);
+  await requireRole(["admin"]);
   if (!UUID.test(questionId) || !isFigurePathFor(questionId, path))
     return { message: "That upload doesn't belong to this question.", isError: true };
   const supabase = await createClient();
@@ -40,7 +40,7 @@ export async function recordFigure(questionId: string, path: string): Promise<Fi
 // Removes the figure. The question still "needs a figure", so students stop
 // getting it until a new one is added (or the mentor unticks "needs a figure").
 export async function removeFigure(formData: FormData): Promise<void> {
-  await requireRole(["mentor", "admin"]);
+  await requireRole(["admin"]);
   const questionId = String(formData.get("id") ?? "");
   if (!UUID.test(questionId)) return;
   const supabase = await createClient();
