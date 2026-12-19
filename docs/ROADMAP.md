@@ -48,7 +48,7 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 **To know:** 1 new note is waiting on the feedback board. There are no open question flags or safety flags.
 
 **Waiting for Nimesh's yes**
-Nothing at the moment.
+1. AI checks written answers in the daily review (branch `feat/ai-answer-check`): the privacy page wording, and merging. No database change.
 
 **Answered by Nimesh on 19 December**
 - The 157 new questions are loaded and approved. Not seen in the app by a person yet.
@@ -77,7 +77,7 @@ Nothing at the moment.
 
 ## January to March 2027: fix what real use shows
 
-8a. ☐ **AI checks written answers in the daily review** (Premium, part 1). *Being built, 19 December 2026. The daily review had no AI before this, so it needs Nimesh's yes and new privacy wording.*
+8a. ☐ **AI checks written answers in the daily review** (Premium, part 1). *Built 19 December 2026 (branch `feat/ai-answer-check`), waiting for Nimesh's yes, with its privacy page wording.*
     Done when: a student can have a written answer checked and explained, still rates it themselves, and a worrying answer shows help and raises a flag.
 
 8. ☐ **Weekly look at real use:** days studied, quizzes tried, where students stop, faults in the logs. Counts only, no names in the report.

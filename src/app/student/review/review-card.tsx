@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Revealed, ReviewQuestion } from "@/lib/srs/service";
-import { answerCard, rateCard, showAnswer } from "./actions";
+import type { AnswerCheck } from "@/lib/review-check/rules";
+import { answerCard, checkWithAi, rateCard, showAnswer } from "./actions";
+import { AiCheckResult } from "@/components/ai-check-result";
 import { AnswerBox } from "@/components/answer-box";
 import { FlagQuestion } from "@/components/flag-question";
 import { ExamLabel } from "@/components/exam-label";
@@ -22,8 +24,9 @@ const RATINGS = [
 ] as const;
 
 // One review card. MCQ and numeric: answer → marked by the app.
-// Written: think or type an answer → see the model answer → rate yourself.
-// Typed written answers stay in the browser; they aren't saved or sent anywhere.
+// Written: think or type an answer → see the model answer, or have the AI check
+// yours first → rate yourself. A typed answer is never saved, and only leaves the
+// browser if the student presses "Check with AI".
 export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion; subjectCode: string }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -31,14 +34,18 @@ export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion
   const [correct, setCorrect] = useState<boolean | null>(null);
   const [rated, setRated] = useState(false);
   const [message, setMessage] = useState("");
+  const [check, setCheck] = useState<AnswerCheck | null>(null);
+  const [checking, setChecking] = useState(false);
+  // Something in the answer worried the AI: help comes first, the answer waits.
+  const [care, setCare] = useState(false);
   // From seeing the question to pressing "Check" or "Show the answer".
   const lap = useAnswerClock();
   const answerMs = useRef<number | null>(null);
   // The result can open below the edge of a phone screen: bring it into view.
   const resultRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (revealed) resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }, [revealed]);
+    if (revealed) resultRef.current?.scrollIntoView({ block: check || care ? "start" : "nearest", behavior: "smooth" });
+  }, [revealed, check, care]);
   // After "Next card" a phone is still scrolled down to the last result: go back up
   // so the new question is read from its start.
   const cardRef = useRef<HTMLDivElement>(null);
@@ -75,6 +82,27 @@ export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion
       const result = await showAnswer(question.cardId, question.reps);
       if (!result.ok) return fail(result.message);
       setRevealed(result.value);
+    });
+  }
+
+  function askAi() {
+    const text = cardRef.current?.querySelector("textarea")?.value ?? "";
+    if (!text.trim()) return setMessage("Write your answer first, then the AI can check it.");
+    answerMs.current ??= lap();
+    setMessage("");
+    setChecking(true);
+    startTransition(async () => {
+      try {
+        const result = await checkWithAi(question.cardId, question.reps, text);
+        if (!result.ok) return result.stay ? setMessage(result.message) : fail(result.message);
+        setCheck(result.check);
+        setCare(result.check === null);
+        setRevealed(result.revealed);
+      } catch {
+        setMessage("The connection dropped. Your answer is still here: try again.");
+      } finally {
+        setChecking(false);
+      }
     });
   }
 
@@ -139,20 +167,35 @@ export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion
         {written && (
           <div className="mt-3 flex flex-col gap-3">
             <AnswerBox
-              label={revealed ? "Your answer" : "Your answer (optional: write it here or in your head; it isn't saved)"}
+              label={revealed ? "Your answer" : "Your answer (write it here or in your head; it isn't saved)"}
               subjectCode={subjectCode}
               rows={4}
-              readOnly={!!revealed}
+              readOnly={!!revealed || checking}
             />
             {!revealed && (
-              <button
-                type="button"
-                onClick={reveal}
-                disabled={pending}
-                className="self-start rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
-              >
-                {pending ? "Loading…" : "Show the answer"}
-              </button>
+              <>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={askAi}
+                    disabled={pending}
+                    className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
+                  >
+                    {checking ? "The AI is reading it…" : "Check with AI"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={reveal}
+                    disabled={pending}
+                    className="rounded-lg border border-zinc-300 px-4 py-2.5 font-medium disabled:opacity-50"
+                  >
+                    {pending && !checking ? "Loading…" : "Show the answer"}
+                  </button>
+                </div>
+                <p className="text-sm text-zinc-600">
+                  Check with AI sends your answer to an AI, not a person. Please leave out names and anything personal.
+                </p>
+              </>
             )}
           </div>
         )}
@@ -186,11 +229,35 @@ export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion
         </section>
       )}
 
-      {revealed && written && (
-        <section ref={resultRef} className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+      {care && (
+        <section ref={resultRef} className="scroll-mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm">
+          <p className="font-medium">Is everything OK?</p>
+          <p className="mt-1">
+            If something is worrying you, please talk to a parent, a mentor or another adult you trust. You can also
+            call Kids Helpline on 1800 55 1800 (free, any time) or Lifeline on 13 11 14. In an emergency, call 000.
+          </p>
+          <button
+            type="button"
+            onClick={() => setCare(false)}
+            className="mt-3 rounded-lg border border-blue-300 bg-white px-4 py-2.5 font-medium"
+          >
+            Carry on when you&apos;re ready
+          </button>
+        </section>
+      )}
+
+      {check && (
+        <section ref={resultRef} className="scroll-mt-4 rounded-xl border border-zinc-200 p-4">
+          <AiCheckResult check={check} />
+        </section>
+      )}
+
+      {revealed && written && !care && (
+        <section ref={check ? undefined : resultRef} className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
           <p className="font-semibold">Model answer</p>
           {revealed.modelAnswer && <p className="mt-1 whitespace-pre-line text-sm"><Science text={revealed.modelAnswer} /></p>}
-          {revealed.markingPoints.length > 0 && (
+          {/* The AI's check already lists the marking points. */}
+          {!check && revealed.markingPoints.length > 0 && (
             <>
               <p className="mt-3 text-sm font-medium">Marking points</p>
               <ul className="mt-1 list-disc pl-5 text-sm">
@@ -201,6 +268,11 @@ export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion
             </>
           )}
           <p className="mt-4 text-sm font-medium">How did you go?</p>
+          {check && (
+            <p className="text-sm text-zinc-600">
+              The AI suggests <strong>{RATINGS.find((r) => r.value === check.suggested)?.label}</strong>. You decide.
+            </p>
+          )}
           <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {RATINGS.map((r) => (
               <button
@@ -208,7 +280,7 @@ export function ReviewCard({ question, subjectCode }: { question: ReviewQuestion
                 type="button"
                 onClick={() => rate(r.value)}
                 disabled={pending || rated}
-                className={`rounded-lg border bg-white px-3 py-2.5 text-left disabled:opacity-50 ${r.style}`}
+                className={`rounded-lg border bg-white px-3 py-2.5 text-left disabled:opacity-50 ${r.style} ${check?.suggested === r.value ? "ring-2 ring-zinc-900" : ""}`}
               >
                 <span className="block font-medium">{r.label}</span>
                 <span className="block text-xs">{r.hint}</span>

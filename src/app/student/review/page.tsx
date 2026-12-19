@@ -9,11 +9,15 @@ import { reviewSession } from "@/lib/srs/queue";
 import { SESSION_SIZE, TIME_ZONE } from "@/lib/srs/config";
 import { ReviewCard } from "./review-card";
 
+// An AI check can take up to a minute.
+export const maxDuration = 60;
+
 // Daily review (CLAUDE.md 1 step 3): one subject at a time (?subject=CHEM34),
 // in sessions of SESSION_SIZE questions, one card at a time, mixed across the
 // subject's topics. Without a subject it
-// asks which one. No AI here: MCQ and numeric answers are marked by the app;
-// written answers are self-rated after seeing the model answer.
+// asks which one. MCQ and numeric answers are marked by the app;
+// written answers are self-rated after seeing the model answer, with an AI check first
+// if the student asks for one.
 export default async function ReviewPage(props: PageProps<"/student/review">) {
   const profile = await requireRole(["student"]);
   const { subject: wanted, after } = await props.searchParams;
@@ -65,7 +69,8 @@ export default async function ReviewPage(props: PageProps<"/student/review">) {
         {done} done today
       </p>
       <p className="mt-1 text-sm text-zinc-600">
-        No AI here: the app marks multiple-choice and number answers, and you mark your own written answers.
+        The app marks multiple-choice and number answers. You mark your own written answers, and an AI (not a
+        person) can check them first.
       </p>
 
       {current ? (
