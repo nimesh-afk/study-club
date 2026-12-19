@@ -5,6 +5,7 @@ import { SignedInShell } from "@/components/signed-in-shell";
 import { StudentDashboard, StudentList } from "@/components/student-dashboard";
 import { showDateTime } from "@/lib/dates";
 import { loadDashboards } from "@/lib/progress/dashboards";
+import { PUBLIC_PAGES_OPEN } from "@/lib/marketing/config";
 import { createClient } from "@/lib/supabase/server";
 import { reviewSafetyFlag } from "./actions";
 
@@ -154,12 +155,14 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
           >
             Manage people →
           </Link>
-          <Link
-            href="/mentor/marketing"
-            className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
-          >
-            Marketing →
-          </Link>
+          {PUBLIC_PAGES_OPEN && (
+            <Link
+              href="/mentor/marketing"
+              className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+            >
+              Marketing →
+            </Link>
+          )}
           <Link
             href="/mentor/ai-check"
             className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"

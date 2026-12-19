@@ -15,6 +15,8 @@ Nimesh reviews once a day. AI does the work in between, inside the rules here.
 
 Links we hand out carry a label, such as `/?from=school`, so we know which channel brought someone.
 
+**Not open yet.** The public pages are switched off until 1 January 2027 (`PUBLIC_PAGES_OPEN` in `src/lib/marketing/config.ts`). Only Nimesh's yes opens them. The steps are in `docs/ROADMAP.md`.
+
 ## Who decides what
 **AI may do alone**, once lint, tests and the build pass, and then report it:
 - start or stop a headline test, and keep the winner;
@@ -68,4 +70,4 @@ These targets are guesses until there are real numbers. Replace them with what J
 ## Log
 | Date | What was tried | What happened |
 |---|---|---|
-| 19 December 2026 | Landing page, first guide and test h1: "know how it's going" against "a real person checking in" | Not live yet |
+| 19 December 2026 | Landing page, first guide and test h1: "know how it's going" against "a real person checking in" | Built, switched off until 1 January 2027 |

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { PublicPage } from "@/components/landing/public-page";
-import { SITE_URL } from "@/lib/marketing/config";
+import { PUBLIC_PAGES_OPEN, SITE_URL } from "@/lib/marketing/config";
 import { GUIDES } from "@/lib/marketing/guides";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function GuidesPage() {
+  if (!PUBLIC_PAGES_OPEN) notFound();
   return (
     <PublicPage>
       <h1 className="text-4xl leading-tight font-semibold">Guides for parents</h1>

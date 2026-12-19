@@ -1,13 +1,15 @@
 "use server";
 
-import { HEADLINE_TEST, SOURCES, type Source } from "@/lib/marketing/config";
+import { HEADLINE_TEST, PUBLIC_PAGES_OPEN, SOURCES, type Source } from "@/lib/marketing/config";
 import { checkWaitlistEntry } from "@/lib/marketing/rules";
 import { joinWaitlist, leaveWaitlist } from "@/lib/marketing/service";
 
 export type FormState = { done: boolean; message: string };
 const TRY_AGAIN = "That didn't save. Wait a minute, then try again.";
+const CLOSED: FormState = { done: false, message: "The waitlist isn't open yet." };
 
 export async function joinMentorWaitlist(_previous: FormState, data: FormData): Promise<FormState> {
+  if (!PUBLIC_PAGES_OPEN) return CLOSED;
   const text = (name: string) => String(data.get(name) ?? "");
   // A box people can't see. Only robots fill it in, and they're told it worked.
   if (text("website")) return { done: true, message: "" };
@@ -31,6 +33,7 @@ export async function joinMentorWaitlist(_previous: FormState, data: FormData): 
 }
 
 export async function leaveMentorWaitlist(_previous: FormState, data: FormData): Promise<FormState> {
+  if (!PUBLIC_PAGES_OPEN) return CLOSED;
   const email = String(data.get("email") ?? "").trim().toLowerCase();
   if (!email.includes("@") || email.length > 200) return { done: false, message: "Enter the email address you joined with." };
   return (await leaveWaitlist(email)) ? { done: true, message: "" } : { done: false, message: TRY_AGAIN };

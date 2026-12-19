@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PUBLIC_PAGES_OPEN } from "@/lib/marketing/config";
 
 // Public privacy page (CLAUDE.md 6.3). Anyone can read it, logged in or not.
 // Keep it in plain words, and update it whenever what we collect changes.
@@ -20,8 +21,8 @@ export default function PrivacyPage() {
           <p className="mt-1">
             Study Club is a small, private study app for one family study club. You can only use it
             if an adult in the club has invited you. Most of our students are under 18, and a parent
-            or guardian agrees before a student is added. Our front page and guides are public, and parents can join a
-            waitlist there.
+            or guardian agrees before a student is added.
+            {PUBLIC_PAGES_OPEN && " Our front page and guides are public, and parents can join a waitlist there."}
           </p>
         </section>
 
@@ -65,29 +66,31 @@ export default function PrivacyPage() {
           </p>
         </section>
 
-        <section>
-          <h2 className="font-semibold">If you visit our public pages or join the waitlist</h2>
-          <ul className="mt-1 list-disc pl-5">
-            <li>
-              <strong>The Mentor waitlist is for parents and carers.</strong> We keep your email, your child&apos;s year level, the
-              subjects you choose, your answers to the optional questions, which of our pages and links brought you here, and when you
-              agreed to be emailed. We don&apos;t ask for your child&apos;s name.
-            </li>
-            <li>
-              We use it to plan the Mentor tier and to email you about it, and for nothing else. Only the club admin can see it. It&apos;s
-              deleted when you{" "}
-              <Link href="/waitlist/leave" className="underline">
-                leave the waitlist
-              </Link>
-              , or after 12 months.
-            </li>
-            <li>
-              We count how many people visit our public pages, and which kind of site they came from, as daily totals. There are no
-              cookies and no outside tracking. To count a visit once, your browser tab remembers it until you close the tab. To show
-              you the same wording each time, the app uses your internet address and browser type for a moment, and doesn&apos;t save them.
-            </li>
-          </ul>
-        </section>
+        {PUBLIC_PAGES_OPEN && (
+          <section>
+            <h2 className="font-semibold">If you visit our public pages or join the waitlist</h2>
+            <ul className="mt-1 list-disc pl-5">
+              <li>
+                <strong>The Mentor waitlist is for parents and carers.</strong> We keep your email, your child&apos;s year level, the
+                subjects you choose, your answers to the optional questions, which of our pages and links brought you here, and when you
+                agreed to be emailed. We don&apos;t ask for your child&apos;s name.
+              </li>
+              <li>
+                We use it to plan the Mentor tier and to email you about it, and for nothing else. Only the club admin can see it. It&apos;s
+                deleted when you{" "}
+                <Link href="/waitlist/leave" className="underline">
+                  leave the waitlist
+                </Link>
+                , or after 12 months.
+              </li>
+              <li>
+                We count how many people visit our public pages, and which kind of site they came from, as daily totals. There are no
+                cookies and no outside tracking. To count a visit once, your browser tab remembers it until you close the tab. To show
+                you the same wording each time, the app uses your internet address and browser type for a moment, and doesn&apos;t save them.
+              </li>
+            </ul>
+          </section>
+        )}
 
         <section>
           <h2 className="font-semibold">Who can see it</h2>

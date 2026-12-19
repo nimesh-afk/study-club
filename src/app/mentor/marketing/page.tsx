@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { requireRole } from "@/lib/auth";
 import { showDate } from "@/lib/dates";
-import { HEADLINE_TEST, NEEDS, PRICE_BANDS, WAITLIST_SUBJECTS } from "@/lib/marketing/config";
+import { HEADLINE_TEST, NEEDS, PRICE_BANDS, PUBLIC_PAGES_OPEN, WAITLIST_SUBJECTS } from "@/lib/marketing/config";
 import { summarise, type CountRow, type SignupRow } from "@/lib/marketing/report";
 import { TEST_MIN_DAYS, TEST_MIN_VISITS, rate, testVerdict } from "@/lib/marketing/rules";
 import { deleteOldSignups } from "@/lib/marketing/service";
@@ -19,6 +20,7 @@ const label = (list: readonly { id: string; label: string }[], id: string) => li
 // where, and which wording works? Admins only (RLS too). Rules: docs/MARKETING.md.
 export default async function MarketingPage() {
   const profile = await requireRole(["admin"]);
+  if (!PUBLIC_PAGES_OPEN) notFound();
   await deleteOldSignups();
   const supabase = await createClient();
   const [counts, signups] = await Promise.all([

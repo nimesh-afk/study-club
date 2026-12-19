@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PublicPage, link } from "@/components/landing/public-page";
 import { VisitCounter } from "@/components/landing/visit-counter";
-import { NO_VARIANT, SITE_URL } from "@/lib/marketing/config";
+import { NO_VARIANT, PUBLIC_PAGES_OPEN, SITE_URL } from "@/lib/marketing/config";
 import { GUIDES } from "@/lib/marketing/guides";
 
 export const dynamicParams = false;
@@ -14,7 +14,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = GUIDES.find((g) => g.slug === slug);
-  if (!guide) return {};
+  if (!guide || !PUBLIC_PAGES_OPEN) return {};
   const { title, description } = guide;
   const url = `/guides/${slug}`;
   return {
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GuidePage({ params }: Props) {
   const { slug } = await params;
   const guide = GUIDES.find((g) => g.slug === slug);
-  if (!guide) notFound();
+  if (!guide || !PUBLIC_PAGES_OPEN) notFound();
   return (
     <PublicPage>
       <VisitCounter page={`/guides/${slug}`} variant={NO_VARIANT} />

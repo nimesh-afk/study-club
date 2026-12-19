@@ -1,6 +1,12 @@
 // What the marketing uses: the site's address, the headline test, the channels
 // we count and the waitlist's choices. Rules for changing it: docs/MARKETING.md.
 
+// The launch switch. While it's off, the front page is the plain log-in page, the
+// guides and waitlist don't exist, and nothing is counted or saved. Before turning
+// it on (Nimesh: 1 January 2027): Vercel Pro, his yes, and the database change
+// 20261219120000_marketing. Steps: docs/ROADMAP.md, job 21a.
+export const PUBLIC_PAGES_OPEN: boolean = false;
+
 // Change this when the site gets its own address.
 export const SITE_URL = "https://study-club-dun.vercel.app";
 
