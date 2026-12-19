@@ -51,7 +51,7 @@ export default async function StudentHome() {
   );
 
   const questionCounts = new Map(
-    await Promise.all(readySubjects.map(async (s) => [s.id, await countQuestions(admin, s.id)] as const)),
+    await Promise.all(readySubjects.map(async (s) => [s.id, await countQuestions(admin, profile.id, s.id)] as const)),
   );
 
   return (

@@ -32,7 +32,7 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | Who answers safety alerts, and how fast | Nimesh | 17 |
 | ABN, GST or not, and refund rule for the terms (seller: Geval Pty Ltd, trading as Study Club; A$20 a month for each subject) | Nimesh | 19 |
 | Parents download and ask to delete (#89) | Claude: done | 19b |
-| A version without VCAA questions (#90). Nimesh said yes on 19 December, but Claude's safety check blocked the live database change `20261219140000_exam_questions_setting`. **Don't merge #90 before that change is in:** current students would lose the VCAA questions | Nimesh to let it run, then Claude | 13 |
+| A version without VCAA questions (#90): new accounts don't see them unless the admin switches them on | Claude: done | 13 |
 | General Maths key points in our own words: they're VCAA's text now | Claude | 13 |
 | New questions from neither VCAA nor Edrolo, then retire the Edrolo-modelled ones. **Keep every VCAA question: Nimesh will switch them on later.** Brief and counts: `docs/NEW-QUESTIONS.md`. **Being done in its own chat** (Nimesh, 19 December) | Claude, then Nimesh's yes for each subject | 13, 14 |
 | Parent sign-up and consent, terms page | Claude | 19 |

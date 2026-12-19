@@ -12,6 +12,7 @@ import { applyRating, newCardSchedule, ratingForResult, type CardSchedule, type 
 import { queuesBySubject, startOfDay, type DailyQueue, type TodayLog } from "./queue";
 import { nextDeckStage, type SecureCard } from "./secure";
 import { examLabel } from "@/lib/exam-label";
+import { ORIGINAL_REF, mayShow, seesExamQuestions } from "@/lib/question-rights";
 import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
 
 type Admin = ReturnType<typeof createAdminClient>;
@@ -21,23 +22,30 @@ const CARD_COLUMNS =
 
 type CardRow = CardSchedule & { id: string; student_id: string; question_id: string; objective_id: string };
 
-// Questions the review can use: approved, current, with a topic, and with
-// their figure if they need one.
-function reviewableQuestions(admin: Admin, columns: string, options?: { count: "exact"; head: true }) {
-  return admin
+// Questions the review can use: approved, current, with a topic, with their figure if
+// they need one, and (exams = false) only ones we wrote ourselves.
+function reviewableQuestions(admin: Admin, exams: boolean, columns: string, options?: { count: "exact"; head: true }) {
+  const query = admin
     .from("questions")
     .select(columns, options)
     .eq("status", "approved")
     .eq("is_current", true)
     .not("objective_id", "is", null)
     .or(HAS_FIGURE_IF_NEEDED);
+  return exams ? query : query.like("source_ref", ORIGINAL_REF);
 }
 
 // The same rule for a question that came with a card: retired questions, and ones
 // that lost their figure, are skipped.
-type QuestionStatus = { status: string; is_current: boolean; needs_figure: boolean; figure_path: string | null };
-function isUsable(q: QuestionStatus): boolean {
-  return q.status === "approved" && q.is_current && (!q.needs_figure || q.figure_path !== null);
+type QuestionStatus = {
+  status: string;
+  is_current: boolean;
+  needs_figure: boolean;
+  figure_path: string | null;
+  source_ref: string | null;
+};
+function isUsable(q: QuestionStatus, exams: boolean): boolean {
+  return mayShow(q.source_ref, exams) && q.status === "approved" && q.is_current && (!q.needs_figure || q.figure_path !== null);
 }
 
 async function insertMissingCards(
@@ -66,7 +74,8 @@ async function insertMissingCards(
 // and brings each topic's stage up to date (a topic that just passed its checkpoint
 // moves to "Practising").
 export async function ensureDeck(admin: Admin, studentId: string, now = new Date()): Promise<void> {
-  const [{ data: progress }, attempts, existing] = await Promise.all([
+  const [exams, { data: progress }, attempts, existing] = await Promise.all([
+    seesExamQuestions(admin, studentId),
     admin.from("topic_progress").select("objective_id, stage").eq("student_id", studentId),
     allRows<{ results: { question_id: string; correct: boolean }[] | null }>((from, to) =>
       admin
@@ -95,11 +104,11 @@ export async function ensureDeck(admin: Admin, studentId: string, now = new Date
   type Q = { id: string; objective_id: string };
   const [{ data: wrongData }, topicQuestions] = await Promise.all([
     wrongIds.size
-      ? reviewableQuestions(admin, "id, objective_id").in("id", [...wrongIds])
+      ? reviewableQuestions(admin, exams, "id, objective_id").in("id", [...wrongIds])
       : Promise.resolve({ data: [] }),
     deckTopics.length
       ? allRows<Q>((from, to) =>
-          reviewableQuestions(admin, "id, objective_id").in("objective_id", deckTopics).order("id").range(from, to),
+          reviewableQuestions(admin, exams, "id, objective_id").in("objective_id", deckTopics).order("id").range(from, to),
         )
       : Promise.resolve([] as Q[]),
   ]);
@@ -128,12 +137,13 @@ export async function loadQueues(admin: Admin, studentId: string, now = new Date
     questions: QuestionStatus & { source_seq: number | null };
     objectives: { subject_id: string };
   };
-  const [cards, logs] = await Promise.all([
+  const [exams, cards, logs] = await Promise.all([
+    seesExamQuestions(admin, studentId),
     allRows<Row>((from, to) =>
       admin
         .from("cards")
         .select(
-          "id, objective_id, state, due, questions!inner(status, is_current, needs_figure, figure_path, source_seq), objectives!inner(subject_id)",
+          "id, objective_id, state, due, questions!inner(status, is_current, needs_figure, figure_path, source_ref, source_seq), objectives!inner(subject_id)",
         )
         .eq("student_id", studentId)
         .order("id")
@@ -152,14 +162,15 @@ export async function loadQueues(admin: Admin, studentId: string, now = new Date
   // New cards are all due at once, so they keep this order: the paper's, with part a before part b.
   cards.sort((a, b) => (a.questions.source_seq ?? 0) - (b.questions.source_seq ?? 0));
   const live = cards
-    .filter((c) => isUsable(c.questions))
+    .filter((c) => isUsable(c.questions, exams))
     .map((c) => ({ id: c.id, objective_id: c.objective_id, state: c.state, due: c.due, subject_id: c.objectives.subject_id }));
   return queuesBySubject(live, logs, now);
 }
 
-// How many questions a subject has that a student can be shown, for today's target.
-export async function countQuestions(admin: Admin, subjectId: string): Promise<number> {
-  const { count } = await reviewableQuestions(admin, "id", { count: "exact", head: true }).eq("subject_id", subjectId);
+// How many questions a subject has that this student can be shown, for today's target.
+export async function countQuestions(admin: Admin, studentId: string, subjectId: string): Promise<number> {
+  const exams = await seesExamQuestions(admin, studentId);
+  const { count } = await reviewableQuestions(admin, exams, "id", { count: "exact", head: true }).eq("subject_id", subjectId);
   return count ?? 0;
 }
 
@@ -324,16 +335,17 @@ export async function refreshDeckStages(admin: Admin, studentId: string, now: Da
   const { data: progress } = await topics;
   if (!progress || progress.length === 0) return;
 
+  const exams = await seesExamQuestions(admin, studentId);
   const cards = await allRows<SecureCard & { objective_id: string; questions: QuestionStatus }>((from, to) => {
     let query = admin
       .from("cards")
-      .select("objective_id, scheduled_days, due, questions!inner(status, is_current, needs_figure, figure_path)")
+      .select("objective_id, scheduled_days, due, questions!inner(status, is_current, needs_figure, figure_path, source_ref)")
       .eq("student_id", studentId);
     if (topicId) query = query.eq("objective_id", topicId);
     return query.order("id").range(from, to);
   });
   const byTopic = new Map<string, SecureCard[]>();
-  for (const c of cards) if (isUsable(c.questions)) byTopic.set(c.objective_id, [...(byTopic.get(c.objective_id) ?? []), c]);
+  for (const c of cards) if (isUsable(c.questions, exams)) byTopic.set(c.objective_id, [...(byTopic.get(c.objective_id) ?? []), c]);
 
   await Promise.all(
     progress.map(async (p) => {
