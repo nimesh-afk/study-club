@@ -16,7 +16,7 @@ const QUESTIONS = [
   },
   {
     q: "Who will the mentors be?",
-    a: "Real people, not AI, with a passion for teaching and at least 20 years of tutoring behind them. Each will take on no more than 30 students a year. Before any mentor meets a student, they'll need a current Working with Children Check, and parents will be able to read their notes.",
+    a: "Real people, not AI, with a passion for teaching and at least 20 years of tutoring behind them. Each will take on no more than 20 students a year. Before any mentor meets a student, they'll need a current Working with Children Check, and parents will be able to read their notes.",
   },
   {
     q: "What does the AI do?",
@@ -82,7 +82,7 @@ export function Landing({ variant, display }: { variant: Variant; display: strin
               {/* Nimesh's promise to parents (19 Dec 2026). Don't change it in a test. */}
               <p>
                 Real people with a passion for teaching. Every mentor will have been tutoring for at least 20 years, and will take on no
-                more than 30 students a year.
+                more than 20 students a year.
               </p>
               <p className="mt-4 text-lg">
                 Each one will need a current Working with Children Check before they meet a student, and you&apos;ll be able to read their
