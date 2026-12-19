@@ -47,7 +47,6 @@ export const SOURCES = [
   "search",
   "guide",
   "share",
-  "student", // a student sent it to a parent (the button on /try)
   "friend", // a student sent /try to a friend
   "facebook",
   "instagram",

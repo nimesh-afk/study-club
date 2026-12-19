@@ -4,7 +4,7 @@ import { useState } from "react";
 
 // Opens the phone's own share sheet, or copies the link where there isn't one.
 // We never see who it's sent to.
-export function ShareButton({ label, text, path, main = false }: { label: string; text: string; path: string; main?: boolean }) {
+export function ShareButton({ label, text, path }: { label: string; text: string; path: string }) {
   const [note, setNote] = useState("");
   async function share() {
     const url = `${location.origin}${path}`;
@@ -26,9 +26,7 @@ export function ShareButton({ label, text, path, main = false }: { label: string
       <button
         type="button"
         onClick={share}
-        className={`inline-flex min-h-13 items-center px-6 text-lg font-semibold outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#1d3c9e] ${
-          main ? "bg-[#1d3c9e] text-white hover:bg-[#162f7d]" : "border border-[#1d3c9e] bg-white text-[#1d3c9e] hover:bg-[#f4f8fd]"
-        }`}
+        className="inline-flex min-h-13 items-center bg-[#1d3c9e] px-6 text-lg font-semibold text-white outline-offset-2 hover:bg-[#162f7d] focus-visible:outline-2 focus-visible:outline-[#1d3c9e]"
       >
         {label}
       </button>

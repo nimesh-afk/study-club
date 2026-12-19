@@ -22,7 +22,7 @@ export function QuickQuiz({ display }: { display: string }) {
     started.current = true;
   }, [step]);
 
-  const title = `${display} text-2xl leading-8 font-semibold text-balance focus:outline-none sm:text-[1.75rem]`;
+  const title = `${display} text-2xl leading-8 font-semibold scroll-mt-20 text-balance focus:outline-none sm:text-[1.75rem]`;
   const button = `inline-flex min-h-12 items-center bg-[#1d3c9e] px-6 font-semibold text-white hover:bg-[#162f7d] ${focus}`;
 
   if (!run)

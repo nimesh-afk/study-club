@@ -1,5 +1,5 @@
 // The public page for students (/try), passed on by word of mouth. It asks for
-// nothing, saves nothing and sends them to a parent. Rules: docs/MARKETING.md.
+// nothing and saves nothing. Rules: docs/MARKETING.md.
 import Link from "next/link";
 import { NO_VARIANT } from "@/lib/marketing/config";
 import { QuickQuiz } from "./quick-quiz";
@@ -9,7 +9,7 @@ import { VisitCounter } from "./visit-counter";
 const GOOD_TO_KNOW = [
   ["Ten questions at a time", "Do one round or five. What you miss comes back soon, and what you know leaves you alone for longer."],
   ["Miss a day, lose nothing", "There's no streak to break. You pick up where you left off."],
-  ["Your parents don't see your answers", "They see which days you studied, the quizzes you passed and the topics that need work. Not what you wrote."],
+  ["Parents don't see your answers", "If a parent is linked to your account, they see which days you studied, the quizzes you passed and the topics that need work. Not what you wrote."],
   ["Some marking is done by AI", "It marks short written answers, and it can be wrong. Flag any question that looks off and a person checks it."],
 ];
 
@@ -59,14 +59,9 @@ export function StudentPage({ display }: { display: string }) {
           <div className="mx-auto grid w-full max-w-6xl gap-x-16 gap-y-6 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1.6fr]">
             <h2 className={h2}>Want in?</h2>
             <div className="max-w-2xl">
-              <p className="text-xl">You need an invite, and a parent or carer has to say yes first. So start with them.</p>
+              <p className="text-xl">It&apos;s invite-only. Ask whoever sent you this, and they can get you added.</p>
+              <p className="mt-3">If you&apos;re 16 or over, you decide for yourself. Under 16, a parent or carer has to say yes first.</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <ShareButton
-                  main
-                  label="Send it to a parent"
-                  text="Can you look at this for me? It's Study Club, a practice app for Year 12. I need your OK to join."
-                  path="/?from=student"
-                />
                 <ShareButton label="Send it to a friend" text="Try three questions:" path="/try?from=friend" />
               </div>
               <p className="mt-5 text-base text-[#5a6780]">
