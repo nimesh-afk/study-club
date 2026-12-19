@@ -129,6 +129,9 @@ Built:
 - `explanations` — student_id, objective_id, body (what the student wrote), feedback (jsonb, the AI's comments), key_points (jsonb: per key point yes/partly/no, null if the AI declined), passed, created_at, text_deleted_at (body and feedback are emptied after 30 days). Read: the student, linked mentors, admins (not parents). Written only by server code. Screens: `/student/topics/[id]/explain`, `/mentor/explanations`.
 
 - `cards` — student_id, question_id, objective_id (the question's topic, for "Secure"), FSRS fields (due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state 0–3, last_review), added_from (`checkpoint_pass` | `checkpoint_wrong`). One per student per question. Read: the student, linked mentors/parents, admins. **Written only by server code** (the schedule decides "Secure").
+- `mentor_waitlist` — email (a parent's, never a student's), year_level, subjects, need, price_band, variant, source, first_page, consent_at, consent_text. Public form, written by server code after checking; read by admins only; deleted when they leave or after 12 months.
+- `marketing_counts` — day, page, variant, source, event (`visit` | `view` | `form_start`), n. Daily totals only, nothing about a visitor. Read by admins only. Screen for both: `/mentor/marketing`.
+
 - `review_logs` — card_id, student_id, rating (1–4), correct (auto-marked only), the schedule before the review, answer_ms (answer time, null if unknown), reviewed_at. No typed answers are stored, so parents can see activity. Read and written like `cards`. Screen: `/student/review`.
 
 - `app_feedback` — user_id, area (part of the app, in words), page (path), spot (jsonb: label of what was tapped, x and y from 0 to 1, screen width and height; null for the whole page), device (e.g. `iPhone, Safari`), body, status (`new` | `planned` | `doing` | `done` | `not_now`), reply, created_at, answered_at. Suggestions about the app itself, not about questions. People add and read their own; admins read all, move them and reply (column grants: a sender can't set the status, an admin can't change the words). Mentors and parents can't read a student's. Written with the user's own session. Screens: the Feedback button on every page, `/feedback`, `/mentor/feedback` (board).
@@ -251,6 +254,8 @@ Claude builds in large chunks; Nimesh reviews once a day. `docs/ROADMAP.md` is t
 - notes and documents, except the safety and privacy rules (sections 5.5 and 6) and this section;
 - tests, and fixes to them;
 - small fixes: one fault, under about 100 changed lines, no new feature, and nothing from group 3.
+
+Marketing has its own list of what AI may do alone, what waits and what it may never claim: `docs/MARKETING.md` (Nimesh, 19 Dec 2026: AI may run headline tests and publish guides on our own site without asking).
 
 How to build something, names, layout, wording on screen and the order of steps inside a job are Claude's to choose. Write down any choice Nimesh might have made differently.
 
@@ -382,6 +387,7 @@ npm test           # once tests are set up
   - *Order:* parent section, General Maths, Feynman. **Year 8 Maths is left out** (its uploaded textbook stays where it is).
   - *Money:* A$100 a month in total. *Merging and reports:* see "Who decides what" in section 7.
 - **19 Dec 2026: the goal is a business with three tiers** (Nimesh): Free, Premium (AI checks every answer and explains) and a Mentor tier with a waitlist (a real person each week). The plan, costs and order are in `docs/ROADMAP.md`. Nimesh is sorting the publishing rights himself; until they're confirmed in writing, sections 5.5 and "Before anyone pays" still apply. Safety help is never a paid extra.
+- **19 Dec 2026: marketing** (Nimesh's choices). The one result is parents joining the **Mentor tier waitlist**; up to A$150 a month, on top of the app's A$100; the page names Nimesh as a dad and doctor, in words he approves. Claude's choices: no cookies or outside analytics, only daily totals; the headline a visitor sees is worked out on the spot and not stored; no emails yet; the look (exercise-book lines, biro blue, red margin, Bitter for headings) is for public pages only. Plan and rules: `docs/MARKETING.md`. **The public pages are switched off** (`PUBLIC_PAGES_OPEN`) until Vercel is on Pro, 1 January 2027; the tables `mentor_waitlist` and `marketing_counts` don't exist in the database until then.
 - **19 Dec 2026: aiming to charge from 1 January 2027** (Nimesh). The jobs under "Before anyone pays" in the roadmap still come first; which are left is in "Commercial from 1 January" there. The Children's Online Privacy Code was registered on 10 December 2026 and starts in December 2027.
 - **19 Dec 2026: selling** (Nimesh). The seller is **Geval Pty Ltd, trading as Study Club**. Premium will be **A$20 a month for each subject**, self-service, cancel any time, through Stripe. **Billing comes later:** it's built in test mode in #91 and parked.
 - **19 Dec 2026: what can be sold without VCAA or Edrolo.** Counting only questions from neither, every topic has enough for a quiz in GENM34 (20 of 20 topics). The others don't: CHEM34 6 of 20, METH34 6 of 17, PSYC34 3 of 20, BIOL34 0 of 20. Also, each topic's `key_points` are VCAA's words and students see them, so they need rewording before a subject is sold without VCAA's permission.

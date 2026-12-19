@@ -19,3 +19,9 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
+
+/* Exercise-book lines for the example note on the landing page: one every 32px,
+   the same as the text's line height. */
+.ruled {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, #dce7f6 31px 32px);
+}
