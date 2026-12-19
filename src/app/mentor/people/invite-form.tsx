@@ -111,14 +111,20 @@ export function InviteForm({ people, subjects }: { people: PersonOption[]; subje
       )}
 
       {role === "student" && (
-        <label className="flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-sm">
-          <input type="checkbox" name="guardian_consent" value="yes" required className="mt-1" />
-          <span>
-            A parent or guardian has agreed to this student using Study Club,
-            including AI tutoring (powered by Anthropic&apos;s Claude) and storage
-            of their study progress.
-          </span>
-        </label>
+        <fieldset className="flex flex-col gap-3 rounded-lg bg-amber-50 p-3 text-sm">
+          <legend className="float-left font-medium">Who agrees to them using Study Club?</legend>
+          <label className="flex items-start gap-2">
+            <input type="radio" name="consent" value="self" required className="mt-1" />
+            <span>They&apos;re 16 or over and agree for themselves. They&apos;ll be asked at their first log-in, before anything opens.</span>
+          </label>
+          <label className="flex items-start gap-2">
+            <input type="radio" name="consent" value="guardian" className="mt-1" />
+            <span>
+              A parent or guardian has agreed, including to AI tutoring (powered by Anthropic&apos;s Claude) and storage of their study
+              progress. Always needed under 16.
+            </span>
+          </label>
+        </fieldset>
       )}
 
       <button

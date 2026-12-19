@@ -21,7 +21,7 @@ export async function GET(request: Request) {
 
   const supabase = await createClient();
   const [{ data: account }, { data: progress }, { reviews }] = await Promise.all([
-    supabase.from("profiles").select("tier, created_at, guardian_consent_at").eq("id", student.id).maybeSingle(),
+    supabase.from("profiles").select("tier, created_at, guardian_consent_at, self_agreed_at").eq("id", student.id).maybeSingle(),
     supabase.from("topic_progress").select("objective_id, checkpoint_passed_at").eq("student_id", student.id),
     loadStudentAnswers(createAdminClient(), student.id),
   ]);
@@ -37,6 +37,7 @@ export async function GET(request: Request) {
     yearLevel: student.yearLevel,
     plan: TIER_RULES[account.tier as Tier].label,
     addedOn: showDate(account.created_at),
+    selfAgreedOn: account.self_agreed_at ? showDate(account.self_agreed_at) : null,
     consentOn: account.guardian_consent_at ? showDate(account.guardian_consent_at) : null,
     madeOn: showDate(new Date().toISOString()),
     reviewQuestions: reviews.length,

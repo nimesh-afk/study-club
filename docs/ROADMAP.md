@@ -30,11 +30,13 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | Vercel Pro and Supabase Pro (over A$60 a month together, so check the A$100 limit) | Nimesh | 7, 18 |
 | Privacy and child safety review by someone qualified | Nimesh | 15 |
 | Who answers safety alerts, and how fast | Nimesh | 17 |
-| Prices, refund rule, business name and ABN for the terms | Nimesh | 19 |
+| ABN, GST or not, and refund rule for the terms (seller: Geval Pty Ltd, trading as Study Club; A$20 a month for each subject) | Nimesh | 19 |
 | Parents download and ask to delete (#89) | Claude: done | 19b |
-| A version without VCAA questions, in case permission is late (branch `feat/original-questions-only`; waiting for Nimesh's yes to the database change `20261219140000_exam_questions_setting` and merging) | Claude: built | 13 |
-| More original Methods questions: 11 of its 17 topics have too few for a quiz without VCAA's | Claude | 13 |
-| Parent sign-up and consent, terms page, payments in test mode | Claude | 19 |
+| A version without VCAA questions (#90): new accounts don't see them unless the admin switches them on | Claude: done | 13 |
+| General Maths key points in our own words: they're VCAA's text now | Claude | 13 |
+| New questions from neither VCAA nor Edrolo, then retire the Edrolo-modelled ones. **Keep every VCAA question: Nimesh will switch them on later.** Brief and counts: `docs/NEW-QUESTIONS.md`. **Being done in its own chat** (Nimesh, 19 December) | Claude, then Nimesh's yes for each subject | 13, 14 |
+| Parent sign-up and consent, terms page | Claude | 19 |
+| Payments: **parked by Nimesh, 19 December** (#91, test mode). Don't merge it or list it as waiting until he brings it up | Later | 19 |
 
 Checked on 19 December: VCAA needs a permission form for commercial use, may charge a fee, and gives no time limit, so it may not arrive by 1 January. Without VCAA questions Methods has 46 questions, too few to sell. In Victoria, tutoring children needs a Working with Children Check. The Children's Online Privacy Code starts in December 2027. Not legal advice.
 
@@ -66,18 +68,23 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
 **To know:** 1 new note is waiting on the feedback board. There are no open question flags or safety flags.
 
 **Waiting for Nimesh's yes**
-- **#87, landing page and waitlist (job 21a).** In this order:
-    1. Nimesh moves Vercel to Pro (the free plan doesn't allow commercial use). Don't merge before this.
-    2. His yes to: the database change (`20261219120000_marketing`), the new privacy wording, the words about him on the page, merging, and the nightly marketing run.
-    3. Then: rehearse the database change with a rollback and a check for each role, apply and record it, merge, and try the live form with a test address and leave the list again.
-    4. Set up the nightly marketing run (a scheduled task following `docs/MARKETING.md` (on the branch `feat/marketing` until it's merged)), and add its results to the morning report.
-    5. He chooses a web address. Free on 19 December: `studyclubvic.com`, `thestudyclub.app`.
-- Already in #87 at his request (19 December): he has mentored Year 12 kids for 20 years; mentors are real people with a passion for teaching, at least 20 years of tutoring and at most 20 students each a year. Still open: will he be one of the mentors himself?
+- **Opening the landing page (job 21a): on 1 January 2027, not before.** #87 was merged on 19 December at his request with the public pages **switched off** (`PUBLIC_PAGES_OPEN` in `src/lib/marketing/config.ts`), because Vercel's free plan doesn't allow commercial use. Don't list it as waiting for him until 1 January, and don't switch it on alone. In this order:
+    1. Nimesh moves Vercel to Pro.
+    2. His yes to the database change, to opening the pages and the new privacy wording, and to the nightly marketing run.
+    3. Rehearse the database change `20261219120000_marketing` with a rollback and a check for each role, then apply and record it. **It's in the repo but has NOT been applied.**
+    4. Set `PUBLIC_PAGES_OPEN` to `true` and the privacy page's "Last updated" date; set the headline test's start date to that day. Merge, then join with a test address and leave again.
+    5. Set up the nightly marketing run (a scheduled task following `docs/MARKETING.md`), and add its results to the morning report.
+    6. He chooses a web address. Free on 19 December: `studyclubvic.com`, `thestudyclub.app`.
+- Already on the landing page at his request (19 December): he has mentored Year 12 kids for 20 years; mentors are real people with a passion for teaching, at least 20 years of tutoring and at most 20 students each a year. Still open: will he be one of the mentors himself?
 
 **Answered by Nimesh on 19 December**
 - The 157 new questions are loaded and approved. Not seen in the app by a person yet.
 - #79 merged; the live deployment succeeded. Still to be seen in a real quiz.
 - Putting Test Student's topics back after the Feynman test: left for now, so don't list it as waiting for approval until he brings it up. Nothing was changed: Chemistry T01 and Psychology T04 (with 31 unused cards) still show Explained. Test data only.
+
+**Merged on 19 December, still to be seen working by a person**
+- Students of 16 or over agree for themselves (#98, Nimesh's yes; database change applied). To test: an admin adds a made-up student of Year 12 who agrees for themself, logs in, sees the welcome page and nothing else, agrees, and gets in.
+- The students' page `/try` (#97). It opens with the parents' page on 1 January, behind the same switch. A person should check its 15 answers first (`src/lib/marketing/try-questions.ts`).
 
 **Merged on 18 December, still to be seen working by a person**
 - The home page with one card per subject, the quiz one question at a time, help with typing equations, the Feedback button and board, the shared dashboard for parents and mentors, and flags on questions (#70 to #78).
@@ -128,7 +135,7 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: access tests with two unrelated sets of accounts show no shared rows for any role, and it's live.
 17. ☐ **Someone responsible for safety flags** in every club, and what happens if nobody looks.
     Done when: a flag in a test club is seen by the right adult within the agreed time.
-18. ☐ **Paid hosting and a private code repository** (the current hosting plan is for non-commercial use).
+18. ☐ **Paid hosting and a private code repository** (the current hosting plan is for non-commercial use). *Paid hosting is needed before the landing page goes live (job 21a).*
     Done when: hosting is on a commercial plan, and the total is still under the monthly limit.
 19. ☐ **Sign-up, consent, terms, refunds and payments.**
     Done when: a test family can join, pay in test mode, leave, and have its data deleted.
@@ -138,7 +145,9 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: it's live, and Test Student has been seen on Free and on Premium.
 20. ☐ **A small paid trial.** *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
     Done when: a test family on each tier sees only what that tier includes, and safety help works the same in all of them.
-21. ☐ **Mentor tier waitlist.** A parent (not the student) can ask to join. Before any mentor starts: a Working with Children Check, contact rules, and notes a parent can read. *New data and new privacy wording: needs Nimesh.*
+21a. ☐ **Landing page and marketing results** (Nimesh, 19 December 2026). Built and merged (#87), **switched off until 1 January 2027**: landing page, waitlist, guides, headline test and results page. Plan and rules: `docs/MARKETING.md`. The steps to open it are at the top of this file.
+    Done when: the page is live, a test sign-up shows on `/mentor/marketing` and can leave the list, and the daily marketing run has reported once.
+21. ☐ **Mentor tier waitlist.** *The form is built with job 21a.* A parent (not the student) can ask to join. Before any mentor starts: at least 20 years of tutoring and at most 20 students each a year (both promised on the landing page), a Working with Children Check, contact rules, and notes a parent can read. *New data and new privacy wording: needs Nimesh.*
     Done when: a parent can join and leave the list, and Nimesh can see how many are waiting.
 
 ## Later

@@ -6,6 +6,7 @@ import { personSpendThisMonthCents } from "@/lib/ai/budget";
 import type { Tier } from "@/lib/tiers";
 import { TierForm } from "./tier-form";
 import { showDate } from "@/lib/dates";
+import { stillHasToAgree } from "@/lib/consent";
 import { DeleteForm } from "./delete-form";
 import { ExamQuestionsForm } from "./exam-questions-form";
 import { LinksForm } from "./links-form";
@@ -27,7 +28,7 @@ export default async function PeoplePage() {
   const [{ data: people }, { data: links }, { data: subjects }, { data: enrolments }, { data: requests }, { data: alerts }] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id, display_name, role, year_level, tier, exam_questions")
+      .select("id, display_name, role, year_level, tier, exam_questions, agrees_for_self, self_agreed_at")
       .order("role")
       .order("display_name"),
     supabase.from("student_links").select("student_id, linked_user_id, relationship"),
@@ -101,6 +102,7 @@ export default async function PeoplePage() {
                 <>
                   <p className="mt-1 text-sm">{subjectNames(p.id) || "No subjects yet: they won't see anything."}</p>
                   <SubjectsForm studentId={p.id} subjects={subjects ?? []} enrolled={enrolledIn(p.id)} />
+                  {stillHasToAgree(p) && <p className="mt-1 text-sm text-zinc-600">Hasn&apos;t agreed yet: they&apos;ll be asked at their first log-in.</p>}
                   {!linksOf(p.id).some((l) => l.relationship === "mentor") && (
                     <p className="mt-1 text-sm text-amber-900">No mentor: only admins see this student&apos;s safety alerts.</p>
                   )}

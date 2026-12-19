@@ -8,6 +8,7 @@ export type SummaryInput = {
   plan: string;
   addedOn: string;
   consentOn: string | null;
+  selfAgreedOn: string | null;
   madeOn: string;
   reviewQuestions: number;
   studyDays: number;
@@ -47,7 +48,7 @@ ${row("Year level", s.yearLevel ? `Year ${s.yearLevel}` : "–")}
 ${row("Plan", s.plan)}
 ${row("Subjects", s.subjects.map((x) => x.name).join(", ") || "None")}
 ${row("Account made", s.addedOn)}
-${row("Parent or guardian agreed", s.consentOn ?? "–")}
+${s.selfAgreedOn ? row("Agreed for themself (16 or over)", s.selfAgreedOn) : row("Parent or guardian agreed", s.consentOn ?? "–")}
 ${row("Daily review questions answered", String(s.reviewQuestions))}
 ${row("Days studied", String(s.studyDays))}
 </tbody></table>

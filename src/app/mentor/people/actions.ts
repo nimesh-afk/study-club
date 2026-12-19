@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
+import { canAgreeForSelf } from "@/lib/consent";
 import { isTier, subjectLimitProblem, type Tier } from "@/lib/tiers";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -39,7 +40,7 @@ export async function inviteMember(
   const displayName = String(formData.get("display_name") ?? "").trim();
   const role = String(formData.get("role") ?? "") as InviteRole;
   const yearLevelRaw = String(formData.get("year_level") ?? "");
-  const consent = formData.get("guardian_consent") === "yes";
+  const consent = formData.get("consent"); // "guardian" or "self"
   const linkIds = formData
     .getAll("link_ids")
     .map(String)
@@ -58,10 +59,9 @@ export async function inviteMember(
     yearLevel = Number(yearLevelRaw);
     if (!Number.isInteger(yearLevel) || yearLevel < 7 || yearLevel > 12)
       return fail("Please choose the student's year level.");
-    if (!consent)
-      return fail(
-        "A parent or guardian must agree before a student can be added.",
-      );
+    if (consent !== "guardian" && consent !== "self") return fail("Please choose who agrees to this student using Study Club.");
+    if (consent === "self" && !canAgreeForSelf(yearLevel))
+      return fail("Only students of 16 or over (Years 10 to 12) can agree for themselves.");
   }
 
   if (role === "student" && subjectIds.length === 0)
@@ -120,7 +120,8 @@ export async function inviteMember(
     year_level: yearLevel,
     tier,
     exam_questions: role === "student" && formData.get("exam_questions") === "yes",
-    guardian_consent_at: role === "student" ? new Date().toISOString() : null,
+    guardian_consent_at: role === "student" && consent === "guardian" ? new Date().toISOString() : null,
+    agrees_for_self: role === "student" && consent === "self",
   });
   if (profileError) {
     await admin.auth.admin.deleteUser(newId);
