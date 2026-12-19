@@ -37,7 +37,7 @@ export default async function JoinPage({ params }: PageProps<"/join/[code]">) {
                 Study Club is practice for Year 12 that remembers what you don&apos;t. Get something wrong and it comes back until you know it.
               </p>
               <ul className="mt-5 flex max-w-md list-disc flex-col gap-2 pl-5">
-                <li>It&apos;s free.</li>
+                <li>It&apos;s free while we&apos;re getting started.</li>
                 <li>No streaks to lose if you miss a day.</li>
                 <li>AI marks some written answers, and it can be wrong.</li>
               </ul>
