@@ -218,9 +218,20 @@ async function cardInQueue(admin: Admin, studentId: string, cardId: string, reps
   if (![...queues.values()].some((q) => q.cards.some((c) => c.id === cardId))) return null;
   const { data: card } = await admin.from("cards").select(CARD_COLUMNS).eq("id", cardId).maybeSingle();
   if (!card || card.student_id !== studentId || card.reps !== reps) return null;
-  const { data: q } = await admin.from("questions").select("kind, answer").eq("id", card.question_id).maybeSingle();
+  const { data: q } = await admin
+    .from("questions")
+    .select("kind, answer, context, stem, figure_path")
+    .eq("id", card.question_id)
+    .maybeSingle();
   if (!q) return null;
-  return { card: card as CardRow, kind: q.kind as string, answer: q.answer as Answer };
+  return {
+    card: card as CardRow,
+    kind: q.kind as string,
+    answer: q.answer as Answer,
+    context: (q.context as string | null) ?? null,
+    stem: q.stem as string,
+    hasFigure: q.figure_path !== null,
+  };
 }
 
 export type Revealed = { correctAnswer: string; modelAnswer: string; markingPoints: string[] };
@@ -233,6 +244,13 @@ function reveal(kind: string, answer: Answer): Revealed {
   };
 }
 
+// A written question in the student's queue, with its answer, for the AI check.
+export async function writtenInQueue(admin: Admin, studentId: string, cardId: string, reps: number) {
+  const found = await cardInQueue(admin, studentId, cardId, reps, new Date());
+  if (!found || (found.kind !== "short" && found.kind !== "extended")) return null;
+  return { ...found, revealed: reveal(found.kind, found.answer) };
+}
+
 // Written questions: show the model answer so the student can rate themselves.
 // Nothing is saved until they rate.
 export async function revealWritten(
@@ -241,9 +259,7 @@ export async function revealWritten(
   cardId: string,
   reps: number,
 ): Promise<Revealed | null> {
-  const found = await cardInQueue(admin, studentId, cardId, reps, new Date());
-  if (!found || (found.kind !== "short" && found.kind !== "extended")) return null;
-  return reveal(found.kind, found.answer);
+  return (await writtenInQueue(admin, studentId, cardId, reps))?.revealed ?? null;
 }
 
 export type ReviewOutcome = { correct: boolean | null; revealed: Revealed };

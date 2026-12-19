@@ -77,7 +77,7 @@ Nothing at the moment.
 
 ## January to March 2027: fix what real use shows
 
-8a. ☐ **AI checks written answers in the daily review** (Premium, part 1). *Being built, 19 December 2026. The daily review had no AI before this, so it needs Nimesh's yes and new privacy wording.*
+8a. ☐ **AI checks written answers in the daily review** (Premium, part 1). *Merged 19 December 2026 (#84, Nimesh's yes), with its privacy page wording. The real AI's replies haven't been checked yet: try a good, a weak and a wrong answer as Test Student.*
     Done when: a student can have a written answer checked and explained, still rates it themselves, and a worrying answer shows help and raises a flag.
 
 8. ☐ **Weekly look at real use:** days studied, quizzes tried, where students stop, faults in the logs. Counts only, no names in the report.

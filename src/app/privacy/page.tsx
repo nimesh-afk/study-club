@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         ← Study Club
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">Privacy and safety</h1>
-      <p className="mt-1 text-sm text-zinc-600">Last updated 18 December 2026</p>
+      <p className="mt-1 text-sm text-zinc-600">Last updated 19 December 2026</p>
 
       <div className="mt-6 flex flex-col gap-6 leading-relaxed">
         <section>
@@ -55,6 +55,10 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p className="mt-2">
+            We don&apos;t save what a student types for a written answer in the daily review. If they ask the AI to check
+            it, the answer is sent to the AI, and we keep only that a check was made, when, and what it cost.
+          </p>
+          <p className="mt-2">
             We don&apos;t collect dates of birth, addresses, phone numbers, school ID numbers or photos of people. We
             don&apos;t use advertising, analytics or tracking tools, and we never sell or share your information.
           </p>
@@ -80,8 +84,9 @@ export default function PrivacyPage() {
           <h2 className="font-semibold">How AI is used</h2>
           <p className="mt-1">
             Some checking is done by an AI, not a person: checking notes photos and written explanations against a
-            topic&apos;s key points, and marking short written answers in checkpoint quizzes. Mentors can change the AI&apos;s decisions about notes. The
-            daily review doesn&apos;t use AI.
+            topic&apos;s key points, marking short written answers in checkpoint quizzes, and, when a student asks for it, checking a
+            written answer in the daily review and explaining it. Mentors can change the AI&apos;s decisions about notes. In
+            the daily review the student always decides their own rating.
           </p>
           <p className="mt-2">
             The AI is Claude, made by Anthropic. When something needs checking, we send Anthropic the question, the

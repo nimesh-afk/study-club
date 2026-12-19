@@ -4,6 +4,9 @@ import { requireRole } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isReviewRating } from "@/lib/srs/scheduler";
 import { cleanMs } from "@/lib/ratings/times";
+import { AI_PAUSED_MESSAGE } from "@/lib/ai/budget";
+import { AI_CHECK_MAX_CHARS, DAILY_AI_CHECKS, type AnswerCheck } from "@/lib/review-check/rules";
+import { checkReviewAnswer } from "@/lib/review-check/service";
 import { recordReview, revealWritten, type Revealed, type ReviewOutcome } from "@/lib/srs/service";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -44,6 +47,31 @@ export async function showAnswer(cardId: string, reps: number): Promise<ActionRe
   const revealed = await revealWritten(createAdminClient(), profile.id, cardId, reps);
   if (!revealed) return { ok: false, message: STALE };
   return { ok: true, value: revealed };
+}
+
+// Written answers, part 1 with the AI: it checks the answer and explains. The
+// answer isn't saved. `check` is null if it raised a concern (the page shows help).
+// `stay` means the card is still good: the student can try again or mark it themselves.
+export async function checkWithAi(
+  cardId: string,
+  reps: number,
+  text: string,
+): Promise<
+  { ok: true; check: AnswerCheck | null; revealed: Revealed } | { ok: false; stay: boolean; message: string }
+> {
+  const profile = await requireRole(["student"]);
+  const answer = String(text ?? "").trim().slice(0, AI_CHECK_MAX_CHARS);
+  if (!UUID.test(cardId) || !Number.isInteger(reps)) return { ok: false, stay: false, message: STALE };
+  if (!answer) return { ok: false, stay: true, message: "Write your answer first, then the AI can check it." };
+  const result = await checkReviewAnswer({ admin: createAdminClient(), studentId: profile.id, cardId, reps, text: answer });
+  if (result.ok) return result;
+  const messages = {
+    stale: STALE,
+    limit: `You've used your ${DAILY_AI_CHECKS} AI checks for today. You can still see the answer and mark it yourself.`,
+    paused: `${AI_PAUSED_MESSAGE} You can still see the answer and mark it yourself.`,
+    failed: "The AI couldn't check that just now. Try again, or see the answer and mark it yourself.",
+  };
+  return { ok: false, stay: result.why !== "stale", message: messages[result.why] };
 }
 
 // Written answers, part 2: the student's own rating schedules the card.
