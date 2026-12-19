@@ -39,7 +39,7 @@ export function JoinForm({ code, display }: { code: string; display: string }) {
           </Link>{" "}
           with the email you just gave. There&apos;s no password: we send you a code.
         </p>
-        <p className="mt-3">If it says you&apos;re not a member yet, try again tomorrow.</p>
+        <p className="mt-3">If no code arrives, you&apos;re probably not in yet. Check your spam folder, then try again tomorrow.</p>
       </div>
     );
 
@@ -93,6 +93,11 @@ export function JoinForm({ code, display }: { code: string; display: string }) {
         <input type="checkbox" name="agreed" className="mt-1 h-5 w-5 shrink-0" />
         <span>I&apos;m 16 or over, and you can keep these details to decide if I can join.</span>
       </label>
+      <p className="text-base">
+        <Link href="/privacy" className={`underline underline-offset-4 ${focus}`}>
+          What we keep and who sees it
+        </Link>
+      </p>
       {state.message && (
         <p role="alert" className="border-l-2 border-[#d9434f] bg-[#fdeff0] p-3">
           {state.message}
