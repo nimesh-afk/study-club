@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth";
+import { TIER_RULES } from "@/lib/tiers";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { NOTES_REQUIRED, STAGE_LABEL, canStartTopic, canTakeCheckpoint, reached, type Stage } from "@/lib/progress/stages";
@@ -120,7 +121,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
         </section>
       )}
 
-      {reached(stage, "secure") && (
+      {reached(stage, "secure") && TIER_RULES[profile.tier].teach && (
         <section className="mt-6 rounded-xl border border-zinc-200 p-4 text-sm">
           <h2 className="text-base font-semibold">Teach this topic</h2>
           <p className="mt-1">

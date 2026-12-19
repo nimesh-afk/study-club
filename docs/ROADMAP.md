@@ -17,7 +17,7 @@ Who can approve what: CLAUDE.md section 7, "Who decides what". What was built be
 - Nimesh asked for three tiers, with AI checking in Premium and a weekly person in the waitlist tier. What goes in Free, and the rest of each list, is Claude's suggestion until he changes it.
 - Costs are estimates. Premium: 20 checks a day for 22 days at about 1.2 US cents each. Mentor: 30 minutes a week at A$50 an hour. No prices have been chosen.
 - Safety help and safety flags are the same in every tier, never a paid extra.
-- Until job 19 is done there are no tiers in the app: everyone in the club gets everything.
+- Tiers are in the app from job 20a, set by the admin. Everyone in the club is on Premium, and nothing can be bought until jobs 13 to 19 are done.
 - Order: AI checking (job 8a) in January; jobs 15 to 17 in February and March; then a small paid trial (job 20) with the Mentor waitlist open (job 21).
 
 ## Last night (night of 18 to 19 December 2026)
@@ -108,7 +108,9 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: hosting is on a commercial plan, and the total is still under the monthly limit.
 19. ☐ **Sign-up, consent, terms, refunds and payments.**
     Done when: a test family can join, pay in test mode, leave, and have its data deleted.
-20. ☐ **Tiers in the app, and a small paid trial.** Each student account has a tier, and the app follows it. Each account also gets its own monthly AI limit, so one can't use up everyone's. *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
+20a. ☐ **Tiers in the app:** each student account has a tier and its own monthly AI limit. *Merged 19 December 2026 (#86, Nimesh's yes), database change applied. Not tried signed in yet.*
+    Done when: it's live, and Test Student has been seen on Free and on Premium.
+20. ☐ **A small paid trial.** *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
     Done when: a test family on each tier sees only what that tier includes, and safety help works the same in all of them.
 21. ☐ **Mentor tier waitlist.** A parent (not the student) can ask to join. Before any mentor starts: a Working with Children Check, contact rules, and notes a parent can read. *New data and new privacy wording: needs Nimesh.*
     Done when: a parent can join and leave the list, and Nimesh can see how many are waiting.

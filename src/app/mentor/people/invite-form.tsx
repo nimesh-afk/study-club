@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { SubjectCheckboxes, type SubjectOption } from "@/components/subject-checkboxes";
+import { TIERS, TIER_RULES } from "@/lib/tiers";
 import { inviteMember, type InviteState } from "./actions";
 
 export type PersonOption = {
@@ -59,6 +60,18 @@ export function InviteForm({ people, subjects }: { people: PersonOption[]; subje
               {[7, 8, 9, 10, 11, 12].map((y) => (
                 <option key={y} value={y}>
                   Year {y}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {role === "student" && (
+          <label className="flex flex-col gap-1 text-sm font-medium">
+            Tier
+            <select name="tier" defaultValue="premium" className={inputClass}>
+              {TIERS.map((t) => (
+                <option key={t} value={t}>
+                  {TIER_RULES[t].label}
                 </option>
               ))}
             </select>

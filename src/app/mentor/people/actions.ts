@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
+import { isTier, subjectLimitProblem, type Tier } from "@/lib/tiers";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export type InviteState = {
@@ -66,6 +67,12 @@ export async function inviteMember(
   if (role === "student" && subjectIds.length === 0)
     return fail("Please choose at least one subject.");
 
+  // Adults keep the database's default; only a student's tier is used.
+  const tier = role === "student" ? formData.get("tier") : "free";
+  if (!isTier(tier)) return fail("Please choose the student's tier.");
+  const tooMany = subjectLimitProblem(tier, subjectIds.length);
+  if (tooMany) return fail(tooMany);
+
   const admin = createAdminClient();
 
   // 3. Check the people we're linking to exist and have the right role.
@@ -111,6 +118,7 @@ export async function inviteMember(
     role,
     display_name: displayName,
     year_level: yearLevel,
+    tier,
     guardian_consent_at: role === "student" ? new Date().toISOString() : null,
   });
   if (profileError) {
@@ -159,8 +167,10 @@ export async function updateSubjects(_previous: InviteState, formData: FormData)
   if (!UUID_PATTERN.test(studentId)) return fail("Student not found.");
 
   const admin = createAdminClient();
-  const { data: student } = await admin.from("profiles").select("role").eq("id", studentId).maybeSingle();
+  const { data: student } = await admin.from("profiles").select("role, tier").eq("id", studentId).maybeSingle();
   if (student?.role !== "student") return fail("Student not found.");
+  const tooMany = subjectLimitProblem(student.tier as Tier, wanted.length);
+  if (tooMany) return fail(tooMany);
 
   // Add first, then remove, so a failure never leaves them with nothing.
   if (wanted.length > 0) {
@@ -212,4 +222,32 @@ export async function updateLinks(_previous: InviteState, formData: FormData): P
 
   revalidatePath("/mentor/people");
   return { message: "Saved.", isError: false };
+}
+
+// Changes what a student's account includes. Admin only. Nothing they've done is lost.
+export async function updateTier(_previous: InviteState, formData: FormData): Promise<InviteState> {
+  await requireRole(["admin"]);
+  const studentId = String(formData.get("student_id") ?? "");
+  const tier = formData.get("tier");
+  if (!UUID_PATTERN.test(studentId) || !isTier(tier)) return fail("Please choose a tier.");
+
+  const admin = createAdminClient();
+  const { count, error: countError } = await admin
+    .from("student_subjects")
+    .select("subject_id", { count: "exact", head: true })
+    .eq("student_id", studentId);
+  if (countError) return fail("Couldn't check their subjects. Please try again.");
+  // The admin chooses which subject stays, not the app.
+  if (subjectLimitProblem(tier, count ?? 0)) return fail("They have too many subjects for that tier. Take some away first.");
+
+  const { data, error } = await admin
+    .from("profiles")
+    .update({ tier })
+    .eq("id", studentId)
+    .eq("role", "student")
+    .select("id");
+  if (error || data.length === 0) return fail("Couldn't save the tier. Please try again.");
+
+  revalidatePath("/mentor/people");
+  return { message: "Tier saved.", isError: false };
 }

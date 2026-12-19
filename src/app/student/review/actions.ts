@@ -6,6 +6,7 @@ import { isReviewRating } from "@/lib/srs/scheduler";
 import { cleanMs } from "@/lib/ratings/times";
 import { AI_PAUSED_MESSAGE } from "@/lib/ai/budget";
 import { AI_CHECK_MAX_CHARS, DAILY_AI_CHECKS, type AnswerCheck } from "@/lib/review-check/rules";
+import { TIER_RULES } from "@/lib/tiers";
 import { checkReviewAnswer } from "@/lib/review-check/service";
 import { recordReview, revealWritten, type Revealed, type ReviewOutcome } from "@/lib/srs/service";
 
@@ -62,6 +63,8 @@ export async function checkWithAi(
   const profile = await requireRole(["student"]);
   const answer = String(text ?? "").trim().slice(0, AI_CHECK_MAX_CHARS);
   if (!UUID.test(cardId) || !Number.isInteger(reps)) return { ok: false, stay: false, message: STALE };
+  if (!TIER_RULES[profile.tier].aiReview)
+    return { ok: false, stay: true, message: "AI checks aren't part of your plan. See the answer and mark it yourself." };
   if (!answer) return { ok: false, stay: true, message: "Write your answer first, then the AI can check it." };
   const result = await checkReviewAnswer({ admin: createAdminClient(), studentId: profile.id, cardId, reps, text: answer });
   if (result.ok) return result;
