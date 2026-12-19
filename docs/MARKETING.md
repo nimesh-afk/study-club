@@ -1,6 +1,7 @@
 # Marketing: one number, and the rules for getting there
 
-**The one result (Nimesh, 19 December 2026): parents joining the Mentor tier waitlist.** Visits, likes and articles only matter if they lead to that.
+**First (Nimesh, 19 December 2026): students who practised on 3 or more days this week.** They come from friends inviting friends, never from ads. First target: 20 by the end of Term 1.
+**Second: parents joining the Mentor tier waitlist.** Visits, likes and articles only matter if they lead to one of these two.
 Nimesh reviews once a day. AI does the work in between, inside the rules here.
 
 ## What's built

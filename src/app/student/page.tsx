@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
@@ -100,6 +101,11 @@ export default async function StudentHome() {
       )}
 
       {ratings.length > 0 && <MyRatings ratings={ratings} />}
+      <p className="mt-8">
+        <Link href="/student/invite" className="inline-flex min-h-11 items-center rounded-lg border border-zinc-300 px-4 font-medium">
+          Invite a friend
+        </Link>
+      </p>
     </SignedInShell>
   );
 }

@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           <h2 className="font-semibold">Who we are</h2>
           <p className="mt-1">
             Study Club is a small, private study app for one family study club. You can only use it
-            if an adult in the club has invited you. Most of our students are under 18, and students
+            if the person who runs the club has said yes to you. Most of our students are under 18, and students
             of 16 or over agree for themselves before they start. For anyone younger, a parent or guardian agrees first.
             {PUBLIC_PAGES_OPEN && " Our front page and guides are public, and parents can join a waitlist there."}
           </p>
@@ -56,6 +56,11 @@ export default function PrivacyPage() {
               unless you ask us to delete it.
             </li>
           </ul>
+          <p className="mt-2">
+            If a friend sends you their invite link and you ask to join, we keep the first name, email, year level and subjects
+            you give us, when you asked, and whose link it was. Only the club admin sees them, to decide if you can join. If the
+            answer is no, or nobody answers within 30 days, they&apos;re deleted. If it&apos;s yes, they become your account.
+          </p>
           <p className="mt-2">
             We don&apos;t save what a student types for a written answer in the daily review. If they ask the AI to check
             it, the answer is sent to the AI, and we keep only that a check was made, when, and what it cost.
