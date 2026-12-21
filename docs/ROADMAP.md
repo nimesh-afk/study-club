@@ -49,12 +49,12 @@ No nightly run is recorded for 19 to 20 or 20 to 21 December: nothing was commit
 
 **Built**
 - General Maths and Methods key points in our own words (Commercial table, job 13), as drafts sent in the chat, not in the repo: 71 General Maths points and 43 Methods points, each beside VCAA's wording, with an update script for each subject. Same order and the same number of points in every topic, so saved "Teach this topic" and notes results still line up. Formulas and names (matrix types, algorithm names, confidence interval formula) are kept as they are.
-- These notes (this pull request).
+- These notes (#102).
 
 **Checked**
 - Each update script was run on a throwaway local database with made-up rows: it changes all 20 General Maths and all 17 Methods topics and nothing in any other subject, and only a topic whose number of key points hasn't changed.
 - Each new point was compared with VCAA's by the longest run of identical words; the longest runs left are formulas and lists of names.
-- Lint, tests and the production build pass on this pull request (docs only).
+- Lint, tests and the production build pass on #102 (docs only).
 
 **Not tested:** the new wording with the AI that checks "Teach this topic" (it compares an explanation with the key points); the new wording on a student's topic page; anything signed in; anything on a real iPhone or iPad.
 
