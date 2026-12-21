@@ -35,7 +35,7 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | ABN, GST or not, and refund rule for the terms (seller: Geval Pty Ltd, trading as Study Club; A$20 a month for each subject) | Nimesh | 19 |
 | Parents download and ask to delete (#89) | Claude: done | 19b |
 | A version without VCAA questions (#90): new accounts don't see them unless the admin switches them on | Claude: done | 13 |
-| General Maths key points in our own words: they're VCAA's text now | Claude | 13 |
+| Key points in our own words: they're VCAA's text now. General Maths and Methods drafted 21 December, waiting for Nimesh's yes; Chemistry, Biology and Psychology to do | Claude | 13 |
 | New questions from neither VCAA nor Edrolo (1,266 live, 19 December). **Keep every VCAA question: Nimesh will switch them on later.** Rules: `docs/NEW-QUESTIONS.md` | Claude: done | 13, 14 |
 | The 684 Edrolo-modelled questions still live (510 too-close ones are retired): retire them, get permission, or hide them from paying accounts. Nimesh chose to keep them live for the club | Nimesh | 14 |
 | Parent sign-up and consent, terms page | Claude | 19 |
@@ -43,34 +43,36 @@ In this order. A parent can pay only when every line is done; until then, the wa
 
 Checked on 19 December: VCAA needs a permission form for commercial use, may charge a fee, and gives no time limit, so it may not arrive by 1 January. Without VCAA or Edrolo-modelled questions, every topic in all five subjects has at least 16 quiz questions. In Victoria, tutoring children needs a Working with Children Check. The Children's Online Privacy Code starts in December 2027. Not legal advice.
 
-## Last night (night of 18 to 19 December 2026)
+## Last night (night of 21 to 22 December 2026)
+
+No nightly run is recorded for 19 to 20 or 20 to 21 December: nothing was committed or opened on those nights.
 
 **Built**
-- #79: after a quiz, a wrong multiple choice answer shows *why* the right option is right. The explanations were already saved but only the daily review showed them. Merged 19 December.
-- 157 new questions, as drafts in files, so that every topic has at least 16 quiz questions (job 3): 138 General Maths, 8 Methods, 10 Psychology, 1 Biology. Loaded on 19 December with Nimesh's yes; every field was compared with the file and matched.
+- General Maths and Methods key points in our own words (Commercial table, job 13), as drafts sent in the chat, not in the repo: 71 General Maths points and 43 Methods points, each beside VCAA's wording, with an update script for each subject. Same order and the same number of points in every topic, so saved "Teach this topic" and notes results still line up. Formulas and names (matrix types, algorithm names, confidence interval formula) are kept as they are.
+- These notes (this pull request).
 
 **Checked**
-- The last 198 original Chemistry multiple choice and 6 Psychology number questions were answered without looking at the saved answer: all match. Every original multiple choice and number question in Chemistry, Biology and Psychology has now been worked twice.
-- All 661 original written answers in those subjects were read through (346 Chemistry, 165 Biology, 150 Psychology) and the equations and calculations worked again: no errors found. The saved answers were on screen for these, so it is a weaker check than the one above.
-- The 157 drafts: the General Maths and Methods number answers are worked out by code, and a second Claude worked all 157 without seeing the answers. It found no wrong answers; six questions were reworded. Every number answer was also run through the app's own marking.
-- The code merged on 18 December (quiz, flags, feedback, shared dashboard) was read through. No faults found. Reading is not the same as using it.
+- Each update script was run on a throwaway local database with made-up rows: it changes all 20 General Maths and all 17 Methods topics and nothing in any other subject, and only a topic whose number of key points hasn't changed.
+- Each new point was compared with VCAA's by the longest run of identical words; the longest runs left are formulas and lists of names.
+- Lint, tests and the production build pass on this pull request (docs only).
 
-**Not tested:** #79 in a real quiz while signed in; anything on a real iPhone or iPad; the drafts in the app; the pages from #70 to #78 while signed in.
+**Not tested:** the new wording with the AI that checks "Teach this topic" (it compares an explanation with the key points); the new wording on a student's topic page; anything signed in; anything on a real iPhone or iPad.
 
 **Merged:** only these notes.
 
 **Choices Nimesh might have made differently**
-- #79 wasn't on the roadmap. It was found while checking answers and is a few lines long.
-- The new questions are mostly number answers (87) and multiple choice (62), with 8 written, so marking them costs almost nothing.
-- Graphs and networks are described in words, so no figures are needed.
+- Methods was done as well as General Maths, because both are on the same study design and Methods had no draft yet. Chemistry, Biology and Psychology are next (149 more points).
+- A few points say a little more than VCAA's, to be clearer: General Maths T01 names the types of data (categorical: nominal or ordinal; numerical: discrete or continuous); Methods T01 and T03 give examples of "key features" ("such as intercepts, turning points…"). The AI checking explanations may then look for those details.
+- Not done: parent sign-up and the terms page (log-ins and accounts, and the refund rule is still Nimesh's to choose), and the weekly look at real use (job 8), which waits for real students from 1 January.
 
-**Stuck:** nothing. Skipped because they need the Mac, a device or Nimesh: jobs 5 to 7 and 9.
+**Stuck:** nothing. Skipped because they need the Mac, a device, money or Nimesh: jobs 5 to 7, 9, 11 and 12.
 
-**Money:** the app's AI has cost 32 US cents so far in December.
+**Money:** the app's AI has cost 33 US cents so far in December (2 calls in the last three days).
 
-**To know:** 1 new note is waiting on the feedback board. There are no open question flags or safety flags.
+**To know:** 1 new note is waiting on the feedback board (the same count as last time). There are no open question flags and no unreviewed safety flags.
 
 **Waiting for Nimesh's yes**
+- **Key points in our own words, General Maths and Methods** (sent in the chat on 21 December, with an update script for each). His yes is needed to load them into the live database; nothing has been changed there. After loading: try "Teach this topic" once as Test Student to see that the AI still marks fairly.
 - **Opening the landing page (job 21a): on 1 January 2027, not before.** #87 was merged on 19 December at his request with the public pages **switched off** (`PUBLIC_PAGES_OPEN` in `src/lib/marketing/config.ts`), because Vercel's free plan doesn't allow commercial use. Don't list it as waiting for him until 1 January, and don't switch it on alone. In this order:
     1. Nimesh moves Vercel to Pro.
     2. His yes to the database change, to opening the pages and the new privacy wording, and to the nightly marketing run.

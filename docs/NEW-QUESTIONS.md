@@ -47,7 +47,7 @@ Order: Chemistry, Biology, Psychology, Methods, then the General Maths top-up. O
 **Never put questions or answers in this repo:** it's public, so anyone could copy what we sell. Send the drafts as a file in the chat. Load them only after Nimesh's yes.
 
 ## Key points
-Students see each topic's `key_points`, which are copied from VCAA's study designs. Rewrite them in our own words, same meaning and same order, because the AI checks explanations against them. Start with General Maths. Needs Nimesh's yes before loading.
+Students see each topic's `key_points`, which are copied from VCAA's study designs. Rewrite them in our own words, same meaning, same order and the same number of points in each topic, because the AI checks explanations against them and saved results are kept point by point. Needs Nimesh's yes before loading. General Maths and Methods were drafted on 21 December 2026 and sent in the chat (not in this repo, since the side-by-side has VCAA's text); Chemistry, Biology and Psychology are still to do.
 
 ## The old questions
 **VCAA's (1,189): keep every one, approved as they are.** They're kept away from an account by its setting in #90 (`profiles.exam_questions`), not by retiring them. Nimesh turns that on when he's ready. #90 was merged on 19 December.
