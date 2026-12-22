@@ -47,7 +47,7 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
 
 **Built**
 - Chemistry, Biology and Psychology key points in our own words (Commercial table, job 13), as drafts sent in the chat, not in the repo (they sit beside VCAA's wording): 72 Chemistry, 56 Biology and 45 Psychology points, with an update script for each subject. Same order and the same number of points in every topic, so saved "Teach this topic" and notes results still line up. With last night's General Maths and Methods drafts, all five subjects are now drafted.
-- These notes (this pull request).
+- These notes (#103).
 
 **Checked**
 - Each update script was run on a throwaway local database with made-up rows: it changed all 20 topics in its own subject, skipped a topic whose number of key points had changed, and left other subjects and retired topics alone.
