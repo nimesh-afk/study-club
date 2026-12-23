@@ -4,14 +4,19 @@ import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
 import { canAgreeForSelf } from "@/lib/consent";
 import { isTier, subjectLimitProblem, type Tier } from "@/lib/tiers";
+import { TUTORS_OPEN } from "@/lib/tutors/rules";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { stillBilling } from "@/lib/billing/rules";
+import { cancelSubscriptionsFor } from "@/lib/billing/service";
 
 export type InviteState = {
   message: string;
   isError: boolean;
 };
 
-const ROLES = ["student", "parent", "mentor", "admin"] as const;
+const ROLES = ["student", "parent", "mentor", "admin", "tutor"] as const;
+// Adults a student can be linked to. Tutors only once the admin switch is on (roadmap job B).
+const LINKED_ADULTS = TUTORS_OPEN ? ["parent", "mentor", "tutor"] : ["parent", "mentor"];
 type InviteRole = (typeof ROLES)[number];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_PATTERN =
@@ -53,6 +58,7 @@ export async function inviteMember(
   if (displayName.length < 1 || displayName.length > 60)
     return fail("Name must be 1 to 60 characters. A first name is enough.");
   if (!ROLES.includes(role)) return fail("Please choose a role.");
+  if (role === "tutor" && !TUTORS_OPEN) return fail("Tutor accounts aren't open yet.");
 
   let yearLevel: number | null = null;
   if (role === "student") {
@@ -77,10 +83,10 @@ export async function inviteMember(
 
   // 3. Check the people we're linking to exist and have the right role.
   //    Students link to parents/mentors; parents/mentors link to students.
-  let links: { student_id: string; linked_user_id: string; relationship: "parent" | "mentor" }[] = [];
+  let links: { student_id: string; linked_user_id: string; relationship: "parent" | "mentor" | "tutor" }[] = [];
   if (linkIds.length > 0) {
     if (role === "admin") return fail("Admins aren't linked to students.");
-    const wantRoles = role === "student" ? ["parent", "mentor"] : ["student"];
+    const wantRoles = role === "student" ? LINKED_ADULTS : ["student"];
     const { data: targets, error } = await admin
       .from("profiles")
       .select("id, role")
@@ -92,7 +98,7 @@ export async function inviteMember(
     links = targets.map((t) => ({
       student_id: t.id,
       linked_user_id: t.id,
-      relationship: (role === "student" ? t.role : role) as "parent" | "mentor",
+      relationship: (role === "student" ? t.role : role) as "parent" | "mentor" | "tutor",
     }));
   }
 
@@ -206,8 +212,13 @@ export async function updateLinks(_previous: InviteState, formData: FormData): P
     .in("id", [studentId, ...wanted]);
   if (readError) return fail("Couldn't check those people. Please try again.");
   if (people.find((p) => p.id === studentId)?.role !== "student") return fail("Student not found.");
-  const adults = people.filter((p) => p.role === "parent" || p.role === "mentor");
+  const adults = people.filter((p) => LINKED_ADULTS.includes(p.role));
   if (adults.length !== wanted.length) return fail("One of the selected people can't be linked to a student.");
+  // Unlinked, a paying parent couldn't reach the page to cancel.
+  const { data: paying, error: payingError } = await admin.from("subscriptions").select("payer_id, status").eq("student_id", studentId);
+  if (payingError) return fail("Couldn't check their plan. Please try again.");
+  if (paying.some((s) => stillBilling(s.status) && s.payer_id && s.payer_id !== studentId && !wanted.includes(s.payer_id)))
+    return fail("That parent pays for this student's Premium. They need to cancel it before they're unlinked.");
 
   // Remove first: if something fails, nobody keeps access they should have lost.
   let removal = admin.from("student_links").delete().eq("student_id", studentId);
@@ -276,6 +287,15 @@ export async function deletePerson(_previous: InviteState, formData: FormData): 
       .is("reviewed_at", null);
     if (error) return fail("Couldn't check for safety alerts. Nothing was deleted; please try again.");
     if (count) return fail("Follow up their safety alert on the mentor page first. Nothing was deleted.");
+  }
+  // Stop the payments before anything goes, so nobody is charged for a deleted account:
+  // a student's own Premium, or every Premium a parent pays for.
+  try {
+    await cancelSubscriptionsFor(admin, id);
+  } catch {
+    return fail("Couldn't stop the payments for this account. Nothing was deleted; please try again.");
+  }
+  if (person.role === "student") {
     // Photos first: once the log-in is gone, nothing says whose they were.
     if (!(await deleteNotesPhotos(admin, id))) return fail("Couldn't delete their notes photos. The account is still here; please try again.");
   }

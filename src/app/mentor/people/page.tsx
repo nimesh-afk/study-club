@@ -7,6 +7,7 @@ import type { Tier } from "@/lib/tiers";
 import { TierForm } from "./tier-form";
 import { showDate } from "@/lib/dates";
 import { stillHasToAgree } from "@/lib/consent";
+import { stillBilling } from "@/lib/billing/rules";
 import { deleteOldRequests } from "@/lib/invites/service";
 import { JoinRequests } from "./join-requests";
 import { DeleteForm } from "./delete-form";
@@ -14,12 +15,14 @@ import { ExamQuestionsForm } from "./exam-questions-form";
 import { LinksForm } from "./links-form";
 import { SubjectsForm } from "./subjects-form";
 import { InviteForm, type PersonOption } from "./invite-form";
+import { TUTORS_OPEN } from "@/lib/tutors/rules";
 
 const roleLabel: Record<PersonOption["role"], string> = {
   student: "Student",
   parent: "Parent",
   mentor: "Mentor",
   admin: "Admin",
+  tutor: "Tutor",
 };
 
 export default async function PeoplePage() {
@@ -41,6 +44,13 @@ export default async function PeoplePage() {
     supabase.from("safety_flags").select("student_id").is("reviewed_at", null),
     supabase.from("join_requests").select("id, display_name, email, year_level, subjects, invited_by, created_at").order("created_at"),
   ]);
+  // Premium paid through Stripe (roadmap job A). Empty until the payments table exists.
+  const { data: subscriptions } = await supabase
+    .from("subscriptions")
+    .select("student_id, payer_id, status, paid_until, ending, payment_failed_at, last_refund_at, last_dispute_at");
+  const subscriptionFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && stillBilling(s.status)) ?? null;
+  const refundFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && s.last_refund_at)?.last_refund_at ?? null;
+  const disputeFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && s.last_dispute_at)?.last_dispute_at ?? null;
   const enrolledIn = (id: string) => (enrolments ?? []).filter((e) => e.student_id === id).map((e) => e.subject_id);
   const subjectNames = (id: string) =>
     (subjects ?? []).filter((s) => enrolledIn(id).includes(s.id)).map((s) => s.name).join(", ");
@@ -68,7 +78,7 @@ export default async function PeoplePage() {
     const r = (requests ?? []).find((x) => x.student_id === id);
     return r ? { by: nameById.get(r.requested_by) ?? "A parent", on: showDate(r.created_at) } : null;
   };
-  const adults = (people ?? []).filter((p) => p.role === "parent" || p.role === "mentor");
+  const adults = (people ?? []).filter((p) => p.role === "parent" || p.role === "mentor" || (TUTORS_OPEN && p.role === "tutor"));
   const linksOf = (id: string) => (links ?? []).filter((l) => l.student_id === id);
 
   return (
@@ -77,6 +87,11 @@ export default async function PeoplePage() {
         ← Back to mentor area
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">People</h1>
+      <p className="mt-1 text-sm">
+        <Link href="/mentor/tutors" className="text-zinc-600 underline hover:text-zinc-900">
+          Tutors and their active students{TUTORS_OPEN ? "" : " (switched off)"}
+        </Link>
+      </p>
 
       <JoinRequests
         waiting={(asking ?? []).map(({ invited_by, created_at, ...r }) => ({
@@ -92,7 +107,7 @@ export default async function PeoplePage() {
           Only people added here can log in. Add parents and mentors first, then
           students, so you can link them.
         </p>
-        <InviteForm people={(people ?? []) as PersonOption[]} subjects={subjects ?? []} />
+        <InviteForm people={(people ?? []) as PersonOption[]} subjects={subjects ?? []} tutorsOpen={TUTORS_OPEN} />
       </section>
 
       <section className="mt-10">
@@ -119,6 +134,7 @@ export default async function PeoplePage() {
                     <p className="mt-1 text-sm text-amber-900">No mentor: only admins see this student&apos;s safety alerts.</p>
                   )}
                   <TierForm studentId={p.id} tier={p.tier as Tier} aiCents={aiCents.get(p.id) ?? 0} />
+                  <PaymentNote subscription={subscriptionFor(p.id)} refundAt={refundFor(p.id)} disputeAt={disputeFor(p.id)} payer={nameById.get(subscriptionFor(p.id)?.payer_id ?? "") ?? null} />
                   <ExamQuestionsForm studentId={p.id} allowed={p.exam_questions} />
                   <LinksForm studentId={p.id} adults={adults} linked={linksOf(p.id).map((l) => l.linked_user_id)} />
                 </>
@@ -137,5 +153,43 @@ export default async function PeoplePage() {
         </ul>
       </section>
     </SignedInShell>
+  );
+}
+
+// What Stripe last told us about a student's Premium, for the admin.
+function PaymentNote({
+  subscription,
+  refundAt,
+  disputeAt,
+  payer,
+}: {
+  subscription: { status: string; paid_until: string | null; ending: boolean; payment_failed_at: string | null } | null;
+  refundAt: string | null;
+  disputeAt: string | null;
+  payer: string | null;
+}) {
+  if (!subscription && !refundAt && !disputeAt) return null;
+  return (
+    <div className="mt-1 text-sm text-zinc-600">
+      {subscription && (
+        <p>
+          Pays for Premium{payer ? ` (${payer})` : ""}: {subscription.status}
+          {subscription.paid_until ? `, ${subscription.ending ? "ends" : "renews"} ${showDate(subscription.paid_until)}` : ""}
+          {subscription.payment_failed_at ? `; payment failed ${showDate(subscription.payment_failed_at)}` : ""}. A tier you set here
+          lasts until Stripe next tells us something changes.
+        </p>
+      )}
+      {disputeAt && (
+        <p className="text-red-800">
+          Payment disputed, or reported to Stripe as possible fraud, {showDate(disputeAt)}. Answer it in Stripe: there&apos;s a time limit.
+        </p>
+      )}
+      {refundAt && (
+        <p className="text-amber-900">
+          Refunded {showDate(refundAt)}. What a refund changes isn&apos;t decided yet, so the tier wasn&apos;t changed: set it by hand
+          if needed.
+        </p>
+      )}
+    </div>
   );
 }

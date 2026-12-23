@@ -27,6 +27,26 @@ What this changes (Claude's reading, each change waiting for Nimesh's yes; jobs 
 ### For Claude Duet
 Duet helps Nimesh with the business side (inbox, calendar, marketing drafts, getting his decisions ready). The nightly Claude Code build looks after the app, the database and the tests; Duet changes none of them. Duet drafts and Nimesh sends: no messages to students or parents, no spending and no signing without his yes for that one thing. Marketing claims follow `docs/MARKETING.md`. Where Duet can help most: the "Commercial from 1 January" table below, the rights for jobs 13 and 14, and the costs and steps for jobs 22 to 24.
 
+## Approved by Nimesh, 23 December 2026: jobs A, B and C
+
+His decisions:
+- **Premium is A$20 a month per student, for all subjects** (not for each subject). *CLAUDE.md section 9 still says "for each subject"; changing it waits for his yes.*
+- **Study Club covers VCE Units 3/4 only** (no Units 1/2).
+- **Payments (#91) are no longer parked:** finish them in Stripe **test mode only**.
+- **The tutor section is built now, switched off,** and no tutors are invited until there are 100+ free or 10+ Premium students.
+
+All three are group 2 work: pull requests for his review, never merged by Claude, nothing switched on for real users, no live database changes.
+
+A. ☐ **Premium payments with Stripe** (builds on #91). Test mode until Nimesh says yes to live. One price: Premium, A$20 a month per student, AUD, its price id in an environment setting. A linked parent, or a student of 16+ who agreed for themself, can pay; a student under 16 never sees a checkout; students see no adverts for paid tiers. Stripe Checkout (subscription) to subscribe and Stripe's customer portal to change card or cancel; no card details reach our servers. Webhooks (subscription created, updated, deleted; invoice paid; invoice payment failed; charge refunded) with signature checks, each handled once, setting the student's tier. Cancel: Premium to the end of the paid month, then Free. Failed payment: a short grace, then Free. A tier change never deletes progress. Refunds follow a rule Nimesh hasn't chosen yet. **Paying accounts see only Study Club's own questions:** fix `mayShow` so the 684 Edrolo-modelled questions (refs starting `Original `) never reach a paying account. Screen wording (terms, privacy, plan page) needs his yes; the plan page names exactly which Units 3/4 subjects Premium covers. Deleting an account cancels its subscription. The admin can still set tiers; family club members stay Premium without paying. Tested with his test accounts, never named in the repo or reports.
+   *Built in #108 (24 December), waiting for his review; not yet tried with Stripe.*
+   Done when (test mode): a test parent subscribes and the test student shows Premium; cancelling returns to Free at the month's end with progress kept; Stripe's failed-payment card is handled; a refund is handled; an under-16 test student can't reach checkout.
+B. ☐ **Study Club for tutors** (job 24 below). A tutor role set up by the admin. A tutor sees only students linked to them, never another tutor's, including in mentor rankings. Consent as today (a parent first under 16, 16+ for themselves). A tutor dashboard for each student like the parent one (days studied, quizzes tried and passed, daily review, stuck topics; no answers). Tutors' students see only Study Club's own questions unless the admin switches others on. Safety flags as for any student. A monthly count of each tutor's active students. Everything behind an admin switch, **off**.
+   *Built switched off in #109 (24 December), waiting for his review; access checked on a throwaway database.*
+   Done when: two test tutors each see only their own students, an under-16 test student can't start until a parent agrees, and the monthly count matches test data.
+C. ☐ **English 3/4, starting with argument analysis** (exam Section C). Study Club writes all its own persuasive texts: no set texts, VCAA exam material or study guides. Free: skills practice in quizzes and daily review. Premium: a student writes a piece and the AI gives feedback against the marking criteria; it never writes the essay and never predicts a mark. About 10 to 15 US cents of AI per essay, logged in `ai_usage`. Then creating texts; set-text essays later. **Before students use it:** an English teacher checks 20 sample pieces of feedback, and saving students' drafts needs Nimesh's yes on new privacy wording.
+   *Design and first build, switched off, in #110 (24 December): three pieces, draft topics and 48 questions (8 a topic), Premium feedback. Waiting for his review and an English teacher.*
+   Done when: argument analysis practice works for a test student on Free, and essay feedback for a test student on Premium, with the teacher's check and the privacy wording still listed as waiting.
+
 ## The three tiers (Nimesh, 19 December 2026)
 
 | Tier | What they get | Rough cost per student each month |
@@ -51,44 +71,58 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | Vercel Pro and Supabase Pro (over A$60 a month together, so check the A$100 limit) | Nimesh | 7, 18 |
 | Privacy and child safety review by someone qualified | Nimesh | 15 |
 | Who answers safety alerts, and how fast | Nimesh | 17 |
-| ABN, GST or not, and refund rule for the terms (seller: Geval Pty Ltd, trading as Study Club; A$20 a month for each subject) | Nimesh | 19 |
+| ABN, GST or not, and refund rule for the terms (seller: Geval Pty Ltd, trading as Study Club; Premium A$20 a month per student, all subjects: Nimesh, 23 December) | Nimesh | 19 |
 | Parents download and ask to delete (#89) | Claude: done | 19b |
 | A version without VCAA questions (#90): new accounts don't see them unless the admin switches them on | Claude: done | 13 |
 | Key points in our own words: they're VCAA's text now. All five subjects drafted (General Maths and Methods 21 December; Chemistry, Biology and Psychology 22 December), waiting for Nimesh's yes to load them | Claude: drafted | 13 |
 | New questions from neither VCAA nor Edrolo (1,266 live, 19 December). **Keep every VCAA question: Nimesh will switch them on later.** Rules: `docs/NEW-QUESTIONS.md` | Claude: done | 13, 14 |
 | The 684 Edrolo-modelled questions still live (510 too-close ones are retired): retire them, get permission, or hide them from paying accounts. Nimesh chose to keep them live for the club | Nimesh | 14 |
 | Parent sign-up and consent, terms page | Claude | 19 |
-| Payments: **parked by Nimesh, 19 December** (#91, test mode). Don't merge it or list it as waiting until he brings it up | Later | 19 |
+| Payments: **no longer parked (Nimesh, 23 December).** Finish #91 in Stripe test mode: job A above | Claude: test mode | 19, A |
 
 Checked on 19 December: VCAA needs a permission form for commercial use, may charge a fee, and gives no time limit, so it may not arrive by 1 January. Without VCAA or Edrolo-modelled questions, every topic in all five subjects has at least 16 quiz questions. In Victoria, tutoring children needs a Working with Children Check. The Children's Online Privacy Code starts in December 2027. Not legal advice.
 
-## Last night (night of 23 to 24 December 2026)
+## Last night (night of 24 December 2026)
 
 **Built**
-- The weekly look at real use (job 8), ready before students start: `docs/WEEKLY-LOOK.md`, with read-only, counts-only queries and a summary template (#104). It counts students who practised on 3 or more days (the number that matters), what they did, where they stop (never started, gone quiet, quizzes rarely passed) and feedback and flags. Test accounts are left out, and a topic is named only if 3 or more students tried it. The first summary is due the Monday night after students start.
-- These notes (#105).
+- Jobs A, B and C added to this roadmap with Nimesh's decisions of 23 December (#107).
+- **Job A, Premium payments with Stripe, test mode** (#108, replaces #91): one price, A$20 a month per student for every Units 3/4 subject; a linked parent or a student of 16+ who agreed for themself can pay, and a student under 16 never reaches checkout; Stripe Checkout and the customer portal; webhooks for the six events, each handled once; cancel keeps Premium to the end of the paid month; 7 days' grace after a failed payment; refunds recorded for the admin (rule not chosen); paying accounts see only our own questions (the 684 Edrolo-modelled ones and VCAA's are left out); deleting an account cancels its subscription.
+- **Job B, Study Club for tutors, switched off** (#109, stacked on #108): tutor role and link, a tutor dashboard like the parent one plus quizzes tried and passed, tutors' students on our own questions unless the admin switches others on, and an admin page with each tutor's active students this month and last.
+- **Job C, English 3/4 argument analysis, switched off** (#110): the design (`docs/ENGLISH.md`), two persuasive pieces we wrote, draft `ENG34` topics and 12 skills questions in a file (not loaded), and Premium writing feedback against our own criteria that never writes the essay or gives a mark, and saves nothing.
+- Preview links (Vercel log-in needed): `study-club-git-feat-premium-payments-mithuru.vercel.app`, `study-club-git-feat-tutors-mithuru.vercel.app`, `study-club-git-feat-english-argument-mithuru.vercel.app`.
+- These notes (#111).
+- **Extra run (Nimesh asked, just after midnight):** jobs A to C were already built and nobody had commented on them, so it added to job C (#110): a third piece, a reply to the car park piece with a photograph and a graph described in words, and 36 more draft questions, so every topic has 8 (48 in all). These notes again (#112).
 
 **Checked**
-- Every query ran on the live database, read-only, with the test accounts swapped in to get real numbers (Test Student's last three weeks: 3+ study days in one week, 25 review answers, 10 quiz tries with 2 passed, 4 "Teach this topic" tries). Two mistakes fixed before merging: the "Check with AI" count used the wrong name, and the hard-quiz list counted tries instead of students.
-- Lint, tests (129 pass) and the production build pass on #104 (docs only). The live site's error log for the last 7 days has only the switched-off landing page's visit counter (19 December), as expected while its tables don't exist.
+- Lint, tests and the production build pass on every pull request (148 tests on #108, 153 on #109, 134 on #110); all three preview deployments built.
+- Each migration ran on a throwaway Postgres with every migration before it, with access checks for each role: on #108 the student, linked parent and admin read a subscription and nobody else does, and only server code writes; on #109 two tutors each read only their own student, never quiz attempts or safety flags, and an under-16 student without a parent's agreement is refused; on #110 only the new `writing` flag source is added.
+- Screens at 375 px with made-up data: the plan page in seven states (#108) and the English reading and writing page with all three pieces, including the described visuals (#110). Nothing too wide.
+- English questions: a separate check answered the 30 multiple-choice questions without the answer key and matched all 30. It found four contexts too thin to answer from alone; they were filled out. Every quotation in a question was checked against the pieces word for word.
+- #107's production deployment is READY.
 
-**Not tested:** anything in the app itself tonight (no app code changed); anything signed in; anything on a real iPhone or iPad.
+**Not tested:** anything with Stripe itself (no test keys here), the real AI's English feedback and its cost, signed-in screens (tutor pages, plan pages with real accounts), a real iPhone or iPad. No migration was applied to the live database.
 
-**Merged:** #104 (docs only) and these notes.
+**Merged:** #107 (roadmap only) and these notes (#111, #112).
 
 **Choices Nimesh might have made differently**
-- The weekly summary counts a study day the same way the student's home page does (any daily review answer or quiz try), and hides any topic fewer than 3 students tried, so a single student can't be picked out.
-- Nothing else on the roadmap could be done from the cloud tonight, so the night stopped there rather than starting something new. Still not done: parent sign-up and the terms page (log-ins and accounts, and the refund rule is still Nimesh's to choose).
+- *Payments (#108):* 7 days' grace after a failed payment. A paying account never sees VCAA questions, even if the admin's setting is on, because VCAA's permission is for paid use. The payer chooses which of the five subjects the student studies, at no extra cost. A refund changes no tier until he picks the rule. A student of 16+ reaches their plan page only through a plain "Your plan" link in the footer, shown only to them; other students see nothing about paid tiers. The admin can still change a paying student's tier, which lasts until Stripe next reports a change.
+- *Tutors (#109):* tutors see quiz tries that weren't passed (parents see only passes), as numbers; tutors don't see safety flags; "active" means a daily review answer or a quiz try that month.
+- *English (#110):* feedback is Premium and Mentor only, at most 3 pieces a day, the main AI model, and nothing is saved.
+- #91 is left open for Nimesh to close, since #108 replaces it.
 
 **Stuck:** nothing. Skipped because they need the Mac, a device, money or Nimesh: jobs 5 to 7, 9, 11 and 12.
 
-**Money:** the app's AI has cost 33 US cents so far in December (no calls in the last day). Well under the limits.
+**Money:** the app's AI has cost 33 US cents so far in December (no calls in the last day; none made tonight). Well under the limits.
 
-**To know:** 1 new note is waiting on the feedback board (the same one as the last three reports, from 18 December). There are no open question flags and no unreviewed safety flags. No student activity in the last day.
+**To know:** 1 new note is waiting on the feedback board (the same one, from 18 December). There are no open question flags and no unreviewed safety flags. No student activity in the last day.
 
 **Waiting for Nimesh's yes**
-1. **Key points in our own words, all five subjects:** General Maths and Methods (sent in the chat on 21 December) and Chemistry, Biology and Psychology (sent on 22 December), each with an update script. His yes is needed to load them into the live database; nothing has been changed there. After loading: try "Teach this topic" once as Test Student in a few subjects to see that the AI still marks fairly.
-2. **Opening the landing page (job 21a): on 1 January 2027, not before.** #87 was merged on 19 December at his request with the public pages **switched off** (`PUBLIC_PAGES_OPEN` in `src/lib/marketing/config.ts`), because Vercel's free plan doesn't allow commercial use. Don't list it as waiting for him until 1 January, and don't switch it on alone. In this order:
+1. **Job A, Premium payments, test mode (#108):** the code, the database change `20261224100000_subscriptions` (rehearsed, not applied), and the wording of the plan page and the privacy page's new "Paying for Premium" section. To try it he needs a Stripe account in test mode, with the price, webhook and portal set up as the pull request says, and the three Stripe settings on the preview. Still his to choose: the refund rule and the terms. #91 can be closed.
+2. **Job B, tutors (#109), stacked on #108:** the code and the database change `20261224110000_tutors` (adds the tutor role; must run on its own). It stays switched off until there are 100+ free or 10+ Premium students. Before switching on: privacy page wording saying tutors see progress, and tutor billing.
+3. **Job C, English (#110):** the design, the three pieces, the draft topics and 48 questions, and the database change `20261224120000_writing_flags`. Before students use it: an English teacher checks 20 sample pieces of feedback and the 48 answers, more questions are written (towards 16 a topic), and saving drafts would need new privacy wording (not built).
+4. **CLAUDE.md section 9 still says Premium is "A$20 a month for each subject".** His decision of 23 December is A$20 a month per student for all subjects, Units 3/4 only. His yes to rewording that line (left unchanged, as asked).
+5. **Key points in our own words, all five subjects:** General Maths and Methods (sent in the chat on 21 December) and Chemistry, Biology and Psychology (sent on 22 December), each with an update script. His yes is needed to load them into the live database; nothing has been changed there. After loading: try "Teach this topic" once as Test Student in a few subjects to see that the AI still marks fairly. Premium's plan page lists these five subjects, and their key points are still VCAA's words until then.
+6. **Opening the landing page (job 21a): on 1 January 2027, not before.** #87 was merged on 19 December at his request with the public pages **switched off** (`PUBLIC_PAGES_OPEN` in `src/lib/marketing/config.ts`), because Vercel's free plan doesn't allow commercial use. Don't list it as waiting for him until 1 January, and don't switch it on alone. In this order:
     1. Nimesh moves Vercel to Pro.
     2. His yes to the database change, to opening the pages and the new privacy wording, and to the nightly marketing run.
     3. Rehearse the database change `20261219120000_marketing` with a rollback and a check for each role, then apply and record it. **It's in the repo but has NOT been applied.**
@@ -180,7 +214,7 @@ Each of these waits for Nimesh's yes before it is built, and none comes before t
     Done when: Test Student on Free can study every subject, and sees no AI checking or adverts.
 23. ☐ **Public sign-up** for students of 16 or over and for parents, with a parent agreeing first under 16. *Log-ins, accounts and consent: group 3, needs Nimesh's yes for each part. Depends on jobs 15, 17 and 19.*
     Done when: a test family can join without an invite link, and a student under 16 can't start until a parent agrees.
-24. ☐ **Study Club for tutors:** a tutor runs the app with their own students, sees their dashboard and pays for each student. *New accounts, roles and data rules: needs Nimesh's yes. After the Mentor tier (job 21) and real use.*
+24. ☐ **Study Club for tutors:** a tutor runs the app with their own students, sees their dashboard and pays for each student. *Nimesh, 23 December: build it now, switched off, as job B above; no tutors invited until 100+ free or 10+ Premium students.*
     Done when: two test tutors each see only their own students, and neither can see the other's.
 
 ## Later
@@ -188,5 +222,5 @@ Each of these waits for Nimesh's yes before it is built, and none comes before t
 - **Google sign-in: parked by Nimesh, 18 December 2026.** Built in #74; don't merge it, and don't list it as waiting for approval until he brings it up. Still to do: finish the setup in Google Cloud, switch Google on in Supabase (the steps are in #74), then his yes to the log-in and privacy page changes.
 - Reminders (needs a choice about how, and new privacy wording).
 - Tune the review timing from real results.
-- More subjects; English 3&4 needs its own design first.
+- More subjects. English 3&4: job C above (argument analysis first). VCE Units 3/4 only, no Units 1/2 (Nimesh, 23 December).
 - Year 8 Maths: left out (Nimesh, 18 December 2026).
