@@ -43,31 +43,29 @@ In this order. A parent can pay only when every line is done; until then, the wa
 
 Checked on 19 December: VCAA needs a permission form for commercial use, may charge a fee, and gives no time limit, so it may not arrive by 1 January. Without VCAA or Edrolo-modelled questions, every topic in all five subjects has at least 16 quiz questions. In Victoria, tutoring children needs a Working with Children Check. The Children's Online Privacy Code starts in December 2027. Not legal advice.
 
-## Last night (night of 22 to 23 December 2026)
+## Last night (night of 23 to 24 December 2026)
 
 **Built**
-- Chemistry, Biology and Psychology key points in our own words (Commercial table, job 13), as drafts sent in the chat, not in the repo (they sit beside VCAA's wording): 72 Chemistry, 56 Biology and 45 Psychology points, with an update script for each subject. Same order and the same number of points in every topic, so saved "Teach this topic" and notes results still line up. With last night's General Maths and Methods drafts, all five subjects are now drafted.
-- These notes (#103).
+- The weekly look at real use (job 8), ready before students start: `docs/WEEKLY-LOOK.md`, with read-only, counts-only queries and a summary template (#104). It counts students who practised on 3 or more days (the number that matters), what they did, where they stop (never started, gone quiet, quizzes rarely passed) and feedback and flags. Test accounts are left out, and a topic is named only if 3 or more students tried it. The first summary is due the Monday night after students start.
+- These notes (#105).
 
 **Checked**
-- Each update script was run on a throwaway local database with made-up rows: it changed all 20 topics in its own subject, skipped a topic whose number of key points had changed, and left other subjects and retired topics alone.
-- Each new point was compared with VCAA's by the longest run of identical words. The longest runs left are lists of names (compound classes, immune cells, sleep disorders, the Galapagos finches and Howea palms examples) and the study design's own terms for Aboriginal and Torres Strait Islander topics, kept on purpose (section 9: use the study design's terms).
-- Lint, tests and the production build pass on this pull request (docs only).
+- Every query ran on the live database, read-only, with the test accounts swapped in to get real numbers (Test Student's last three weeks: 3+ study days in one week, 25 review answers, 10 quiz tries with 2 passed, 4 "Teach this topic" tries). Two mistakes fixed before merging: the "Check with AI" count used the wrong name, and the hard-quiz list counted tries instead of students.
+- Lint, tests (129 pass) and the production build pass on #104 (docs only). The live site's error log for the last 7 days has only the switched-off landing page's visit counter (19 December), as expected while its tables don't exist.
 
-**Not tested:** the new wording with the AI that checks "Teach this topic"; the new wording on a student's topic page; anything signed in; anything on a real iPhone or iPad.
+**Not tested:** anything in the app itself tonight (no app code changed); anything signed in; anything on a real iPhone or iPad.
 
-**Merged:** only these notes.
+**Merged:** #104 (docs only) and these notes.
 
 **Choices Nimesh might have made differently**
-- The "Teach this topic" check compares an explanation with these points, so a few points now say things a little more plainly than VCAA does (for example Chemistry T06 "the way particles are lined up when they collide" for "orientation"). The scientific term is kept beside the plain words wherever a student would be marked on it.
-- Terms for Aboriginal and Torres Strait Islander topics (Country, Country and Place, songlines, social and emotional wellbeing, cultural continuity and self-determination, "a multimodal system of knowledge patterned on Country") were kept as the study design has them rather than reworded, to avoid getting them wrong. That leaves a few short VCAA phrases.
-- Not done: parent sign-up and the terms page (log-ins and accounts, and the refund rule is still Nimesh's to choose), and the weekly look at real use (job 8), which waits for real students from 1 January.
+- The weekly summary counts a study day the same way the student's home page does (any daily review answer or quiz try), and hides any topic fewer than 3 students tried, so a single student can't be picked out.
+- Nothing else on the roadmap could be done from the cloud tonight, so the night stopped there rather than starting something new. Still not done: parent sign-up and the terms page (log-ins and accounts, and the refund rule is still Nimesh's to choose).
 
 **Stuck:** nothing. Skipped because they need the Mac, a device, money or Nimesh: jobs 5 to 7, 9, 11 and 12.
 
-**Money:** the app's AI has cost 33 US cents so far in December (1 call in the last day). Well under the limits.
+**Money:** the app's AI has cost 33 US cents so far in December (no calls in the last day). Well under the limits.
 
-**To know:** 1 new note is waiting on the feedback board (the same one as the last two reports). There are no open question flags and no unreviewed safety flags.
+**To know:** 1 new note is waiting on the feedback board (the same one as the last three reports, from 18 December). There are no open question flags and no unreviewed safety flags. No student activity in the last day.
 
 **Waiting for Nimesh's yes**
 1. **Key points in our own words, all five subjects:** General Maths and Methods (sent in the chat on 21 December) and Chemistry, Biology and Psychology (sent on 22 December), each with an update script. His yes is needed to load them into the live database; nothing has been changed there. After loading: try "Teach this topic" once as Test Student in a few subjects to see that the AI still marks fairly.
