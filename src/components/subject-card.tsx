@@ -5,6 +5,7 @@ import { Collapsible } from "@/components/collapsible";
 import { SubjectTopics, type DashboardSubject, type DashboardTopic } from "@/components/progress-dashboard";
 import { SubjectFrame } from "@/components/subject-frame";
 import { ReviewLink } from "@/components/review-links";
+import { PartsMapLink } from "@/components/student-dashboard";
 import type { Score } from "@/lib/progress/scores";
 import { nextQuizTopic, reached, type Stage } from "@/lib/progress/stages";
 import type { StudyWeek } from "@/lib/progress/week";
@@ -19,6 +20,7 @@ export function SubjectCard({
   week,
   queue,
   questions,
+  partsMap = false,
 }: {
   studentId: string;
   subject: DashboardSubject & { code: string };
@@ -28,6 +30,7 @@ export function SubjectCard({
   week: StudyWeek; // study days in this subject
   queue?: DailyQueue; // none until the first quiz
   questions: number; // how many questions the subject has
+  partsMap?: boolean; // the subject has a parts map
 }) {
   const done = topics.filter((t) => reached(stageOf(t.id), "checkpoint_passed")).length;
   const next = nextQuizTopic(topics, stageOf);
@@ -52,6 +55,7 @@ export function SubjectCard({
           </Link>
         )}
       </div>
+      {partsMap && <PartsMapLink href={`/student/parts?subject=${subject.id}`} />}
 
       <Collapsible
         id={`${studentId}:${subject.id}:topics`}

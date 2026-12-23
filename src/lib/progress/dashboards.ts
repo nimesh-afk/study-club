@@ -5,6 +5,7 @@ import type { DashboardStudent } from "@/components/student-dashboard";
 import { refreshDeckStages } from "@/lib/srs/service";
 import { studentOverview } from "./overview";
 import { loadStudentAnswers } from "./service";
+import { subjectsWithParts } from "@/lib/parts/service";
 import type { Stage } from "./stages";
 
 export async function loadDashboards(): Promise<DashboardStudent[]> {
@@ -23,7 +24,7 @@ export async function loadDashboards(): Promise<DashboardStudent[]> {
   const admin = createAdminClient();
   const now = new Date();
   await Promise.all(ids.map((id) => refreshDeckStages(admin, id, now)));
-  const [{ data: subjects }, { data: topics }, { data: enrolments }, details] = await Promise.all([
+  const [{ data: subjects }, { data: topics }, { data: enrolments }, details, partsSubjects] = await Promise.all([
     supabase.from("subjects").select("id, code, name, grouping_label").order("name"),
     supabase
       .from("objectives")
@@ -38,6 +39,7 @@ export async function loadDashboards(): Promise<DashboardStudent[]> {
         progress: (await supabase.from("topic_progress").select("objective_id, stage, checkpoint_passed_at").eq("student_id", id)).data ?? [],
       })),
     ),
+    subjectsWithParts(admin),
   ]);
 
   return students.map((s, i) => {
@@ -49,6 +51,7 @@ export async function loadDashboards(): Promise<DashboardStudent[]> {
       yearLevel: s.year_level,
       stages,
       scores: answers.scores,
+      partsSubjects,
       overview: studentOverview(
         {
           subjects: (subjects ?? []).filter((x) => (enrolments ?? []).some((e) => e.student_id === s.id && e.subject_id === x.id)),

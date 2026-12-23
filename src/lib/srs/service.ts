@@ -9,7 +9,8 @@ import { correctAnswerText, type Answer } from "@/lib/checkpoint/service";
 import { mcqCorrect, numericCorrect } from "@/lib/checkpoint/rules";
 import { reached, type Stage } from "@/lib/progress/stages";
 import { applyRating, newCardSchedule, ratingForResult, type CardSchedule, type ReviewRating } from "./scheduler";
-import { queuesBySubject, startOfDay, type DailyQueue, type TodayLog } from "./queue";
+import { queuesBySubject, startOfDay, type DailyQueue, type QueueCard, type TodayLog } from "./queue";
+import { partQueue } from "@/lib/parts/rules";
 import { nextDeckStage, type SecureCard } from "./secure";
 import { examLabel } from "@/lib/exam-label";
 import { questionFilters, mayShow, questionRights, type QuestionRights } from "@/lib/question-rights";
@@ -229,7 +230,8 @@ export async function questionForCard(admin: Admin, studentId: string, cardId: s
 // Loads a card that must be the student's and in today's queue for its subject, plus its question.
 async function cardInQueue(admin: Admin, studentId: string, cardId: string, reps: number, now: Date) {
   const queues = await loadQueues(admin, studentId, now);
-  if (![...queues.values()].some((q) => q.cards.some((c) => c.id === cardId))) return null;
+  const inDailyReview = [...queues.values()].some((q) => q.cards.some((c) => c.id === cardId));
+  if (!inDailyReview && !(await practisable(admin, studentId, cardId, now))) return null;
   const { data: card } = await admin.from("cards").select(CARD_COLUMNS).eq("id", cardId).maybeSingle();
   if (!card || card.student_id !== studentId || card.reps !== reps) return null;
   const { data: q } = await admin
@@ -362,4 +364,131 @@ export async function refreshDeckStages(admin: Admin, studentId: string, now: Da
         .eq("stage", p.stage);
     }),
   );
+}
+
+// ---------------------------------------------------------------------------
+// Practising one part of a topic (the parts map). It uses the student's own cards for that
+// part's questions, so every answer schedules the card and counts, as in daily review.
+// ---------------------------------------------------------------------------
+
+export type PartPractice = {
+  part: { id: string; code: string; title: string; description: string };
+  subject: { id: string; code: string; name: string };
+  cards: QueueCard[]; // in order (partQueue)
+  answersToday: number; // answers today on this part's cards
+  questions: number; // how many of the part's questions the student can be shown
+};
+
+type PartRow = {
+  id: string;
+  code: string;
+  title: string;
+  description: string;
+  objectives: { subject_id: string; subjects: { id: string; code: string; name: string } };
+};
+
+// The ids of an approved part's questions (admin client: question_parts is admin-only).
+async function partQuestionIds(admin: Admin, partId: string): Promise<string[]> {
+  const rows = await allRows<{ question_id: string }>((from, to) =>
+    admin.from("question_parts").select("question_id").eq("part_id", partId).order("question_id").range(from, to),
+  );
+  return rows.map((r) => r.question_id);
+}
+
+// Ids in groups, so a long list never makes a URL too long.
+function inGroups<T>(list: T[], size = 100): T[][] {
+  const groups: T[][] = [];
+  for (let i = 0; i < list.length; i += size) groups.push(list.slice(i, i + size));
+  return groups;
+}
+
+export async function loadPartPractice(
+  admin: Admin,
+  studentId: string,
+  partId: string,
+  now = new Date(),
+): Promise<PartPractice | null> {
+  const { data: part } = await admin
+    .from("topic_parts")
+    .select("id, code, title, description, objectives!inner(subject_id, status, subjects!inner(id, code, name))")
+    .eq("id", partId)
+    .eq("status", "approved")
+    .eq("objectives.status", "approved")
+    .maybeSingle();
+  if (!part) return null;
+  const p = part as unknown as PartRow;
+  // Only a subject the student is enrolled in.
+  const { data: enrolled } = await admin
+    .from("student_subjects")
+    .select("subject_id")
+    .eq("student_id", studentId)
+    .eq("subject_id", p.objectives.subject_id)
+    .maybeSingle();
+  if (!enrolled) return null;
+
+  const ids = await partQuestionIds(admin, partId);
+  const exams = await questionRights(admin, studentId);
+  type Row = QueueCard & { questions: QuestionStatus };
+  const cards: Row[] = [];
+  let questions = 0;
+  for (const group of inGroups(ids)) {
+    const [{ data }, { count }] = await Promise.all([
+      admin
+        .from("cards")
+        .select("id, objective_id, state, due, questions!inner(status, is_current, needs_figure, figure_path, source_ref)")
+        .eq("student_id", studentId)
+        .in("question_id", group),
+      reviewableQuestions(admin, exams, "id", { count: "exact", head: true }).in("id", group),
+    ]);
+    cards.push(...((data ?? []) as unknown as Row[]));
+    questions += count ?? 0;
+  }
+  const live = cards
+    .filter((c) => isUsable(c.questions, exams))
+    .map((c) => ({ id: c.id, objective_id: c.objective_id, state: c.state, due: c.due }));
+  const today = await todayLogs(admin, studentId, live.map((c) => c.id), now);
+  return {
+    part: { id: p.id, code: p.code, title: p.title, description: p.description },
+    subject: p.objectives.subjects,
+    cards: partQueue(live, new Set(today.map((l) => l.card_id)), now),
+    answersToday: today.length,
+    questions,
+  };
+}
+
+async function todayLogs(admin: Admin, studentId: string, cardIds: string[], now: Date) {
+  const logs: { card_id: string }[] = [];
+  for (const group of inGroups(cardIds)) {
+    const { data } = await admin
+      .from("review_logs")
+      .select("card_id")
+      .eq("student_id", studentId)
+      .in("card_id", group)
+      .gte("reviewed_at", startOfDay(now).toISOString());
+    logs.push(...(data ?? []));
+  }
+  return logs;
+}
+
+// May this card be answered in a part practice right now? It must be the student's, its question
+// usable and tagged with an approved part, and not already answered today unless it's due again.
+async function practisable(admin: Admin, studentId: string, cardId: string, now: Date): Promise<boolean> {
+  const { data: card } = await admin
+    .from("cards")
+    .select("id, due, question_id, questions!inner(status, is_current, needs_figure, figure_path, source_ref)")
+    .eq("id", cardId)
+    .eq("student_id", studentId)
+    .maybeSingle();
+  if (!card) return false;
+  const exams = await questionRights(admin, studentId);
+  if (!isUsable(card.questions as unknown as QuestionStatus, exams)) return false;
+  const { data: tagged } = await admin
+    .from("question_parts")
+    .select("part_id, topic_parts!inner(status)")
+    .eq("question_id", card.question_id)
+    .eq("topic_parts.status", "approved")
+    .limit(1);
+  if (!tagged || tagged.length === 0) return false;
+  const doneToday = (await todayLogs(admin, studentId, [cardId], now)).length > 0;
+  return !doneToday || new Date(card.due).getTime() <= now.getTime();
 }

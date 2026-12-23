@@ -4,11 +4,14 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { ReviewLinks, questionCount, sessionLink } from "@/components/review-links";
-import { ensureDeck, loadQueues, questionForCard } from "@/lib/srs/service";
+import { ensureDeck, loadPartPractice, loadQueues, questionForCard } from "@/lib/srs/service";
+import { practiceLeft } from "@/lib/parts/rules";
 import { reviewSession } from "@/lib/srs/queue";
 import { SESSION_SIZE, TIME_ZONE } from "@/lib/srs/config";
 import { TIER_RULES } from "@/lib/tiers";
 import { ReviewCard } from "./review-card";
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // An AI check can take up to a minute.
 export const maxDuration = 60;
@@ -22,10 +25,13 @@ export const maxDuration = 60;
 export default async function ReviewPage(props: PageProps<"/student/review">) {
   const profile = await requireRole(["student"]);
   const aiCheck = TIER_RULES[profile.tier].aiReview;
-  const { subject: wanted, after } = await props.searchParams;
+  const { subject: wanted, after, part } = await props.searchParams;
   const supabase = await createClient();
   const admin = createAdminClient();
   await ensureDeck(admin, profile.id);
+  if (typeof part === "string" && UUID.test(part)) {
+    return <PartPracticePage profileId={profile.id} part={part} after={typeof after === "string" ? Number(after) : null} />;
+  }
   const [{ data }, queues] = await Promise.all([
     supabase.from("subjects").select("id, code, name").order("name"),
     loadQueues(admin, profile.id),
@@ -120,6 +126,71 @@ export default async function ReviewPage(props: PageProps<"/student/review">) {
           <h2 className="mb-2 font-semibold">Ready in other subjects</h2>
           <ReviewLinks subjects={others} queues={queues} />
         </section>
+      )}
+    </SignedInShell>
+  );
+}
+
+// Practising one part of a topic, from the parts map (?part=<id>). The student's own cards for
+// that part's questions, in sessions like daily review; every answer schedules the card.
+async function PartPracticePage({ profileId, part, after }: { profileId: string; part: string; after: number | null }) {
+  const profile = await requireRole(["student"]);
+  const aiCheck = TIER_RULES[profile.tier].aiReview;
+  const admin = createAdminClient();
+  const practice = await loadPartPractice(admin, profileId, part);
+  const back = practice ? `/student/parts?subject=${practice.subject.id}&part=${practice.part.id}` : "/student";
+  const session = practice ? practiceLeft(practice.answersToday, practice.cards.length, SESSION_SIZE, after) : null;
+  const current = practice && session && session.left > 0 ? await questionForCard(admin, profileId, practice.cards[0].id) : null;
+
+  return (
+    <SignedInShell profile={profile}>
+      <Link href={back} className="text-sm text-zinc-600">
+        ← Parts map
+      </Link>
+      {practice && session ? (
+        <>
+          <p className="mt-2 text-sm text-zinc-600">{practice.subject.name}</p>
+          <h1 className="text-2xl font-semibold">Practise: {practice.part.title}</h1>
+          <p className="mt-1 text-sm text-zinc-600">{practice.part.description}</p>
+          <p className="mt-1 text-sm text-zinc-600">
+            {session.left > 0 ? `${session.left} to go · ` : ""}
+            {practice.answersToday} answered on this part today. Answers here count in your daily review too.
+          </p>
+          <p className="mt-1 text-sm text-zinc-600">
+            The app marks multiple-choice and number answers. You mark your own written answers
+            {aiCheck ? ", and an AI (not a person) can check them first" : ""}.
+          </p>
+          {current ? (
+            <div className="mt-6">
+              <ReviewCard key={`${current.cardId}-${current.reps}`} question={current} subjectCode={practice.subject.code} aiCheck={aiCheck} />
+            </div>
+          ) : (
+            <section className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4">
+              <p className="font-semibold">
+                {session.finished ? `Practice done: ${questionCount(SESSION_SIZE)}. Nice work!` : "That's every question on this part for now."}
+              </p>
+              {practice.cards.length > 0 ? (
+                <Link
+                  href={`/student/review?part=${practice.part.id}&after=${practice.answersToday}`}
+                  className="mt-3 inline-block rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white"
+                >
+                  Practise some more
+                </Link>
+              ) : (
+                <p className="mt-1 text-sm">
+                  {practice.answersToday > 0
+                    ? "Questions you got right come back in your daily review. Missed ones come back here in 10 minutes."
+                    : "Pass this topic's quiz to add its questions, then you can practise them here."}
+                </p>
+              )}
+              <Link href={back} className="mt-3 block text-sm underline">
+                Back to the parts map
+              </Link>
+            </section>
+          )}
+        </>
+      ) : (
+        <p className="mt-4 text-zinc-600">That part isn&apos;t available.</p>
       )}
     </SignedInShell>
   );
