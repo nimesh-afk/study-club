@@ -14,7 +14,7 @@ export default function PrivacyPage() {
         ← Study Club
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">Privacy and safety</h1>
-      <p className="mt-1 text-sm text-zinc-600">Last updated 19 December 2026</p>
+      <p className="mt-1 text-sm text-zinc-600">Last updated 24 December 2026</p>
 
       <div className="mt-6 flex flex-col gap-6 leading-relaxed">
         <section>
