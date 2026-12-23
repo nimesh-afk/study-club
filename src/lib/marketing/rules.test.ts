@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { HEADLINE_TEST } from "./config.ts";
-import { chanceBetter, checkWaitlistEntry, pickVariant, sourceFrom, testVerdict } from "./rules.ts";
+import { chanceBetter, checkWaitlistEntry, pickVariant, signupCutoff, sourceFrom, testVerdict } from "./rules.ts";
 
 const good = { email: " Pat@Example.com ", year: "12", subjects: ["CHEM34", "nope"], need: "routine", price: "", agreed: true };
 
@@ -59,4 +59,8 @@ test("a test that can't decide stops after eight weeks", () => {
   const close = [{ id: "a", visits: 300, joins: 15 }, { id: "b", visits: 300, joins: 14 }];
   assert.equal(testVerdict(close, 30)?.state, "collecting");
   assert.equal(testVerdict(close, 56)?.state, "no-difference");
+});
+
+test("sign-ups are kept for 12 months, as the privacy page says", () => {
+  assert.equal(signupCutoff(new Date("2027-12-24T15:17:00Z")).toISOString(), "2026-12-24T15:17:00.000Z");
 });
