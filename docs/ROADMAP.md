@@ -123,10 +123,11 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
 2. **Tutors (#109):** stays switched off until there are 100+ free or 10+ Premium students. Before switching on: privacy page wording saying tutors see progress, and tutor billing.
 3. **English (#110):** before students use it, an English teacher checks 20 sample pieces of feedback and the 48 answers; more questions (towards 16 a topic); the draft topics and questions are still in a file, not loaded; saving drafts would need new privacy wording (not built).
 4. **Key points in our own words, all five subjects:** General Maths and Methods (sent in the chat on 21 December) and Chemistry, Biology and Psychology (sent on 22 December), each with an update script. His yes is needed to load them into the live database; nothing has been changed there. After loading: try "Teach this topic" once as Test Student in a few subjects to see that the AI still marks fairly. Premium's plan page lists these five subjects, and their key points are still VCAA's words until then.
-5. **Landing page (job 21a): opened on 24 December 2026** at Nimesh's request ("open them now", a week before his planned 1 January), with the Vercel team already on Pro. Done: the database change `20261219120000_marketing` rehearsed on the live database with a rollback (server writes and counts; only the admin reads; students, parents, mentors and logged-out visitors get nothing), then applied and recorded; `PUBLIC_PAGES_OPEN` set to `true`, the privacy page dated 24 December, and the headline test started that day. Still to do:
-    1. The nightly marketing run (a scheduled task following `docs/MARKETING.md`) and its results in the morning report: needs his yes for that scheduled task.
-    2. A person checks the 15 answers on the students' page `/try` (`src/lib/marketing/try-questions.ts`); it opened with the rest before that check.
-    3. He chooses a web address. Free on 19 December: `studyclubvic.com`, `thestudyclub.app`.
+5. **Landing page (job 21a): opened on 24 December 2026** at Nimesh's request ("open them now", a week before his planned 1 January), with the Vercel team already on Pro. Done: the database change `20261219120000_marketing` rehearsed on the live database with a rollback (server writes and counts; only the admin reads; students, parents, mentors and logged-out visitors get nothing), then applied and recorded; `PUBLIC_PAGES_OPEN` set to `true`, the privacy page dated 24 December, and the headline test started that day. Nimesh's rule: it can open as soon as he has seen exactly what goes live, not wait for 1 January. Still to do, details in `docs/LANDING-LAUNCH.md`:
+    1. His yes to the privacy wording now live, and to three suggested fixes.
+    2. The nightly marketing run: prompt ready in `docs/MARKETING-RUN.md`, not set up. Needs his yes for that scheduled task.
+    3. Point `thestudyclub.au` (bought at GoDaddy) at Vercel: steps ready, needs his yes.
+    4. A person checks the 15 answers on the students' page `/try`. Claude worked them again on 24 December and found none wrong.
 - Already on the landing page at his request (19 December): he has mentored Year 12 kids for 20 years; mentors are real people with a passion for teaching, at least 20 years of tutoring and at most 20 students each a year. Still open: will he be one of the mentors himself?
 
 **Answered by Nimesh on 19 December**
@@ -137,7 +138,7 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
 
 **Merged on 19 December, still to be seen working by a person**
 - Students of 16 or over agree for themselves (#98, Nimesh's yes; database change applied). To test: an admin adds a made-up student of Year 12 who agrees for themself, logs in, sees the welcome page and nothing else, agrees, and gets in.
-- The students' page `/try` (#97). It opens with the parents' page on 1 January, behind the same switch. A person should check its 15 answers first (`src/lib/marketing/try-questions.ts`).
+- The students' page `/try` (#97). Open since 24 December with the parents' page. A person should still check its 15 answers (`src/lib/marketing/try-questions.ts`).
 
 **Merged on 18 December, still to be seen working by a person**
 - The home page with one card per subject, the quiz one question at a time, help with typing equations, the Feedback button and board, the shared dashboard for parents and mentors, and flags on questions (#70 to #78).
@@ -199,7 +200,7 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: it's live, and Test Student has been seen on Free and on Premium.
 20. ☐ **A small paid trial.** *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
     Done when: a test family on each tier sees only what that tier includes, and safety help works the same in all of them.
-21a. ☐ **Landing page and marketing results** (Nimesh, 19 December 2026). Built and merged (#87), **switched off until 1 January 2027**: landing page, waitlist, guides, headline test and results page. Plan and rules: `docs/MARKETING.md`. The steps to open it are at the top of this file.
+21a. ☐ **Landing page and marketing results** (Nimesh, 19 December 2026). Built and merged (#87), **open since 24 December 2026** (#114): landing page, waitlist, guides, headline test and results page. Plan and rules: `docs/MARKETING.md`. The steps to open it are at the top of this file.
     Done when: the page is live, a test sign-up shows on `/mentor/marketing` and can leave the list, and the daily marketing run has reported once.
 21. ☐ **Mentor tier waitlist.** *The form is built with job 21a.* A parent (not the student) can ask to join. Before any mentor starts: at least 20 years of tutoring and at most 20 students each a year (both promised on the landing page), a Working with Children Check, contact rules, and notes a parent can read. *New data and new privacy wording: needs Nimesh.*
     Done when: a parent can join and leave the list, and Nimesh can see how many are waiting.
