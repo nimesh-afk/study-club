@@ -75,6 +75,9 @@ Model names live in **one** place: `src/lib/ai/models.ts`. Default: a Sonnet-cla
 | `SUPABASE_SECRET_KEY` | **server only** | **yes** |
 | `ANTHROPIC_API_KEY` | **server only** | **yes** |
 | `AI_MONTHLY_BUDGET_CENTS` | server only | no (US cents; AI stays paused if unset) |
+| `STRIPE_SECRET_KEY` | **server only** | **yes** (test key only; payments are off unless all three Stripe settings are set) |
+| `STRIPE_WEBHOOK_SECRET` | **server only** | **yes** |
+| `STRIPE_PRICE_ID` | server only | no (Premium's monthly price in Stripe, `price_...`) |
 
 - Anything without the `NEXT_PUBLIC_` prefix must never be imported into a Client Component.
 - Real values live only in `.env.local` (git-ignored) and in Vercel → Settings → Environment Variables. `.env.example` lists the names with no values.
@@ -138,6 +141,9 @@ Built:
 
 - `invite_links` — student_id, code. Each student's own link for inviting friends (`/join/<code>`). Read: the student, admins. Written by server code.
 - `join_requests` — email, display_name, year_level (10 to 12), subjects (codes), invited_by, agreed_at, created_at. Friends asking to join. Admins only; deleted when answered or after 30 days. Screens: `/join/[code]`, `/mentor/people`.
+
+- `subscriptions` — student_id (one per student), payer_id (a linked parent, or the student at 16+), stripe_customer_id, stripe_subscription_id, status (Stripe's word), paid_until, ending, payment_failed_at, last_refund_at, free_subject_id, updated_at. Copied from Stripe by server code only; the student, linked parents and admins read. No card details, names or emails. Screens: `/parent/plan`, `/student/plan` (roadmap job A, test mode).
+- `stripe_events` — id, type, handled_at. Stripe messages already handled, so each is handled once. Server code only.
 
 - `deletion_requests` — student_id (one open request per student), requested_by, created_at. A linked parent asks for their child's account to be deleted, and can take it back; admins see it and close it. Asking deletes nothing. Written with the parent's own session. Screens: `/parent`, `/mentor/people`.
 

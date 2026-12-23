@@ -7,6 +7,7 @@ import type { Tier } from "@/lib/tiers";
 import { TierForm } from "./tier-form";
 import { showDate } from "@/lib/dates";
 import { stillHasToAgree } from "@/lib/consent";
+import { stillBilling } from "@/lib/billing/rules";
 import { deleteOldRequests } from "@/lib/invites/service";
 import { JoinRequests } from "./join-requests";
 import { DeleteForm } from "./delete-form";
@@ -41,6 +42,12 @@ export default async function PeoplePage() {
     supabase.from("safety_flags").select("student_id").is("reviewed_at", null),
     supabase.from("join_requests").select("id, display_name, email, year_level, subjects, invited_by, created_at").order("created_at"),
   ]);
+  // Premium paid through Stripe (roadmap job A). Empty until the payments table exists.
+  const { data: subscriptions } = await supabase
+    .from("subscriptions")
+    .select("student_id, payer_id, status, paid_until, ending, payment_failed_at, last_refund_at");
+  const subscriptionFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && stillBilling(s.status)) ?? null;
+  const refundFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && s.last_refund_at)?.last_refund_at ?? null;
   const enrolledIn = (id: string) => (enrolments ?? []).filter((e) => e.student_id === id).map((e) => e.subject_id);
   const subjectNames = (id: string) =>
     (subjects ?? []).filter((s) => enrolledIn(id).includes(s.id)).map((s) => s.name).join(", ");
@@ -119,6 +126,7 @@ export default async function PeoplePage() {
                     <p className="mt-1 text-sm text-amber-900">No mentor: only admins see this student&apos;s safety alerts.</p>
                   )}
                   <TierForm studentId={p.id} tier={p.tier as Tier} aiCents={aiCents.get(p.id) ?? 0} />
+                  <PaymentNote subscription={subscriptionFor(p.id)} refundAt={refundFor(p.id)} payer={nameById.get(subscriptionFor(p.id)?.payer_id ?? "") ?? null} />
                   <ExamQuestionsForm studentId={p.id} allowed={p.exam_questions} />
                   <LinksForm studentId={p.id} adults={adults} linked={linksOf(p.id).map((l) => l.linked_user_id)} />
                 </>
@@ -137,5 +145,36 @@ export default async function PeoplePage() {
         </ul>
       </section>
     </SignedInShell>
+  );
+}
+
+// What Stripe last told us about a student's Premium, for the admin.
+function PaymentNote({
+  subscription,
+  refundAt,
+  payer,
+}: {
+  subscription: { status: string; paid_until: string | null; ending: boolean; payment_failed_at: string | null } | null;
+  refundAt: string | null;
+  payer: string | null;
+}) {
+  if (!subscription && !refundAt) return null;
+  return (
+    <div className="mt-1 text-sm text-zinc-600">
+      {subscription && (
+        <p>
+          Pays for Premium{payer ? ` (${payer})` : ""}: {subscription.status}
+          {subscription.paid_until ? `, ${subscription.ending ? "ends" : "renews"} ${showDate(subscription.paid_until)}` : ""}
+          {subscription.payment_failed_at ? `; payment failed ${showDate(subscription.payment_failed_at)}` : ""}. A tier you set here
+          lasts until Stripe next tells us something changes.
+        </p>
+      )}
+      {refundAt && (
+        <p className="text-amber-900">
+          Refunded {showDate(refundAt)}. What a refund changes isn&apos;t decided yet, so the tier wasn&apos;t changed: set it by hand
+          if needed.
+        </p>
+      )}
+    </div>
   );
 }

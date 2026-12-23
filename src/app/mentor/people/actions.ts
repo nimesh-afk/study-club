@@ -5,6 +5,8 @@ import { requireRole } from "@/lib/auth";
 import { canAgreeForSelf } from "@/lib/consent";
 import { isTier, subjectLimitProblem, type Tier } from "@/lib/tiers";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { stillBilling } from "@/lib/billing/rules";
+import { cancelSubscriptionsFor } from "@/lib/billing/service";
 
 export type InviteState = {
   message: string;
@@ -208,6 +210,11 @@ export async function updateLinks(_previous: InviteState, formData: FormData): P
   if (people.find((p) => p.id === studentId)?.role !== "student") return fail("Student not found.");
   const adults = people.filter((p) => p.role === "parent" || p.role === "mentor");
   if (adults.length !== wanted.length) return fail("One of the selected people can't be linked to a student.");
+  // Unlinked, a paying parent couldn't reach the page to cancel.
+  const { data: paying, error: payingError } = await admin.from("subscriptions").select("payer_id, status").eq("student_id", studentId);
+  if (payingError) return fail("Couldn't check their plan. Please try again.");
+  if (paying.some((s) => stillBilling(s.status) && s.payer_id && s.payer_id !== studentId && !wanted.includes(s.payer_id)))
+    return fail("That parent pays for this student's Premium. They need to cancel it before they're unlinked.");
 
   // Remove first: if something fails, nobody keeps access they should have lost.
   let removal = admin.from("student_links").delete().eq("student_id", studentId);
@@ -276,6 +283,15 @@ export async function deletePerson(_previous: InviteState, formData: FormData): 
       .is("reviewed_at", null);
     if (error) return fail("Couldn't check for safety alerts. Nothing was deleted; please try again.");
     if (count) return fail("Follow up their safety alert on the mentor page first. Nothing was deleted.");
+  }
+  // Stop the payments before anything goes, so nobody is charged for a deleted account:
+  // a student's own Premium, or every Premium a parent pays for.
+  try {
+    await cancelSubscriptionsFor(admin, id);
+  } catch {
+    return fail("Couldn't stop the payments for this account. Nothing was deleted; please try again.");
+  }
+  if (person.role === "student") {
     // Photos first: once the log-in is gone, nothing says whose they were.
     if (!(await deleteNotesPhotos(admin, id))) return fail("Couldn't delete their notes photos. The account is still here; please try again.");
   }

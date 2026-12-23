@@ -15,7 +15,7 @@ import { markWritten } from "./mark-written";
 import { CHECKPOINT_KINDS, mcqCorrect, mcqFeedback, numericCorrect, pickCheckpoint } from "./rules";
 import { reached, type Stage } from "@/lib/progress/stages";
 import { examLabel } from "@/lib/exam-label";
-import { ORIGINAL_REF, seesExamQuestions } from "@/lib/question-rights";
+import { questionFilters, questionRights } from "@/lib/question-rights";
 import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
 
 type Admin = ReturnType<typeof createAdminClient>;
@@ -58,7 +58,7 @@ export type Answer = {
 
 // Approved, current questions of the topic that this student's checkpoint can use.
 export async function eligibleQuestionIds(admin: Admin, studentId: string, topicId: string): Promise<string[]> {
-  const query = admin
+  let query = admin
     .from("questions")
     .select("id")
     .eq("objective_id", topicId)
@@ -66,7 +66,10 @@ export async function eligibleQuestionIds(admin: Admin, studentId: string, topic
     .eq("is_current", true)
     .or(HAS_FIGURE_IF_NEEDED)
     .in("kind", [...CHECKPOINT_KINDS]);
-  const { data } = await ((await seesExamQuestions(admin, studentId)) ? query : query.like("source_ref", ORIGINAL_REF));
+  const f = questionFilters(await questionRights(admin, studentId));
+  if (f.like) query = query.like("source_ref", f.like);
+  if (f.notIlike) query = query.not("source_ref", "ilike", f.notIlike);
+  const { data } = await query;
   return (data ?? []).map((q) => q.id as string);
 }
 
