@@ -85,16 +85,22 @@ export async function recordUsage(row: {
   inputTokens: number;
   outputTokens: number;
   costCents: number;
+  // Which company ran the model. Left out for Claude: the column's default is "anthropic".
+  host?: string;
 }) {
   const admin = createAdminClient();
-  const { error } = await admin.from("ai_usage").insert({
+  const values = {
     user_id: row.userId,
     purpose: row.purpose,
     model: row.model,
     input_tokens: row.inputTokens,
     output_tokens: row.outputTokens,
     cost_cents: Number(row.costCents.toFixed(4)),
-  });
+  };
+  let { error } = await admin.from("ai_usage").insert({ ...values, ...(row.host ? { host: row.host } : {}) });
+  // The host column's migration isn't applied yet: still count the money.
+  if (error && row.host && (error.code === "PGRST204" || error.code === "42703"))
+    ({ error } = await admin.from("ai_usage").insert(values));
   // Don't throw: the call already happened and the user should get the answer.
   // Log only that it failed, never the content (CLAUDE.md 6.1).
   if (error) console.error("ai_usage insert failed", error.code);

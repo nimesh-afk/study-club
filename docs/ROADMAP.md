@@ -214,6 +214,8 @@ Each of these waits for Nimesh's yes before it is built, and none comes before t
     Done when: a test family can join without an invite link, and a student under 16 can't start until a parent agrees.
 24. ☐ **Study Club for tutors:** a tutor runs the app with their own students, sees their dashboard and pays for each student. *Nimesh, 23 December: build it now, switched off, as job B above; no tutors invited until 100+ free or 10+ Premium students.*
     Done when: two test tutors each see only their own students, and neither can see the other's.
+25. ☐ **Cheaper AI with open models** (Nimesh, 24 December 2026). *Built, switched off: every use stays on Claude.* What it would save, the hosts, the comparison (ready, not run) and the steps: `docs/OPEN-MODELS.md`. No hurry: it only saves on written feedback, and AI costs cents a month now.
+    Done when: Nimesh has seen the comparison and chosen a model for each use. Before any student's work goes to one, the privacy wording is live and families have been told.
 
 ## Later
 

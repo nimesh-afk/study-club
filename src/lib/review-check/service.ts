@@ -59,6 +59,7 @@ export async function checkReviewAnswer(input: {
       {
         purpose: AI_CHECK_PURPOSE,
         tier: "main",
+        use: "feedback",
         user: { id: studentId, role: "student" },
         instructions: CHECK_REVIEW_INSTRUCTIONS,
         prompt: buildReviewCheckPrompt({

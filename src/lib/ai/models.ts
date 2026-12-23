@@ -10,7 +10,16 @@ export const MODELS: Record<ModelTier, string> = {
   cheap: "claude-haiku-5-5",
 };
 
-// US dollars per million tokens, from Anthropic's pricing page (checked Nov 2026).
+// Open models, reached through Vercel's AI Gateway. Off for every use: the switches and the rules
+// are in open-models.ts, the reasons in docs/OPEN-MODELS.md. Names and prices from Vercel's
+// AI Gateway catalogue (checked 24 Dec 2026; prices are for the hosts on our list, US region).
+export type OpenModel = "kimi" | "deepseek";
+export const OPEN_MODELS: Record<OpenModel, string> = {
+  kimi: "moonshotai/kimi-k3",
+  deepseek: "deepseek/deepseek-v4.1-flash-1214",
+};
+
+// US dollars per million tokens. Claude's are from Anthropic's pricing page (checked Nov 2026).
 // Haiku 5.5 is cheaper for prompts up to 100,000 tokens; we never send prompts
 // that big (CLAUDE.md 5.3), but the higher rate is here to be safe.
 type Price = { input: number; output: number };
@@ -20,6 +29,8 @@ const PRICES: Record<string, { normal: Price; longPrompt?: Price }> = {
     normal: { input: 0.1, output: 0.5 },
     longPrompt: { input: 0.5, output: 2.5 },
   },
+  "moonshotai/kimi-k3": { normal: { input: 3, output: 15 } },
+  "deepseek/deepseek-v4.1-flash-1214": { normal: { input: 0.25, output: 1 } },
 };
 const LONG_PROMPT_TOKENS = 100_000;
 

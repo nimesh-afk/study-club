@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Working files on the Mac (exam PDFs, textbooks): never commit (CLAUDE.md 5.5)
 /Claude outputs/
+
+# Results of comparing AI models (scripts/compare-models): made-up answers, kept off GitHub
+/comparison-results/
