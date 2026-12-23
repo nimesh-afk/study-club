@@ -1,0 +1,380 @@
+{
+  "status": "DRAFT for Nimesh's review (roadmap job C). Not loaded into the database.",
+  "subject": {
+    "code": "ENG34",
+    "name": "VCE English Units 3&4",
+    "level_label": "Units 3 and 4",
+    "grouping_label": "Area of study",
+    "scope_note": "Argument analysis only for now. Study Club writes all persuasive texts itself."
+  },
+  "notes": [
+    "Key points are written in Study Club's own words, not copied from the study design.",
+    "Every question's context quotes only Study Club's own pieces (src/lib/english/texts.ts).",
+    "source_ref starts 'Original ' and never names VCAA, Edrolo or a study guide.",
+    "Answers are ai_suggested: an English teacher should check them.",
+    "T05 (visuals) has no questions yet: it needs a piece with a visual described in words."
+  ],
+  "topics": [
+    {
+      "code": "T01",
+      "title": "Contention, arguments and point of view",
+      "key_points": [
+        "Identify a writer's main contention and the arguments that support it",
+        "Recognise how a writer anticipates and rebuts objections",
+        "Describe a writer's point of view on an issue, separate from your own opinion"
+      ]
+    },
+    {
+      "code": "T02",
+      "title": "Audience, purpose and context",
+      "key_points": [
+        "Use the background information to identify who the writer is trying to persuade and why",
+        "Explain how a writer shapes arguments and language for a particular audience",
+        "Recognise when a piece speaks to more than one audience at once"
+      ]
+    },
+    {
+      "code": "T03",
+      "title": "Tone and how it shifts",
+      "key_points": [
+        "Describe the tone of a piece or part of a piece with precise words",
+        "Explain how tone helps a writer's credibility and case",
+        "Track how tone changes through a piece and why"
+      ]
+    },
+    {
+      "code": "T04",
+      "title": "Persuasive language and its intended effects",
+      "key_points": [
+        "Identify specific language choices, such as connotation, imagery, repetition, inclusive language and appeals",
+        "Explain what each choice suggests and how readers or listeners are meant to think or feel",
+        "Link each effect back to the writer's contention"
+      ]
+    },
+    {
+      "code": "T05",
+      "title": "Visuals working with words",
+      "key_points": [
+        "Describe what a visual shows and how its features draw attention",
+        "Explain how a visual supports or extends the written argument"
+      ]
+    },
+    {
+      "code": "T06",
+      "title": "Writing the analysis: structure, quotation and vocabulary",
+      "key_points": [
+        "Analyse rather than retell: say how and why, not only what",
+        "Weave short quotations into sentences and comment on them",
+        "Organise the analysis logically, often following the piece's development",
+        "Use precise, varied vocabulary for persuasive techniques and effects"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "topic": "T01",
+      "kind": "mcq",
+      "source_ref": "Original T01, from the course 1",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by a retired engineer for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Next month our councillors will decide whether to resurface it, at a cost of $1.8 million, or to try something braver. I urge them to be brave. Turn half of the car park into a community garden and a weekend market square, and keep the other half for the people who genuinely need to drive.\"",
+      "stem": "Which statement best expresses the writer's contention?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The council should not spend $1.8 million on the town centre."
+        },
+        {
+          "label": "B",
+          "text": "Half of the Station Street car park should become a community garden and market square."
+        },
+        {
+          "label": "C",
+          "text": "Drivers should stop parking in the town centre."
+        },
+        {
+          "label": "D",
+          "text": "The community garden's waiting list is too long."
+        }
+      ],
+      "answer": {
+        "correct_option": "B",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T01",
+      "kind": "mcq",
+      "source_ref": "Original T01, from the course 2",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by a retired engineer for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Critics will say that shoppers need parking. They are right, and nobody is proposing to take it away. The remaining one hundred and twenty spaces would still sit empty for most of the day.\"",
+      "stem": "What is the writer doing in this paragraph?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Conceding that the plan will hurt local shops."
+        },
+        {
+          "label": "B",
+          "text": "Attacking shoppers who drive to the town centre."
+        },
+        {
+          "label": "C",
+          "text": "Anticipating an objection and rebutting it, so the plan seems reasonable to doubtful readers."
+        },
+        {
+          "label": "D",
+          "text": "Changing her contention to keep the whole car park."
+        }
+      ],
+      "answer": {
+        "correct_option": "C",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T02",
+      "kind": "short",
+      "source_ref": "Original T02, from the course 1",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by a retired engineer for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Councillors, the car park will be closed for resurfacing anyway. Before you pour new bitumen over the question, ask yourselves: what kind of town centre do we want to hand on?\"",
+      "stem": "The piece appears in a community newspaper, but this final paragraph speaks directly to the councillors. Explain how addressing the councillors could help persuade the newspaper's readers as well.",
+      "answer": {
+        "model_answer": "By speaking directly to the councillors, the writer makes the decision seem immediate and personal, and casts them as responsible for the town's future. Readers overhear this challenge and are positioned to see themselves as the community the council answers to, so they are encouraged to share her expectation that the council act 'bravely' and perhaps to make their own views known before the vote.",
+        "marking_points": [
+          "Identifies that direct address puts responsibility on the councillors / makes the decision feel urgent (the vote is imminent).",
+          "Explains the effect on the newspaper's readers: they are positioned to join her in expecting the council to act, or to see themselves as the community the decision affects."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T03",
+      "kind": "mcq",
+      "source_ref": "Original T03, from the course 1",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by a retired engineer for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"I spent forty years building roads and bridges. I know the value of infrastructure. But infrastructure is not only concrete; it is anything that helps a community work.\"",
+      "stem": "How does the tone of this paragraph work to support the writer's case?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It is angry, to make readers feel guilty about driving."
+        },
+        {
+          "label": "B",
+          "text": "It is measured and personal, so her experience as an engineer lends her credibility."
+        },
+        {
+          "label": "C",
+          "text": "It is humorous, to make the council's plan seem silly."
+        },
+        {
+          "label": "D",
+          "text": "It is formal and technical, to show readers she knows the costs of resurfacing."
+        }
+      ],
+      "answer": {
+        "correct_option": "B",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T04",
+      "kind": "short",
+      "source_ref": "Original T04, from the course 1",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by a retired engineer for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Every weekday at 9 am, the Station Street car park is full. By 9.30 it is silent: two hundred and forty spaces of grey bitumen, baking in the sun, waiting for the commuters to come back.\"",
+      "stem": "Explain how the writer's description of the car park is intended to influence readers.",
+      "answer": {
+        "model_answer": "The image of 'grey bitumen, baking in the sun' and the word 'silent' make the car park seem lifeless, ugly and wasted for most of the day. The contrast between 'full' at 9 am and empty by 9.30 implies that a large central space serves only a brief purpose. Readers are positioned to see the car park as a waste of the town centre and to be open to her alternative before she states it.",
+        "marking_points": [
+          "Identifies a specific language choice (e.g. 'grey bitumen, baking in the sun', 'silent', the full/empty contrast).",
+          "Explains its connotation: lifeless, hot, unattractive or wasted space.",
+          "Explains the intended effect on readers: to see the current use as wasteful and to be receptive to change."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 3,
+      "status": "draft"
+    },
+    {
+      "topic": "T04",
+      "kind": "mcq",
+      "source_ref": "Original T04, from the course 2",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by a retired engineer for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Last February, a thermometer left on the car park surface read 61 degrees. Trees and garden beds would cool the whole block. Our grandchildren will not thank us for another acre of black asphalt.\"",
+      "stem": "The final sentence of this paragraph mainly appeals to readers'",
+      "options": [
+        {
+          "label": "A",
+          "text": "sense of responsibility to future generations."
+        },
+        {
+          "label": "B",
+          "text": "fear of crime in the town centre."
+        },
+        {
+          "label": "C",
+          "text": "wish to save money on council rates."
+        },
+        {
+          "label": "D",
+          "text": "loyalty to the local newspaper."
+        }
+      ],
+      "answer": {
+        "correct_option": "A",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T01",
+      "kind": "mcq",
+      "source_ref": "Original T01, from the course 3",
+      "context": "From the speech \"Open the doors until six\", given by a student representative at a whole-school assembly at Kingfisher Bay Secondary College, with parents and school council members present:\n\n\"I'm asking the school council for something simple: keep the library open until 6 pm, four days a week.\"",
+      "stem": "Why does the speaker describe his request as 'simple'?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To suggest the request is small and easy to grant, so refusing it would seem unreasonable."
+        },
+        {
+          "label": "B",
+          "text": "To admit that he hasn't thought about the details."
+        },
+        {
+          "label": "C",
+          "text": "To show that younger students will understand the speech."
+        },
+        {
+          "label": "D",
+          "text": "To criticise the school council for complicated rules."
+        }
+      ],
+      "answer": {
+        "correct_option": "A",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T02",
+      "kind": "short",
+      "source_ref": "Original T02, from the course 2",
+      "context": "From the speech \"Open the doors until six\", given by a student representative at a whole-school assembly at Kingfisher Bay Secondary College, with parents and school council members present:\n\n\"Can I ask you to do something for me? If you have ever needed a quiet place to study after school and couldn't find one, please raise your hand. Look around. That's most of this hall.\"",
+      "stem": "Explain how this opening uses the speaker's audience to support his argument.",
+      "answer": {
+        "model_answer": "By asking students to raise their hands, the speaker turns the audience into visible evidence: the school council and parents can see for themselves that most students have struggled to find a place to study. It also involves the students and builds a sense of shared experience, so they feel part of the request and support it.",
+        "marking_points": [
+          "Explains that the raised hands act as visible evidence of need for the decision-makers present (school council, parents).",
+          "Explains that involving students builds a shared, inclusive feeling / gets them on side."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T03",
+      "kind": "mcq",
+      "source_ref": "Original T03, from the course 2",
+      "context": "From the speech \"Open the doors until six\", given by a student representative at a whole-school assembly at Kingfisher Bay Secondary College, with parents and school council members present:\n\n\"Some people will ask about cost. It's a fair question. But we are not asking for a new building or new computers. We are asking for the lights to stay on and for one staff member, or a roster of volunteer parents, to supervise.\"",
+      "stem": "The phrase \"It's a fair question\" mainly helps the speaker to",
+      "options": [
+        {
+          "label": "A",
+          "text": "sound reasonable and respectful towards people who might disagree."
+        },
+        {
+          "label": "B",
+          "text": "show that he hasn't considered the cost."
+        },
+        {
+          "label": "C",
+          "text": "make fun of people who worry about money."
+        },
+        {
+          "label": "D",
+          "text": "change the subject away from the library."
+        }
+      ],
+      "answer": {
+        "correct_option": "A",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T04",
+      "kind": "short",
+      "source_ref": "Original T04, from the course 3",
+      "context": "From the speech \"Open the doors until six\", given by a student representative at a whole-school assembly at Kingfisher Bay Secondary College, with parents and school council members present:\n\n\"Our school motto is 'Every learner, every day'. At the moment, it should say 'Every learner, every day, until 3.40'. Let's change that. Let's open the doors until six.\"",
+      "stem": "Analyse how the speaker uses the school motto to persuade his audience.",
+      "answer": {
+        "model_answer": "He quotes the motto, then adds 'until 3.40' to it, creating gentle irony: the school's stated values don't match its practice. This implies that early closing betrays what the school says it stands for, so the school council is positioned to see extending the hours as living up to its own motto. The short repeated 'Let's' sentences make the ending rousing and inclusive.",
+        "marking_points": [
+          "Identifies the twist on the motto ('until 3.40') as irony or a gap between values and practice.",
+          "Explains that the school council is positioned to see longer hours as living up to the school's own values.",
+          "Comments on the closing 'Let's…' sentences (repetition, inclusive language) building a rousing, united finish."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 3,
+      "status": "draft"
+    },
+    {
+      "topic": "T06",
+      "kind": "mcq",
+      "source_ref": "Original T06, from the course 1",
+      "context": "From the speech \"Open the doors until six\", given by a student representative at a whole-school assembly at Kingfisher Bay Secondary College, with parents and school council members present:\n\n\"Not everyone has a quiet home. Some of us share a bedroom with two younger brothers. Some of us have parents working night shifts who need to sleep.\"",
+      "stem": "Which sentence from a student's analysis ANALYSES this part of the speech, rather than only describing it?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The speaker says that some students share a bedroom with their brothers."
+        },
+        {
+          "label": "B",
+          "text": "The speaker uses repetition in this paragraph."
+        },
+        {
+          "label": "C",
+          "text": "By repeating 'Some of us', the speaker builds a picture of many students quietly disadvantaged, inviting the school council to feel that closing early is unfair to them."
+        },
+        {
+          "label": "D",
+          "text": "I agree with the speaker because my house is noisy too."
+        }
+      ],
+      "answer": {
+        "correct_option": "C",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T06",
+      "kind": "short",
+      "source_ref": "Original T06, from the course 2",
+      "context": "From the speech \"Open the doors until six\", given by a student representative at a whole-school assembly at Kingfisher Bay Secondary College, with parents and school council members present:\n\n\"Of the 412 students who answered, 287 said they would use the library after school at least once a week. That is not a handful of keen Year 12s. That is a whole community asking to learn.\"",
+      "stem": "Write ONE sentence of analysis about this part of the speech. Your sentence should include a short quotation woven into it and say how the audience is meant to respond.",
+      "answer": {
+        "model_answer": "Example: By citing the survey and then contrasting 'a handful of keen Year 12s' with 'a whole community asking to learn', the speaker presents the demand as broad and genuine, encouraging the school council to see extended hours as serving the whole school rather than a few.",
+        "marking_points": [
+          "Includes a short quotation that is woven into the sentence (not dropped in on its own).",
+          "Names or describes what the speaker is doing (e.g. statistics, contrast, rebuttal of a 'small group' view).",
+          "States the intended effect on a named audience (e.g. the school council sees the need as broad)."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 3,
+      "status": "draft"
+    }
+  ]
+}
