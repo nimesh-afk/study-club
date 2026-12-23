@@ -123,13 +123,10 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
 2. **Tutors (#109):** stays switched off until there are 100+ free or 10+ Premium students. Before switching on: privacy page wording saying tutors see progress, and tutor billing.
 3. **English (#110):** before students use it, an English teacher checks 20 sample pieces of feedback and the 48 answers; more questions (towards 16 a topic); the draft topics and questions are still in a file, not loaded; saving drafts would need new privacy wording (not built).
 4. **Key points in our own words, all five subjects:** General Maths and Methods (sent in the chat on 21 December) and Chemistry, Biology and Psychology (sent on 22 December), each with an update script. His yes is needed to load them into the live database; nothing has been changed there. After loading: try "Teach this topic" once as Test Student in a few subjects to see that the AI still marks fairly. Premium's plan page lists these five subjects, and their key points are still VCAA's words until then.
-5. **Opening the landing page (job 21a): on 1 January 2027, not before.** #87 was merged on 19 December at his request with the public pages **switched off** (`PUBLIC_PAGES_OPEN` in `src/lib/marketing/config.ts`), because Vercel's free plan doesn't allow commercial use. Don't list it as waiting for him until 1 January, and don't switch it on alone. In this order:
-    1. Nimesh moves Vercel to Pro.
-    2. His yes to the database change, to opening the pages and the new privacy wording, and to the nightly marketing run.
-    3. Rehearse the database change `20261219120000_marketing` with a rollback and a check for each role, then apply and record it. **It's in the repo but has NOT been applied.**
-    4. Set `PUBLIC_PAGES_OPEN` to `true` and the privacy page's "Last updated" date; set the headline test's start date to that day. Merge, then join with a test address and leave again.
-    5. Set up the nightly marketing run (a scheduled task following `docs/MARKETING.md`), and add its results to the morning report.
-    6. He chooses a web address. Free on 19 December: `studyclubvic.com`, `thestudyclub.app`.
+5. **Landing page (job 21a): opened on 24 December 2026** at Nimesh's request ("open them now", a week before his planned 1 January), with the Vercel team already on Pro. Done: the database change `20261219120000_marketing` rehearsed on the live database with a rollback (server writes and counts; only the admin reads; students, parents, mentors and logged-out visitors get nothing), then applied and recorded; `PUBLIC_PAGES_OPEN` set to `true`, the privacy page dated 24 December, and the headline test started that day. Still to do:
+    1. The nightly marketing run (a scheduled task following `docs/MARKETING.md`) and its results in the morning report: needs his yes for that scheduled task.
+    2. A person checks the 15 answers on the students' page `/try` (`src/lib/marketing/try-questions.ts`); it opened with the rest before that check.
+    3. He chooses a web address. Free on 19 December: `studyclubvic.com`, `thestudyclub.app`.
 - Already on the landing page at his request (19 December): he has mentored Year 12 kids for 20 years; mentors are real people with a passion for teaching, at least 20 years of tutoring and at most 20 students each a year. Still open: will he be one of the mentors himself?
 
 **Answered by Nimesh on 19 December**

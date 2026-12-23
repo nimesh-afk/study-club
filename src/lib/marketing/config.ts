@@ -3,9 +3,9 @@
 
 // The launch switch. While it's off, the front page is the plain log-in page, the
 // guides and waitlist don't exist, and nothing is counted or saved. Before turning
-// it on (Nimesh: 1 January 2027): Vercel Pro, his yes, and the database change
+// it on: Vercel Pro, his yes, and the database change
 // 20261219120000_marketing. Steps: docs/ROADMAP.md, job 21a.
-export const PUBLIC_PAGES_OPEN: boolean = false;
+export const PUBLIC_PAGES_OPEN: boolean = true;
 
 // Change this when the site gets its own address.
 export const SITE_URL = "https://study-club-dun.vercel.app";
@@ -15,7 +15,7 @@ export const SITE_URL = "https://study-club-dun.vercel.app";
 export type Variant = { id: string; headline: string; intro: string };
 export const HEADLINE_TEST: { id: string; started: string; variants: [Variant, ...Variant[]] } = {
   id: "h1",
-  started: "2027-01-01",
+  started: "2026-12-24",
   variants: [
     {
       id: "h1-know",
