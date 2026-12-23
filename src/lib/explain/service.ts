@@ -95,13 +95,15 @@ export async function checkExplanation(input: {
 }
 
 // Deletes what students wrote (and the AI's comments, which can quote it) after
-// 30 days. The result for each key point stays. Cheap; runs whenever someone
-// opens an explanations page, so no scheduled job is needed.
-export async function deleteOldExplanationText(admin: Admin) {
+// 30 days. The result for each key point stays. Runs every day by itself
+// (/api/clean-up) and whenever someone opens an explanations page.
+export async function deleteOldExplanationText(admin: Admin): Promise<boolean> {
   const now = new Date();
-  await admin
+  const { error } = await admin
     .from("explanations")
     .update({ body: null, feedback: null, text_deleted_at: now.toISOString() })
     .is("text_deleted_at", null)
     .lt("created_at", textCutoff(now).toISOString());
+  if (error) console.error("explanations clean-up failed", error.code);
+  return !error;
 }
