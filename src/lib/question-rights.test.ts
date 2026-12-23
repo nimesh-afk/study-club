@@ -43,3 +43,9 @@ test("the database query asks for the same thing", () => {
   assert.deepEqual(questionFilters("original"), { like: "Original %", notIlike: null });
   assert.deepEqual(questionFilters("own"), { like: "Original %", notIlike: "%edrolo%" });
 });
+
+test("a tutor's student gets only our own questions, unless the admin switches others on", () => {
+  assert.equal(rightsFor(false, false, true), "own");
+  assert.equal(rightsFor(true, false, true), "all");
+  assert.equal(rightsFor(true, true, true), "own");
+});

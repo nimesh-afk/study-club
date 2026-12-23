@@ -8,7 +8,7 @@ import { inviteMember, type InviteState } from "./actions";
 export type PersonOption = {
   id: string;
   display_name: string;
-  role: "student" | "parent" | "mentor" | "admin";
+  role: "student" | "parent" | "mentor" | "admin" | "tutor";
 };
 
 const initialState: InviteState = { message: "", isError: false };
@@ -16,14 +16,22 @@ const initialState: InviteState = { message: "", isError: false };
 const inputClass =
   "w-full rounded-lg border border-zinc-300 px-3 py-2.5 text-base outline-none focus:border-zinc-900";
 
-export function InviteForm({ people, subjects }: { people: PersonOption[]; subjects: SubjectOption[] }) {
+export function InviteForm({
+  people,
+  subjects,
+  tutorsOpen = false,
+}: {
+  people: PersonOption[];
+  subjects: SubjectOption[];
+  tutorsOpen?: boolean; // roadmap job B: tutors can be added only once the admin switch is on
+}) {
   const [state, formAction, pending] = useActionState(inviteMember, initialState);
   const [role, setRole] = useState<PersonOption["role"]>("student");
 
   // Who can this new person be linked to?
   const linkable =
     role === "student"
-      ? people.filter((p) => p.role === "parent" || p.role === "mentor")
+      ? people.filter((p) => p.role === "parent" || p.role === "mentor" || (tutorsOpen && p.role === "tutor"))
       : role === "admin"
         ? []
         : people.filter((p) => p.role === "student");
@@ -51,6 +59,7 @@ export function InviteForm({ people, subjects }: { people: PersonOption[]; subje
             <option value="parent">Parent</option>
             <option value="mentor">Mentor</option>
             <option value="admin">Admin</option>
+            {tutorsOpen && <option value="tutor">Tutor</option>}
           </select>
         </label>
         {role === "student" && (

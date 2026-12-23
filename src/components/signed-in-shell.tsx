@@ -11,6 +11,7 @@ const roleLabel: Record<Profile["role"], string> = {
   mentor: "Mentor",
   parent: "Parent",
   admin: "Admin",
+  tutor: "Tutor",
 };
 
 // Header + page frame for everyone who is logged in.
