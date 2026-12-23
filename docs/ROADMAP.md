@@ -55,8 +55,8 @@ D. ☐ **Chemistry parts map.**
    1. ☑ 114 parts, in our own words: `docs/drafts/chem34-parts.json`.
    2. ☑ Every approved CHEM34 question (1,051) tagged with its main part and at most one more: `docs/drafts/chem34-question-parts.json`. 27 fitted a part in another topic better and are tagged with that part.
    3. ☐ **Our own questions for the thin parts.** Counting every question, 101 of the 114 parts have 6 or more. Counting only our own (what new and paying accounts see), 87 parts have fewer than 6, and two have none. About 240 new original questions would give every part 6 of our own. Write them as drafts in a file, following `docs/NEW-QUESTIONS.md` and the chemistry rules in CLAUDE.md section 9, each tagged with its part, `source_ref` starting `Original `; then his yes to load and approve them. Gap list: run the coverage count in the pull request again.
-   4. ☐ The map, for students and parents, with "practise this part": built in the pull request below, waiting for his review.
-   5. ☐ Load the parts and tags into the live database (his yes), then try it as Test Student and Test Parent.
+   4. ☑ The map, for students and parents, with "practise this part": #118, merged 24 December with his yes.
+   5. ☑ Loaded 24 December with his yes: database change `20261224130000_topic_parts` applied and recorded, 114 parts and 1,238 tags (all 1,051 questions; every part has at least one). Test Student's answers so far give 1 green, 2 amber and 9 "not enough answers yet". ☐ Still to see it signed in as Test Student and Test Parent (the workspace can't log in).
    Done when: Test Student sees the Chemistry map, practises a red part and sees it change, Test Parent sees the same map without answers, and every part has at least 6 of our own questions.
 
 ## The three tiers (Nimesh, 19 December 2026)
@@ -140,7 +140,7 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
     2. The nightly marketing run: prompt ready in `docs/MARKETING-RUN.md`, not set up. Needs his yes for that scheduled task.
     3. Point `thestudyclub.au` (bought at GoDaddy) at Vercel: steps ready, needs his yes.
     4. A person checks the 15 answers on the students' page `/try`. Claude worked them again on 24 December and found none wrong.
-6. **Parts map, Chemistry (job D):** the pull request (code and the database change `20261224130000_topic_parts`, rehearsed on the live database and rolled back), and loading the 114 parts and 1,238 question tags into the live database. Then the ~240 new questions for thin parts, as drafts.
+6. **Parts map, Chemistry (job D):** merged (#118) and loaded on 24 December. Next: the ~240 new questions for thin parts, as drafts for his yes.
 - Already on the landing page at his request (19 December): he has mentored Year 12 kids for 20 years; mentors are real people with a passion for teaching, at least 20 years of tutoring and at most 20 students each a year. Still open: will he be one of the mentors himself?
 
 **Answered by Nimesh on 19 December**
