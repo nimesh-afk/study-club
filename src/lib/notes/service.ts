@@ -128,23 +128,40 @@ export async function checkSubmission(input: {
   }
 }
 
-// Deletes notes photos 30 days after a decision (CLAUDE.md 6.1). Cheap; runs
-// whenever notes are submitted or decided, so no scheduled job is needed.
-export async function deleteOldNotesPhotos(admin: Admin) {
+// Deletes notes photos 30 days after a decision (CLAUDE.md 6.1). Runs every day by
+// itself (/api/clean-up) and whenever notes are submitted or decided. True if it all worked.
+export async function deleteOldNotesPhotos(admin: Admin): Promise<boolean> {
   const cutoff = new Date(Date.now() - NOTES_PHOTO_DAYS * 24 * 60 * 60 * 1000).toISOString();
-  const { data: old } = await admin
-    .from("notes_submissions")
-    .select("id, photo_paths")
-    .is("photos_deleted_at", null)
-    .not("decided_at", "is", null)
-    .lt("decided_at", cutoff)
-    .limit(50);
-  for (const row of old ?? []) {
-    const { error } = await admin.storage.from("notes").remove(row.photo_paths as string[]);
-    if (!error)
-      await admin
-        .from("notes_submissions")
-        .update({ photos_deleted_at: new Date().toISOString() })
-        .eq("id", row.id);
+  const batch = 50;
+  while (true) {
+    const { data: old, error } = await admin
+      .from("notes_submissions")
+      .select("id, photo_paths")
+      .is("photos_deleted_at", null)
+      .not("decided_at", "is", null)
+      .lt("decided_at", cutoff)
+      .limit(batch);
+    if (error) {
+      console.error("notes photos clean-up failed", error.code);
+      return false;
+    }
+    let failed = 0;
+    for (const row of old) {
+      const { error: photoError } = await admin.storage.from("notes").remove(row.photo_paths as string[]);
+      // Only marked as deleted once the photos are really gone, so a failure is tried again next time.
+      const { error: rowError } = photoError
+        ? { error: photoError }
+        : await admin
+            .from("notes_submissions")
+            .update({ photos_deleted_at: new Date().toISOString() })
+            .eq("id", row.id);
+      if (rowError) failed++;
+    }
+    // Log only how many, never whose (CLAUDE.md 6.1).
+    if (failed > 0) {
+      console.error("notes photos clean-up failed for", failed);
+      return false;
+    }
+    if (old.length < batch) return true;
   }
 }
