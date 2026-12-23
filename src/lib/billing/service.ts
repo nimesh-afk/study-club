@@ -2,8 +2,8 @@
 // Uses the admin client because nobody may write a subscription or a tier themselves.
 // Never log what Stripe sends: it can hold a parent's details.
 import { createAdminClient } from "@/lib/supabase/admin";
-import { customerIdOf, givesAccess, stillBilling, subjectOnFree, subscriptionIdOf } from "./rules";
-import { stripe, type StripeSubscription } from "./stripe";
+import { chargeIdOf, customerIdOf, givesAccess, stillBilling, subjectOnFree, subscriptionIdOf } from "./rules";
+import { stripe, type StripeInvoicePayments, type StripeSubscription } from "./stripe";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type Admin = ReturnType<typeof createAdminClient>;
@@ -42,6 +42,17 @@ export async function handleEvent(event: StripeEvent): Promise<void> {
       const { error } = await admin.from("subscriptions").update({ last_refund_at: at }).eq("stripe_customer_id", customer);
       if (error) throw new Error("Could not save the refund.");
     }
+  } else if (event.type === "charge.dispute.created" || event.type === "radar.early_fraud_warning.created") {
+    // Recorded for the admin, who answers it in Stripe. It changes no tier: a child shouldn't lose
+    // Premium over a question between a payer and their bank.
+    const chargeId = chargeIdOf(object);
+    const customer = chargeId
+      ? customerIdOf(await stripe<{ customer: string | null }>("GET", `/charges/${encodeURIComponent(chargeId)}`))
+      : null;
+    if (customer) {
+      const { error } = await admin.from("subscriptions").update({ last_dispute_at: at }).eq("stripe_customer_id", customer);
+      if (error) throw new Error("Could not save the dispute.");
+    }
   } else if (subscriptionId) {
     await syncSubscription(subscriptionId, admin);
   }
@@ -76,9 +87,10 @@ export async function syncSubscription(subscriptionId: string, admin: Admin = cr
   const other = saved && saved.stripe_subscription_id !== sub.id;
   // An old, finished subscription must not undo the one that replaced it.
   if (other && !stillBilling(sub.status)) return;
-  // Two people paid at the same moment: keep the first, stop the second.
+  // Two people paid at the same moment: keep the first, give the second its money back and stop it.
+  // Refund first: if that fails, Stripe sends the message again and both steps are retried.
   if (other && stillBilling(saved.status)) {
-    console.error("second subscription for one student: stopped, needs a refund in Stripe");
+    await refundLatestPayment(sub);
     await stripe("DELETE", `/subscriptions/${sub.id}`);
     return;
   }
@@ -109,6 +121,17 @@ export async function syncSubscription(subscriptionId: string, admin: Admin = cr
   // Not paid for yet (the first payment is still going through): nothing changes.
   if (sub.status === "incomplete" || sub.status === "incomplete_expired") return;
   await setTier(admin, studentId, student.tier, givesAccess(sub.status, paymentFailedAt), freeSubjectId);
+}
+
+// Gives back what a duplicate subscription was charged. Safe to run twice: the key stops a second refund.
+async function refundLatestPayment(sub: StripeSubscription): Promise<void> {
+  if (!sub.latest_invoice) return;
+  const paid = await stripe<StripeInvoicePayments>("GET", `/invoice_payments?invoice=${encodeURIComponent(sub.latest_invoice)}&status=paid`);
+  for (const { payment } of paid.data) {
+    if (!payment.payment_intent) continue;
+    const refund = { payment_intent: payment.payment_intent, reason: "duplicate" };
+    await stripe("POST", "/refunds", refund, `duplicate-${payment.payment_intent}`);
+  }
 }
 
 // Premium while paid; Free after. Free has one subject, so the others are put away: their

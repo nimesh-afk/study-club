@@ -45,9 +45,10 @@ export default async function PeoplePage() {
   // Premium paid through Stripe (roadmap job A). Empty until the payments table exists.
   const { data: subscriptions } = await supabase
     .from("subscriptions")
-    .select("student_id, payer_id, status, paid_until, ending, payment_failed_at, last_refund_at");
+    .select("student_id, payer_id, status, paid_until, ending, payment_failed_at, last_refund_at, last_dispute_at");
   const subscriptionFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && stillBilling(s.status)) ?? null;
   const refundFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && s.last_refund_at)?.last_refund_at ?? null;
+  const disputeFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && s.last_dispute_at)?.last_dispute_at ?? null;
   const enrolledIn = (id: string) => (enrolments ?? []).filter((e) => e.student_id === id).map((e) => e.subject_id);
   const subjectNames = (id: string) =>
     (subjects ?? []).filter((s) => enrolledIn(id).includes(s.id)).map((s) => s.name).join(", ");
@@ -126,7 +127,7 @@ export default async function PeoplePage() {
                     <p className="mt-1 text-sm text-amber-900">No mentor: only admins see this student&apos;s safety alerts.</p>
                   )}
                   <TierForm studentId={p.id} tier={p.tier as Tier} aiCents={aiCents.get(p.id) ?? 0} />
-                  <PaymentNote subscription={subscriptionFor(p.id)} refundAt={refundFor(p.id)} payer={nameById.get(subscriptionFor(p.id)?.payer_id ?? "") ?? null} />
+                  <PaymentNote subscription={subscriptionFor(p.id)} refundAt={refundFor(p.id)} disputeAt={disputeFor(p.id)} payer={nameById.get(subscriptionFor(p.id)?.payer_id ?? "") ?? null} />
                   <ExamQuestionsForm studentId={p.id} allowed={p.exam_questions} />
                   <LinksForm studentId={p.id} adults={adults} linked={linksOf(p.id).map((l) => l.linked_user_id)} />
                 </>
@@ -152,13 +153,15 @@ export default async function PeoplePage() {
 function PaymentNote({
   subscription,
   refundAt,
+  disputeAt,
   payer,
 }: {
   subscription: { status: string; paid_until: string | null; ending: boolean; payment_failed_at: string | null } | null;
   refundAt: string | null;
+  disputeAt: string | null;
   payer: string | null;
 }) {
-  if (!subscription && !refundAt) return null;
+  if (!subscription && !refundAt && !disputeAt) return null;
   return (
     <div className="mt-1 text-sm text-zinc-600">
       {subscription && (
@@ -167,6 +170,11 @@ function PaymentNote({
           {subscription.paid_until ? `, ${subscription.ending ? "ends" : "renews"} ${showDate(subscription.paid_until)}` : ""}
           {subscription.payment_failed_at ? `; payment failed ${showDate(subscription.payment_failed_at)}` : ""}. A tier you set here
           lasts until Stripe next tells us something changes.
+        </p>
+      )}
+      {disputeAt && (
+        <p className="text-red-800">
+          Payment disputed, or reported to Stripe as possible fraud, {showDate(disputeAt)}. Answer it in Stripe: there&apos;s a time limit.
         </p>
       )}
       {refundAt && (

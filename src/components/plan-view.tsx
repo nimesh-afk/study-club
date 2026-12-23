@@ -52,7 +52,7 @@ export function PlanView({ plan, mode, paid, self }: { plan: Plan; mode: Billing
         <p className="mt-6">This plan already includes everything, so there&apos;s nothing to pay.</p>
       ) : paid || !plan.canPay ? null : (
         <div className="mt-6">
-          <h2 className="text-lg font-semibold">Premium: {price()} a month</h2>
+          <h2 className="text-lg font-semibold">Premium: {price()} a month, including GST</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>Every subject below, for one student, at no extra cost.</li>
             <li>An AI checks written answers in the daily review and explains what was missed.</li>
@@ -65,7 +65,7 @@ export function PlanView({ plan, mode, paid, self }: { plan: Plan; mode: Billing
             ))}
           </ul>
           <p className="mt-4 mb-3 text-sm text-zinc-600">
-            {price()} a month in Australian dollars, renewing each month until it&apos;s cancelled. Cancel here any time and keep Premium
+            {price()} a month in Australian dollars, including GST, renewing each month until it&apos;s cancelled. Cancel here any time and keep Premium
             until the end of the month that&apos;s been paid for. Going back to Free never deletes progress.
           </p>
           <PayButton studentId={student.id} />
