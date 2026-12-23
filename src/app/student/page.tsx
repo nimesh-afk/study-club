@@ -13,6 +13,7 @@ import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ownRating } from "@/lib/ratings/service";
 import { countQuestions, ensureDeck, loadQueues } from "@/lib/srs/service";
+import { subjectsWithParts } from "@/lib/parts/service";
 
 // The student's home: one card per subject (progress, study days, daily review,
 // next quiz, topics), then their ratings.
@@ -25,7 +26,7 @@ export default async function StudentHome() {
   const queues = await loadQueues(admin, profile.id);
 
   // RLS: students see every subject and only approved topics.
-  const [{ data: subjects }, { data: topics }, { data: progress }, answers] = await Promise.all([
+  const [{ data: subjects }, { data: topics }, { data: progress }, answers, partsSubjects] = await Promise.all([
     supabase.from("subjects").select("id, code, name, grouping_label").order("name"),
     supabase
       .from("objectives")
@@ -34,6 +35,7 @@ export default async function StudentHome() {
       .order("sort_order"),
     supabase.from("topic_progress").select("objective_id, stage").eq("student_id", profile.id),
     loadStudentAnswers(admin, profile.id),
+    subjectsWithParts(admin),
   ]);
   const stages = new Map((progress ?? []).map((p) => [p.objective_id, p.stage as Stage]));
   const stageOf = (id: string) => stages.get(id) ?? "locked";
@@ -91,6 +93,7 @@ export default async function StudentHome() {
                 week={week}
                 queue={queues.get(subject.id)}
                 questions={questionCounts.get(subject.id) ?? 0}
+                partsMap={partsSubjects.has(subject.id)}
               />
             ))}
           </div>

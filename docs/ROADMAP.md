@@ -47,6 +47,18 @@ C. ☐ **English 3/4, starting with argument analysis** (exam Section C). Study 
    *Design and first build, switched off, in #110 (24 December): three pieces, draft topics and 48 questions (8 a topic), Premium feedback. Merged 24 December with Nimesh's yes, database change in, still switched off. Waiting for an English teacher.*
    Done when: argument analysis practice works for a test student on Free, and essay feedback for a test student on Premium, with the teacher's check and the privacy wording still listed as waiting.
 
+## Asked for by Nimesh, 24 December 2026: job D, the parts map (heat map)
+
+His words: break the whole syllabus into finer parts, make sure there are questions for each part, and give students a heat map of how they're doing on each part from the questions they answer. Parents see it too. Chemistry first, other subjects later; the number of parts is Claude's to decide.
+
+D. ☐ **Chemistry parts map.**
+   1. ☑ 114 parts, in our own words: `docs/drafts/chem34-parts.json`.
+   2. ☑ Every approved CHEM34 question (1,051) tagged with its main part and at most one more: `docs/drafts/chem34-question-parts.json`. 27 fitted a part in another topic better and are tagged with that part.
+   3. ☐ **Our own questions for the thin parts.** Counting every question, 101 of the 114 parts have 6 or more. Counting only our own (what new and paying accounts see), 87 parts have fewer than 6, and two have none. About 240 new original questions would give every part 6 of our own. Write them as drafts in a file, following `docs/NEW-QUESTIONS.md` and the chemistry rules in CLAUDE.md section 9, each tagged with its part, `source_ref` starting `Original `; then his yes to load and approve them. Gap list: run the coverage count in the pull request again.
+   4. ☐ The map, for students and parents, with "practise this part": built in the pull request below, waiting for his review.
+   5. ☐ Load the parts and tags into the live database (his yes), then try it as Test Student and Test Parent.
+   Done when: Test Student sees the Chemistry map, practises a red part and sees it change, Test Parent sees the same map without answers, and every part has at least 6 of our own questions.
+
 ## The three tiers (Nimesh, 19 December 2026)
 
 | Tier | What they get | Rough cost per student each month |
@@ -127,6 +139,7 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
     1. The nightly marketing run (a scheduled task following `docs/MARKETING.md`) and its results in the morning report: needs his yes for that scheduled task.
     2. A person checks the 15 answers on the students' page `/try` (`src/lib/marketing/try-questions.ts`); it opened with the rest before that check.
     3. He chooses a web address. Free on 19 December: `studyclubvic.com`, `thestudyclub.app`.
+6. **Parts map, Chemistry (job D):** the pull request (code and the database change `20261224130000_topic_parts`, rehearsed on the live database and rolled back), and loading the 114 parts and 1,238 question tags into the live database. Then the ~240 new questions for thin parts, as drafts.
 - Already on the landing page at his request (19 December): he has mentored Year 12 kids for 20 years; mentors are real people with a passion for teaching, at least 20 years of tutoring and at most 20 students each a year. Still open: will he be one of the mentors himself?
 
 **Answered by Nimesh on 19 December**
