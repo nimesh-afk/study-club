@@ -1,4 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["syd1"]
+  "regions": ["syd1"],
+  "schedules": {
+    "clean-up": {
+      "schedule": "17 15 * * *",
+      "path": "/api/clean-up",
+      "requestMethod": "POST"
+    }
+  }
 }

@@ -62,7 +62,7 @@ New section:
 
 It matches the code, and fits beside "Paying for Premium" (#108): that section covers the payer's details at Stripe, this one covers visitors and the waitlist, and neither contradicts the other. That section only shows once Stripe is set up.
 
-**Three things on the page no longer fit well. Suggested fixes, not made:**
+**Three things on the page no longer fitted well.** Nimesh asked for these fixes on 24 December (the clean-up now runs every day by itself, `/api/clean-up`):
 
 | Now | Problem | Suggested |
 |---|---|---|
