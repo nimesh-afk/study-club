@@ -58,7 +58,12 @@ export async function startPaying(_previous: string, formData: FormData): Promis
     const session = await stripe<{ url: string | null }>("POST", "/checkout/sessions", {
       mode: "subscription",
       line_items: [{ price: priceId, quantity: 1 }],
-      ...(customer ? { customer } : login.user?.email ? { customer_email: login.user.email } : {}),
+      // GST is worked out by Stripe from the payer's address, and is inside the A$20.
+      automatic_tax: { enabled: true },
+      // No buy now, pay later: some payers are 16.
+      excluded_payment_method_types: ["klarna", "afterpay_clearpay", "zip"],
+      integration_identifier: "hosted_web_0001",
+      ...(customer ? { customer, customer_update: { address: "auto" }, billing_address_collection: "required" } : login.user?.email ? { customer_email: login.user.email } : {}),
       client_reference_id: plan.student.id,
       metadata,
       subscription_data: { metadata },

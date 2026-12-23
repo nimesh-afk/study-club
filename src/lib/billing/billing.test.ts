@@ -5,7 +5,9 @@ import {
   COVERED,
   GRACE_DAYS,
   HANDLED_EVENTS,
+  PAYMENTS_FROM,
   billingMode,
+  chargeIdOf,
   customerIdOf,
   formFields,
   givesAccess,
@@ -22,7 +24,7 @@ const P = "price_123";
 
 test("real cards can't be charged until real payments are switched on", () => {
   assert.equal(billingMode("sk_live_x", "whsec_x", P, false), "off");
-  assert.equal(billingMode("sk_live_x", "whsec_x", P, true), "real");
+  assert.equal(billingMode("sk_live_x", "whsec_x", P, true, PAYMENTS_FROM), "real");
   assert.equal(billingMode("sk_test_x", "whsec_x", P, false), "test");
 });
 
@@ -57,11 +59,11 @@ test("an unpaid subscription is still stopped before an account is deleted", () 
 
 test("A$20 a month per student, whatever the subjects", () => {
   assert.equal(price(), "A$20");
-  assert.equal(priceMatches({ active: true, currency: "aud", unit_amount: 2000, recurring: { interval: "month" } }), true);
-  assert.equal(priceMatches({ active: true, currency: "usd", unit_amount: 2000, recurring: { interval: "month" } }), false);
-  assert.equal(priceMatches({ active: true, currency: "aud", unit_amount: 4000, recurring: { interval: "month" } }), false);
-  assert.equal(priceMatches({ active: true, currency: "aud", unit_amount: 2000, recurring: { interval: "year" } }), false);
-  assert.equal(priceMatches({ active: false, currency: "aud", unit_amount: 2000, recurring: { interval: "month" } }), false);
+  assert.equal(priceMatches({ active: true, currency: "aud", unit_amount: 2000, recurring: { interval: "month" }, tax_behavior: "inclusive" }), true);
+  assert.equal(priceMatches({ active: true, currency: "usd", unit_amount: 2000, recurring: { interval: "month" }, tax_behavior: "inclusive" }), false);
+  assert.equal(priceMatches({ active: true, currency: "aud", unit_amount: 4000, recurring: { interval: "month" }, tax_behavior: "inclusive" }), false);
+  assert.equal(priceMatches({ active: true, currency: "aud", unit_amount: 2000, recurring: { interval: "year" }, tax_behavior: "inclusive" }), false);
+  assert.equal(priceMatches({ active: false, currency: "aud", unit_amount: 2000, recurring: { interval: "month" }, tax_behavior: "inclusive" }), false);
 });
 
 test("Premium covers the five VCE Units 3/4 subjects, and only Units 3/4", () => {
@@ -110,8 +112,9 @@ test("each event is matched to its subscription", () => {
   assert.equal(customerIdOf({ id: "ch_1", customer: { id: "cus_2" } }), "cus_2");
 });
 
-test("we listen for exactly the events job A names (and checkout)", () => {
+test("we listen for exactly the events job A names, checkout, disputes and fraud warnings", () => {
   assert.deepEqual([...HANDLED_EVENTS].sort(), [
+    "charge.dispute.created",
     "charge.refunded",
     "checkout.session.completed",
     "customer.subscription.created",
@@ -119,6 +122,7 @@ test("we listen for exactly the events job A names (and checkout)", () => {
     "customer.subscription.updated",
     "invoice.paid",
     "invoice.payment_failed",
+    "radar.early_fraud_warning.created",
   ]);
 });
 
@@ -144,4 +148,22 @@ test("only a fresh message signed with our secret is accepted", () => {
 test("a second signature is checked too (Stripe sends two while a secret is changed)", () => {
   const [t, good] = sign("{}", "whsec_a").split(",");
   assert.equal(fromStripe("{}", `${t},v1=${"0".repeat(64)},${good}`, "whsec_a", NOW), true);
+});
+
+test("no real payments before GST registration on 1 January 2027, Melbourne time", () => {
+  const live = (now: string) => billingMode("sk_live_x", "whsec_x", P, true, new Date(now));
+  assert.equal(live("2026-12-31T23:59:59+11:00"), "off");
+  assert.equal(live("2027-01-01T00:00:00+11:00"), "real");
+  assert.equal(billingMode("sk_test_x", "whsec_x", P, false, new Date("2026-12-24T00:00:00Z")), "test");
+});
+
+test("a price that adds GST on top of A$20, or doesn't say, is refused", () => {
+  const p = { active: true, currency: "aud", unit_amount: 2000, recurring: { interval: "month" } };
+  for (const tax_behavior of ["exclusive", "unspecified", null, undefined]) assert.equal(priceMatches({ ...p, tax_behavior }), false);
+});
+
+test("a dispute or fraud warning is matched through its charge", () => {
+  assert.equal(chargeIdOf({ id: "dp_1", charge: "ch_1" }), "ch_1");
+  assert.equal(chargeIdOf({ id: "issfr_1", charge: { id: "ch_2" } }), "ch_2");
+  assert.equal(subscriptionIdOf("charge.dispute.created", { id: "dp_1", charge: "ch_1" }), null);
 });

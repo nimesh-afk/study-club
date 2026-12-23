@@ -14,6 +14,10 @@ export const COVERED = ["BIOL34", "CHEM34", "GENM34", "METH34", "PSYC34"];
 // Nimesh says yes to live payments and every job under "Before anyone pays" is done.
 export const REAL_PAYMENTS: boolean = false;
 
+// Geval is registered for GST from this day and takes no payments before it (Nimesh, 24 December
+// 2026), so even with REAL_PAYMENTS on, real cards can't be charged earlier. Melbourne time.
+export const PAYMENTS_FROM = new Date("2027-01-01T00:00:00+11:00");
+
 // A card that fails keeps Premium this long after the first failed payment, while Stripe tries
 // again. After that the account moves to Free until a payment goes through.
 export const GRACE_DAYS = 7;
@@ -25,10 +29,11 @@ export function billingMode(
   webhookSecret: string | undefined,
   priceId: string | undefined,
   realAllowed = REAL_PAYMENTS,
+  now = new Date(),
 ): BillingMode {
   if (!secretKey || !webhookSecret || !priceId?.startsWith("price_")) return "off";
   if (/^(sk|rk)_test_/.test(secretKey)) return "test";
-  return realAllowed && /^(sk|rk)_live_/.test(secretKey) ? "real" : "off";
+  return realAllowed && now >= PAYMENTS_FROM && /^(sk|rk)_live_/.test(secretKey) ? "real" : "off";
 }
 
 // Does this subscription give Premium right now? A card Stripe is still retrying does, for
@@ -50,9 +55,16 @@ export function price(cents = PRICE_CENTS): string {
   return `A$${cents % 100 === 0 ? cents / 100 : (cents / 100).toFixed(2)}`;
 }
 
-// Is the price in Stripe the one this page promises?
-export function priceMatches(p: { currency?: string; unit_amount?: number | null; recurring?: { interval?: string } | null; active?: boolean }): boolean {
-  return p.active === true && p.currency === CURRENCY && p.unit_amount === PRICE_CENTS && p.recurring?.interval === "month";
+// Is the price in Stripe the one this page promises? "inclusive" means GST is inside the A$20,
+// not added on top of it.
+export function priceMatches(p: {
+  currency?: string;
+  unit_amount?: number | null;
+  recurring?: { interval?: string } | null;
+  active?: boolean;
+  tax_behavior?: string | null;
+}): boolean {
+  return p.active === true && p.tax_behavior === "inclusive" && p.currency === CURRENCY && p.unit_amount === PRICE_CENTS && p.recurring?.interval === "month";
 }
 
 // Who may pay for a student: a parent linked to them, or the student themself if they're 16 or
@@ -89,12 +101,15 @@ export const HANDLED_EVENTS = [
   "invoice.paid",
   "invoice.payment_failed",
   "charge.refunded",
+  "charge.dispute.created",
+  "radar.early_fraud_warning.created",
 ] as const;
 
 type EventObject = {
   id?: string;
   subscription?: string | { id: string } | null;
   customer?: string | { id: string } | null;
+  charge?: string | { id: string } | null;
   parent?: { subscription_details?: { subscription?: string | { id: string } | null } | null } | null;
 };
 
@@ -123,4 +138,9 @@ export function formFields(value: { [key: string]: Field }): URLSearchParams {
 
 export function customerIdOf(object: EventObject): string | null {
   return idOf(object.customer);
+}
+
+// A dispute or fraud warning names its charge, not its customer.
+export function chargeIdOf(object: EventObject): string | null {
+  return idOf(object.charge);
 }

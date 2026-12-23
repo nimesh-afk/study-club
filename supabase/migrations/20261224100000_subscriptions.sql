@@ -28,6 +28,9 @@ create table public.subscriptions (
   -- The last refund Stripe told us about. What a refund changes is Nimesh's rule, not chosen yet,
   -- so for now it's only recorded and shown to the admin.
   last_refund_at          timestamptz,
+  -- The last dispute or fraud warning Stripe told us about. Changes no tier: shown to the admin,
+  -- who answers it in Stripe.
+  last_dispute_at         timestamptz,
   -- The one subject the student had on Free before paying: kept when Premium ends.
   free_subject_id         uuid references public.subjects (id) on delete set null,
   updated_at              timestamptz not null default now()
