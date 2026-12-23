@@ -4,9 +4,28 @@ Work from the top. Each job is one branch and one pull request, and is finished 
 Who can approve what: CLAUDE.md section 7, "Who decides what". What was built before 18 December 2026 is in CLAUDE.md sections 9 and 10.
 
 **Goal for 1 January 2027:** five VCE subjects ready, students have reasons to come back, and parents can see how it's going.
-**Goal for 2027:** fix what real use shows, then turn the app into a business that can grow, in three tiers (Nimesh, 19 December 2026).
+**Goal for 2027:** fix what real use shows, then turn the app into a business that can grow, in three tiers (Nimesh, 19 December 2026). The longer vision, from a large free audience to selling Study Club to tutors, is in "The vision" below (23 December 2026).
 
 **First in 2027 (Nimesh, 19 December 2026): the student audience.** Aim for 20 students who practise on 3 or more days a week by the end of Term 1. They arrive through friends' invite links. Parents and the mentor waitlist come second; tutors bringing their own students, third.
+
+## The vision (Nimesh, 23 December 2026)
+
+Study Club is a business that earns an income, in four steps:
+1. **Capture the largest audience** by giving most of the content away free.
+2. **Charge a premium for AI**: the AI checks and explains a student's work (the Premium tier).
+3. **Charge an ultra premium for a human tutor**: a real person connected to the student (the Mentor tier).
+4. **Sell Study Club to other tutors**, to run with their own students.
+
+What this changes (Claude's reading, each change waiting for Nimesh's yes; jobs 22 to 24 below):
+- Free should hold most of the content, not one subject as now.
+- A large audience needs public sign-up, not only invite links. Under 16, a parent still agrees first.
+- Selling to tutors needs tutor accounts: their own students, dashboard and billing. Today every account is separate and there are no groups.
+- Free content is still distributed content: jobs 13 and 14 (VCAA and Edrolo rights, key points in our own words) apply before a large free audience, not only before anyone pays. So do jobs 15 and 17 (privacy and safety review, who answers safety flags), because the audience is children.
+- Paid tiers are sold to parents, and to students of 16 or over who agree for themselves. Students still see no adverts for other tiers.
+- Suggested order: a free audience while the rights are sorted, then Premium for parents, then the Mentor tier, then tutors once real use shows students keep coming back.
+
+### For Claude Duet
+Duet helps Nimesh with the business side (inbox, calendar, marketing drafts, getting his decisions ready). The nightly Claude Code build looks after the app, the database and the tests; Duet changes none of them. Duet drafts and Nimesh sends: no messages to students or parents, no spending and no signing without his yes for that one thing. Marketing claims follow `docs/MARKETING.md`. Where Duet can help most: the "Commercial from 1 January" table below, the rights for jobs 13 and 14, and the costs and steps for jobs 22 to 24.
 
 ## The three tiers (Nimesh, 19 December 2026)
 
@@ -152,6 +171,17 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: the page is live, a test sign-up shows on `/mentor/marketing` and can leave the list, and the daily marketing run has reported once.
 21. ☐ **Mentor tier waitlist.** *The form is built with job 21a.* A parent (not the student) can ask to join. Before any mentor starts: at least 20 years of tutoring and at most 20 students each a year (both promised on the landing page), a Working with Children Check, contact rules, and notes a parent can read. *New data and new privacy wording: needs Nimesh.*
     Done when: a parent can join and leave the list, and Nimesh can see how many are waiting.
+
+## The vision: growth (Nimesh, 23 December 2026)
+
+Each of these waits for Nimesh's yes before it is built, and none comes before the "Before anyone pays" jobs it depends on.
+
+22. ☐ **Free holds most of the content:** every subject's quizzes, daily review and progress free; AI checking and "Teach this topic" stay in Premium. *Changes a product rule (`src/lib/tiers.ts`): needs Nimesh's yes. Depends on jobs 13 and 14.*
+    Done when: Test Student on Free can study every subject, and sees no AI checking or adverts.
+23. ☐ **Public sign-up** for students of 16 or over and for parents, with a parent agreeing first under 16. *Log-ins, accounts and consent: group 3, needs Nimesh's yes for each part. Depends on jobs 15, 17 and 19.*
+    Done when: a test family can join without an invite link, and a student under 16 can't start until a parent agrees.
+24. ☐ **Study Club for tutors:** a tutor runs the app with their own students, sees their dashboard and pays for each student. *New accounts, roles and data rules: needs Nimesh's yes. After the Mentor tier (job 21) and real use.*
+    Done when: two test tutors each see only their own students, and neither can see the other's.
 
 ## Later
 
