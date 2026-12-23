@@ -27,6 +27,23 @@ What this changes (Claude's reading, each change waiting for Nimesh's yes; jobs 
 ### For Claude Duet
 Duet helps Nimesh with the business side (inbox, calendar, marketing drafts, getting his decisions ready). The nightly Claude Code build looks after the app, the database and the tests; Duet changes none of them. Duet drafts and Nimesh sends: no messages to students or parents, no spending and no signing without his yes for that one thing. Marketing claims follow `docs/MARKETING.md`. Where Duet can help most: the "Commercial from 1 January" table below, the rights for jobs 13 and 14, and the costs and steps for jobs 22 to 24.
 
+## Approved by Nimesh, 23 December 2026: jobs A, B and C
+
+His decisions:
+- **Premium is A$20 a month per student, for all subjects** (not for each subject). *CLAUDE.md section 9 still says "for each subject"; changing it waits for his yes.*
+- **Study Club covers VCE Units 3/4 only** (no Units 1/2).
+- **Payments (#91) are no longer parked:** finish them in Stripe **test mode only**.
+- **The tutor section is built now, switched off,** and no tutors are invited until there are 100+ free or 10+ Premium students.
+
+All three are group 2 work: pull requests for his review, never merged by Claude, nothing switched on for real users, no live database changes.
+
+A. ☐ **Premium payments with Stripe** (builds on #91). Test mode until Nimesh says yes to live. One price: Premium, A$20 a month per student, AUD, its price id in an environment setting. A linked parent, or a student of 16+ who agreed for themself, can pay; a student under 16 never sees a checkout; students see no adverts for paid tiers. Stripe Checkout (subscription) to subscribe and Stripe's customer portal to change card or cancel; no card details reach our servers. Webhooks (subscription created, updated, deleted; invoice paid; invoice payment failed; charge refunded) with signature checks, each handled once, setting the student's tier. Cancel: Premium to the end of the paid month, then Free. Failed payment: a short grace, then Free. A tier change never deletes progress. Refunds follow a rule Nimesh hasn't chosen yet. **Paying accounts see only Study Club's own questions:** fix `mayShow` so the 684 Edrolo-modelled questions (refs starting `Original `) never reach a paying account. Screen wording (terms, privacy, plan page) needs his yes; the plan page names exactly which Units 3/4 subjects Premium covers. Deleting an account cancels its subscription. The admin can still set tiers; family club members stay Premium without paying. Tested with his test accounts, never named in the repo or reports.
+   Done when (test mode): a test parent subscribes and the test student shows Premium; cancelling returns to Free at the month's end with progress kept; Stripe's failed-payment card is handled; a refund is handled; an under-16 test student can't reach checkout.
+B. ☐ **Study Club for tutors** (job 24 below). A tutor role set up by the admin. A tutor sees only students linked to them, never another tutor's, including in mentor rankings. Consent as today (a parent first under 16, 16+ for themselves). A tutor dashboard for each student like the parent one (days studied, quizzes tried and passed, daily review, stuck topics; no answers). Tutors' students see only Study Club's own questions unless the admin switches others on. Safety flags as for any student. A monthly count of each tutor's active students. Everything behind an admin switch, **off**.
+   Done when: two test tutors each see only their own students, an under-16 test student can't start until a parent agrees, and the monthly count matches test data.
+C. ☐ **English 3/4, starting with argument analysis** (exam Section C). Study Club writes all its own persuasive texts: no set texts, VCAA exam material or study guides. Free: skills practice in quizzes and daily review. Premium: a student writes a piece and the AI gives feedback against the marking criteria; it never writes the essay and never predicts a mark. About 10 to 15 US cents of AI per essay, logged in `ai_usage`. Then creating texts; set-text essays later. **Before students use it:** an English teacher checks 20 sample pieces of feedback, and saving students' drafts needs Nimesh's yes on new privacy wording.
+   Done when: argument analysis practice works for a test student on Free, and essay feedback for a test student on Premium, with the teacher's check and the privacy wording still listed as waiting.
+
 ## The three tiers (Nimesh, 19 December 2026)
 
 | Tier | What they get | Rough cost per student each month |
@@ -51,14 +68,14 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | Vercel Pro and Supabase Pro (over A$60 a month together, so check the A$100 limit) | Nimesh | 7, 18 |
 | Privacy and child safety review by someone qualified | Nimesh | 15 |
 | Who answers safety alerts, and how fast | Nimesh | 17 |
-| ABN, GST or not, and refund rule for the terms (seller: Geval Pty Ltd, trading as Study Club; A$20 a month for each subject) | Nimesh | 19 |
+| ABN, GST or not, and refund rule for the terms (seller: Geval Pty Ltd, trading as Study Club; Premium A$20 a month per student, all subjects: Nimesh, 23 December) | Nimesh | 19 |
 | Parents download and ask to delete (#89) | Claude: done | 19b |
 | A version without VCAA questions (#90): new accounts don't see them unless the admin switches them on | Claude: done | 13 |
 | Key points in our own words: they're VCAA's text now. All five subjects drafted (General Maths and Methods 21 December; Chemistry, Biology and Psychology 22 December), waiting for Nimesh's yes to load them | Claude: drafted | 13 |
 | New questions from neither VCAA nor Edrolo (1,266 live, 19 December). **Keep every VCAA question: Nimesh will switch them on later.** Rules: `docs/NEW-QUESTIONS.md` | Claude: done | 13, 14 |
 | The 684 Edrolo-modelled questions still live (510 too-close ones are retired): retire them, get permission, or hide them from paying accounts. Nimesh chose to keep them live for the club | Nimesh | 14 |
 | Parent sign-up and consent, terms page | Claude | 19 |
-| Payments: **parked by Nimesh, 19 December** (#91, test mode). Don't merge it or list it as waiting until he brings it up | Later | 19 |
+| Payments: **no longer parked (Nimesh, 23 December).** Finish #91 in Stripe test mode: job A above | Claude: test mode | 19, A |
 
 Checked on 19 December: VCAA needs a permission form for commercial use, may charge a fee, and gives no time limit, so it may not arrive by 1 January. Without VCAA or Edrolo-modelled questions, every topic in all five subjects has at least 16 quiz questions. In Victoria, tutoring children needs a Working with Children Check. The Children's Online Privacy Code starts in December 2027. Not legal advice.
 
@@ -180,7 +197,7 @@ Each of these waits for Nimesh's yes before it is built, and none comes before t
     Done when: Test Student on Free can study every subject, and sees no AI checking or adverts.
 23. ☐ **Public sign-up** for students of 16 or over and for parents, with a parent agreeing first under 16. *Log-ins, accounts and consent: group 3, needs Nimesh's yes for each part. Depends on jobs 15, 17 and 19.*
     Done when: a test family can join without an invite link, and a student under 16 can't start until a parent agrees.
-24. ☐ **Study Club for tutors:** a tutor runs the app with their own students, sees their dashboard and pays for each student. *New accounts, roles and data rules: needs Nimesh's yes. After the Mentor tier (job 21) and real use.*
+24. ☐ **Study Club for tutors:** a tutor runs the app with their own students, sees their dashboard and pays for each student. *Nimesh, 23 December: build it now, switched off, as job B above; no tutors invited until 100+ free or 10+ Premium students.*
     Done when: two test tutors each see only their own students, and neither can see the other's.
 
 ## Later
@@ -188,5 +205,5 @@ Each of these waits for Nimesh's yes before it is built, and none comes before t
 - **Google sign-in: parked by Nimesh, 18 December 2026.** Built in #74; don't merge it, and don't list it as waiting for approval until he brings it up. Still to do: finish the setup in Google Cloud, switch Google on in Supabase (the steps are in #74), then his yes to the log-in and privacy page changes.
 - Reminders (needs a choice about how, and new privacy wording).
 - Tune the review timing from real results.
-- More subjects; English 3&4 needs its own design first.
+- More subjects. English 3&4: job C above (argument analysis first). VCE Units 3/4 only, no Units 1/2 (Nimesh, 23 December).
 - Year 8 Maths: left out (Nimesh, 18 December 2026).
