@@ -12,7 +12,8 @@
     "Every question's context quotes only Study Club's own pieces (src/lib/english/texts.ts).",
     "source_ref starts 'Original ' and never names VCAA, Edrolo or a study guide.",
     "Answers are ai_suggested: an English teacher should check them.",
-    "T05 (visuals) has no questions yet: it needs a piece with a visual described in words."
+    "Three pieces: two opinion pieces on the same issue (one with a photograph and a graph described in words) and a speech.",
+    "Two T06 questions have no context because they ask about method, not a passage."
   ],
   "topics": [
     {
@@ -75,7 +76,7 @@
       "topic": "T01",
       "kind": "mcq",
       "source_ref": "Original T01, from the course 1",
-      "context": "From the opinion piece \"Give the car park back to the people\", written by a retired engineer for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Next month our councillors will decide whether to resurface it, at a cost of $1.8 million, or to try something braver. I urge them to be brave. Turn half of the car park into a community garden and a weekend market square, and keep the other half for the people who genuinely need to drive.\"",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by Helen Marchetti, a retired engineer, for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Next month our councillors will decide whether to resurface it, at a cost of $1.8 million, or to try something braver. I urge them to be brave. Turn half of the car park into a community garden and a weekend market square, and keep the other half for the people who genuinely need to drive.\"",
       "stem": "Which statement best expresses the writer's contention?",
       "options": [
         {
@@ -106,7 +107,7 @@
       "topic": "T01",
       "kind": "mcq",
       "source_ref": "Original T01, from the course 2",
-      "context": "From the opinion piece \"Give the car park back to the people\", written by a retired engineer for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Critics will say that shoppers need parking. They are right, and nobody is proposing to take it away. The remaining one hundred and twenty spaces would still sit empty for most of the day.\"",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by Helen Marchetti, a retired engineer, for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Critics will say that shoppers need parking. They are right, and nobody is proposing to take it away. The remaining one hundred and twenty spaces would still sit empty for most of the day.\"",
       "stem": "What is the writer doing in this paragraph?",
       "options": [
         {
@@ -119,15 +120,15 @@
         },
         {
           "label": "C",
-          "text": "Anticipating an objection and rebutting it, so the plan seems reasonable to doubtful readers."
+          "text": "Changing her contention to keep the whole car park."
         },
         {
           "label": "D",
-          "text": "Changing her contention to keep the whole car park."
+          "text": "Anticipating an objection and rebutting it, so the plan seems reasonable to doubtful readers."
         }
       ],
       "answer": {
-        "correct_option": "C",
+        "correct_option": "D",
         "ai_suggested": true
       },
       "marks": 1,
@@ -137,7 +138,7 @@
       "topic": "T02",
       "kind": "short",
       "source_ref": "Original T02, from the course 1",
-      "context": "From the opinion piece \"Give the car park back to the people\", written by a retired engineer for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Councillors, the car park will be closed for resurfacing anyway. Before you pour new bitumen over the question, ask yourselves: what kind of town centre do we want to hand on?\"",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by Helen Marchetti, a retired engineer, for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Councillors, the car park will be closed for resurfacing anyway. Before you pour new bitumen over the question, ask yourselves: what kind of town centre do we want to hand on?\"",
       "stem": "The piece appears in a community newspaper, but this final paragraph speaks directly to the councillors. Explain how addressing the councillors could help persuade the newspaper's readers as well.",
       "answer": {
         "model_answer": "By speaking directly to the councillors, the writer makes the decision seem immediate and personal, and casts them as responsible for the town's future. Readers overhear this challenge and are positioned to see themselves as the community the council answers to, so they are encouraged to share her expectation that the council act 'bravely' and perhaps to make their own views known before the vote.",
@@ -154,16 +155,16 @@
       "topic": "T03",
       "kind": "mcq",
       "source_ref": "Original T03, from the course 1",
-      "context": "From the opinion piece \"Give the car park back to the people\", written by a retired engineer for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"I spent forty years building roads and bridges. I know the value of infrastructure. But infrastructure is not only concrete; it is anything that helps a community work.\"",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by Helen Marchetti, a retired engineer, for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"I spent forty years building roads and bridges. I know the value of infrastructure. But infrastructure is not only concrete; it is anything that helps a community work.\"",
       "stem": "How does the tone of this paragraph work to support the writer's case?",
       "options": [
         {
           "label": "A",
-          "text": "It is angry, to make readers feel guilty about driving."
+          "text": "It is measured and personal, so her experience as an engineer lends her credibility."
         },
         {
           "label": "B",
-          "text": "It is measured and personal, so her experience as an engineer lends her credibility."
+          "text": "It is angry, to make readers feel guilty about driving."
         },
         {
           "label": "C",
@@ -175,7 +176,7 @@
         }
       ],
       "answer": {
-        "correct_option": "B",
+        "correct_option": "A",
         "ai_suggested": true
       },
       "marks": 1,
@@ -185,7 +186,7 @@
       "topic": "T04",
       "kind": "short",
       "source_ref": "Original T04, from the course 1",
-      "context": "From the opinion piece \"Give the car park back to the people\", written by a retired engineer for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Every weekday at 9 am, the Station Street car park is full. By 9.30 it is silent: two hundred and forty spaces of grey bitumen, baking in the sun, waiting for the commuters to come back.\"",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by Helen Marchetti, a retired engineer, for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Every weekday at 9 am, the Station Street car park is full. By 9.30 it is silent: two hundred and forty spaces of grey bitumen, baking in the sun, waiting for the commuters to come back.\"",
       "stem": "Explain how the writer's description of the car park is intended to influence readers.",
       "answer": {
         "model_answer": "The image of 'grey bitumen, baking in the sun' and the word 'silent' make the car park seem lifeless, ugly and wasted for most of the day. The contrast between 'full' at 9 am and empty by 9.30 implies that a large central space serves only a brief purpose. Readers are positioned to see the car park as a waste of the town centre and to be open to her alternative before she states it.",
@@ -203,12 +204,12 @@
       "topic": "T04",
       "kind": "mcq",
       "source_ref": "Original T04, from the course 2",
-      "context": "From the opinion piece \"Give the car park back to the people\", written by a retired engineer for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Last February, a thermometer left on the car park surface read 61 degrees. Trees and garden beds would cool the whole block. Our grandchildren will not thank us for another acre of black asphalt.\"",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by Helen Marchetti, a retired engineer, for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Last February, a thermometer left on the car park surface read 61 degrees. Trees and garden beds would cool the whole block. Our grandchildren will not thank us for another acre of black asphalt.\"",
       "stem": "The final sentence of this paragraph mainly appeals to readers'",
       "options": [
         {
           "label": "A",
-          "text": "sense of responsibility to future generations."
+          "text": "wish to save money on council rates."
         },
         {
           "label": "B",
@@ -216,7 +217,7 @@
         },
         {
           "label": "C",
-          "text": "wish to save money on council rates."
+          "text": "sense of responsibility to future generations."
         },
         {
           "label": "D",
@@ -224,7 +225,7 @@
         }
       ],
       "answer": {
-        "correct_option": "A",
+        "correct_option": "C",
         "ai_suggested": true
       },
       "marks": 1,
@@ -239,11 +240,11 @@
       "options": [
         {
           "label": "A",
-          "text": "To suggest the request is small and easy to grant, so refusing it would seem unreasonable."
+          "text": "To admit that he hasn't thought about the details."
         },
         {
           "label": "B",
-          "text": "To admit that he hasn't thought about the details."
+          "text": "To suggest the request is small and easy to grant, so refusing it would seem unreasonable."
         },
         {
           "label": "C",
@@ -255,7 +256,7 @@
         }
       ],
       "answer": {
-        "correct_option": "A",
+        "correct_option": "B",
         "ai_suggested": true
       },
       "marks": 1,
@@ -287,7 +288,7 @@
       "options": [
         {
           "label": "A",
-          "text": "sound reasonable and respectful towards people who might disagree."
+          "text": "change the subject away from the library."
         },
         {
           "label": "B",
@@ -299,11 +300,11 @@
         },
         {
           "label": "D",
-          "text": "change the subject away from the library."
+          "text": "sound reasonable and respectful towards people who might disagree."
         }
       ],
       "answer": {
-        "correct_option": "A",
+        "correct_option": "D",
         "ai_suggested": true
       },
       "marks": 1,
@@ -336,7 +337,7 @@
       "options": [
         {
           "label": "A",
-          "text": "The speaker says that some students share a bedroom with their brothers."
+          "text": "By repeating 'Some of us', the speaker builds a picture of many students quietly disadvantaged, inviting the school council to feel that closing early is unfair to them."
         },
         {
           "label": "B",
@@ -344,7 +345,7 @@
         },
         {
           "label": "C",
-          "text": "By repeating 'Some of us', the speaker builds a picture of many students quietly disadvantaged, inviting the school council to feel that closing early is unfair to them."
+          "text": "The speaker says that some students share a bedroom with their brothers."
         },
         {
           "label": "D",
@@ -352,7 +353,7 @@
         }
       ],
       "answer": {
-        "correct_option": "C",
+        "correct_option": "A",
         "ai_suggested": true
       },
       "marks": 1,
@@ -374,6 +375,939 @@
         "ai_suggested": true
       },
       "marks": 3,
+      "status": "draft"
+    },
+    {
+      "topic": "T01",
+      "kind": "mcq",
+      "source_ref": "Original T01, from the course 4",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:\n\n\"There is a better answer. Resurface the car park, and plant shade trees along its edges and between the rows, as other councils have done. […]\n\nCouncillors, by all means be brave. But being brave with other people's businesses is not courage. It is a gamble, and the town centre would pay the price.\"",
+      "stem": "Which statement best expresses this writer's contention?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Councillors should never make brave decisions."
+        },
+        {
+          "label": "B",
+          "text": "Community gardens are a waste of council money."
+        },
+        {
+          "label": "C",
+          "text": "The council should resurface the car park rather than turn half of it into a garden and market square."
+        },
+        {
+          "label": "D",
+          "text": "The pharmacy should move to the shopping centre at Kellyvale."
+        }
+      ],
+      "answer": {
+        "correct_option": "C",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T01",
+      "kind": "mcq",
+      "source_ref": "Original T01, from the course 5",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:\n\n\"There is a better answer. Resurface the car park, and plant shade trees along its edges and between the rows, as other councils have done. Give the community garden the empty council land behind the old depot on Albert Road, right next to the new flats whose families need it most.\"",
+      "stem": "How does this paragraph help the writer's case?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It admits that the garden idea is better than his own."
+        },
+        {
+          "label": "B",
+          "text": "It offers a compromise that seems to meet both sides' needs, so he appears reasonable rather than simply opposed."
+        },
+        {
+          "label": "C",
+          "text": "It changes the subject from parking to the new flats."
+        },
+        {
+          "label": "D",
+          "text": "It attacks the council for neglecting Albert Road."
+        }
+      ],
+      "answer": {
+        "correct_option": "B",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T01",
+      "kind": "short",
+      "source_ref": "Original T01, from the course 6",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:\n\n\"Ms Marchetti says that most spaces are empty after 10 am. On a wet Tuesday in July, perhaps. On a Saturday morning, when the bakery, the hardware store and my pharmacy do half their week's trade, the car park is full by 9.15.\"",
+      "stem": "Identify the argument from the earlier piece that this writer is responding to, and explain how he rebuts it.",
+      "answer": {
+        "model_answer": "He responds to the claim that most spaces are empty after 10 am. He rebuts it by suggesting that her figure reflects quiet weekdays ('a wet Tuesday in July, perhaps') and by pointing to Saturday mornings, when the car park is full and the shops do half their week's trade, so the spaces matter most when business matters most.",
+        "marking_points": [
+          "Identifies the argument being answered: most spaces are empty after 10 am / the car park is underused.",
+          "Explains the rebuttal: her figure reflects quiet times, while on Saturdays (the busiest trading time) the car park is full."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T01",
+      "kind": "mcq",
+      "source_ref": "Original T01, from the course 7",
+      "context": "From the speech \"Open the doors until six\", given by a student representative at a whole-school assembly at Kingfisher Bay Secondary College, with parents and school council members present:\n\n\"Some people will ask about cost. It's a fair question. But we are not asking for a new building or new computers. We are asking for the lights to stay on and for one staff member, or a roster of volunteer parents, to supervise. Several parents have already put their names down.\"",
+      "stem": "Which argument is the speaker making in this paragraph?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The library should be rebuilt."
+        },
+        {
+          "label": "B",
+          "text": "Students should supervise the library themselves."
+        },
+        {
+          "label": "C",
+          "text": "Parents should pay for new computers."
+        },
+        {
+          "label": "D",
+          "text": "Longer hours would cost little, because the extra supervision could come from staff or volunteers."
+        }
+      ],
+      "answer": {
+        "correct_option": "D",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T01",
+      "kind": "short",
+      "source_ref": "Original T01, from the course 8",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by Helen Marchetti, a retired engineer, for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"I spent forty years building roads and bridges. I know the value of infrastructure. But infrastructure is not only concrete; it is anything that helps a community work. A shared garden, where a retired engineer can teach a nine-year-old how to plant beans, is infrastructure too.\"",
+      "stem": "Explain how this paragraph supports the writer's contention.",
+      "answer": {
+        "model_answer": "She redefines 'infrastructure' to include anything that helps a community work, so a garden counts as a worthwhile public investment, just like the resurfacing. Because she built roads for forty years, readers are less likely to see her as opposed to practical works, and more likely to accept that the garden is a sensible use of the site.",
+        "marking_points": [
+          "Explains the redefinition of 'infrastructure': a garden is as valuable a public asset as roads or a car park.",
+          "Links this to her contention: the site should become a garden rather than simply be resurfaced (and her engineering background makes this harder to dismiss)."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T02",
+      "kind": "mcq",
+      "source_ref": "Original T02, from the course 3",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:\n\n\"I have run the pharmacy on Main Street for twenty-two years. Most of my customers are not commuters. They are older people collecting prescriptions, parents with a sick toddler in the back seat, and people with disabilities who cannot walk four blocks with their shopping.\"",
+      "stem": "Which readers is this paragraph most likely aimed at winning over?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Readers who care about vulnerable members of the community and might otherwise support the garden."
+        },
+        {
+          "label": "B",
+          "text": "Commuters who catch the train every weekday."
+        },
+        {
+          "label": "C",
+          "text": "Children who use the community garden."
+        },
+        {
+          "label": "D",
+          "text": "Councillors in other towns."
+        }
+      ],
+      "answer": {
+        "correct_option": "A",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T02",
+      "kind": "short",
+      "source_ref": "Original T02, from the course 4",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:\n\n(The writer is the president of the Main Street Traders' Association.)",
+      "stem": "How might knowing that the writer leads the traders' association affect how readers respond to his piece? Give one way it could help him and one way it could work against him.",
+      "answer": {
+        "model_answer": "It helps because he speaks with first-hand knowledge of the town centre and of many businesses, so his claims about trade and parking seem informed. It could work against him because readers may see him as having a business interest in keeping parking, so they may suspect his concern for older people and families is also about protecting sales.",
+        "marking_points": [
+          "One way it helps: authority / first-hand knowledge of trade in the town centre.",
+          "One way it could work against him: a possible self-interest that readers may notice."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T02",
+      "kind": "mcq",
+      "source_ref": "Original T02, from the course 5",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by Helen Marchetti, a retired engineer, for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Councillors, the car park will be closed for resurfacing anyway. Before you pour new bitumen over the question, ask yourselves: what kind of town centre do we want to hand on? Give the car park back to the people.\"",
+      "stem": "What is the main purpose of this final paragraph?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To report what the council decided."
+        },
+        {
+          "label": "B",
+          "text": "To explain how a car park is resurfaced."
+        },
+        {
+          "label": "C",
+          "text": "To urge the councillors to make a particular decision at the coming vote."
+        },
+        {
+          "label": "D",
+          "text": "To thank readers for their letters."
+        }
+      ],
+      "answer": {
+        "correct_option": "C",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T02",
+      "kind": "short",
+      "source_ref": "Original T02, from the course 6",
+      "context": "From the speech \"Open the doors until six\", given by a student representative at a whole-school assembly at Kingfisher Bay Secondary College, with parents and school council members present:\n\n\"Not everyone has a quiet home. Some of us share a bedroom with two younger brothers. Some of us have parents working night shifts who need to sleep. Some of us have unreliable internet, or no laptop of our own.\"",
+      "stem": "The speaker's audience includes students, parents and school council members. Explain how this paragraph could appeal to the parents and council members in particular.",
+      "answer": {
+        "model_answer": "By describing ordinary difficulties at home, the speaker invites adults to see that some students cannot study well after school through no fault of their own. Parents may recognise these situations in their own homes, and council members are positioned to see the library as a fair way to support those students, which appeals to their sense of responsibility and fairness.",
+        "marking_points": [
+          "Identifies an appeal suited to adults: fairness / responsibility / care for students' circumstances.",
+          "Explains how the details (shared rooms, night shifts, no laptop) help parents or council members see the need as real."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T02",
+      "kind": "mcq",
+      "source_ref": "Original T02, from the course 7",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:\n\n(The piece was printed one week after the opinion piece it replies to, before the council's vote.)",
+      "stem": "Why does the timing of this piece matter to its purpose?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It is written after the council has already decided."
+        },
+        {
+          "label": "B",
+          "text": "It reaches readers and councillors while the decision is still open, so it can still influence the vote."
+        },
+        {
+          "label": "C",
+          "text": "It is written to celebrate the new garden."
+        },
+        {
+          "label": "D",
+          "text": "Timing doesn't matter in an opinion piece."
+        }
+      ],
+      "answer": {
+        "correct_option": "B",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T02",
+      "kind": "mcq",
+      "source_ref": "Original T02, from the course 8",
+      "context": "From the speech \"Open the doors until six\", given by a student representative at a whole-school assembly at Kingfisher Bay Secondary College, with parents and school council members present:\n\n\"Can I ask you to do something for me? If you have ever needed a quiet place to study after school and couldn't find one, please raise your hand.\"",
+      "stem": "Why does the speaker open with a request rather than a statement?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To make the speech shorter."
+        },
+        {
+          "label": "B",
+          "text": "To test whether the microphone works."
+        },
+        {
+          "label": "C",
+          "text": "To show that he doesn't have any evidence."
+        },
+        {
+          "label": "D",
+          "text": "To involve the audience straight away, so they feel part of the argument."
+        }
+      ],
+      "answer": {
+        "correct_option": "D",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T03",
+      "kind": "mcq",
+      "source_ref": "Original T03, from the course 3",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:\n\n\"I have a lot of respect for Helen Marchetti. Her opinion piece last week was heartfelt, and nobody in Riverbend is against tomatoes.\"",
+      "stem": "Which word best describes the tone of this opening?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Courteous, with a touch of gentle humour"
+        },
+        {
+          "label": "B",
+          "text": "Hostile"
+        },
+        {
+          "label": "C",
+          "text": "Despairing"
+        },
+        {
+          "label": "D",
+          "text": "Technical"
+        }
+      ],
+      "answer": {
+        "correct_option": "A",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T03",
+      "kind": "short",
+      "source_ref": "Original T03, from the course 4",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:\n\n\"I have a lot of respect for Helen Marchetti. Her opinion piece last week was heartfelt, and nobody in Riverbend is against tomatoes.\"",
+      "stem": "Explain how this courteous opening could help the writer persuade readers who liked the earlier piece.",
+      "answer": {
+        "model_answer": "By praising her as 'heartfelt' and joking that 'nobody in Riverbend is against tomatoes', he avoids seeming like an opponent of gardens or of her. Readers who agreed with her are less likely to feel attacked, so they may be more willing to keep reading and consider his practical objections.",
+        "marking_points": [
+          "Identifies the respectful / light tone with a reference to the words used.",
+          "Explains the effect on readers who supported the earlier piece: they feel less defensive and are more open to his case."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T03",
+      "kind": "mcq",
+      "source_ref": "Original T03, from the course 5",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square.\n\nThe piece opens: \"I have a lot of respect for Helen Marchetti. Her opinion piece last week was heartfelt, and nobody in Riverbend is against tomatoes.\"\n\nThe earlier piece had urged the councillors to \"be brave\". This piece ends:\n\n\"Councillors, by all means be brave. But being brave with other people's businesses is not courage. It is a gamble, and the town centre would pay the price.\"",
+      "stem": "How does the tone change at the end of the piece compared with its opening?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It stays exactly the same."
+        },
+        {
+          "label": "B",
+          "text": "It becomes more humorous."
+        },
+        {
+          "label": "C",
+          "text": "It becomes firmer and more warning, turning the other writer's call to 'be brave' against her."
+        },
+        {
+          "label": "D",
+          "text": "It becomes apologetic."
+        }
+      ],
+      "answer": {
+        "correct_option": "C",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T03",
+      "kind": "short",
+      "source_ref": "Original T03, from the course 6",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by Helen Marchetti, a retired engineer, for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Every weekday at 9 am, the Station Street car park is full. By 9.30 it is silent: two hundred and forty spaces of grey bitumen, baking in the sun, waiting for the commuters to come back.\"\n\nLater in the same piece:\n\n\"A shared garden, where a retired engineer can teach a nine-year-old how to plant beans, is infrastructure too.\"",
+      "stem": "Describe how the tone shifts between these two parts of the piece, and suggest why.",
+      "answer": {
+        "model_answer": "The opening is bleak and slightly mocking, presenting the car park as empty, hot and lifeless. The later sentence is warm and hopeful, picturing generations sharing a garden. The shift moves readers from dissatisfaction with the present to an attractive picture of the alternative, so the garden seems like the natural improvement.",
+        "marking_points": [
+          "Describes the opening tone (e.g. bleak, critical, mocking) and the later tone (e.g. warm, hopeful, nostalgic).",
+          "Explains the purpose of the shift: from dissatisfaction with the car park to the appeal of the garden."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T03",
+      "kind": "mcq",
+      "source_ref": "Original T03, from the course 7",
+      "context": "From the speech \"Open the doors until six\", given by a student representative at a whole-school assembly at Kingfisher Bay Secondary College, with parents and school council members present:\n\n\"Our school motto is 'Every learner, every day'. At the moment, it should say 'Every learner, every day, until 3.40'. Let's change that. Let's open the doors until six.\"",
+      "stem": "Which pair of words best describes the tone of this ending?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Bitter and hopeless"
+        },
+        {
+          "label": "B",
+          "text": "Wry and rousing"
+        },
+        {
+          "label": "C",
+          "text": "Neutral and factual"
+        },
+        {
+          "label": "D",
+          "text": "Fearful and pleading"
+        }
+      ],
+      "answer": {
+        "correct_option": "B",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T03",
+      "kind": "mcq",
+      "source_ref": "Original T03, from the course 8",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by Helen Marchetti, a retired engineer, for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Last February, a thermometer left on the car park surface read 61 degrees. Trees and garden beds would cool the whole block. Our grandchildren will not thank us for another acre of black asphalt.\"",
+      "stem": "The tone of the final sentence is best described as",
+      "options": [
+        {
+          "label": "A",
+          "text": "light-hearted."
+        },
+        {
+          "label": "B",
+          "text": "angry and abusive."
+        },
+        {
+          "label": "C",
+          "text": "neutral and scientific."
+        },
+        {
+          "label": "D",
+          "text": "earnest and gently reproachful."
+        }
+      ],
+      "answer": {
+        "correct_option": "D",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T04",
+      "kind": "mcq",
+      "source_ref": "Original T04, from the course 4",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:\n\n\"For them, a car park is not a \"grey wasteland\". It is the difference between coming into town and staying home.\"",
+      "stem": "Why does the writer put 'grey wasteland' in quotation marks?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To suggest the other writer's description is exaggerated and unfair to people who rely on the car park."
+        },
+        {
+          "label": "B",
+          "text": "To quote a scientific report."
+        },
+        {
+          "label": "C",
+          "text": "To show the words are from a song."
+        },
+        {
+          "label": "D",
+          "text": "To agree that the car park is ugly."
+        }
+      ],
+      "answer": {
+        "correct_option": "A",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T04",
+      "kind": "short",
+      "source_ref": "Original T04, from the course 5",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:\n\n\"Every car that leaves is a customer we have lost to the shopping centre at Kellyvale, where parking is free and plentiful.\"",
+      "stem": "Analyse how this sentence appeals to readers' concerns.",
+      "answer": {
+        "model_answer": "It turns each car that can't park into 'a customer we have lost', making the effect on local shops feel concrete and immediate. Naming a rival centre where parking is 'free and plentiful' raises the fear that Riverbend will lose trade, and with it its shops, to a competitor. Readers who value their main street are positioned to see removing parking as a threat to the town's economy.",
+        "marking_points": [
+          "Identifies a technique (e.g. the lost-customer framing, comparison with a rival centre, appeal to self-interest or fear).",
+          "Explains the intended effect: readers worry about lost trade and the decline of local shops."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T04",
+      "kind": "mcq",
+      "source_ref": "Original T04, from the course 6",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:\n\n\"A market square sounds lovely. But markets come once a week, and shops pay rent every day. Main Street has three empty shopfronts already.\"",
+      "stem": "What does the contrast between 'once a week' and 'every day' suggest?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Markets are more important than shops."
+        },
+        {
+          "label": "B",
+          "text": "Shops should only open once a week."
+        },
+        {
+          "label": "C",
+          "text": "A weekly market can't replace the daily trade that keeps shops open."
+        },
+        {
+          "label": "D",
+          "text": "Rent in Riverbend is falling."
+        }
+      ],
+      "answer": {
+        "correct_option": "C",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T04",
+      "kind": "mcq",
+      "source_ref": "Original T04, from the course 7",
+      "context": "From the speech \"Open the doors until six\", given by a student representative at a whole-school assembly at Kingfisher Bay Secondary College, with parents and school council members present:\n\n\"At 3.40 every afternoon, ten minutes after the final bell, the library locks its doors. Ten minutes. That is barely enough time to return a book, let alone finish an assignment.\"",
+      "stem": "What is the effect of the short sentence 'Ten minutes.'?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It slows the speech down so the audience can take notes."
+        },
+        {
+          "label": "B",
+          "text": "It emphasises how little time students have, making the current hours seem unreasonable."
+        },
+        {
+          "label": "C",
+          "text": "It shows the speaker has lost his place."
+        },
+        {
+          "label": "D",
+          "text": "It suggests ten minutes is plenty of time."
+        }
+      ],
+      "answer": {
+        "correct_option": "B",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T04",
+      "kind": "short",
+      "source_ref": "Original T04, from the course 8",
+      "context": "From the speech \"Open the doors until six\", given by a student representative at a whole-school assembly at Kingfisher Bay Secondary College, with parents and school council members present:\n\n\"Others will say students should go home and rest. We agree that rest matters. But for many of us, home is not where the rest is. A calm, warm room with a desk and a librarian who can help us find a source is not extra pressure. It is support.\"",
+      "stem": "Analyse how the speaker's language in this paragraph positions the audience.",
+      "answer": {
+        "model_answer": "He concedes that 'rest matters', which makes him sound reasonable, then reverses the expected idea with 'home is not where the rest is'. The soothing adjectives 'calm, warm' present the library as a refuge, and the contrast 'not extra pressure… It is support' reframes longer hours as care for students. Adults worried about overwork are positioned to see the library as helping wellbeing rather than harming it.",
+        "marking_points": [
+          "Identifies at least one language choice (concession, the reversal 'home is not where the rest is', 'calm, warm', the 'not pressure… support' contrast).",
+          "Explains what it suggests about the library or students' homes.",
+          "Explains how the audience (especially adults worried about overwork) is positioned to respond."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 3,
+      "status": "draft"
+    },
+    {
+      "topic": "T05",
+      "kind": "mcq",
+      "source_ref": "Original T05, from the course 1",
+      "context": "From Daniel Okafor's opinion piece \"Don't dig up the heart of our town\" in the Riverbend Courier, arguing against turning half of the Station Street car park into a community garden. In the piece he writes that on Saturday mornings \"the car park is full by 9.15\", and that older people and people with disabilities depend on it.\n\nThe photograph printed with the piece: a grey-haired woman leans on a walking frame beside an open car door in a car park, holding a white pharmacy bag. Every space behind her is full, and a queue of cars waits at the entrance. The caption reads: 'Saturday, 9.20 am: Station Street car park.'",
+      "stem": "What is the photograph's main role in supporting the writer's argument?",
+      "options": [
+        {
+          "label": "A",
+          "text": "To show that the car park is ugly."
+        },
+        {
+          "label": "B",
+          "text": "To show that the car park is empty on Saturdays."
+        },
+        {
+          "label": "C",
+          "text": "To advertise the pharmacy's prices."
+        },
+        {
+          "label": "D",
+          "text": "To put a face to the people who rely on the car park, so removing spaces seems to hurt vulnerable people."
+        }
+      ],
+      "answer": {
+        "correct_option": "D",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T05",
+      "kind": "short",
+      "source_ref": "Original T05, from the course 2",
+      "context": "The photograph printed with the piece: a grey-haired woman leans on a walking frame beside an open car door in a car park, holding a white pharmacy bag. Every space behind her is full, and a queue of cars waits at the entrance. The caption reads: 'Saturday, 9.20 am: Station Street car park.'",
+      "stem": "Explain how ONE detail of the photograph is meant to influence readers.",
+      "answer": {
+        "model_answer": "The walking frame shows that the woman has limited mobility, so readers are positioned to feel sympathy and to imagine how hard it would be for her to walk several blocks if parking were removed. (Other details: the pharmacy bag links her to the writer's customers; the full spaces and queue suggest parking is already scarce.)",
+        "marking_points": [
+          "Identifies a specific detail (walking frame, pharmacy bag, full spaces, queue of cars, caption time).",
+          "Explains the intended effect of that detail on readers' thoughts or feelings."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T05",
+      "kind": "mcq",
+      "source_ref": "Original T05, from the course 3",
+      "context": "From Daniel Okafor's opinion piece \"Don't dig up the heart of our town\" in the Riverbend Courier, arguing against turning half of the Station Street car park into a community garden. In the piece he writes that on Saturday mornings \"the car park is full by 9.15\", and that older people and people with disabilities depend on it.\n\nThe photograph printed with the piece: a grey-haired woman leans on a walking frame beside an open car door in a car park, holding a white pharmacy bag. Every space behind her is full, and a queue of cars waits at the entrance. The caption reads: 'Saturday, 9.20 am: Station Street car park.'",
+      "stem": "Why is the caption's time, 9.20 am on a Saturday, important?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It matches the writer's claim that the car park is full by 9.15 on Saturdays, so the photo seems to prove his point."
+        },
+        {
+          "label": "B",
+          "text": "It shows the photo was taken before the shops opened."
+        },
+        {
+          "label": "C",
+          "text": "It shows the photographer arrived late."
+        },
+        {
+          "label": "D",
+          "text": "It has no connection to the writer's argument."
+        }
+      ],
+      "answer": {
+        "correct_option": "A",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T05",
+      "kind": "mcq",
+      "source_ref": "Original T05, from the course 4",
+      "context": "The graph printed with the piece: a bar graph titled 'Spaces filled, Station Street car park, November Saturdays (Traders' Association count)'. Four bars, for 9 am, 10 am, 11 am and noon, all reach the top line marked '240 spaces (full)'. A small note under the graph says: 'Source: volunteer counts by association members.'",
+      "stem": "What does the graph mainly suggest?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The car park is never full."
+        },
+        {
+          "label": "B",
+          "text": "Parking is cheaper on Saturdays."
+        },
+        {
+          "label": "C",
+          "text": "On November Saturdays, the car park was full from 9 am to noon."
+        },
+        {
+          "label": "D",
+          "text": "Most drivers are commuters."
+        }
+      ],
+      "answer": {
+        "correct_option": "C",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T05",
+      "kind": "short",
+      "source_ref": "Original T05, from the course 5",
+      "context": "The graph printed with the piece: a bar graph titled 'Spaces filled, Station Street car park, November Saturdays (Traders' Association count)'. Four bars, for 9 am, 10 am, 11 am and noon, all reach the top line marked '240 spaces (full)'. A small note under the graph says: 'Source: volunteer counts by association members.'",
+      "stem": "Explain why the graph might persuade readers, and identify one reason a careful reader might question it.",
+      "answer": {
+        "model_answer": "A graph looks objective and gives the writer's claim the appearance of hard data: every bar reaches 'full', so readers see the car park as heavily used. A careful reader might notice that it shows only four Saturdays, the busiest day, and that the counts were made by the association's own members, who have an interest in keeping the parking.",
+        "marking_points": [
+          "Explains the persuasive effect: the graph makes the claim look factual or objective, showing the car park full.",
+          "Identifies a reason to question it: only Saturdays / only four days / counted by an interested group / not independent."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T05",
+      "kind": "mcq",
+      "source_ref": "Original T05, from the course 6",
+      "context": "The photograph printed with the piece: a grey-haired woman leans on a walking frame beside an open car door in a car park, holding a white pharmacy bag. Every space behind her is full, and a queue of cars waits at the entrance. The caption reads: 'Saturday, 9.20 am: Station Street car park.'\n\nThe graph printed with the piece: a bar graph titled 'Spaces filled, Station Street car park, November Saturdays (Traders' Association count)'. Four bars, for 9 am, 10 am, 11 am and noon, all reach the top line marked '240 spaces (full)'. A small note under the graph says: 'Source: volunteer counts by association members.'",
+      "stem": "How do the photograph and the graph work together?",
+      "options": [
+        {
+          "label": "A",
+          "text": "They contradict each other."
+        },
+        {
+          "label": "B",
+          "text": "The photograph appeals to readers' feelings and the graph appeals to their reason, so the case seems both human and factual."
+        },
+        {
+          "label": "C",
+          "text": "Both show that the car park is empty."
+        },
+        {
+          "label": "D",
+          "text": "Both are about the community garden."
+        }
+      ],
+      "answer": {
+        "correct_option": "B",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T05",
+      "kind": "short",
+      "source_ref": "Original T05, from the course 7",
+      "context": "The photograph printed with the piece: a grey-haired woman leans on a walking frame beside an open car door in a car park, holding a white pharmacy bag. Every space behind her is full, and a queue of cars waits at the entrance. The caption reads: 'Saturday, 9.20 am: Station Street car park.'\n\nFrom the piece: \"For them, a car park is not a 'grey wasteland'. It is the difference between coming into town and staying home.\"",
+      "stem": "Explain how the photograph reinforces this sentence from the piece.",
+      "answer": {
+        "model_answer": "The sentence argues that the car park lets people like older and less mobile residents come into town. The photograph shows exactly such a person, an older woman with a walking frame and a pharmacy bag beside her car, so readers see the claim made real and are more likely to accept that removing spaces would keep people like her at home.",
+        "marking_points": [
+          "Links the sentence's claim (the car park lets vulnerable people come into town) to the image.",
+          "Explains how seeing a real-looking example makes the claim more convincing to readers."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T05",
+      "kind": "mcq",
+      "source_ref": "Original T05, from the course 8",
+      "context": "The graph printed with the piece: a bar graph titled 'Spaces filled, Station Street car park, November Saturdays (Traders' Association count)'. Four bars, for 9 am, 10 am, 11 am and noon, all reach the top line marked '240 spaces (full)'. A small note under the graph says: 'Source: volunteer counts by association members.'",
+      "stem": "The note 'Source: volunteer counts by association members' is printed in small type. What might a careful analysis say about this?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It makes the graph more trustworthy."
+        },
+        {
+          "label": "B",
+          "text": "It is not relevant to how the graph persuades."
+        },
+        {
+          "label": "C",
+          "text": "It proves the council agrees with the writer."
+        },
+        {
+          "label": "D",
+          "text": "It shows the data came from the writer's own group, which readers might overlook because it is easy to miss."
+        }
+      ],
+      "answer": {
+        "correct_option": "D",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T06",
+      "kind": "mcq",
+      "source_ref": "Original T06, from the course 3",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:",
+      "stem": "Which is the best opening sentence for an analysis of this piece?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Writing as a long-standing local pharmacist, Daniel Okafor contends that the council should resurface the car park rather than replace half of it, adopting a respectful but increasingly firm tone to persuade readers and councillors that the garden plan would harm vulnerable shoppers and local businesses."
+        },
+        {
+          "label": "B",
+          "text": "In this piece, the writer talks about a car park."
+        },
+        {
+          "label": "C",
+          "text": "I think the car park should stay because parking is important."
+        },
+        {
+          "label": "D",
+          "text": "Daniel Okafor uses lots of persuasive techniques like rhetorical questions and statistics."
+        }
+      ],
+      "answer": {
+        "correct_option": "A",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T06",
+      "kind": "mcq",
+      "source_ref": "Original T06, from the course 4",
+      "context": "From the opinion piece \"Don't dig up the heart of our town\", written for the Riverbend Courier by Daniel Okafor, the local pharmacist and president of the Main Street Traders' Association, replying to a piece that called for half of the Station Street car park to become a community garden and market square:\n\n\"Every car that leaves is a customer we have lost to the shopping centre at Kellyvale, where parking is free and plentiful.\"",
+      "stem": "Which sentence best weaves a quotation into analysis?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Okafor says \"Every car that leaves is a customer we have lost to the shopping centre at Kellyvale, where parking is free and plentiful.\" This is persuasive."
+        },
+        {
+          "label": "B",
+          "text": "\"Free and plentiful.\""
+        },
+        {
+          "label": "C",
+          "text": "By describing each departing driver as \"a customer we have lost\", Okafor makes the threat to local shops feel immediate, urging readers to fear losing trade to Kellyvale."
+        },
+        {
+          "label": "D",
+          "text": "There is a quote about Kellyvale in the piece."
+        }
+      ],
+      "answer": {
+        "correct_option": "C",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T06",
+      "kind": "short",
+      "source_ref": "Original T06, from the course 5",
+      "context": "From the opinion piece \"Give the car park back to the people\", written by Helen Marchetti, a retired engineer, for the Riverbend Courier, the week before the council votes on the Station Street car park:\n\n\"Critics will say that shoppers need parking. They are right, and nobody is proposing to take it away.\"",
+      "stem": "A student wrote: 'Marchetti uses rebuttal.' Rewrite this as a fuller sentence of analysis that explains the technique's intended effect on readers. (Use your own words; one or two sentences.)",
+      "answer": {
+        "model_answer": "Example: Marchetti anticipates the objection that 'shoppers need parking' and concedes it before reassuring readers that 'nobody is proposing to take it away', which presents her plan as moderate and disarms sceptical shoppers.",
+        "marking_points": [
+          "Refers to the specific words or idea being rebutted (shoppers need parking).",
+          "Explains the intended effect on readers (the plan seems moderate / sceptical readers are reassured)."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T06",
+      "kind": "short",
+      "source_ref": "Original T06, from the course 6",
+      "context": "From a student's analysis of the speech \"Open the doors until six\":\n\n\"The speech starts with a question. Then it says the library closes at 3.40. Then it talks about students who don't have quiet homes. Then it talks about the survey. Then it ends with the motto.\"",
+      "stem": "Explain the main weakness of this paragraph, and say what the student should do instead.",
+      "answer": {
+        "model_answer": "It only retells the order of the speech; it doesn't explain how any part is meant to persuade the audience. The student should choose key moments, quote briefly, name what the speaker is doing, and explain how each is intended to make students, parents or council members think or feel, linking back to his contention.",
+        "marking_points": [
+          "Identifies the weakness: it summarises / retells rather than analyses.",
+          "Says what to do instead: explain how and why each part persuades a named audience (with short quotations / technique and effect)."
+        ],
+        "ai_suggested": true
+      },
+      "marks": 2,
+      "status": "draft"
+    },
+    {
+      "topic": "T06",
+      "kind": "mcq",
+      "source_ref": "Original T06, from the course 7",
+      "stem": "When analysing two pieces on the same issue (for example, the two opinion pieces about the Station Street car park), what should a strong analysis do?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Decide which writer is right."
+        },
+        {
+          "label": "B",
+          "text": "Analyse each piece's arguments and language, and compare how each tries to persuade its audience."
+        },
+        {
+          "label": "C",
+          "text": "Summarise both pieces in full before writing anything else."
+        },
+        {
+          "label": "D",
+          "text": "Focus only on the piece you agree with."
+        }
+      ],
+      "answer": {
+        "correct_option": "B",
+        "ai_suggested": true
+      },
+      "marks": 1,
+      "status": "draft"
+    },
+    {
+      "topic": "T06",
+      "kind": "mcq",
+      "source_ref": "Original T06, from the course 8",
+      "stem": "Which phrase is the most precise way to describe a writer's intended effect?",
+      "options": [
+        {
+          "label": "A",
+          "text": "'This makes the reader think.'"
+        },
+        {
+          "label": "B",
+          "text": "'This is very effective.'"
+        },
+        {
+          "label": "C",
+          "text": "'This is a good technique.'"
+        },
+        {
+          "label": "D",
+          "text": "'Readers are positioned to see the council as reckless with local livelihoods.'"
+        }
+      ],
+      "answer": {
+        "correct_option": "D",
+        "ai_suggested": true
+      },
+      "marks": 1,
       "status": "draft"
     }
   ]

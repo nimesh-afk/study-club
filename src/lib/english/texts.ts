@@ -11,6 +11,8 @@ export type PersuasiveText = {
   background: string;
   form: string; // opinion piece, speech, letter...
   body: string; // paragraphs separated by blank lines
+  // Images that come with the piece, described in words (no image files are needed).
+  visuals?: { label: string; describe: string }[];
 };
 
 export const TEXTS: PersuasiveText[] = [
@@ -59,6 +61,37 @@ Others will say students should go home and rest. We agree that rest matters. Bu
 Our school motto is "Every learner, every day". At the moment, it should say "Every learner, every day, until 3.40". Let's change that. Let's open the doors until six.
 
 Thank you.`,
+  },
+  {
+    id: "keep-station-street",
+    status: "draft",
+    title: "Don't dig up the heart of our town",
+    background:
+      "A week after Helen Marchetti's opinion piece called for half of the Station Street car park to become a community garden and market square, Riverbend pharmacist and Main Street Traders' Association president Daniel Okafor replied in the Riverbend Courier. His piece was printed with a photograph and a graph.",
+    form: "Opinion piece (a reply), with a photograph and a graph",
+    body: `I have a lot of respect for Helen Marchetti. Her opinion piece last week was heartfelt, and nobody in Riverbend is against tomatoes. But before the council turns half of Station Street into garden beds, it should listen to the people who actually keep the town centre alive.
+
+I have run the pharmacy on Main Street for twenty-two years. Most of my customers are not commuters. They are older people collecting prescriptions, parents with a sick toddler in the back seat, and people with disabilities who cannot walk four blocks with their shopping. For them, a car park is not a "grey wasteland". It is the difference between coming into town and staying home.
+
+Ms Marchetti says that most spaces are empty after 10 am. On a wet Tuesday in July, perhaps. On a Saturday morning, when the bakery, the hardware store and my pharmacy do half their week's trade, the car park is full by 9.15. Our association counted cars on four Saturdays in November: on every one, drivers were circling and leaving without parking. Every car that leaves is a customer we have lost to the shopping centre at Kellyvale, where parking is free and plentiful.
+
+A market square sounds lovely. But markets come once a week, and shops pay rent every day. Main Street has three empty shopfronts already. If shoppers decide that parking in Riverbend is too hard, there will be more.
+
+There is a better answer. Resurface the car park, and plant shade trees along its edges and between the rows, as other councils have done. Give the community garden the empty council land behind the old depot on Albert Road, right next to the new flats whose families need it most. Everyone gets something, and nobody's livelihood is put at risk.
+
+Councillors, by all means be brave. But being brave with other people's businesses is not courage. It is a gamble, and the town centre would pay the price.`,
+    visuals: [
+      {
+        label: "Photograph",
+        describe:
+          "A grey-haired woman leans on a walking frame beside an open car door in a car park, holding a white pharmacy bag. Every space behind her is full, and a queue of cars waits at the entrance. The caption reads: 'Saturday, 9.20 am: Station Street car park.'",
+      },
+      {
+        label: "Graph",
+        describe:
+          "A bar graph titled 'Spaces filled, Station Street car park, November Saturdays (Traders' Association count)'. Four bars, for 9 am, 10 am, 11 am and noon, all reach the top line marked '240 spaces (full)'. A small note under the graph says: 'Source: volunteer counts by association members.'",
+      },
+    ],
   },
 ];
 

@@ -17,6 +17,12 @@ export function PersuasiveTextView({ text }: { text: PersuasiveText }) {
         {text.body.split(/\n\s*\n/).map((para, i) => (
           <p key={i}>{para}</p>
         ))}
+        {text.visuals?.map((v) => (
+          <figure key={v.label} className="rounded-xl border border-dashed border-zinc-300 p-4 text-sm">
+            <figcaption className="font-medium">{v.label} (described in words)</figcaption>
+            <p className="mt-1">{v.describe}</p>
+          </figure>
+        ))}
       </article>
       <p className="mt-4 text-xs text-zinc-500">Written by Study Club for practice. The people and places in it are made up.</p>
     </>
