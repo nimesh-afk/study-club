@@ -116,6 +116,7 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
     Done when: a student can have a written answer checked and explained, still rates it themselves, and a worrying answer shows help and raises a flag.
 
 8. ☐ **Weekly look at real use:** days studied, quizzes tried, where students stop, faults in the logs. Counts only, no names in the report.
+   *The queries and the summary template are ready in `docs/WEEKLY-LOOK.md` (23 December 2026); the first summary is due on the Monday night after students start.*
    Done when: the first four weekly summaries are in the daily report, each with the top three fixes.
 9. ☐ **General Maths past exam questions** from the papers on the Mac (2023 to 2026 and NHT). *2025 Exam 1 is drafted. The nightly run can't reach the Mac, so this needs a session with the Mac on. 2024 Exams 1 and 2 and both 2025 NHT papers are scans.*
     Done when: every usable question is drafted with the official answer, and questions that need a diagram are flagged.
