@@ -110,8 +110,8 @@ docs/
 ## 4. Data model (V1 sketch — migrations are the source of truth)
 
 Built:
-- `profiles` — id (= auth user id), role (`student` | `mentor` | `parent` | `admin`), display_name, year_level, tier (`free` | `premium` | `mentor`, only used for students; set by an admin on the People page), exam_questions (may be shown VCAA past exam questions; off for new accounts, set by an admin), guardian_consent_at, agrees_for_self, self_agreed_at
-- `student_links` — student_id, linked_user_id, relationship (`mentor` | `parent`)
+- `profiles` — id (= auth user id), role (`student` | `mentor` | `parent` | `admin` | `tutor`; tutors are switched off: `TUTORS_OPEN` in `src/lib/tutors/rules.ts`, roadmap job B), display_name, year_level, tier (`free` | `premium` | `mentor`, only used for students; set by an admin on the People page), exam_questions (may be shown VCAA past exam questions; off for new accounts, set by an admin), guardian_consent_at, agrees_for_self, self_agreed_at
+- `student_links` — student_id, linked_user_id, relationship (`mentor` | `parent` | `tutor`). A tutor reads what a parent reads (progress, cards, review logs, subjects), never notes, quiz attempts, explanations or flags.
 - `student_subjects` — student_id, subject_id. Which subjects a student is enrolled in. Students can only read their own subjects and those subjects' approved topics (RLS, `private.visible_subject_ids()`); parents, mentors and admins read all. Read: the student, linked adults, admins. Written only by server code (the admin's People page).
 - `subjects` — code (e.g. `CHEM34`, `MATH8`), name, current_study_design_version, level_label (e.g. "Units 3 and 4"), grouping_label ("Area of study" / "Strand"), scope_note (which part of the curriculum document to use, told to the AI), curriculum_code_prefix (optional, e.g. `VC2M8`). Added by SQL for now (no admin screen yet).
 - `source_documents` — subject_id, type (`syllabus` | `textbook` | `examiner_report` | `past_exam` | `notes`), title, year, study_design_version, storage_path, status (`uploaded` | `extracted` | `failed`), uploaded_by. **Mentors only.**

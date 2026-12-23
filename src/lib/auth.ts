@@ -5,7 +5,7 @@ import { stillHasToAgree } from "@/lib/consent";
 import { createClient } from "@/lib/supabase/server";
 import type { Tier } from "@/lib/tiers";
 
-export type Role = "student" | "mentor" | "parent" | "admin";
+export type Role = "student" | "mentor" | "parent" | "admin" | "tutor";
 
 export type Profile = {
   id: string;
@@ -45,6 +45,8 @@ export function homeFor(role: Role): string {
       return "/student";
     case "parent":
       return "/parent";
+    case "tutor":
+      return "/tutor";
     case "mentor":
     case "admin":
       return "/mentor";

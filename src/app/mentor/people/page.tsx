@@ -15,12 +15,14 @@ import { ExamQuestionsForm } from "./exam-questions-form";
 import { LinksForm } from "./links-form";
 import { SubjectsForm } from "./subjects-form";
 import { InviteForm, type PersonOption } from "./invite-form";
+import { TUTORS_OPEN } from "@/lib/tutors/rules";
 
 const roleLabel: Record<PersonOption["role"], string> = {
   student: "Student",
   parent: "Parent",
   mentor: "Mentor",
   admin: "Admin",
+  tutor: "Tutor",
 };
 
 export default async function PeoplePage() {
@@ -76,7 +78,7 @@ export default async function PeoplePage() {
     const r = (requests ?? []).find((x) => x.student_id === id);
     return r ? { by: nameById.get(r.requested_by) ?? "A parent", on: showDate(r.created_at) } : null;
   };
-  const adults = (people ?? []).filter((p) => p.role === "parent" || p.role === "mentor");
+  const adults = (people ?? []).filter((p) => p.role === "parent" || p.role === "mentor" || (TUTORS_OPEN && p.role === "tutor"));
   const linksOf = (id: string) => (links ?? []).filter((l) => l.student_id === id);
 
   return (
@@ -85,6 +87,11 @@ export default async function PeoplePage() {
         ← Back to mentor area
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">People</h1>
+      <p className="mt-1 text-sm">
+        <Link href="/mentor/tutors" className="text-zinc-600 underline hover:text-zinc-900">
+          Tutors and their active students{TUTORS_OPEN ? "" : " (switched off)"}
+        </Link>
+      </p>
 
       <JoinRequests
         waiting={(asking ?? []).map(({ invited_by, created_at, ...r }) => ({
@@ -100,7 +107,7 @@ export default async function PeoplePage() {
           Only people added here can log in. Add parents and mentors first, then
           students, so you can link them.
         </p>
-        <InviteForm people={(people ?? []) as PersonOption[]} subjects={subjects ?? []} />
+        <InviteForm people={(people ?? []) as PersonOption[]} subjects={subjects ?? []} tutorsOpen={TUTORS_OPEN} />
       </section>
 
       <section className="mt-10">
