@@ -12,7 +12,7 @@ import { applyRating, newCardSchedule, ratingForResult, type CardSchedule, type 
 import { queuesBySubject, startOfDay, type DailyQueue, type TodayLog } from "./queue";
 import { nextDeckStage, type SecureCard } from "./secure";
 import { examLabel } from "@/lib/exam-label";
-import { ORIGINAL_REF, mayShow, seesExamQuestions } from "@/lib/question-rights";
+import { questionFilters, mayShow, questionRights, type QuestionRights } from "@/lib/question-rights";
 import { HAS_FIGURE_IF_NEEDED, signedFigureUrls } from "@/lib/figures";
 
 type Admin = ReturnType<typeof createAdminClient>;
@@ -23,16 +23,19 @@ const CARD_COLUMNS =
 type CardRow = CardSchedule & { id: string; student_id: string; question_id: string; objective_id: string };
 
 // Questions the review can use: approved, current, with a topic, with their figure if
-// they need one, and (exams = false) only ones we wrote ourselves.
-function reviewableQuestions(admin: Admin, exams: boolean, columns: string, options?: { count: "exact"; head: true }) {
-  const query = admin
+// they need one, and only what the student's question rights allow.
+function reviewableQuestions(admin: Admin, exams: QuestionRights, columns: string, options?: { count: "exact"; head: true }) {
+  let query = admin
     .from("questions")
     .select(columns, options)
     .eq("status", "approved")
     .eq("is_current", true)
     .not("objective_id", "is", null)
     .or(HAS_FIGURE_IF_NEEDED);
-  return exams ? query : query.like("source_ref", ORIGINAL_REF);
+  const f = questionFilters(exams);
+  if (f.like) query = query.like("source_ref", f.like);
+  if (f.notIlike) query = query.not("source_ref", "ilike", f.notIlike);
+  return query;
 }
 
 // The same rule for a question that came with a card: retired questions, and ones
@@ -44,7 +47,7 @@ type QuestionStatus = {
   figure_path: string | null;
   source_ref: string | null;
 };
-function isUsable(q: QuestionStatus, exams: boolean): boolean {
+function isUsable(q: QuestionStatus, exams: QuestionRights): boolean {
   return mayShow(q.source_ref, exams) && q.status === "approved" && q.is_current && (!q.needs_figure || q.figure_path !== null);
 }
 
@@ -75,7 +78,7 @@ async function insertMissingCards(
 // moves to "Practising").
 export async function ensureDeck(admin: Admin, studentId: string, now = new Date()): Promise<void> {
   const [exams, { data: progress }, attempts, existing] = await Promise.all([
-    seesExamQuestions(admin, studentId),
+    questionRights(admin, studentId),
     admin.from("topic_progress").select("objective_id, stage").eq("student_id", studentId),
     allRows<{ results: { question_id: string; correct: boolean }[] | null }>((from, to) =>
       admin
@@ -138,7 +141,7 @@ export async function loadQueues(admin: Admin, studentId: string, now = new Date
     objectives: { subject_id: string };
   };
   const [exams, cards, logs] = await Promise.all([
-    seesExamQuestions(admin, studentId),
+    questionRights(admin, studentId),
     allRows<Row>((from, to) =>
       admin
         .from("cards")
@@ -169,7 +172,7 @@ export async function loadQueues(admin: Admin, studentId: string, now = new Date
 
 // How many questions a subject has that this student can be shown, for today's target.
 export async function countQuestions(admin: Admin, studentId: string, subjectId: string): Promise<number> {
-  const exams = await seesExamQuestions(admin, studentId);
+  const exams = await questionRights(admin, studentId);
   const { count } = await reviewableQuestions(admin, exams, "id", { count: "exact", head: true }).eq("subject_id", subjectId);
   return count ?? 0;
 }
@@ -335,7 +338,7 @@ export async function refreshDeckStages(admin: Admin, studentId: string, now: Da
   const { data: progress } = await topics;
   if (!progress || progress.length === 0) return;
 
-  const exams = await seesExamQuestions(admin, studentId);
+  const exams = await questionRights(admin, studentId);
   const cards = await allRows<SecureCard & { objective_id: string; questions: QuestionStatus }>((from, to) => {
     let query = admin
       .from("cards")

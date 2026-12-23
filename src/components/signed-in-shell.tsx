@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import type { Profile } from "@/lib/auth";
 import { signOut } from "@/lib/auth-actions";
 import { FeedbackButton } from "@/components/feedback-button";
+import { paysForSelf } from "@/lib/billing/rules";
+import { currentBillingMode } from "@/lib/billing/stripe";
 
 const roleLabel: Record<Profile["role"], string> = {
   student: "Student",
@@ -61,6 +63,15 @@ export function SignedInShell({
         <Link href={feedbackHref} className="hover:text-zinc-900">
           {profile.role === "admin" ? "Feedback board" : "Your feedback"}
         </Link>
+        {/* Only students of 16+ who agreed for themselves can pay for themselves. A plain link, not an advert. */}
+        {profile.role === "student" && paysForSelf(profile) && currentBillingMode() !== "off" && (
+          <>
+            {" · "}
+            <Link href="/student/plan" className="hover:text-zinc-900">
+              Your plan
+            </Link>
+          </>
+        )}
       </footer>
       <FeedbackButton isStudent={profile.role === "student"} listHref={feedbackHref} />
     </div>

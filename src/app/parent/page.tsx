@@ -4,6 +4,7 @@ import { FeedbackNews } from "@/components/feedback-news";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { StudentDashboard, StudentList } from "@/components/student-dashboard";
 import { YourChildsData } from "@/components/your-childs-data";
+import { currentBillingMode } from "@/lib/billing/stripe";
 import { showDate } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { loadDashboards } from "@/lib/progress/dashboards";
@@ -32,6 +33,15 @@ export default async function ParentHome({ searchParams }: PageProps<"/parent">)
           <div className="mt-2">
             <StudentDashboard student={shown} />
           </div>
+          {currentBillingMode() !== "off" && (
+            <Link
+              href={`/parent/plan?student=${shown.id}`}
+              className="mt-8 flex items-center justify-between gap-3 rounded-xl border border-zinc-200 p-4 hover:bg-zinc-50"
+            >
+              <span className="font-semibold">{shown.name}&apos;s plan and payments</span>
+              <span aria-hidden>→</span>
+            </Link>
+          )}
           <YourChildsData studentId={shown.id} name={shown.name} requestedOn={request ? showDate(request.created_at) : null} />
         </>
       ) : (

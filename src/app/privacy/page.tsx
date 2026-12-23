@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { currentBillingMode } from "@/lib/billing/stripe";
 import { PUBLIC_PAGES_OPEN } from "@/lib/marketing/config";
 
 // Public privacy page (CLAUDE.md 6.3). Anyone can read it, logged in or not.
@@ -127,6 +128,20 @@ export default function PrivacyPage() {
             outside Australia. Under Anthropic&apos;s commercial terms, it isn&apos;t used to train their models.
           </p>
         </section>
+
+        {currentBillingMode() !== "off" && (
+          <section>
+            <h2 className="font-semibold">Paying for Premium</h2>
+            <p className="mt-1">
+              A parent, or a student of 16 or over who agreed for themself, can pay for Premium on a page run by Stripe, a payments
+              company, which may process details outside Australia. We send Stripe the payer&apos;s email and code numbers for the
+              accounts, but never the student&apos;s name or work. Stripe also asks for the payer&apos;s
+              address, to work out GST. Card details go straight to Stripe: we never see or keep them. We keep
+              whether Premium is paid for, until when, whether a payment failed or was refunded, and Stripe&apos;s reference numbers.
+              Deleting an account stops its payments. Stripe keeps its own payment records, even after an account here is deleted.
+            </p>
+          </section>
+        )}
 
         <section>
           <h2 className="font-semibold">Where it&apos;s stored</h2>
