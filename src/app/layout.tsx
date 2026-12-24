@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Study Club",
-  description: "Adaptive VCE study for our family study club",
+  description: "Daily practice for Year 12 Biology, Chemistry, Psychology, General Maths and Methods.",
   // Opens without the browser's bars from an iPhone or iPad home screen.
   appleWebApp: { capable: true, title: "Study Club", statusBarStyle: "default" },
 };
