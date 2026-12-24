@@ -1,0 +1,624 @@
+{
+  "subject": "GENM34",
+  "about": "Draft parts (skills) for VCE General Mathematics Units 3 and 4, in Study Club's own words. Each part belongs to one topic (objectives.code) and is small enough to be tested by a few questions. Drafted by Claude on 24 December 2026 from the 20 approved topics and their key points. Not loaded: waiting for Nimesh's yes.",
+  "parts": [
+    {
+      "code": "T01.1",
+      "topic": "T01",
+      "title": "Types of data",
+      "description": "Classify a variable as nominal, ordinal, discrete or continuous."
+    },
+    {
+      "code": "T01.2",
+      "topic": "T01",
+      "title": "Frequency tables",
+      "description": "Read and complete frequency and percentage frequency tables."
+    },
+    {
+      "code": "T01.3",
+      "topic": "T01",
+      "title": "Segmented bar charts",
+      "description": "Read and build percentage segmented bar charts."
+    },
+    {
+      "code": "T01.4",
+      "topic": "T01",
+      "title": "Two-way tables",
+      "description": "Find counts and percentages from a two-way frequency table."
+    },
+    {
+      "code": "T01.5",
+      "topic": "T01",
+      "title": "Describing categories",
+      "description": "Describe a categorical distribution, using the modal category and percentages."
+    },
+    {
+      "code": "T02.1",
+      "topic": "T02",
+      "title": "Dot plots and stem plots",
+      "description": "Read values, medians and percentages from dot plots and stem plots."
+    },
+    {
+      "code": "T02.2",
+      "topic": "T02",
+      "title": "Histograms",
+      "description": "Read counts, percentages and the median interval from a histogram."
+    },
+    {
+      "code": "T02.3",
+      "topic": "T02",
+      "title": "Shape, centre and spread",
+      "description": "Describe the shape, centre and spread of a numerical distribution."
+    },
+    {
+      "code": "T02.4",
+      "topic": "T02",
+      "title": "Working out log values",
+      "description": "Change values to and from a log (base 10) scale."
+    },
+    {
+      "code": "T02.5",
+      "topic": "T02",
+      "title": "Reading log scales",
+      "description": "Interpret displays on a log scale as powers of ten."
+    },
+    {
+      "code": "T03.1",
+      "topic": "T03",
+      "title": "Quartiles and IQR",
+      "description": "Find the five-number summary, range and interquartile range."
+    },
+    {
+      "code": "T03.2",
+      "topic": "T03",
+      "title": "Reading boxplots",
+      "description": "Use quartiles to find percentages and counts from a boxplot."
+    },
+    {
+      "code": "T03.3",
+      "topic": "T03",
+      "title": "Outliers and fences",
+      "description": "Calculate the fences and decide whether a value is an outlier."
+    },
+    {
+      "code": "T03.4",
+      "topic": "T03",
+      "title": "Mean and standard deviation",
+      "description": "Calculate the mean and sample standard deviation, and see how changes affect them."
+    },
+    {
+      "code": "T03.5",
+      "topic": "T03",
+      "title": "Comparing centre and spread",
+      "description": "Choose suitable statistics and use them to compare groups."
+    },
+    {
+      "code": "T04.1",
+      "topic": "T04",
+      "title": "The 68–95–99.7% rule",
+      "description": "Estimate percentages for a bell-shaped distribution."
+    },
+    {
+      "code": "T04.2",
+      "topic": "T04",
+      "title": "Expected numbers",
+      "description": "Use the rule to estimate how many values lie in an interval."
+    },
+    {
+      "code": "T04.3",
+      "topic": "T04",
+      "title": "Calculating z-scores",
+      "description": "Find and interpret a standardised value."
+    },
+    {
+      "code": "T04.4",
+      "topic": "T04",
+      "title": "Working back from z",
+      "description": "Use a z-score to find a value, the mean or the standard deviation."
+    },
+    {
+      "code": "T04.5",
+      "topic": "T04",
+      "title": "Comparing with z-scores",
+      "description": "Use z-scores to compare values from different distributions."
+    },
+    {
+      "code": "T05.1",
+      "topic": "T05",
+      "title": "Explanatory and response variables",
+      "description": "Decide which variable explains and which responds."
+    },
+    {
+      "code": "T05.2",
+      "topic": "T05",
+      "title": "Percentages from two-way tables",
+      "description": "Choose the right total and calculate percentages from a two-way table."
+    },
+    {
+      "code": "T05.3",
+      "topic": "T05",
+      "title": "Choosing a display",
+      "description": "Pick a suitable display for the types of variables."
+    },
+    {
+      "code": "T05.4",
+      "topic": "T05",
+      "title": "Two categorical variables",
+      "description": "Use percentages to decide whether two categorical variables are associated."
+    },
+    {
+      "code": "T05.5",
+      "topic": "T05",
+      "title": "Numerical and categorical variables",
+      "description": "Compare groups with parallel boxplots, dot plots or back-to-back stem plots."
+    },
+    {
+      "code": "T06.1",
+      "topic": "T06",
+      "title": "Describing scatterplots",
+      "description": "Describe an association by its direction, form and strength."
+    },
+    {
+      "code": "T06.2",
+      "topic": "T06",
+      "title": "Finding r with technology",
+      "description": "Calculate Pearson's correlation coefficient from data."
+    },
+    {
+      "code": "T06.3",
+      "topic": "T06",
+      "title": "What r tells you",
+      "description": "Interpret the size and sign of r, and know when it can be used."
+    },
+    {
+      "code": "T06.4",
+      "topic": "T06",
+      "title": "Correlation isn't cause",
+      "description": "Give other explanations for a correlation, such as a common cause or chance."
+    },
+    {
+      "code": "T06.5",
+      "topic": "T06",
+      "title": "Experiments and observations",
+      "description": "Explain why an experiment is needed to show cause and effect."
+    },
+    {
+      "code": "T07.1",
+      "topic": "T07",
+      "title": "Fitting the line",
+      "description": "Use technology to find the least squares line and round it correctly."
+    },
+    {
+      "code": "T07.2",
+      "topic": "T07",
+      "title": "Line from summary statistics",
+      "description": "Find the slope, intercept, means or r from the formulas."
+    },
+    {
+      "code": "T07.3",
+      "topic": "T07",
+      "title": "Meaning of slope and intercept",
+      "description": "Interpret the slope and intercept in context."
+    },
+    {
+      "code": "T07.4",
+      "topic": "T07",
+      "title": "Making predictions",
+      "description": "Use the line to predict a value, or work back to the explanatory variable."
+    },
+    {
+      "code": "T07.5",
+      "topic": "T07",
+      "title": "Interpolation and extrapolation",
+      "description": "Decide whether a prediction is inside the data's range and how reliable it is."
+    },
+    {
+      "code": "T07.6",
+      "topic": "T07",
+      "title": "Coefficient of determination",
+      "description": "Calculate and interpret r squared, and link it with r."
+    },
+    {
+      "code": "T08.1",
+      "topic": "T08",
+      "title": "Calculating residuals",
+      "description": "Find a residual, or use one to find an actual or predicted value."
+    },
+    {
+      "code": "T08.2",
+      "topic": "T08",
+      "title": "Residual plots",
+      "description": "Use a residual plot to judge whether a straight line suits the data."
+    },
+    {
+      "code": "T08.3",
+      "topic": "T08",
+      "title": "Choosing a transformation",
+      "description": "Pick a squared, log or reciprocal transformation that could straighten the data."
+    },
+    {
+      "code": "T08.4",
+      "topic": "T08",
+      "title": "Squared and reciprocal models",
+      "description": "Make predictions from squared and reciprocal transformations."
+    },
+    {
+      "code": "T08.5",
+      "topic": "T08",
+      "title": "Log models",
+      "description": "Make predictions from log (base 10) transformations."
+    },
+    {
+      "code": "T09.1",
+      "topic": "T09",
+      "title": "Features of a time series",
+      "description": "Recognise trend, seasonality, irregular fluctuations, outliers and structural change."
+    },
+    {
+      "code": "T09.2",
+      "topic": "T09",
+      "title": "Moving means, odd number",
+      "description": "Smooth with moving means of an odd number of points."
+    },
+    {
+      "code": "T09.3",
+      "topic": "T09",
+      "title": "Moving means with centring",
+      "description": "Smooth with moving means of an even number of points, then centre."
+    },
+    {
+      "code": "T09.4",
+      "topic": "T09",
+      "title": "Moving medians",
+      "description": "Smooth with moving medians."
+    },
+    {
+      "code": "T09.5",
+      "topic": "T09",
+      "title": "Choosing a smoothing method",
+      "description": "Choose the type and number of points, and count the smoothed values left."
+    },
+    {
+      "code": "T10.1",
+      "topic": "T10",
+      "title": "Calculating seasonal indices",
+      "description": "Find seasonal indices from data or from the other indices."
+    },
+    {
+      "code": "T10.2",
+      "topic": "T10",
+      "title": "Meaning of a seasonal index",
+      "description": "Explain what an index says about a season compared with the average."
+    },
+    {
+      "code": "T10.3",
+      "topic": "T10",
+      "title": "Removing seasonality",
+      "description": "Deseasonalise and reseasonalise values."
+    },
+    {
+      "code": "T10.4",
+      "topic": "T10",
+      "title": "Trend lines",
+      "description": "Fit and interpret a least squares line for a time series."
+    },
+    {
+      "code": "T10.5",
+      "topic": "T10",
+      "title": "Forecasts and their limits",
+      "description": "Forecast with a trend line and seasonal index, and explain when a forecast is unreliable."
+    },
+    {
+      "code": "T11.1",
+      "topic": "T11",
+      "title": "Generating a sequence",
+      "description": "Use a recurrence relation to find the terms of a sequence."
+    },
+    {
+      "code": "T11.2",
+      "topic": "T11",
+      "title": "Flat rate depreciation",
+      "description": "Model an asset that loses the same amount each year."
+    },
+    {
+      "code": "T11.3",
+      "topic": "T11",
+      "title": "Unit cost depreciation",
+      "description": "Model an asset that loses value each time it is used."
+    },
+    {
+      "code": "T11.4",
+      "topic": "T11",
+      "title": "Reducing balance depreciation",
+      "description": "Model an asset that loses the same percentage each year."
+    },
+    {
+      "code": "T11.5",
+      "topic": "T11",
+      "title": "Comparing recurrence models",
+      "description": "Match a situation or graph with its recurrence relation, and compare methods."
+    },
+    {
+      "code": "T12.1",
+      "topic": "T12",
+      "title": "Simple interest",
+      "description": "Calculate with simple interest."
+    },
+    {
+      "code": "T12.2",
+      "topic": "T12",
+      "title": "Compound interest recurrences",
+      "description": "Write and use a recurrence relation for compound interest."
+    },
+    {
+      "code": "T12.3",
+      "topic": "T12",
+      "title": "Future value and interest",
+      "description": "Find a balance and the interest earned with compound interest."
+    },
+    {
+      "code": "T12.4",
+      "topic": "T12",
+      "title": "Finding the rate, time or start",
+      "description": "Find an unknown rate, number of periods or starting amount."
+    },
+    {
+      "code": "T12.5",
+      "topic": "T12",
+      "title": "Effective interest rates",
+      "description": "Calculate effective annual rates and use them to compare."
+    },
+    {
+      "code": "T13.1",
+      "topic": "T13",
+      "title": "Loan recurrence relations",
+      "description": "Write and use a recurrence relation for a reducing balance loan."
+    },
+    {
+      "code": "T13.2",
+      "topic": "T13",
+      "title": "Interest and principal",
+      "description": "Use an amortisation table to split a repayment into interest and principal."
+    },
+    {
+      "code": "T13.3",
+      "topic": "T13",
+      "title": "Finding the repayment",
+      "description": "Use a finance solver to find the regular repayment."
+    },
+    {
+      "code": "T13.4",
+      "topic": "T13",
+      "title": "Balance and time",
+      "description": "Find the balance, the number of repayments or the final repayment."
+    },
+    {
+      "code": "T13.5",
+      "topic": "T13",
+      "title": "Total cost and interest",
+      "description": "Find the total repaid and the total interest on a loan."
+    },
+    {
+      "code": "T13.6",
+      "topic": "T13",
+      "title": "Changing a loan",
+      "description": "Work out the effect of a new rate or repayment, and use interest-only loans."
+    },
+    {
+      "code": "T14.1",
+      "topic": "T14",
+      "title": "Annuity steps and tables",
+      "description": "Follow an annuity with a recurrence relation or a table."
+    },
+    {
+      "code": "T14.2",
+      "topic": "T14",
+      "title": "Annuities with a finance solver",
+      "description": "Find the payment, starting amount or number of payments of an annuity."
+    },
+    {
+      "code": "T14.3",
+      "topic": "T14",
+      "title": "Perpetuities",
+      "description": "Calculate with an annuity that lasts forever."
+    },
+    {
+      "code": "T14.4",
+      "topic": "T14",
+      "title": "Regular saving steps and tables",
+      "description": "Follow an investment with regular payments added, step by step."
+    },
+    {
+      "code": "T14.5",
+      "topic": "T14",
+      "title": "Regular saving with a finance solver",
+      "description": "Find the future value, payment or time for an investment with regular payments added."
+    },
+    {
+      "code": "T15.1",
+      "topic": "T15",
+      "title": "Order and types of matrices",
+      "description": "State the order of a matrix or product, and recognise special types."
+    },
+    {
+      "code": "T15.2",
+      "topic": "T15",
+      "title": "Adding, scaling and transposing",
+      "description": "Add, subtract, transpose and multiply matrices by a number."
+    },
+    {
+      "code": "T15.3",
+      "topic": "T15",
+      "title": "Products and powers",
+      "description": "Multiply matrices and find powers."
+    },
+    {
+      "code": "T15.4",
+      "topic": "T15",
+      "title": "Determinants and inverses",
+      "description": "Find determinants and inverses, and use them to solve matrix equations."
+    },
+    {
+      "code": "T15.5",
+      "topic": "T15",
+      "title": "Building matrices",
+      "description": "Represent a table or a rule as a matrix, and explain what a product means."
+    },
+    {
+      "code": "T16.1",
+      "topic": "T16",
+      "title": "Permutation matrices",
+      "description": "Use a permutation matrix to reorder a list, and undo it."
+    },
+    {
+      "code": "T16.2",
+      "topic": "T16",
+      "title": "One-step communication",
+      "description": "Read and build a communication matrix."
+    },
+    {
+      "code": "T16.3",
+      "topic": "T16",
+      "title": "Two-step communication",
+      "description": "Use powers of a matrix to count indirect links, and spot redundant ones."
+    },
+    {
+      "code": "T16.4",
+      "topic": "T16",
+      "title": "Dominance and ranking",
+      "description": "Use one-step and two-step dominance to rank players."
+    },
+    {
+      "code": "T17.1",
+      "topic": "T17",
+      "title": "Transition matrices and diagrams",
+      "description": "Read and build transition matrices and diagrams."
+    },
+    {
+      "code": "T17.2",
+      "topic": "T17",
+      "title": "Next states",
+      "description": "Use a transition matrix to find later, or earlier, state matrices."
+    },
+    {
+      "code": "T17.3",
+      "topic": "T17",
+      "title": "Long-run behaviour",
+      "description": "Find the equilibrium state of a regular transition matrix."
+    },
+    {
+      "code": "T17.4",
+      "topic": "T17",
+      "title": "Leslie matrices",
+      "description": "Model a population by age group with a Leslie matrix."
+    },
+    {
+      "code": "T17.5",
+      "topic": "T17",
+      "title": "Adding and removing",
+      "description": "Model restocking and culling with a recurrence relation that adds a matrix."
+    },
+    {
+      "code": "T18.1",
+      "topic": "T18",
+      "title": "Graph terms",
+      "description": "Use words such as vertex, degree, loop, bridge, simple, connected, complete and directed."
+    },
+    {
+      "code": "T18.2",
+      "topic": "T18",
+      "title": "Planar graphs and Euler's rule",
+      "description": "Recognise planar graphs and use Euler's rule."
+    },
+    {
+      "code": "T18.3",
+      "topic": "T18",
+      "title": "Adjacency matrices",
+      "description": "Link a graph with its adjacency matrix."
+    },
+    {
+      "code": "T18.4",
+      "topic": "T18",
+      "title": "Walks, trails and paths",
+      "description": "Tell walks, trails, paths, circuits and cycles apart."
+    },
+    {
+      "code": "T18.5",
+      "topic": "T18",
+      "title": "Eulerian trails and circuits",
+      "description": "Use degrees to decide whether an Eulerian trail or circuit exists."
+    },
+    {
+      "code": "T18.6",
+      "topic": "T18",
+      "title": "Hamiltonian paths and cycles",
+      "description": "Find Hamiltonian paths and cycles and know when they're useful."
+    },
+    {
+      "code": "T19.1",
+      "topic": "T19",
+      "title": "Trees and spanning trees",
+      "description": "Recognise trees and spanning trees, and count their edges."
+    },
+    {
+      "code": "T19.2",
+      "topic": "T19",
+      "title": "Minimum spanning trees",
+      "description": "Use Prim's algorithm to connect every vertex for the least total weight."
+    },
+    {
+      "code": "T19.3",
+      "topic": "T19",
+      "title": "Shortest paths",
+      "description": "Find a shortest path by inspection or with Dijkstra's algorithm."
+    },
+    {
+      "code": "T19.4",
+      "topic": "T19",
+      "title": "Cuts",
+      "description": "Find the capacity of a cut in a flow network."
+    },
+    {
+      "code": "T19.5",
+      "topic": "T19",
+      "title": "Maximum flow",
+      "description": "Find the maximum flow, and use the minimum cut to check it."
+    },
+    {
+      "code": "T20.1",
+      "topic": "T20",
+      "title": "Allocation problems",
+      "description": "Match people with tasks using a bipartite graph, a table or inspection."
+    },
+    {
+      "code": "T20.2",
+      "topic": "T20",
+      "title": "Hungarian algorithm",
+      "description": "Carry out and interpret the steps of the Hungarian algorithm."
+    },
+    {
+      "code": "T20.3",
+      "topic": "T20",
+      "title": "Activity networks",
+      "description": "Build and read an activity network, including dummy activities."
+    },
+    {
+      "code": "T20.4",
+      "topic": "T20",
+      "title": "Earliest and latest times",
+      "description": "Use forward and backward scanning to find starting times and the completion time."
+    },
+    {
+      "code": "T20.5",
+      "topic": "T20",
+      "title": "Critical path and float",
+      "description": "Find the critical path and the float time of other activities."
+    },
+    {
+      "code": "T20.6",
+      "topic": "T20",
+      "title": "Crashing a project",
+      "description": "Shorten a project by crashing activities at the least cost."
+    }
+  ]
+}
