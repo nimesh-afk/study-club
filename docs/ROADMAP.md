@@ -64,9 +64,10 @@ D. ☐ **Chemistry parts map.**
 His words: help in the app and by email, all managed by Claude, so he doesn't touch it. How it runs: `docs/SUPPORT.md`.
 
 H. ☐ **Customer support.**
-   1. ☐ Help centre at `/help`, linked from every footer and the log-in page. New privacy wording comes with it: AI reads and answers support emails. Needs his yes.
-   2. ☐ A support mailbox Claude can read and send from as Study Club: `support@thestudyclub.au`, made 24 December (A$11.80 a month, his yes). ☐ Nimesh signs in, turns on 2-step verification and adds it to Claude's Gmail connector beside his own.
-   3. ☐ A scheduled support run that follows `docs/SUPPORT.md`. Only once 1 and 2 are done.
+   1. ☑ Help centre at `/help`, linked from every footer and the log-in page, with new privacy wording: #125, merged 24 December.
+   2. ☐ A support mailbox Claude can read and send from as Study Club: `support@thestudyclub.au`, made 24 December (A$11.80 a month, his yes). ☑ In Claude's Gmail connector beside his own; reading, replying, labelling and the phone alert tested from a scheduled run on 24 December. ☐ Nimesh confirms 2-step verification is on.
+   3. ☑ Scheduled task "Study Club support", 7:40 am and 4:40 pm Melbourne time, replying without checking with Nimesh first (his yes, 24 December).
+   4. ☐ The Test Parent email below. The safety half is done: the made-up email reached his phone on 24 December.
    Done when: a test email from Test Parent's address gets a correct reply from the Study Club address with nobody touching it, and a made-up safety email reaches Nimesh's phone.
 
 ## The three tiers (Nimesh, 19 December 2026)

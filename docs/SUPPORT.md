@@ -1,10 +1,12 @@
 # Customer support: how Claude runs it
 
-Nimesh, 24 December 2026: help in the app and by email, managed by Claude, so he doesn't touch it. **Not running yet:** see job H in `docs/ROADMAP.md`.
+Nimesh, 24 December 2026: help in the app and by email, managed by Claude, so he doesn't touch it. **Running since 24 December 2026:** the scheduled task "Study Club support", 7:40 am and 4:40 pm Melbourne time, replies without checking with him first (his yes).
 
 **Where people go:** `/help` first, then `support@thestudyclub.au` (its own Google Workspace mailbox; `thestudyclub@geval.com.au` is an alias of it). App ideas go to the Feedback button and wrong questions to the flag; support doesn't read either, because the privacy page says feedback isn't sent to the AI.
 
 **Target:** every email answered within 1 day. Two runs a day, morning and late afternoon, Melbourne time.
+
+**Narrower to start with (Claude's choice):** the run only replies and labels. It doesn't change code, touch the database or look anyone up, so broken things and account changes get a "received" reply and wait for Nimesh. It reports counts in its own message, not in the morning report.
 
 ## Each run
 1. Read unanswered email to the support address only. Nothing else in the mailbox.
