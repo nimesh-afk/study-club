@@ -1,13 +1,20 @@
 // Server-only jobs for invite rewards (rules in rewards.ts). Uses the admin client, because
 // nobody may write their own reward or tier. Never logs who anyone is.
 import { createAdminClient } from "@/lib/supabase/admin";
-import { CURRENCY, PRICE_CENTS, givesAccess } from "@/lib/billing/rules";
+import { allRows } from "@/lib/supabase/all-rows";
+import { CURRENCY, givesAccess } from "@/lib/billing/rules";
 import { currentBillingMode, stripe } from "@/lib/billing/stripe";
 import { loadStudentAnswers } from "@/lib/progress/service";
-import { MAX_REWARDS_PER_YEAR, REWARD_DAYS, hasStudiedEnough, rewardFor, subjectToKeep, type Inviter } from "./rewards";
+import { MAX_REWARDS_PER_YEAR, REWARDS, REWARD_DAYS, friendPays, hasStudiedEnough, rewardFor, subjectToKeep, type Inviter, type RewardKind } from "./rewards";
 
 type Admin = ReturnType<typeof createAdminClient>;
-type Referral = { id: string; inviter_id: string; friend_id: string; friend_started_at: string };
+type Referral = { id: string; inviter_id: string };
+
+// Where each kind of reward is kept on the referral.
+const COLUMNS = {
+  study: { reached: "friend_studied_at", reward: "reward", at: "rewarded_at" },
+  paid: { reached: "friend_paid_at", reward: "paid_reward", at: "paid_rewarded_at" },
+} as const;
 
 // Until when this student has Premium from inviting or being invited, or null. Also null if the
 // table can't be read: then nothing about the account changes.
@@ -16,14 +23,14 @@ export async function rewardDaysEnd(admin: Admin, studentId: string): Promise<st
   return data?.ends_at ?? null;
 }
 
-// How many friends have earned this student a reward. A count only: never who, or what they did.
+// How many rewards this student has earned. A count only: never who, or what they did.
 export async function rewardsEarned(admin: Admin, studentId: string): Promise<number> {
-  const { count } = await admin
-    .from("referrals")
-    .select("id", { count: "exact", head: true })
-    .eq("inviter_id", studentId)
-    .in("reward", ["days", "credit"]);
-  return count ?? 0;
+  const counts = await Promise.all(
+    Object.values(COLUMNS).map(({ reward }) =>
+      admin.from("referrals").select("id", { count: "exact", head: true }).eq("inviter_id", studentId).in(reward, ["days", "credit"]),
+    ),
+  );
+  return counts.reduce((sum, { count }) => sum + (count ?? 0), 0);
 }
 
 // The friend has agreed to join, so their month starts. Safe to run twice.
@@ -37,7 +44,14 @@ export async function startFriendDays(admin: Admin, friendId: string): Promise<b
 export async function runInviteRewards(): Promise<boolean> {
   const admin = createAdminClient();
   // Rewards first, so days that end tonight are carried on by a reward earned today.
-  const steps = [startMissedFriends, findFriendsWhoStudied, giveRewards, endFinishedDays];
+  const steps = [
+    startMissedFriends,
+    findFriendsWhoStudied,
+    findFriendsWhoPay,
+    (a: Admin) => giveRewards(a, "study"),
+    (a: Admin) => giveRewards(a, "paid"),
+    endFinishedDays,
+  ];
   let worked = true;
   for (const step of steps) if (!(await step(admin))) worked = false;
   return worked;
@@ -62,15 +76,24 @@ async function startMissedFriends(admin: Admin) {
 }
 
 async function findFriendsWhoStudied(admin: Admin) {
-  // Two extra days, so a friend whose third day was their last still counts.
-  const since = new Date(Date.now() - (REWARD_DAYS + 2) * 86_400_000).toISOString();
-  const rows = await admin
-    .from("referrals")
-    .select("id, friend_id, friend_started_at")
-    .is("friend_studied_at", null)
-    .gte("friend_started_at", since)
-    .limit(1000);
-  return forEach("friends' study days", rows as { data: Referral[] | null; error: typeof rows.error }, async (r) => {
+  // A week extra, so a friend whose fifth day was their last still counts if a night's run was missed.
+  const since = new Date(Date.now() - (REWARD_DAYS + 7) * 86_400_000).toISOString();
+  let waiting: { id: string; friend_id: string; friend_started_at: string }[];
+  try {
+    waiting = await allRows<(typeof waiting)[number]>((from, to) =>
+      admin
+        .from("referrals")
+        .select("id, friend_id, friend_started_at")
+        .is("friend_studied_at", null)
+        .gte("friend_started_at", since)
+        .order("id")
+        .range(from, to),
+    );
+  } catch {
+    console.error("friends' study days couldn't be read");
+    return false;
+  }
+  return forEach("friends' study days", { data: waiting, error: null }, async (r) => {
     const { quizzes, reviews } = await loadStudentAnswers(admin, r.friend_id);
     if (!hasStudiedEnough([...quizzes, ...reviews].map((s) => s.at), r.friend_started_at)) return true;
     const { error } = await admin.from("referrals").update({ friend_studied_at: new Date().toISOString() }).eq("id", r.id);
@@ -78,21 +101,45 @@ async function findFriendsWhoStudied(admin: Admin) {
   });
 }
 
-async function giveRewards(admin: Admin) {
+async function findFriendsWhoPay(admin: Admin) {
+  let waiting: { id: string; friend_id: string }[];
+  let plans: { student_id: string; status: string; last_refund_at: string | null }[];
+  try {
+    [waiting, plans] = await Promise.all([
+      allRows<(typeof waiting)[number]>((from, to) =>
+        admin.from("referrals").select("id, friend_id").is("friend_paid_at", null).order("id").range(from, to),
+      ),
+      allRows<(typeof plans)[number]>((from, to) =>
+        admin.from("subscriptions").select("student_id, status, last_refund_at").eq("status", "active").order("student_id").range(from, to),
+      ),
+    ]);
+  } catch {
+    console.error("friends' plans couldn't be read");
+    return false;
+  }
+  const paying = new Set(plans.filter(friendPays).map((p) => p.student_id));
+  return forEach("friends' plans", { data: waiting.filter((r) => paying.has(r.friend_id)), error: null }, async (r) => {
+    const { error } = await admin.from("referrals").update({ friend_paid_at: new Date().toISOString() }).eq("id", r.id);
+    return !error;
+  });
+}
+
+async function giveRewards(admin: Admin, kind: RewardKind) {
+  const { reached, reward } = COLUMNS[kind];
   const rows = await admin
     .from("referrals")
     .select("id, inviter_id")
-    .not("friend_studied_at", "is", null)
-    .is("reward", null)
+    .not(reached, "is", null)
+    .is(reward, null)
     .not("inviter_id", "is", null)
-    .order("friend_studied_at")
+    .order(reached)
     .limit(1000);
-  return forEach("rewards", rows as { data: Referral[] | null; error: typeof rows.error }, (r) => giveReward(admin, r));
+  return forEach("rewards", rows as { data: Referral[] | null; error: typeof rows.error }, (r) => giveReward(admin, r, kind));
 }
 
-async function giveReward(admin: Admin, r: Referral): Promise<boolean> {
+async function giveReward(admin: Admin, r: Referral, kind: RewardKind): Promise<boolean> {
   const [{ data: person, error }, { data: days, error: daysError }, { data: sub, error: subError }] = await Promise.all([
-    admin.from("profiles").select("year_level, agrees_for_self, self_agreed_at, tier").eq("id", r.inviter_id).maybeSingle(),
+    admin.from("profiles").select("tier").eq("id", r.inviter_id).maybeSingle(),
     admin.from("reward_days").select("ends_at").eq("student_id", r.inviter_id).maybeSingle(),
     admin.from("subscriptions").select("status, ending, stripe_customer_id").eq("student_id", r.inviter_id).maybeSingle(),
   ]);
@@ -102,33 +149,34 @@ async function giveReward(admin: Admin, r: Referral): Promise<boolean> {
 
   const { data: recorded, error: recordError } = await admin.rpc("record_invite_reward", {
     p_referral: r.id,
+    p_kind: kind,
     p_reward: reward,
-    p_days: REWARD_DAYS,
+    p_days: REWARDS[kind].days,
     p_max: MAX_REWARDS_PER_YEAR,
   });
   if (recordError) return false;
   if (recorded !== "credit") return true;
   try {
-    await creditNextBill(sub!.stripe_customer_id, r.id);
+    await creditNextBill(sub!.stripe_customer_id, `${kind}-${r.id}`, REWARDS[kind].creditCents);
     return true;
   } catch {
     // Not given, so not recorded: tomorrow's run tries again.
-    await admin.from("referrals").update({ reward: null, rewarded_at: null }).eq("id", r.id);
+    await admin.from("referrals").update({ [COLUMNS[kind].reward]: null, [COLUMNS[kind].at]: null }).eq("id", r.id);
     return false;
   }
 }
 
-// A month's price off the payer's next bill. Looks first, in case an earlier try reached Stripe
+// Money off the payer's next bill. Looks first, in case an earlier try reached Stripe
 // but its answer didn't reach us.
-async function creditNextBill(customerId: string, referralId: string): Promise<void> {
+async function creditNextBill(customerId: string, rewardId: string, cents: number): Promise<void> {
   const path = `/customers/${encodeURIComponent(customerId)}/balance_transactions`;
   const past = await stripe<{ data: { metadata: Record<string, string> | null }[] }>("GET", `${path}?limit=100`);
-  if (past.data.some((t) => t.metadata?.referral_id === referralId)) return;
+  if (past.data.some((t) => t.metadata?.reward_id === rewardId)) return;
   await stripe(
     "POST",
     path,
-    { amount: -PRICE_CENTS, currency: CURRENCY, description: "A friend joined Study Club", metadata: { referral_id: referralId } },
-    `invite-reward-${referralId}`,
+    { amount: -cents, currency: CURRENCY, description: "Reward for inviting a friend", metadata: { reward_id: rewardId } },
+    `invite-reward-${rewardId}`,
   );
 }
 

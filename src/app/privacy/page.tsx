@@ -74,9 +74,10 @@ export default function PrivacyPage() {
           </p>
           {INVITE_REWARDS && (
             <p className="mt-2">
-              If you join from a friend&apos;s link, we also keep who invited you, when you started, and whether you studied on{" "}
-              {STUDY_DAYS_NEEDED} different days in your first {REWARD_DAYS}, because that can earn your friend a reward. They see how many
-              rewards they&apos;ve earned, not names, progress or answers, though they may be able to work out it was you. We keep this until
+              If you join from a friend&apos;s link, we also keep who invited you, when you started, whether you studied on{" "}
+              {STUDY_DAYS_NEEDED} different days in your first {REWARD_DAYS}, and when someone started paying for your Premium, because those can
+              earn your friend a reward. They see how many rewards they&apos;ve earned, not names, progress or answers, though they may be able to
+              work out that it was you, and so that you&apos;ve been studying or have a paid plan. We keep this until
               your account is deleted. If the reward is money off a paid plan, we send Stripe a code number for it, not your details.
             </p>
           )}

@@ -7,7 +7,7 @@ import { MyRatings } from "@/components/my-ratings";
 import { RewardNote } from "@/components/reward-note";
 import { FeedbackNews } from "@/components/feedback-news";
 import { SubjectCard } from "@/components/subject-card";
-import { INVITE_REWARDS, REWARD_DAYS, STUDY_DAYS_NEEDED, mayEarn } from "@/lib/invites/rewards";
+import { INVITE_REWARDS, REWARDS, REWARD_DAYS, STUDY_DAYS_NEEDED } from "@/lib/invites/rewards";
 import { rewardDaysEnd } from "@/lib/invites/rewards-service";
 import { PLAN } from "@/lib/progress/plan";
 import { loadStudentAnswers } from "@/lib/progress/service";
@@ -115,10 +115,10 @@ export default async function StudentHome() {
         <Link href="/student/invite" className="flex min-h-12 items-center justify-center rounded-lg border border-zinc-300 px-4 font-medium sm:inline-flex">
           Invite a friend
         </Link>
-        {INVITE_REWARDS && mayEarn(profile) && (profile.tier === "free" || rewardUntil) && (
+        {INVITE_REWARDS && (profile.tier === "free" || rewardUntil) && (
           <span className="mt-2 block text-sm text-zinc-600">
-            They get {REWARD_DAYS} days of every subject and the AI checks. You get {REWARD_DAYS} days too, once they&apos;ve studied on{" "}
-            {STUDY_DAYS_NEEDED} different days.
+            They get {REWARD_DAYS} days of every subject and the AI checks. You get {REWARDS.study.days} free days if they study on {STUDY_DAYS_NEEDED}{" "}
+            of them, and {REWARDS.paid.days} more if they go on to pay for Premium.
           </span>
         )}
       </p>
