@@ -64,9 +64,11 @@ D. ☐ **Chemistry parts map.**
 His words: help in the app and by email, all managed by Claude, so he doesn't touch it. How it runs: `docs/SUPPORT.md`.
 
 H. ☐ **Customer support.**
-   1. ☐ Help centre at `/help`, linked from every footer and the log-in page. New privacy wording comes with it: AI reads and answers support emails. Needs his yes.
-   2. ☐ A support mailbox Claude can read and send from as Study Club: `support@thestudyclub.au`, made 24 December (A$11.80 a month, his yes). ☐ Nimesh signs in, turns on 2-step verification and adds it to Claude's Gmail connector beside his own.
-   3. ☐ A scheduled support run that follows `docs/SUPPORT.md`. Only once 1 and 2 are done.
+   1. ☑ Help centre at `/help` and the new privacy wording: #125, merged 24 December with his yes.
+   2. ☑ Mailbox `support@thestudyclub.au` (A$11.80 a month), connected to Claude beside his own Gmail on 24 December.
+   3. ☑ Scheduled task "Study Club support inbox", 7:40 am and 4:40 pm, answering from 1 January 2027 (his yes). Tested with a one-off run on 24 December: it read, answered and labelled a made-up safety email.
+   4. ☐ Check that replies reach mail outside his Google account (a parent's Gmail or Outlook) and don't land in spam.
+   5. ☐ How the privacy page describes the AI for support emails: they're read in Nimesh's own Claude account, not through the commercial API that the paragraph above it describes. Needs his yes on wording.
    Done when: a test email from Test Parent's address gets a correct reply from the Study Club address with nobody touching it, and a made-up safety email reaches Nimesh's phone.
 
 ## The three tiers (Nimesh, 19 December 2026)
