@@ -445,7 +445,7 @@ npm test           # once tests are set up
 
 **Live:** https://thestudyclub.au (bought at GoDaddy by Geval Pty Ltd, DNS kept there; `www` redirects to it; the old https://study-club-dun.vercel.app still works) · Vercel team `mithuru`, Pro plan, functions in `syd1`.
 Preview links look like `https://study-club-git-<branch>-mithuru.vercel.app` (Vercel login required to view).
-**Supabase:** project `study-club` (ref `gufkqduptkzclhsoazbu`), Sydney, org "Mithuru", free plan. Public sign-ups OFF; "automatically expose new tables" OFF; Site URL = live site; redirect allow-list = live `/auth/callback` + `http://localhost:3000/auth/callback`.
+**Supabase:** project `study-club` (ref `gufkqduptkzclhsoazbu`), Sydney, org "Mithuru", free plan. Public sign-ups OFF; "automatically expose new tables" OFF; Site URL = `https://thestudyclub.au` (24 December 2026); redirect allow-list = `/auth/callback` at the new address, the old `study-club-dun.vercel.app` and `http://localhost:3000`.
 **Email:** Resend, domain `mail.piyatissa.com` (verified, Tokyo region, tracking off). The root domain piyatissa.com uses Google Workspace: never touch its DNS records.
 **Admin:** Nimesh (`nimesh@piyatissa.com`), role `admin`.
 
