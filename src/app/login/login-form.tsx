@@ -16,10 +16,11 @@ const primaryButton =
   "w-full rounded-lg bg-zinc-900 px-4 py-3 text-base font-medium text-white disabled:opacity-50";
 const linkButton = "text-sm text-zinc-600 underline underline-offset-4";
 
-export function LoginForm() {
+// The join form starts it at the code, with its own way back to the details.
+export function LoginForm({ start = initialState, onRestart }: { start?: LoginState; onRestart?: () => void }) {
   const [state, formAction, pending] = useActionState(
     loginAction,
-    initialState,
+    start,
   );
 
   return (
@@ -91,7 +92,8 @@ export function LoginForm() {
               Send a new code
             </button>
             <button
-              type="submit"
+              type={onRestart ? "button" : "submit"}
+              onClick={onRestart}
               name="intent"
               value="restart"
               formNoValidate

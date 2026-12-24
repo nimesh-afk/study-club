@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { finishJoining } from "@/lib/invites/service";
 import { createClient } from "@/lib/supabase/server";
 
 export type LoginState = {
@@ -52,7 +53,7 @@ export async function loginAction(
       };
     }
 
-    const { error } = await supabase.auth.verifyOtp({
+    const { data, error } = await supabase.auth.verifyOtp({
       email,
       token,
       type: "email",
@@ -65,13 +66,16 @@ export async function loginAction(
         isError: true,
       };
     }
+    // Someone who was joining: their email is proved now, so their account is made. If it fails,
+    // the page they land on tells them what to do.
+    if (data.user?.email) await finishJoining(data.user.id, data.user.email);
     // Logged in. The home page sends each person to their own area.
     redirect("/");
   }
 
   // intent === "send"
   // shouldCreateUser: false -> this can never create an account.
-  // Accounts are created only by an admin (invite-only, CLAUDE.md 1).
+  // Accounts are created only at /join or by an admin.
   // The login email shows a one-time code (Supabase email template).
   // emailRedirectTo is only used if a template ever includes a link again;
   // Supabase only accepts addresses on its allow-list.

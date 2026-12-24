@@ -8,8 +8,6 @@ import { TierForm } from "./tier-form";
 import { showDate } from "@/lib/dates";
 import { stillHasToAgree } from "@/lib/consent";
 import { stillBilling } from "@/lib/billing/rules";
-import { deleteOldRequests } from "@/lib/invites/service";
-import { JoinRequests } from "./join-requests";
 import { DeleteForm } from "./delete-form";
 import { ExamQuestionsForm } from "./exam-questions-form";
 import { LinksForm } from "./links-form";
@@ -29,13 +27,12 @@ const roleLabel: Record<PersonOption["role"], string> = {
 export default async function PeoplePage() {
   const profile = await requireRole(["admin"]);
 
-  await deleteOldRequests();
   // Normal session: RLS lets an admin read every profile and link.
   const supabase = await createClient();
-  const [{ data: people }, { data: links }, { data: subjects }, { data: enrolments }, { data: requests }, { data: alerts }, { data: asking }] = await Promise.all([
+  const [{ data: people }, { data: links }, { data: subjects }, { data: enrolments }, { data: requests }, { data: alerts }] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id, display_name, role, year_level, tier, exam_questions, agrees_for_self, self_agreed_at")
+      .select("id, display_name, role, year_level, tier, exam_questions, agrees_for_self, self_agreed_at, created_at")
       .order("role")
       .order("display_name"),
     supabase.from("student_links").select("student_id, linked_user_id, relationship"),
@@ -43,7 +40,6 @@ export default async function PeoplePage() {
     supabase.from("student_subjects").select("student_id, subject_id"),
     supabase.from("deletion_requests").select("student_id, requested_by, created_at"),
     supabase.from("safety_flags").select("student_id").is("reviewed_at", null),
-    supabase.from("join_requests").select("id, display_name, email, year_level, subjects, invited_by, created_at").order("created_at"),
   ]);
   // Premium paid through Stripe (roadmap job A). Empty until the payments table exists.
   const { data: subscriptions } = await supabase
@@ -101,19 +97,11 @@ export default async function PeoplePage() {
         </Link>
       </p>
 
-      <JoinRequests
-        waiting={(asking ?? []).map(({ invited_by, created_at, ...r }) => ({
-          ...r,
-          by: nameById.get(invited_by) ?? "a student",
-          on: showDate(created_at),
-        }))}
-      />
-
       <section className="mt-6">
         <h2 className="text-lg font-semibold">Add a person</h2>
         <p className="mb-4 mt-1 text-sm text-zinc-600">
-          Only people added here can log in. Add parents and mentors first, then
-          students, so you can link them.
+          Students of 16 or over can join by themselves. Add everyone else here: parents and mentors
+          first, then students, so you can link them.
         </p>
         <InviteForm people={(people ?? []) as PersonOption[]} subjects={subjects ?? []} tutorsOpen={TUTORS_OPEN} />
       </section>
@@ -137,6 +125,7 @@ export default async function PeoplePage() {
                 <>
                   <p className="mt-1 text-sm">{subjectNames(p.id) || "No subjects yet: they won't see anything."}</p>
                   <SubjectsForm studentId={p.id} subjects={subjects ?? []} enrolled={enrolledIn(p.id)} />
+                  {p.agrees_for_self && <p className="mt-1 text-sm text-zinc-600">Joined {showDate(p.created_at)}. Agrees for themself.</p>}
                   {stillHasToAgree(p) && <p className="mt-1 text-sm text-zinc-600">Hasn&apos;t agreed yet: they&apos;ll be asked at their first log-in.</p>}
                   {!linksOf(p.id).some((l) => l.relationship === "mentor") && (
                     <p className="mt-1 text-sm text-amber-900">No mentor: only admins see this student&apos;s safety alerts.</p>

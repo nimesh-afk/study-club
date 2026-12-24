@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { SubjectSymbol } from "@/components/subject-look";
 import { WAITLIST_SUBJECTS, type Variant } from "@/lib/marketing/config";
+import { JOINING_OPEN } from "@/lib/invites/rules";
 import { TryOne } from "./try-one";
 import { VisitCounter } from "./visit-counter";
 import { WaitlistForm } from "./waitlist-form";
@@ -196,6 +197,7 @@ export function Landing({ variant, display }: { variant: Variant; display: strin
             <Link href="/terms" className={`flex min-h-11 items-center ${link}`}>Terms</Link>
             <Link href="/guides" className={`flex min-h-11 items-center ${link}`}>Guides for parents</Link>
             <Link href="/waitlist/leave" className={`flex min-h-11 items-center ${link}`}>Leave the waitlist</Link>
+            {JOINING_OPEN && <Link href="/join" className={`flex min-h-11 items-center ${link}`}>Students: join</Link>}
             <Link href="/login" className={`flex min-h-11 items-center ${link}`}>Log in</Link>
           </p>
           <p className="max-w-3xl text-sm">

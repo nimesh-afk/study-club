@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
 import { canAgreeForSelf } from "@/lib/consent";
-import { INVITE_REWARDS } from "@/lib/invites/rewards";
 import { isTier, subjectLimitProblem, type Tier } from "@/lib/tiers";
 import { TUTORS_OPEN } from "@/lib/tutors/rules";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -354,62 +353,4 @@ export async function updateExamQuestions(_previous: InviteState, formData: Form
   }
   revalidatePath("/mentor/people");
   return { message: "Saved.", isError: false };
-}
-
-// Says yes or no to a friend who asked to join with a student's link. Admin only.
-// Yes makes their account: Premium, our own questions only, and they still agree for
-// themselves at their first log-in. Either way the request is deleted.
-export async function answerJoinRequest(_previous: InviteState, formData: FormData): Promise<InviteState> {
-  await requireRole(["admin"]);
-  const id = String(formData.get("id") ?? "");
-  const answer = formData.get("answer");
-  if (!UUID_PATTERN.test(id) || (answer !== "yes" && answer !== "no")) return fail("Please try again.");
-
-  const admin = createAdminClient();
-  const { data: request } = await admin.from("join_requests").select("*").eq("id", id).maybeSingle();
-  if (!request) return fail("That request has already been answered.");
-  const remove = () => admin.from("join_requests").delete().eq("id", id);
-
-  if (answer === "no") {
-    const { error } = await remove();
-    if (error) return fail("Couldn't save that. Please try again.");
-    revalidatePath("/mentor/people");
-    return { message: `${request.display_name} wasn't added, and their details are deleted. We don't tell them.`, isError: false };
-  }
-
-  const { data: subjects } = await admin.from("subjects").select("id").in("code", request.subjects);
-  if (!subjects?.length) return fail("Couldn't find their subjects. Please try again.");
-  const { data: created, error: createError } = await admin.auth.admin.createUser({ email: request.email, email_confirm: true });
-  if (createError || !created.user) {
-    if (!createError?.message?.toLowerCase().includes("already")) return fail("Couldn't create the login. Please try again.");
-    await remove();
-    revalidatePath("/mentor/people");
-    return fail(`${request.display_name} is already a member, so the request is deleted.`);
-  }
-
-  // If anything fails, remove the login again so we never leave a half-made account.
-  const newId = created.user.id;
-  const { error: profileError } = await admin.from("profiles").insert({
-    id: newId,
-    role: "student",
-    display_name: request.display_name,
-    year_level: request.year_level,
-    tier: "premium",
-    agrees_for_self: true,
-  });
-  const { error: subjectError } = profileError
-    ? { error: profileError }
-    : await admin.from("student_subjects").insert(subjects.map((s) => ({ student_id: newId, subject_id: s.id })));
-  if (subjectError) {
-    await admin.auth.admin.deleteUser(newId);
-    return fail("Couldn't set up their account. Nothing was created; please try again.");
-  }
-  // For the invite rewards. If it fails they're still in, and the admin is told.
-  const { error: referralError } = INVITE_REWARDS
-    ? await admin.from("referrals").insert({ inviter_id: request.invited_by, friend_id: newId })
-    : { error: null };
-  await remove();
-  revalidatePath("/mentor/people");
-  if (referralError) return fail(`${request.display_name} is in, but who invited them didn't save, so neither gets the invite reward. They stay on Premium.`);
-  return { message: `${request.display_name} is in. Tell them, or the friend who invited them, to log in with ${request.email}.`, isError: false };
 }

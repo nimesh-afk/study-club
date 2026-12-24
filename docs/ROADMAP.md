@@ -91,7 +91,7 @@ R. ☐ **Rewards for inviting friends.** Built, and switched on at Nimesh's requ
    The code and database change went in first, switched off (#136).
    The reward for paying can't be earned until Premium is on sale (job A).
    Still to do, his to arrange: a lawyer's look at the reward terms (referral selling) and an accountant's at GST on the A$5 and A$20 credits. The monthly AI limit needs another look as numbers grow.
-   Next: tell friends when they're in, and let 16+ friends in without waiting (needs job 17); a link for parents (needs job 23).
+   Next: a link for parents (needs job 23, part 2). Friends of 16 or over no longer wait for a yes (job 23, part 1).
    Done when: a made-up friend joins from Test Student's link on the live site, gets 30 days, studies on 5 of them, and Test Student gets 7 days.
 
 ## The three tiers (Nimesh, 19 December 2026)
@@ -260,6 +260,8 @@ Each of these waits for Nimesh's yes before it is built, and none comes before t
 22. ☐ **Free holds most of the content:** every subject's quizzes, daily review and progress free; AI checking and "Teach this topic" stay in Premium. *Changes a product rule (`src/lib/tiers.ts`): needs Nimesh's yes. Depends on jobs 13 and 14.*
     Done when: Test Student on Free can study every subject, and sees no AI checking or adverts.
 23. ☐ **Public sign-up** for students of 16 or over and for parents, with a parent agreeing first under 16. *Log-ins, accounts and consent: group 3, needs Nimesh's yes for each part. Depends on jobs 15, 17 and 19.*
+    1. Students of 16 or over join by themselves: built 24 December at Nimesh's request ("anyone can join automatically"), #140, before jobs 15, 17 and 19 are done.
+    2. ☐ Parents join by themselves and add a child under 16. Not built: it needs a decision on how we know the person agreeing really is a parent. Until then they email us.
     Done when: a test family can join without an invite link, and a student under 16 can't start until a parent agrees.
 24. ☐ **Study Club for tutors:** a tutor runs the app with their own students, sees their dashboard and pays for each student. *Nimesh, 23 December: build it now, switched off, as job B above; no tutors invited until 100+ free or 10+ Premium students.*
     Done when: two test tutors each see only their own students, and neither can see the other's.

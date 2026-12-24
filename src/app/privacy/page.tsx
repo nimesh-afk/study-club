@@ -1,4 +1,5 @@
 import { INVITE_REWARDS, REWARD_DAYS, STUDY_DAYS_NEEDED } from "@/lib/invites/rewards";
+import { UNFINISHED_DAYS } from "@/lib/invites/rules";
 import Link from "next/link";
 import { ABN, CONTACT_EMAIL } from "@/lib/billing/rules";
 import { currentBillingMode } from "@/lib/billing/stripe";
@@ -21,10 +22,10 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-semibold">Who we are</h2>
           <p className="mt-1">
-            Study Club is a small, invite-only study app for VCE students, run by Geval Pty Ltd (ABN {ABN}), trading as
+            Study Club is a small study app for VCE students, run by Geval Pty Ltd (ABN {ABN}), trading as
             Study Club.
-            You can only use it if the person who runs the club has said yes to you. Most of our students are under 18, and students
-            of 16 or over agree for themselves before they start. For anyone younger, a parent or guardian agrees first.
+            Students of 16 or over can join by themselves, and agree before they start. For anyone younger, a parent or guardian
+            agrees first, and the club admin sets up the account. Most of our students are under 18.
             {PUBLIC_PAGES_OPEN && " Our front page and guides are public, and parents can join a waitlist there."}
           </p>
         </section>
@@ -67,9 +68,9 @@ export default function PrivacyPage() {
             Where we haven&apos;t given a time, we keep it for as long as the account is open, and it goes when the account is deleted.
           </p>
           <p className="mt-2">
-            If a friend sends you their invite link and you ask to join, we keep the first name, email, year level and subjects
-            you give us, when you asked, and whose link it was. Only the club admin sees them, to decide if you can join. If the
-            answer is no, or nobody answers within 30 days, they&apos;re deleted. If it&apos;s yes, they become your account.
+            If you fill in the form to join, we keep the first name, email, year level and subjects you give us, when you asked, and
+            whose link it was if a friend sent you one. Only the club admin can see them. When you type the code we email you, they become
+            your account. If you don&apos;t, they&apos;re deleted after {UNFINISHED_DAYS} days.
           </p>
           {INVITE_REWARDS && (
             <p className="mt-2">
