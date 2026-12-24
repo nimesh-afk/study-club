@@ -71,6 +71,13 @@ D2. ☐ **Biology parts map** (Nimesh, 24 December: "also work on biology, ensur
    4. ☑ Loaded and approved 24 December with his yes: 124 parts, 1,090 tags on the 864 earlier questions, and the 268 questions with one tag each. Every row was compared with the file. ☐ Still to see it signed in as Test Student and Test Parent (the workspace can't log in).
    Done when: Test Student sees the Biology map and practises a part, and every part has at least 6 of our own questions.
 
+D3. ☐ **Psychology parts map** (Nimesh, 24 December: "lets do psychology heat map"). Done the same way as Biology. **Drafted, and waiting for his yes to load it.** Nothing is in the live database yet.
+   1. ☑ 134 parts, in our own words: `docs/drafts/psyc34-parts.json`. T20 (research methods) has 14, because it covers so much.
+   2. ☑ Every approved PSYC34 question (742) tagged with its main part and at most one more: `docs/drafts/psyc34-question-parts.json`. The keys are `source_seq`, not question ids.
+   3. ☑ 313 new questions drafted (188 multiple choice, 3 number, 122 short), `source_seq` 65118 to 67061. Counting only questions based on neither VCAA nor Edrolo, 121 of the 134 parts had fewer than 6, and one had none (T20.11); with these, every part has at least 6, counting main and second parts (71 have fewer than 6 as a main part). A second Claude worked them all without the answers and every multiple-choice and number answer matched; 31 that were too close to VCAA or Edrolo-modelled ones were replaced. No teacher has checked them. The file is in the project's files, not in this public repo.
+   4. ☐ With his yes: load the parts, the tags and the questions, and compare every row with the files. Then see it signed in as Test Student and Test Parent.
+   Done when: Test Student sees the Psychology map and practises a part, and every part has at least 6 of our own questions.
+
 ## Asked for by Nimesh, 24 December 2026: job H, customer support
 
 His words: help in the app and by email, all managed by Claude, so he doesn't touch it. How it runs: `docs/SUPPORT.md`.
