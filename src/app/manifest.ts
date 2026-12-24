@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Study Club",
     short_name: "Study Club",
-    description: "Adaptive VCE study for our family study club",
+    description: "Daily practice for Year 12 Biology, Chemistry, Psychology, General Maths and Methods.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
