@@ -259,7 +259,7 @@ Each of these waits for Nimesh's yes before it is built, and none comes before t
 22. ☐ **Free holds most of the content:** every subject's quizzes, daily review and progress free; AI checking and "Teach this topic" stay in Premium. *Changes a product rule (`src/lib/tiers.ts`): needs Nimesh's yes. Depends on jobs 13 and 14.*
     Done when: Test Student on Free can study every subject, and sees no AI checking or adverts.
 23. ☐ **Public sign-up** for students of 16 or over and for parents, with a parent agreeing first under 16. *Log-ins, accounts and consent: group 3, needs Nimesh's yes for each part. Depends on jobs 15, 17 and 19.*
-    1. Students of 16 or over join by themselves: built 24 December at Nimesh's request ("anyone can join automatically"), #PRNUM, before jobs 15, 17 and 19 are done.
+    1. Students of 16 or over join by themselves: built 24 December at Nimesh's request ("anyone can join automatically"), #140, before jobs 15, 17 and 19 are done.
     2. ☐ Parents join by themselves and add a child under 16. Not built: it needs a decision on how we know the person agreeing really is a parent. Until then they email us.
     Done when: a test family can join without an invite link, and a student under 16 can't start until a parent agrees.
 24. ☐ **Study Club for tutors:** a tutor runs the app with their own students, sees their dashboard and pays for each student. *Nimesh, 23 December: build it now, switched off, as job B above; no tutors invited until 100+ free or 10+ Premium students.*
