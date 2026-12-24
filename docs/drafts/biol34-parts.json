@@ -1,0 +1,750 @@
+{
+  "subject": "BIOL34",
+  "about": "Draft parts (skills) for VCE Biology Units 3 and 4, in Study Club's own words. Each part belongs to one topic (objectives.code) and is small enough to be tested by a few questions. Drafted by Claude on 24 December 2026 from the 20 approved topics and their key points; waiting for Nimesh's yes before loading.",
+  "parts": [
+    {
+      "code": "T01.1",
+      "topic": "T01",
+      "title": "Nucleotides and stored information",
+      "description": "Name the parts of a nucleotide, explain how nucleotides join, and explain how the order of bases stores instructions."
+    },
+    {
+      "code": "T01.2",
+      "topic": "T01",
+      "title": "Base pairing and the double helix",
+      "description": "Use complementary base pairing, hydrogen bonds and antiparallel strands to describe the DNA double helix."
+    },
+    {
+      "code": "T01.3",
+      "topic": "T01",
+      "title": "mRNA, tRNA and rRNA",
+      "description": "Describe the structure and job of each of the three main forms of RNA."
+    },
+    {
+      "code": "T01.4",
+      "topic": "T01",
+      "title": "Comparing DNA and RNA",
+      "description": "Compare DNA and RNA by their sugar, bases, number of strands and role."
+    },
+    {
+      "code": "T01.5",
+      "topic": "T01",
+      "title": "Counting bases and bonds",
+      "description": "Work out base percentages, and numbers of base pairs, nucleotides and hydrogen bonds."
+    },
+    {
+      "code": "T02.1",
+      "topic": "T02",
+      "title": "The genetic code",
+      "description": "Explain what it means for the genetic code to be a triplet code that is universal and degenerate."
+    },
+    {
+      "code": "T02.2",
+      "topic": "T02",
+      "title": "Parts of a gene",
+      "description": "Describe the roles of the promoter, operator, exons and introns."
+    },
+    {
+      "code": "T02.3",
+      "topic": "T02",
+      "title": "Transcription",
+      "description": "Explain how RNA polymerase makes pre-mRNA from the template strand of a gene."
+    },
+    {
+      "code": "T02.4",
+      "topic": "T02",
+      "title": "RNA processing",
+      "description": "Explain how pre-mRNA becomes mature mRNA, and how one gene can give more than one protein."
+    },
+    {
+      "code": "T02.5",
+      "topic": "T02",
+      "title": "Translation",
+      "description": "Explain how ribosomes, mRNA and tRNA build a polypeptide."
+    },
+    {
+      "code": "T02.6",
+      "topic": "T02",
+      "title": "Decoding sequences and mutations",
+      "description": "Move between DNA, mRNA and amino acids, and predict the effect of a mutation."
+    },
+    {
+      "code": "T03.1",
+      "topic": "T03",
+      "title": "Parts of the trp operon",
+      "description": "Identify the promoter, operator, leader, structural genes and regulatory gene, and what each one does."
+    },
+    {
+      "code": "T03.2",
+      "topic": "T03",
+      "title": "Repression",
+      "description": "Explain how tryptophan and the repressor protein switch off transcription."
+    },
+    {
+      "code": "T03.3",
+      "topic": "T03",
+      "title": "Attenuation",
+      "description": "Explain how transcription of the trp operon is stopped early when tryptophan is plentiful."
+    },
+    {
+      "code": "T03.4",
+      "topic": "T03",
+      "title": "Faults in the operon",
+      "description": "Predict what happens when a part of the trp operon, or its repressor, doesn't work."
+    },
+    {
+      "code": "T03.5",
+      "topic": "T03",
+      "title": "Why genes are regulated",
+      "description": "Explain how changing gene expression saves a cell energy and matches its needs."
+    },
+    {
+      "code": "T04.1",
+      "topic": "T04",
+      "title": "Amino acids and peptide bonds",
+      "description": "Describe the structure of an amino acid and how amino acids join to form a polypeptide."
+    },
+    {
+      "code": "T04.2",
+      "topic": "T04",
+      "title": "Four levels of protein structure",
+      "description": "Describe primary, secondary, tertiary and quaternary structure."
+    },
+    {
+      "code": "T04.3",
+      "topic": "T04",
+      "title": "Shape and function",
+      "description": "Explain how a change in a protein's structure can change how it works."
+    },
+    {
+      "code": "T04.4",
+      "topic": "T04",
+      "title": "The proteome and what proteins do",
+      "description": "Define a proteome, explain why it varies, and give the roles of proteins, including enzymes in pathways."
+    },
+    {
+      "code": "T04.5",
+      "topic": "T04",
+      "title": "Organelles that export proteins",
+      "description": "Give the roles of ribosomes, rough endoplasmic reticulum and Golgi apparatus in making proteins for export."
+    },
+    {
+      "code": "T04.6",
+      "topic": "T04",
+      "title": "Vesicles and exocytosis",
+      "description": "Follow a protein through vesicles and out of the cell, and predict what happens if a step fails."
+    },
+    {
+      "code": "T05.1",
+      "topic": "T05",
+      "title": "Polymerase and ligase",
+      "description": "Explain how polymerase makes DNA and how ligase joins it."
+    },
+    {
+      "code": "T05.2",
+      "topic": "T05",
+      "title": "Cutting DNA with endonucleases",
+      "description": "Explain recognition sites, sticky ends and blunt ends."
+    },
+    {
+      "code": "T05.3",
+      "topic": "T05",
+      "title": "Restriction fragments",
+      "description": "Work out the number and size of fragments when DNA is cut."
+    },
+    {
+      "code": "T05.4",
+      "topic": "T05",
+      "title": "CRISPR-Cas9 in bacteria",
+      "description": "Explain how bacteria use CRISPR-Cas9 to defend themselves against viruses."
+    },
+    {
+      "code": "T05.5",
+      "topic": "T05",
+      "title": "Guide RNA, PAM and Cas9",
+      "description": "Explain how a guide RNA and a PAM sequence bring Cas9 to its target."
+    },
+    {
+      "code": "T05.6",
+      "topic": "T05",
+      "title": "Results and limits of gene editing",
+      "description": "Explain what can happen after Cas9 cuts, including switching a gene off, replacing DNA and off-target cuts."
+    },
+    {
+      "code": "T06.1",
+      "topic": "T06",
+      "title": "The steps of PCR",
+      "description": "Describe denaturation, annealing and extension, and why each temperature is used."
+    },
+    {
+      "code": "T06.2",
+      "topic": "T06",
+      "title": "What goes into PCR",
+      "description": "Explain why primers, Taq polymerase and nucleotides are needed."
+    },
+    {
+      "code": "T06.3",
+      "topic": "T06",
+      "title": "Counting PCR copies",
+      "description": "Work out the number of copies, cycles or time in a PCR."
+    },
+    {
+      "code": "T06.4",
+      "topic": "T06",
+      "title": "How gel electrophoresis works",
+      "description": "Explain how charge and size sort DNA fragments in a gel."
+    },
+    {
+      "code": "T06.5",
+      "topic": "T06",
+      "title": "Reading a gel",
+      "description": "Use a ladder and band positions to work out fragment sizes and interpret results."
+    },
+    {
+      "code": "T06.6",
+      "topic": "T06",
+      "title": "DNA profiling",
+      "description": "Explain how short tandem repeats are used to identify and compare people."
+    },
+    {
+      "code": "T07.1",
+      "topic": "T07",
+      "title": "Making a recombinant plasmid",
+      "description": "Explain how a gene is cut out, joined to a plasmid and carried by it."
+    },
+    {
+      "code": "T07.2",
+      "topic": "T07",
+      "title": "Transforming and finding bacteria",
+      "description": "Explain how bacteria take up plasmids, and how the transformed ones are found."
+    },
+    {
+      "code": "T07.3",
+      "topic": "T07",
+      "title": "Making human insulin",
+      "description": "Explain how bacteria are used to make human insulin."
+    },
+    {
+      "code": "T07.4",
+      "topic": "T07",
+      "title": "Genetically modified or transgenic?",
+      "description": "Tell genetically modified and transgenic organisms apart."
+    },
+    {
+      "code": "T07.5",
+      "topic": "T07",
+      "title": "GM crops",
+      "description": "Explain how modified crops can raise productivity or resist disease, and weigh up concerns."
+    },
+    {
+      "code": "T08.1",
+      "topic": "T08",
+      "title": "The overall pathways",
+      "description": "Summarise photosynthesis and cellular respiration from first reactants to final products."
+    },
+    {
+      "code": "T08.2",
+      "topic": "T08",
+      "title": "How enzymes work",
+      "description": "Explain active sites, specificity and activation energy."
+    },
+    {
+      "code": "T08.3",
+      "topic": "T08",
+      "title": "Coenzymes",
+      "description": "Explain how coenzymes such as ATP, NADH and NADPH help enzymes and are recycled."
+    },
+    {
+      "code": "T08.4",
+      "topic": "T08",
+      "title": "Temperature and pH",
+      "description": "Explain how temperature and pH change enzyme activity."
+    },
+    {
+      "code": "T08.5",
+      "topic": "T08",
+      "title": "Enzyme and substrate concentration",
+      "description": "Explain how the concentration of enzyme or substrate changes the rate of a reaction."
+    },
+    {
+      "code": "T08.6",
+      "topic": "T08",
+      "title": "Enzyme inhibitors",
+      "description": "Compare competitive and non-competitive inhibitors."
+    },
+    {
+      "code": "T09.1",
+      "topic": "T09",
+      "title": "Light dependent stage",
+      "description": "Give the location, inputs and outputs of the light dependent stage."
+    },
+    {
+      "code": "T09.2",
+      "topic": "T09",
+      "title": "Light independent stage",
+      "description": "Give the location, inputs and outputs of the light independent stage, and how it depends on the first stage."
+    },
+    {
+      "code": "T09.3",
+      "topic": "T09",
+      "title": "Rubisco and photorespiration",
+      "description": "Explain the role of Rubisco and what happens when it binds oxygen."
+    },
+    {
+      "code": "T09.4",
+      "topic": "T09",
+      "title": "C4 and CAM plants",
+      "description": "Explain how C4 and CAM plants keep carbon dioxide high around Rubisco."
+    },
+    {
+      "code": "T09.5",
+      "topic": "T09",
+      "title": "Light and carbon dioxide",
+      "description": "Explain how light and carbon dioxide limit the rate of photosynthesis."
+    },
+    {
+      "code": "T09.6",
+      "topic": "T09",
+      "title": "Temperature and water",
+      "description": "Explain how temperature and water availability affect the rate of photosynthesis."
+    },
+    {
+      "code": "T10.1",
+      "topic": "T10",
+      "title": "Glycolysis",
+      "description": "Give the location, inputs and outputs of glycolysis."
+    },
+    {
+      "code": "T10.2",
+      "topic": "T10",
+      "title": "Krebs cycle",
+      "description": "Give the location, inputs and outputs of the Krebs cycle."
+    },
+    {
+      "code": "T10.3",
+      "topic": "T10",
+      "title": "Electron transport chain",
+      "description": "Give the location, inputs and outputs of the electron transport chain, and the role of oxygen."
+    },
+    {
+      "code": "T10.4",
+      "topic": "T10",
+      "title": "Counting ATP and glucose",
+      "description": "Work out and compare ATP yields and amounts of reactants."
+    },
+    {
+      "code": "T10.5",
+      "topic": "T10",
+      "title": "Anaerobic fermentation",
+      "description": "Compare fermentation in animals and yeast, and explain when and why it happens."
+    },
+    {
+      "code": "T10.6",
+      "topic": "T10",
+      "title": "What affects the rate of respiration",
+      "description": "Explain the effects of temperature, glucose and oxygen on the rate of cellular respiration."
+    },
+    {
+      "code": "T11.1",
+      "topic": "T11",
+      "title": "Editing photosynthesis",
+      "description": "Explain how CRISPR-Cas9 could help plants photosynthesise more efficiently."
+    },
+    {
+      "code": "T11.2",
+      "topic": "T11",
+      "title": "Editing crops for yield",
+      "description": "Explain how CRISPR-Cas9 could raise crop yields in other ways, such as disease or drought resistance."
+    },
+    {
+      "code": "T11.3",
+      "topic": "T11",
+      "title": "From biomass to biofuel",
+      "description": "Describe the steps that turn biomass into a biofuel."
+    },
+    {
+      "code": "T11.4",
+      "topic": "T11",
+      "title": "Conditions for fermentation",
+      "description": "Explain how oxygen, temperature and ethanol affect biofuel production."
+    },
+    {
+      "code": "T11.5",
+      "topic": "T11",
+      "title": "Weighing up biofuels",
+      "description": "Discuss the benefits and drawbacks of biofuels."
+    },
+    {
+      "code": "T12.1",
+      "topic": "T12",
+      "title": "Barriers in animals",
+      "description": "Describe physical, chemical and microbiota barriers in animals."
+    },
+    {
+      "code": "T12.2",
+      "topic": "T12",
+      "title": "Barriers in plants",
+      "description": "Describe physical and chemical barriers in plants."
+    },
+    {
+      "code": "T12.3",
+      "topic": "T12",
+      "title": "The inflammatory response",
+      "description": "Describe the steps of inflammation and explain its signs."
+    },
+    {
+      "code": "T12.4",
+      "topic": "T12",
+      "title": "Phagocytes",
+      "description": "Describe the roles of neutrophils, macrophages and dendritic cells."
+    },
+    {
+      "code": "T12.5",
+      "topic": "T12",
+      "title": "Natural killer cells, eosinophils and mast cells",
+      "description": "Describe the role of each of these cells."
+    },
+    {
+      "code": "T12.6",
+      "topic": "T12",
+      "title": "Complement and interferons",
+      "description": "Explain how complement proteins and interferons help to stop pathogens."
+    },
+    {
+      "code": "T13.1",
+      "topic": "T13",
+      "title": "Self and non-self",
+      "description": "Tell self-antigens from non-self antigens and explain the immune system's response to each."
+    },
+    {
+      "code": "T13.2",
+      "topic": "T13",
+      "title": "Types of pathogen",
+      "description": "Classify pathogens as cellular or non-cellular and compare them."
+    },
+    {
+      "code": "T13.3",
+      "topic": "T13",
+      "title": "Allergens",
+      "description": "Explain what an allergen is and how an allergic response happens."
+    },
+    {
+      "code": "T13.4",
+      "topic": "T13",
+      "title": "Antigen presentation",
+      "description": "Explain how MHC I and MHC II markers present antigens to T cells."
+    },
+    {
+      "code": "T13.5",
+      "topic": "T13",
+      "title": "Lymph and lymphatic vessels",
+      "description": "Explain how the lymphatic system carries fluid, antigens and cells."
+    },
+    {
+      "code": "T13.6",
+      "topic": "T13",
+      "title": "Lymph nodes",
+      "description": "Explain how lymph nodes bring antigens and lymphocytes together."
+    },
+    {
+      "code": "T14.1",
+      "topic": "T14",
+      "title": "B cells and the humoral response",
+      "description": "Explain clonal selection, and how B cells become plasma cells and memory cells."
+    },
+    {
+      "code": "T14.2",
+      "topic": "T14",
+      "title": "Antibodies",
+      "description": "Describe the structure of antibodies and how they act on pathogens."
+    },
+    {
+      "code": "T14.3",
+      "topic": "T14",
+      "title": "Cytotoxic T cells",
+      "description": "Explain the cell-mediated response to infected or abnormal cells."
+    },
+    {
+      "code": "T14.4",
+      "topic": "T14",
+      "title": "Helper T cells",
+      "description": "Explain how helper T cells are activated and what they do."
+    },
+    {
+      "code": "T14.5",
+      "topic": "T14",
+      "title": "Immune memory",
+      "description": "Compare first and second responses and explain the role of memory cells."
+    },
+    {
+      "code": "T14.6",
+      "topic": "T14",
+      "title": "Ways of getting immunity",
+      "description": "Classify immunity as natural or artificial, and active or passive."
+    },
+    {
+      "code": "T15.1",
+      "topic": "T15",
+      "title": "New and returning diseases",
+      "description": "Explain why pathogens emerge or re-emerge."
+    },
+    {
+      "code": "T15.2",
+      "topic": "T15",
+      "title": "Diseases brought by European arrival",
+      "description": "Explain the impact of introduced diseases on Aboriginal and Torres Strait Islander peoples."
+    },
+    {
+      "code": "T15.3",
+      "topic": "T15",
+      "title": "Identifying a pathogen and its host",
+      "description": "Explain how scientists identify a pathogen and trace where it came from."
+    },
+    {
+      "code": "T15.4",
+      "topic": "T15",
+      "title": "Transmission and control",
+      "description": "Link a mode of transmission to measures that control spread."
+    },
+    {
+      "code": "T15.5",
+      "topic": "T15",
+      "title": "Vaccination and herd immunity",
+      "description": "Explain how vaccination programs protect a whole population."
+    },
+    {
+      "code": "T15.6",
+      "topic": "T15",
+      "title": "Treating autoimmune disease",
+      "description": "Explain autoimmune disease and how monoclonal antibodies can treat it."
+    },
+    {
+      "code": "T15.7",
+      "topic": "T15",
+      "title": "Treating cancer",
+      "description": "Explain how monoclonal antibodies and other immunotherapy can treat cancer."
+    },
+    {
+      "code": "T16.1",
+      "topic": "T16",
+      "title": "Mutations and gene pools",
+      "description": "Explain mutation as the source of new alleles, and work out allele frequencies."
+    },
+    {
+      "code": "T16.2",
+      "topic": "T16",
+      "title": "Natural selection",
+      "description": "Explain how a selection pressure changes allele frequencies."
+    },
+    {
+      "code": "T16.3",
+      "topic": "T16",
+      "title": "Genetic drift",
+      "description": "Explain how chance changes allele frequencies, including bottlenecks and the founder effect."
+    },
+    {
+      "code": "T16.4",
+      "topic": "T16",
+      "title": "Gene flow",
+      "description": "Explain how movement between populations changes their gene pools."
+    },
+    {
+      "code": "T16.5",
+      "topic": "T16",
+      "title": "Genetic diversity",
+      "description": "Explain why genetic diversity rises or falls and why it matters."
+    },
+    {
+      "code": "T16.6",
+      "topic": "T16",
+      "title": "Selective breeding",
+      "description": "Explain how people change gene pools by choosing which organisms breed."
+    },
+    {
+      "code": "T16.7",
+      "topic": "T16",
+      "title": "Antibiotic resistance",
+      "description": "Explain how resistant bacteria become common and the problems this causes."
+    },
+    {
+      "code": "T16.8",
+      "topic": "T16",
+      "title": "Antigenic drift and shift",
+      "description": "Compare antigenic drift and shift and explain why vaccines need updating."
+    },
+    {
+      "code": "T17.1",
+      "topic": "T17",
+      "title": "How fossils form",
+      "description": "Explain how fossils form and why the fossil record is incomplete."
+    },
+    {
+      "code": "T17.2",
+      "topic": "T17",
+      "title": "Relative dating and fossil succession",
+      "description": "Use rock layers and fossil succession to put fossils in order."
+    },
+    {
+      "code": "T17.3",
+      "topic": "T17",
+      "title": "Index and transitional fossils",
+      "description": "Explain what index and transitional fossils are and what they show."
+    },
+    {
+      "code": "T17.4",
+      "topic": "T17",
+      "title": "Absolute dating",
+      "description": "Use half-lives to work out ages, and choose a suitable isotope."
+    },
+    {
+      "code": "T17.5",
+      "topic": "T17",
+      "title": "Allopatric speciation",
+      "description": "Explain how a geographical barrier can lead to new species, as in Galapagos finches."
+    },
+    {
+      "code": "T17.6",
+      "topic": "T17",
+      "title": "Sympatric speciation",
+      "description": "Explain how new species can form in the same place, as in Howea palms."
+    },
+    {
+      "code": "T18.1",
+      "topic": "T18",
+      "title": "Homologous structures",
+      "description": "Explain how similar structures can be evidence of a common ancestor, or of similar environments."
+    },
+    {
+      "code": "T18.2",
+      "topic": "T18",
+      "title": "Vestigial structures",
+      "description": "Explain what vestigial structures are and what they show."
+    },
+    {
+      "code": "T18.3",
+      "topic": "T18",
+      "title": "Molecular homology",
+      "description": "Explain why DNA and amino acid sequences are evidence of relatedness."
+    },
+    {
+      "code": "T18.4",
+      "topic": "T18",
+      "title": "Comparing sequences",
+      "description": "Use sequence data to judge how closely species are related."
+    },
+    {
+      "code": "T18.5",
+      "topic": "T18",
+      "title": "Reading phylogenetic trees",
+      "description": "Read common ancestors and relatedness from a phylogenetic tree."
+    },
+    {
+      "code": "T18.6",
+      "topic": "T18",
+      "title": "Building and testing trees",
+      "description": "Build a simple tree from data and judge how reliable it is."
+    },
+    {
+      "code": "T19.1",
+      "topic": "T19",
+      "title": "Mammals and primates",
+      "description": "Give the features shared by mammals and by primates."
+    },
+    {
+      "code": "T19.2",
+      "topic": "T19",
+      "title": "Hominoids and hominins",
+      "description": "Give the features shared by hominoids and by hominins, and classify examples."
+    },
+    {
+      "code": "T19.3",
+      "topic": "T19",
+      "title": "Brain size",
+      "description": "Describe and explain the trend in hominin brain size."
+    },
+    {
+      "code": "T19.4",
+      "topic": "T19",
+      "title": "Walking upright and limbs",
+      "description": "Use skeletons to explain changes in hominin limbs and movement."
+    },
+    {
+      "code": "T19.5",
+      "topic": "T19",
+      "title": "Changing ideas about human fossils",
+      "description": "Explain why classifications of human fossils are debated and change."
+    },
+    {
+      "code": "T19.6",
+      "topic": "T19",
+      "title": "Neanderthals and interbreeding",
+      "description": "Use evidence to explain interbreeding between modern humans and Neanderthals."
+    },
+    {
+      "code": "T19.7",
+      "topic": "T19",
+      "title": "DNA and human migration",
+      "description": "Explain how mtDNA and whole genomes show how modern humans spread."
+    },
+    {
+      "code": "T19.8",
+      "topic": "T19",
+      "title": "First peoples of Australia",
+      "description": "Use evidence for the migration of Aboriginal and Torres Strait Islander populations and their connection to Country and Place."
+    },
+    {
+      "code": "T20.1",
+      "topic": "T20",
+      "title": "Hypotheses and variables",
+      "description": "Write a hypothesis and identify independent, dependent and controlled variables."
+    },
+    {
+      "code": "T20.2",
+      "topic": "T20",
+      "title": "Controls and good design",
+      "description": "Plan a fair investigation with controls, enough samples and suitable methods."
+    },
+    {
+      "code": "T20.3",
+      "topic": "T20",
+      "title": "Validity, accuracy and precision",
+      "description": "Use validity, accuracy, precision, repeatability and reproducibility correctly."
+    },
+    {
+      "code": "T20.4",
+      "topic": "T20",
+      "title": "Errors and outliers",
+      "description": "Identify random and systematic errors, uncertainty and outliers, and say how to deal with them."
+    },
+    {
+      "code": "T20.5",
+      "topic": "T20",
+      "title": "Calculations",
+      "description": "Calculate means, percentages, percentage change, ratios and rates."
+    },
+    {
+      "code": "T20.6",
+      "topic": "T20",
+      "title": "Tables, graphs and trends",
+      "description": "Choose and read tables and graphs, and describe trends."
+    },
+    {
+      "code": "T20.7",
+      "topic": "T20",
+      "title": "Conclusions, evidence and models",
+      "description": "Judge whether evidence supports a conclusion, and give limitations of studies and models."
+    },
+    {
+      "code": "T20.8",
+      "topic": "T20",
+      "title": "Safety",
+      "description": "Identify risks in biology investigations and ways to reduce them."
+    },
+    {
+      "code": "T20.9",
+      "topic": "T20",
+      "title": "Bioethics",
+      "description": "Apply bioethical concepts and approaches to an issue."
+    }
+  ]
+}

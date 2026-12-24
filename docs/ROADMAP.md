@@ -64,6 +64,13 @@ D. ☐ **Chemistry parts map.**
 E. ☐ **The whole app made for phones**, because that's what students will use. Bottom tab bar, main buttons under the thumb, the question near the top of the screen, nothing covering the answers, and bigger things to tap, for students, parents, mentors and the admin. Built and tried in a phone-sized browser on the real app with made-up accounts.
    Done when: Nimesh has said yes to the pull request, and a quiz, a daily review session and the parent page have been used on a real iPhone.
 
+D2. ☐ **Biology parts map** (Nimesh, 24 December: "also work on biology, ensure biology 3/4 has enough questions"). Done the same way as Chemistry; nothing is in the live database yet.
+   1. ☑ 124 parts, in our own words: `docs/drafts/biol34-parts.json`.
+   2. ☑ Every approved BIOL34 question (864) tagged with its main part and at most one more: `docs/drafts/biol34-question-parts.json`. The keys are `source_seq`, not question ids.
+   3. ☑ 268 new questions drafted (142 multiple choice, 22 number, 104 short), `source_seq` 55119 to 57044. Every topic already had enough for a quiz. Counting only questions based on neither VCAA nor Edrolo, 111 of the 124 parts had fewer than 6; with these, every part has at least 6, counting main and second parts (62 have fewer than 6 as a main part). A second Claude worked them all without the answers and every multiple-choice and number answer matched; 24 that were too close to VCAA or Edrolo-modelled ones were replaced. No teacher has checked them. The file is in the project's files, not in this public repo.
+   4. ☐ **Waiting for his yes:** load the parts, tags and 268 questions, and approve them.
+   Done when: Test Student sees the Biology map and practises a part, and every part has at least 6 of our own questions.
+
 ## Asked for by Nimesh, 24 December 2026: job H, customer support
 
 His words: help in the app and by email, all managed by Claude, so he doesn't touch it. How it runs: `docs/SUPPORT.md`.
