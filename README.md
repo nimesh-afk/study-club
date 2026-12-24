@@ -6,7 +6,7 @@ Mentors upload the curriculum and textbook, AI proposes learning objectives and 
 
 **First subject:** Year 8 Mathematics (Victorian Curriculum 2.0, Level 8). VCE Chemistry, Biology and English come later.
 
-**Access is invite-only.** There is no public sign-up, and no student data, secrets or copyrighted source documents are ever stored in this repo.
+**Students of 16 or over can join by themselves;** a parent agrees first for anyone younger. No student data, secrets or copyrighted source documents are ever stored in this repo.
 
 ## Stack
 

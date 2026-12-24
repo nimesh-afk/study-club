@@ -63,7 +63,7 @@ export default async function WelcomePage() {
         <button type="submit" className="min-h-11 underline">
           Log out
         </button>{" "}
-        and talk to a parent or carer, then the person who added you.
+        and talk to a parent or carer. They can email us.
       </form>
     </main>
   );
