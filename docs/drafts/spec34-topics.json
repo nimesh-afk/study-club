@@ -1,0 +1,254 @@
+{
+  "subject": "SPEC34",
+  "about": "Draft topics for VCE Specialist Mathematics Units 3 and 4, in Study Club's own words. Drafted by Claude on 24 December 2026. Not loaded: that needs Nimesh's yes.",
+  "topics": [
+    {
+      "code": "T01",
+      "unit": null,
+      "area_of_study": "Discrete mathematics",
+      "title": "Logic and proof",
+      "statement": "Read and write mathematical statements precisely, and prove or disprove them.",
+      "sort_order": 1,
+      "key_points": [
+        "conjectures, implications, converses, contrapositives and \"if and only if\" statements",
+        "the quantifiers \"for all\" and \"there exists\", their negations, and counterexamples",
+        "direct proof, proof by cases, proof by contrapositive and proof by contradiction"
+      ]
+    },
+    {
+      "code": "T02",
+      "unit": null,
+      "area_of_study": "Discrete mathematics",
+      "title": "Mathematical induction",
+      "statement": "Prove statements about natural numbers by mathematical induction.",
+      "sort_order": 2,
+      "key_points": [
+        "the structure of a proof by induction: base case, assumption, inductive step and conclusion",
+        "induction for sums, divisibility, inequalities and other results"
+      ]
+    },
+    {
+      "code": "T03",
+      "unit": null,
+      "area_of_study": "Functions, relations and graphs",
+      "title": "Rational functions and their graphs",
+      "statement": "Write rational functions as partial fractions and sketch graphs of quotients.",
+      "sort_order": 3,
+      "key_points": [
+        "rational functions of low degree, written as a quotient plus partial fractions",
+        "graphs of rational and other simple quotient functions: intercepts, asymptotes, stationary points and points of inflection"
+      ]
+    },
+    {
+      "code": "T04",
+      "unit": null,
+      "area_of_study": "Algebra, number and structure",
+      "title": "Complex numbers and De Moivre's theorem",
+      "statement": "Work with complex numbers in Cartesian and polar form, and use De Moivre's theorem.",
+      "sort_order": 4,
+      "key_points": [
+        "Cartesian and polar forms, modulus, argument and conjugate",
+        "products, quotients and powers in polar form, with their geometric meaning",
+        "De Moivre's theorem for integer powers",
+        "sets of points in the complex plane"
+      ]
+    },
+    {
+      "code": "T05",
+      "unit": null,
+      "area_of_study": "Algebra, number and structure",
+      "title": "Roots and polynomials over the complex numbers",
+      "statement": "Find nth roots, and factorise and solve polynomials over the complex numbers.",
+      "sort_order": 5,
+      "key_points": [
+        "nth roots of unity and of other complex numbers, and where they lie in the complex plane",
+        "factorising polynomials over the complex numbers, and how many roots a polynomial has",
+        "solving polynomial equations, using the conjugate root theorem where it applies"
+      ]
+    },
+    {
+      "code": "T06",
+      "unit": null,
+      "area_of_study": "Space and measurement",
+      "title": "Vectors in two and three dimensions",
+      "statement": "Add, scale and describe vectors, and test for linear dependence.",
+      "sort_order": 6,
+      "key_points": [
+        "adding, subtracting and scaling vectors, and position vectors",
+        "magnitude, unit vectors and components in i, j and k",
+        "linear dependence and independence, and what they mean geometrically"
+      ]
+    },
+    {
+      "code": "T07",
+      "unit": null,
+      "area_of_study": "Space and measurement",
+      "title": "Dot product, resolutes and vector proof",
+      "statement": "Use the dot product to find angles and resolutes, and to prove geometric results.",
+      "sort_order": 7,
+      "key_points": [
+        "the dot product in two and three dimensions, and the angle between vectors",
+        "scalar and vector resolutes",
+        "vector proofs of simple geometric results"
+      ]
+    },
+    {
+      "code": "T08",
+      "unit": null,
+      "area_of_study": "Space and measurement",
+      "title": "Cross product, lines and planes",
+      "statement": "Use the cross product, and find equations of lines and planes in three dimensions.",
+      "sort_order": 8,
+      "key_points": [
+        "the cross product, its direction and magnitude, and the area it gives",
+        "vector and parametric equations of a line",
+        "vector, parametric and Cartesian equations of a plane, using a normal vector",
+        "intersections, angles and distances with lines and planes"
+      ]
+    },
+    {
+      "code": "T09",
+      "unit": null,
+      "area_of_study": "Space and measurement",
+      "title": "Vector functions and motion along a curve",
+      "statement": "Use vectors that depend on time to describe the path and motion of particles.",
+      "sort_order": 9,
+      "key_points": [
+        "vector and parametric equations of curves, and their Cartesian equations",
+        "whether paths cross and whether particles meet",
+        "differentiating and antidifferentiating vector functions to find velocity, speed, acceleration and position"
+      ]
+    },
+    {
+      "code": "T10",
+      "unit": null,
+      "area_of_study": "Calculus",
+      "title": "Derivatives, concavity and inverse circular functions",
+      "statement": "Differentiate inverse circular functions and use second derivatives to describe graphs.",
+      "sort_order": 10,
+      "key_points": [
+        "derivatives of inverse sine, cosine and tangent functions",
+        "second derivatives, concavity and points of inflection",
+        "how the graphs of f, f′ and f″ are linked"
+      ]
+    },
+    {
+      "code": "T11",
+      "unit": null,
+      "area_of_study": "Calculus",
+      "title": "Implicit differentiation and related rates",
+      "statement": "Differentiate relations implicitly and connect rates of change with the chain rule.",
+      "sort_order": 11,
+      "key_points": [
+        "implicit differentiation of relations, including tangents and normals",
+        "related rates of change"
+      ]
+    },
+    {
+      "code": "T12",
+      "unit": null,
+      "area_of_study": "Calculus",
+      "title": "Techniques of antidifferentiation",
+      "statement": "Choose and use a technique to antidifferentiate a function.",
+      "sort_order": 12,
+      "key_points": [
+        "antiderivatives that give logarithms and inverse circular functions",
+        "substitution, trigonometric identities, partial fractions and integration by parts",
+        "how the graph of a function is linked to the graphs of its antiderivatives"
+      ]
+    },
+    {
+      "code": "T13",
+      "unit": null,
+      "area_of_study": "Calculus",
+      "title": "Areas, volumes, arc length and surface area",
+      "statement": "Use definite integrals to measure regions, solids, curves and surfaces.",
+      "sort_order": 13,
+      "key_points": [
+        "areas of regions bounded by curves",
+        "volumes of solids of revolution about either axis",
+        "lengths of curves, including curves given by parametric equations",
+        "surface areas of solids of revolution"
+      ]
+    },
+    {
+      "code": "T14",
+      "unit": null,
+      "area_of_study": "Calculus",
+      "title": "Differential equations",
+      "statement": "Set up, check and solve first and second order differential equations.",
+      "sort_order": 14,
+      "key_points": [
+        "setting up differential equations from descriptions of rates",
+        "checking that a function is a solution",
+        "solving separable equations and equations of the form d²y/dx² = f(x)",
+        "the logistic differential equation"
+      ]
+    },
+    {
+      "code": "T15",
+      "unit": null,
+      "area_of_study": "Calculus",
+      "title": "Slope fields and Euler's method",
+      "statement": "Picture and approximate solutions of differential equations.",
+      "sort_order": 15,
+      "key_points": [
+        "slope (direction) fields and the solution curves that follow them",
+        "Euler's method for approximate solutions"
+      ]
+    },
+    {
+      "code": "T16",
+      "unit": null,
+      "area_of_study": "Calculus",
+      "title": "Motion in a straight line",
+      "statement": "Use calculus to analyse motion in a straight line.",
+      "sort_order": 16,
+      "key_points": [
+        "position, velocity, speed, acceleration and distance for motion in a line, including from velocity–time graphs",
+        "the forms of acceleration dv/dt, v dv/dx and d(½v²)/dx",
+        "differential equations for motion"
+      ]
+    },
+    {
+      "code": "T17",
+      "unit": null,
+      "area_of_study": "Data analysis, probability and statistics",
+      "title": "Combining random variables",
+      "statement": "Find the mean, variance and distribution of combinations of random variables.",
+      "sort_order": 17,
+      "key_points": [
+        "means and variances of sums and linear combinations of independent random variables",
+        "sums of identically distributed variables compared with multiples of one variable",
+        "linear combinations of independent normal random variables"
+      ]
+    },
+    {
+      "code": "T18",
+      "unit": null,
+      "area_of_study": "Data analysis, probability and statistics",
+      "title": "Sample means and confidence intervals",
+      "statement": "Use the distribution of the sample mean to estimate a population mean.",
+      "sort_order": 18,
+      "key_points": [
+        "the sample mean as a random variable with mean μ and standard deviation σ/√n",
+        "the sample mean being normal, or close to normal for large samples",
+        "approximate confidence intervals for a population mean, and what the level of confidence means"
+      ]
+    },
+    {
+      "code": "T19",
+      "unit": null,
+      "area_of_study": "Data analysis, probability and statistics",
+      "title": "Hypothesis testing for a mean",
+      "statement": "Test a claim about a population mean and interpret the result.",
+      "sort_order": 19,
+      "key_points": [
+        "null and alternative hypotheses, for one-tailed and two-tailed tests",
+        "p values and levels of significance",
+        "deciding on a claim about a mean, and explaining the result in context",
+        "type I and type II errors as conditional probabilities"
+      ]
+    }
+  ]
+}

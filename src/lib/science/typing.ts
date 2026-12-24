@@ -29,12 +29,35 @@ const MATHS: SymbolKey[] = [
   { label: "∞", insert: "∞", name: "infinity" },
 ];
 
+const PHYSICS: SymbolKey[] = [
+  { label: "xⁿ", insert: "^", name: "power" },
+  { label: "×10ⁿ", insert: " × 10^", name: "times ten to the power" },
+  { label: "√", insert: "√(", name: "square root" },
+  { label: "Δ", insert: "Δ", name: "delta" },
+  { label: "λ", insert: "λ", name: "lambda, wavelength" },
+  { label: "γ", insert: "γ", name: "gamma, Lorentz factor" },
+  { label: "θ", insert: "θ", name: "theta, angle" },
+  { label: "Φ", insert: "Φ", name: "capital phi, magnetic flux" },
+  { label: "φ", insert: "φ", name: "phi, work function" },
+  { label: "°", insert: "°", name: "degrees" },
+];
+
+// The vector and proof work in Specialist needs a few more than Methods.
+const SPECIALIST: SymbolKey[] = [
+  ...MATHS,
+  { label: "θ", insert: "θ", name: "theta, angle" },
+  { label: "·", insert: " · ", name: "dot product" },
+  { label: "≠", insert: " ≠ ", name: "not equal to" },
+];
+
 export type SymbolHelp = { keys: SymbolKey[]; tip: string };
 
 const HELP: Record<string, SymbolHelp> = {
   CHEM34: { keys: CHEMISTRY, tip: "Type formulas normally, like H2O. For a charge use xⁿ, like SO4^2-." },
   METH34: { keys: MATHS, tip: "For a longer power use brackets, like e^(2x)." },
   GENM34: { keys: MATHS, tip: "For a longer power use brackets, like 1.05^(n+1)." },
+  SPEC34: { keys: SPECIALIST, tip: "For a longer power use brackets, like e^(2x). Type vectors like 2i - j + 3k." },
+  PHYS34: { keys: PHYSICS, tip: "For a power use xⁿ, like 3.0 × 10^8 or m s^-1." },
 };
 
 // Null for subjects whose answers are words.

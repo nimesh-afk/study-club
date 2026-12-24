@@ -1,0 +1,570 @@
+{
+  "subject": "SPEC34",
+  "about": "Draft parts (skills) for VCE Specialist Mathematics Units 3 and 4, in Study Club's own words. Each part belongs to one topic (spec34-topics.json) and is small enough to be tested by a few questions. Drafted by Claude on 24 December 2026. Not loaded: that needs Nimesh's yes.",
+  "parts": [
+    {
+      "code": "T01.1",
+      "topic": "T01",
+      "title": "Implication, converse and contrapositive",
+      "description": "Write the converse and contrapositive of a statement, and know which one is equivalent to it."
+    },
+    {
+      "code": "T01.2",
+      "topic": "T01",
+      "title": "Quantifiers and negation",
+      "description": "Use \"for all\" and \"there exists\", and write the negation of a statement."
+    },
+    {
+      "code": "T01.3",
+      "topic": "T01",
+      "title": "Counterexamples",
+      "description": "Disprove a statement by finding a counterexample."
+    },
+    {
+      "code": "T01.4",
+      "topic": "T01",
+      "title": "Direct proof and proof by cases",
+      "description": "Prove number and algebra results directly or by splitting into cases."
+    },
+    {
+      "code": "T01.5",
+      "topic": "T01",
+      "title": "Contrapositive and contradiction",
+      "description": "Choose and carry out a proof by contrapositive or by contradiction."
+    },
+    {
+      "code": "T02.1",
+      "topic": "T02",
+      "title": "How induction works",
+      "description": "Explain the role of each step, and spot a faulty induction proof."
+    },
+    {
+      "code": "T02.2",
+      "topic": "T02",
+      "title": "Sums and products",
+      "description": "Prove a formula for a sum or product by induction."
+    },
+    {
+      "code": "T02.3",
+      "topic": "T02",
+      "title": "Divisibility",
+      "description": "Prove a divisibility result by induction."
+    },
+    {
+      "code": "T02.4",
+      "topic": "T02",
+      "title": "Inequalities, recurrences and derivatives",
+      "description": "Use induction for inequalities, recurrence relations and repeated derivatives."
+    },
+    {
+      "code": "T03.1",
+      "topic": "T03",
+      "title": "Partial fractions",
+      "description": "Split a rational function into partial fractions with linear, repeated or quadratic factors."
+    },
+    {
+      "code": "T03.2",
+      "topic": "T03",
+      "title": "Asymptotes",
+      "description": "Find vertical, horizontal and oblique asymptotes."
+    },
+    {
+      "code": "T03.3",
+      "topic": "T03",
+      "title": "Stationary points and range",
+      "description": "Find and classify stationary points of a quotient function, and use them to find its range."
+    },
+    {
+      "code": "T03.4",
+      "topic": "T03",
+      "title": "Sketching and reading graphs",
+      "description": "Match a quotient function with its graph using intercepts, asymptotes and end behaviour."
+    },
+    {
+      "code": "T03.5",
+      "topic": "T03",
+      "title": "Graphs with parameters",
+      "description": "Find how many asymptotes or stationary points a graph has as a parameter changes."
+    },
+    {
+      "code": "T04.1",
+      "topic": "T04",
+      "title": "Cartesian form",
+      "description": "Add, multiply and divide complex numbers, and use the conjugate."
+    },
+    {
+      "code": "T04.2",
+      "topic": "T04",
+      "title": "Modulus, argument and polar form",
+      "description": "Change between Cartesian and polar form, using the principal argument."
+    },
+    {
+      "code": "T04.3",
+      "topic": "T04",
+      "title": "Multiplying and dividing in polar form",
+      "description": "Multiply and divide in polar form, and describe the result as a turn and a stretch."
+    },
+    {
+      "code": "T04.4",
+      "topic": "T04",
+      "title": "De Moivre's theorem",
+      "description": "Use De Moivre's theorem to find powers and prove identities."
+    },
+    {
+      "code": "T04.5",
+      "topic": "T04",
+      "title": "Lines, circles and rays",
+      "description": "Describe sets of points in the complex plane given by an equation."
+    },
+    {
+      "code": "T05.1",
+      "topic": "T05",
+      "title": "Roots of complex numbers",
+      "description": "Find all the nth roots of a complex number in polar or Cartesian form."
+    },
+    {
+      "code": "T05.2",
+      "topic": "T05",
+      "title": "Roots of unity and geometry",
+      "description": "Use the even spacing of nth roots around a circle, and their sum."
+    },
+    {
+      "code": "T05.3",
+      "topic": "T05",
+      "title": "Quadratics over the complex numbers",
+      "description": "Solve and factorise quadratics with real or complex coefficients."
+    },
+    {
+      "code": "T05.4",
+      "topic": "T05",
+      "title": "Conjugate root theorem",
+      "description": "Use conjugate pairs to find roots or coefficients when the coefficients are real."
+    },
+    {
+      "code": "T05.5",
+      "topic": "T05",
+      "title": "Factorising and solving polynomials",
+      "description": "Factorise and solve cubics, quartics and equations that reduce to quadratics."
+    },
+    {
+      "code": "T06.1",
+      "topic": "T06",
+      "title": "Position vectors and vector sums",
+      "description": "Write vectors between points, and find midpoints and points that divide a line segment."
+    },
+    {
+      "code": "T06.2",
+      "topic": "T06",
+      "title": "Magnitude and unit vectors",
+      "description": "Find a magnitude, a unit vector, or a vector of a given length."
+    },
+    {
+      "code": "T06.3",
+      "topic": "T06",
+      "title": "Components and direction",
+      "description": "Resolve a vector into components, and find the angles it makes with the axes."
+    },
+    {
+      "code": "T06.4",
+      "topic": "T06",
+      "title": "Parallel vectors and collinear points",
+      "description": "Test for parallel vectors and for points on one line."
+    },
+    {
+      "code": "T06.5",
+      "topic": "T06",
+      "title": "Linear dependence",
+      "description": "Decide whether two or three vectors are linearly dependent, and find a value that makes them so."
+    },
+    {
+      "code": "T07.1",
+      "topic": "T07",
+      "title": "Dot product and angles",
+      "description": "Calculate a dot product, and use it to find an angle."
+    },
+    {
+      "code": "T07.2",
+      "topic": "T07",
+      "title": "Perpendicular vectors",
+      "description": "Use a zero dot product to test for right angles and find unknown values."
+    },
+    {
+      "code": "T07.3",
+      "topic": "T07",
+      "title": "Scalar and vector resolutes",
+      "description": "Find the resolute of one vector in the direction of another."
+    },
+    {
+      "code": "T07.4",
+      "topic": "T07",
+      "title": "Perpendicular resolutes and distance",
+      "description": "Find the part of a vector at right angles to another, and use it to find a shortest distance."
+    },
+    {
+      "code": "T07.5",
+      "topic": "T07",
+      "title": "Vector proofs",
+      "description": "Use vectors to prove results about triangles, quadrilaterals and circles."
+    },
+    {
+      "code": "T08.1",
+      "topic": "T08",
+      "title": "Cross product",
+      "description": "Calculate a cross product and use its properties."
+    },
+    {
+      "code": "T08.2",
+      "topic": "T08",
+      "title": "Areas with the cross product",
+      "description": "Find areas of triangles and parallelograms."
+    },
+    {
+      "code": "T08.3",
+      "topic": "T08",
+      "title": "Equations of lines",
+      "description": "Write and use vector and parametric equations of a line, including where two lines meet."
+    },
+    {
+      "code": "T08.4",
+      "topic": "T08",
+      "title": "Equations of planes",
+      "description": "Find the equation of a plane from a normal, three points or other information."
+    },
+    {
+      "code": "T08.5",
+      "topic": "T08",
+      "title": "Lines and planes together",
+      "description": "Find where a line meets a plane, and angles between lines and planes."
+    },
+    {
+      "code": "T08.6",
+      "topic": "T08",
+      "title": "Distances",
+      "description": "Find the distance from a point to a plane or line, or between parallel planes or skew lines."
+    },
+    {
+      "code": "T09.1",
+      "topic": "T09",
+      "title": "Paths from vector functions",
+      "description": "Find the Cartesian equation, domain and direction of a path."
+    },
+    {
+      "code": "T09.2",
+      "topic": "T09",
+      "title": "Crossing paths and collisions",
+      "description": "Decide whether two paths cross and whether two particles are there at the same time."
+    },
+    {
+      "code": "T09.3",
+      "topic": "T09",
+      "title": "Velocity, speed and acceleration",
+      "description": "Differentiate a position vector to find velocity, speed and acceleration."
+    },
+    {
+      "code": "T09.4",
+      "topic": "T09",
+      "title": "From acceleration to position",
+      "description": "Antidifferentiate a vector function using known conditions."
+    },
+    {
+      "code": "T09.5",
+      "topic": "T09",
+      "title": "Angles, distance and extreme values",
+      "description": "Find angles between vectors in motion, distance along a path, and greatest or least speed."
+    },
+    {
+      "code": "T10.1",
+      "topic": "T10",
+      "title": "Inverse circular functions",
+      "description": "Find domains, ranges and exact values of inverse circular functions."
+    },
+    {
+      "code": "T10.2",
+      "topic": "T10",
+      "title": "Derivatives of inverse circular functions",
+      "description": "Differentiate sin⁻¹, cos⁻¹ and tan⁻¹ of a function."
+    },
+    {
+      "code": "T10.3",
+      "topic": "T10",
+      "title": "Second derivatives",
+      "description": "Find a second derivative, and use it to classify a stationary point."
+    },
+    {
+      "code": "T10.4",
+      "topic": "T10",
+      "title": "Concavity and points of inflection",
+      "description": "Find where a graph is concave up or down, and its points of inflection."
+    },
+    {
+      "code": "T10.5",
+      "topic": "T10",
+      "title": "Linking f, f′ and f″",
+      "description": "Use the graph or sign of one of f, f′ and f″ to describe the others."
+    },
+    {
+      "code": "T11.1",
+      "topic": "T11",
+      "title": "Implicit differentiation",
+      "description": "Find dy/dx for a relation in x and y."
+    },
+    {
+      "code": "T11.2",
+      "topic": "T11",
+      "title": "Tangents and normals to relations",
+      "description": "Find gradients, tangents, normals and special points on a relation."
+    },
+    {
+      "code": "T11.3",
+      "topic": "T11",
+      "title": "Setting up related rates",
+      "description": "Use the chain rule to link two rates of change."
+    },
+    {
+      "code": "T11.4",
+      "topic": "T11",
+      "title": "Related rates in context",
+      "description": "Solve related rates problems with cones, ladders, angles and other shapes."
+    },
+    {
+      "code": "T12.1",
+      "topic": "T12",
+      "title": "Logarithms and inverse circular forms",
+      "description": "Antidifferentiate functions that lead to logₑ|x|, sin⁻¹, cos⁻¹ and tan⁻¹."
+    },
+    {
+      "code": "T12.2",
+      "topic": "T12",
+      "title": "Substitution",
+      "description": "Use a substitution, including changing the terminals of a definite integral."
+    },
+    {
+      "code": "T12.3",
+      "topic": "T12",
+      "title": "Trigonometric identities",
+      "description": "Use identities to antidifferentiate powers and products of circular functions."
+    },
+    {
+      "code": "T12.4",
+      "topic": "T12",
+      "title": "Partial fractions",
+      "description": "Antidifferentiate a rational function using partial fractions."
+    },
+    {
+      "code": "T12.5",
+      "topic": "T12",
+      "title": "Integration by parts",
+      "description": "Use integration by parts, once or twice."
+    },
+    {
+      "code": "T12.6",
+      "topic": "T12",
+      "title": "Graphs of antiderivatives",
+      "description": "Match a graph with the graph of its antiderivative, and use the constant of integration."
+    },
+    {
+      "code": "T13.1",
+      "topic": "T13",
+      "title": "Areas between curves",
+      "description": "Find areas bounded by curves, including integrating along the y-axis."
+    },
+    {
+      "code": "T13.2",
+      "topic": "T13",
+      "title": "Volumes about the x-axis",
+      "description": "Find volumes made by turning a region about the x-axis."
+    },
+    {
+      "code": "T13.3",
+      "topic": "T13",
+      "title": "Volumes about the y-axis",
+      "description": "Find volumes made by turning a region about the y-axis."
+    },
+    {
+      "code": "T13.4",
+      "topic": "T13",
+      "title": "Arc length",
+      "description": "Find the length of a curve in Cartesian or parametric form."
+    },
+    {
+      "code": "T13.5",
+      "topic": "T13",
+      "title": "Surface area of revolution",
+      "description": "Set up and find the surface area made by turning a curve about an axis."
+    },
+    {
+      "code": "T14.1",
+      "topic": "T14",
+      "title": "Setting up differential equations",
+      "description": "Turn a description of a rate into a differential equation, including mixing problems."
+    },
+    {
+      "code": "T14.2",
+      "topic": "T14",
+      "title": "Checking solutions",
+      "description": "Show that a function satisfies a differential equation, or find a constant so that it does."
+    },
+    {
+      "code": "T14.3",
+      "topic": "T14",
+      "title": "Direct antidifferentiation",
+      "description": "Solve dy/dx = f(x), d²y/dx² = f(x) and dy/dx = g(y)."
+    },
+    {
+      "code": "T14.4",
+      "topic": "T14",
+      "title": "Separating variables",
+      "description": "Solve separable differential equations with a given condition."
+    },
+    {
+      "code": "T14.5",
+      "topic": "T14",
+      "title": "The logistic equation",
+      "description": "Use and interpret the logistic model, including its limit and fastest growth."
+    },
+    {
+      "code": "T14.6",
+      "topic": "T14",
+      "title": "Growth, cooling and mixing models",
+      "description": "Solve and interpret models for decay, cooling and mixing."
+    },
+    {
+      "code": "T15.1",
+      "topic": "T15",
+      "title": "Reading slope fields",
+      "description": "Match a slope field with its differential equation."
+    },
+    {
+      "code": "T15.2",
+      "topic": "T15",
+      "title": "Solution curves on a slope field",
+      "description": "Follow a slope field to describe a solution, including where its gradient is zero."
+    },
+    {
+      "code": "T15.3",
+      "topic": "T15",
+      "title": "Euler's method",
+      "description": "Use Euler's method to approximate a value of a solution."
+    },
+    {
+      "code": "T15.4",
+      "topic": "T15",
+      "title": "How good is the estimate?",
+      "description": "Decide whether Euler's method gives a value that is too big or too small, and how step size matters."
+    },
+    {
+      "code": "T16.1",
+      "topic": "T16",
+      "title": "Position, velocity and distance",
+      "description": "Find displacement and distance travelled, and tell them apart."
+    },
+    {
+      "code": "T16.2",
+      "topic": "T16",
+      "title": "Velocity–time graphs",
+      "description": "Use gradients and areas of a velocity–time graph."
+    },
+    {
+      "code": "T16.3",
+      "topic": "T16",
+      "title": "Constant acceleration",
+      "description": "Solve problems with constant acceleration, including vertical motion."
+    },
+    {
+      "code": "T16.4",
+      "topic": "T16",
+      "title": "Acceleration that depends on time",
+      "description": "Antidifferentiate acceleration given as a function of time."
+    },
+    {
+      "code": "T16.5",
+      "topic": "T16",
+      "title": "Acceleration that depends on position or velocity",
+      "description": "Choose the right form of acceleration and solve for velocity, position or time."
+    },
+    {
+      "code": "T17.1",
+      "topic": "T17",
+      "title": "Mean and variance of aX + b",
+      "description": "Find the mean, variance and standard deviation of a linear change of one variable."
+    },
+    {
+      "code": "T17.2",
+      "topic": "T17",
+      "title": "Combining independent variables",
+      "description": "Find the mean and variance of aX + bY."
+    },
+    {
+      "code": "T17.3",
+      "topic": "T17",
+      "title": "Sums and multiples",
+      "description": "Tell apart the sum of n independent copies of X and the single variable nX."
+    },
+    {
+      "code": "T17.4",
+      "topic": "T17",
+      "title": "Combining normal variables",
+      "description": "Find probabilities for sums and differences of independent normal variables."
+    },
+    {
+      "code": "T18.1",
+      "topic": "T18",
+      "title": "Distribution of the sample mean",
+      "description": "Find the mean and standard deviation of the sample mean, and explain its shape."
+    },
+    {
+      "code": "T18.2",
+      "topic": "T18",
+      "title": "Probabilities for the sample mean",
+      "description": "Find probabilities about a sample mean, or a sample size."
+    },
+    {
+      "code": "T18.3",
+      "topic": "T18",
+      "title": "Finding a confidence interval",
+      "description": "Calculate an approximate confidence interval for a mean."
+    },
+    {
+      "code": "T18.4",
+      "topic": "T18",
+      "title": "Width and sample size",
+      "description": "Link the width of an interval to the confidence level and sample size."
+    },
+    {
+      "code": "T18.5",
+      "topic": "T18",
+      "title": "What a confidence interval means",
+      "description": "Interpret a level of confidence correctly."
+    },
+    {
+      "code": "T19.1",
+      "topic": "T19",
+      "title": "Writing hypotheses",
+      "description": "Write H₀ and H₁ for a one-tailed or two-tailed test."
+    },
+    {
+      "code": "T19.2",
+      "topic": "T19",
+      "title": "Finding a p value",
+      "description": "Calculate the p value for a sample mean."
+    },
+    {
+      "code": "T19.3",
+      "topic": "T19",
+      "title": "Making and explaining a decision",
+      "description": "Compare a p value with the level of significance, and give a conclusion in context."
+    },
+    {
+      "code": "T19.4",
+      "topic": "T19",
+      "title": "Critical values",
+      "description": "Find the sample means that lead to rejecting H₀."
+    },
+    {
+      "code": "T19.5",
+      "topic": "T19",
+      "title": "Type I and type II errors",
+      "description": "Describe and calculate the chance of each type of error."
+    }
+  ]
+}

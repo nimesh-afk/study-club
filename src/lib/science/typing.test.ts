@@ -28,6 +28,8 @@ test("what students type looks like the real equation", () => {
     ["CH3COO- + H3O+", "CH{3}COO<−> + H{3}O<+>"],
     ["CH3-CH3 and R-CH3", "CH{3}-CH{3} and R-CH{3}"],
     ["e^(2x) - 3", "e<2x> - 3"],
+    ["2i - j + 3k", "2i - j + 3k"],
+    ["v = 3.0 × 10^8 m s^-1", "v = 3.0 × 10<8> m s<−1>"],
   ];
   for (const [typed, seen] of cases) assert.equal(preview(typed), seen, typed);
 });
@@ -40,5 +42,7 @@ test("ordinary sentences don't change", () => {
 test("symbol keys only where answers use symbols", () => {
   assert.ok(symbolHelp("CHEM34"));
   assert.ok(symbolHelp("METH34"));
+  assert.ok(symbolHelp("SPEC34"));
+  assert.ok(symbolHelp("PHYS34"));
   assert.equal(symbolHelp("PSYC34"), null);
 });

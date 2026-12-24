@@ -1,0 +1,624 @@
+{
+  "subject": "PHYS34",
+  "about": "Draft parts (skills) for VCE Physics Units 3 and 4, in Study Club's own words. Each part belongs to one topic (phys34-topics.json) and is small enough to be tested by a few questions. Drafted by Claude on 24 December 2026. Not loaded: that needs Nimesh's yes.",
+  "parts": [
+    {
+      "code": "T01.1",
+      "topic": "T01",
+      "title": "Newton's three laws",
+      "description": "State each of Newton's laws and use it to explain what an object does."
+    },
+    {
+      "code": "T01.2",
+      "topic": "T01",
+      "title": "Action and reaction pairs",
+      "description": "Pick out the two forces in a Newton's third law pair, and tell them apart from forces that just balance."
+    },
+    {
+      "code": "T01.3",
+      "topic": "T01",
+      "title": "Adding and resolving forces",
+      "description": "Find a net force in two dimensions using components, and use it to find acceleration."
+    },
+    {
+      "code": "T01.4",
+      "topic": "T01",
+      "title": "Objects on slopes",
+      "description": "Use components along and at right angles to a slope to find forces and acceleration."
+    },
+    {
+      "code": "T01.5",
+      "topic": "T01",
+      "title": "Connected objects",
+      "description": "Find the acceleration of joined objects and the force between them."
+    },
+    {
+      "code": "T02.1",
+      "topic": "T02",
+      "title": "Speed, period and acceleration",
+      "description": "Use v = 2πr/T and a = v²/r = 4π²r/T² for an object going round at a steady speed."
+    },
+    {
+      "code": "T02.2",
+      "topic": "T02",
+      "title": "Net force towards the centre",
+      "description": "Explain why a steady speed round a circle still needs a net force, and give its direction and size."
+    },
+    {
+      "code": "T02.3",
+      "topic": "T02",
+      "title": "Flat curves",
+      "description": "Work with friction as the force that turns a vehicle on a flat road."
+    },
+    {
+      "code": "T02.4",
+      "topic": "T02",
+      "title": "Object on a string",
+      "description": "Resolve the tension for an object moving in a horizontal circle, including a conical pendulum."
+    },
+    {
+      "code": "T02.5",
+      "topic": "T02",
+      "title": "Banked tracks",
+      "description": "Explain why tracks are banked, and use tan θ = v²/(rg) to find the design speed or angle."
+    },
+    {
+      "code": "T03.1",
+      "topic": "T03",
+      "title": "Forces at the bottom",
+      "description": "Find the normal force or tension at the lowest point of a vertical circle."
+    },
+    {
+      "code": "T03.2",
+      "topic": "T03",
+      "title": "Forces at the top",
+      "description": "Find the normal force or tension at the highest point, on the inside of a loop or over a hill."
+    },
+    {
+      "code": "T03.3",
+      "topic": "T03",
+      "title": "Losing contact",
+      "description": "Find the speed at which the normal force or tension is zero, and explain feeling weightless."
+    },
+    {
+      "code": "T03.4",
+      "topic": "T03",
+      "title": "Energy between top and bottom",
+      "description": "Use conservation of energy to link speeds at the top and bottom, then find the forces."
+    },
+    {
+      "code": "T04.1",
+      "topic": "T04",
+      "title": "Separating the two directions",
+      "description": "Explain why horizontal and vertical motion are treated separately, and split a velocity into components."
+    },
+    {
+      "code": "T04.2",
+      "topic": "T04",
+      "title": "Horizontal launches",
+      "description": "Find the time, range and landing velocity of an object launched horizontally."
+    },
+    {
+      "code": "T04.3",
+      "topic": "T04",
+      "title": "Launches at an angle",
+      "description": "Find the greatest height, time of flight and range of an object launched at an angle."
+    },
+    {
+      "code": "T04.4",
+      "topic": "T04",
+      "title": "Different launch and landing heights",
+      "description": "Solve projectile problems that start and finish at different heights."
+    },
+    {
+      "code": "T04.5",
+      "topic": "T04",
+      "title": "Air resistance",
+      "description": "Describe how air resistance changes the height, range and shape of the path."
+    },
+    {
+      "code": "T05.1",
+      "topic": "T05",
+      "title": "Impulse and change in momentum",
+      "description": "Use FΔt = mΔv, taking direction into account."
+    },
+    {
+      "code": "T05.2",
+      "topic": "T05",
+      "title": "Force–time graphs and safety",
+      "description": "Use the area under a force–time graph, and explain how a longer stopping time lowers the force."
+    },
+    {
+      "code": "T05.3",
+      "topic": "T05",
+      "title": "Conservation of momentum",
+      "description": "Find velocities or masses in collisions and explosions along a line."
+    },
+    {
+      "code": "T05.4",
+      "topic": "T05",
+      "title": "Elastic or inelastic",
+      "description": "Compare total kinetic energy before and after to decide whether a collision is elastic."
+    },
+    {
+      "code": "T06.1",
+      "topic": "T06",
+      "title": "Work done by a force",
+      "description": "Find work from force and displacement, or from the area under a graph in one dimension."
+    },
+    {
+      "code": "T06.2",
+      "topic": "T06",
+      "title": "Kinetic and gravitational energy",
+      "description": "Use ½mv² and mgΔh, and link work to a change in kinetic energy."
+    },
+    {
+      "code": "T06.3",
+      "topic": "T06",
+      "title": "Springs and Hooke's law",
+      "description": "Use F = kΔx and ½k(Δx)², including from a force–extension graph."
+    },
+    {
+      "code": "T06.4",
+      "topic": "T06",
+      "title": "Conservation of energy",
+      "description": "Solve problems where energy moves between kinetic, gravitational and elastic forms."
+    },
+    {
+      "code": "T06.5",
+      "topic": "T06",
+      "title": "Energy dissipated",
+      "description": "Account for energy transferred by friction or drag, and find the force or distance involved."
+    },
+    {
+      "code": "T07.1",
+      "topic": "T07",
+      "title": "The field model",
+      "description": "Describe the shape and direction of gravitational fields, and compare uniform with non-uniform fields."
+    },
+    {
+      "code": "T07.2",
+      "topic": "T07",
+      "title": "Gravitational force",
+      "description": "Use F = GMm/r², measuring distance from centre to centre."
+    },
+    {
+      "code": "T07.3",
+      "topic": "T07",
+      "title": "Gravitational field strength",
+      "description": "Use g = GM/r² at a surface or above it."
+    },
+    {
+      "code": "T07.4",
+      "topic": "T07",
+      "title": "Inverse square reasoning",
+      "description": "Use ratios to see how force or field changes with distance or mass."
+    },
+    {
+      "code": "T07.5",
+      "topic": "T07",
+      "title": "Energy from graphs",
+      "description": "Find energy changes from the area under a force–distance or field–distance graph."
+    },
+    {
+      "code": "T08.1",
+      "topic": "T08",
+      "title": "Gravity as the net force",
+      "description": "Explain why a satellite keeps moving in a circle, and why its speed stays constant."
+    },
+    {
+      "code": "T08.2",
+      "topic": "T08",
+      "title": "Orbital speed and acceleration",
+      "description": "Use GM/r² = v²/r to find speed, radius or acceleration."
+    },
+    {
+      "code": "T08.3",
+      "topic": "T08",
+      "title": "Orbital period",
+      "description": "Use r³/T² = GM/(4π²) to find a period, radius or central mass."
+    },
+    {
+      "code": "T08.4",
+      "topic": "T08",
+      "title": "Comparing orbits",
+      "description": "Use r³/T² to compare satellites of the same planet, including geostationary orbits."
+    },
+    {
+      "code": "T08.5",
+      "topic": "T08",
+      "title": "Weightlessness in orbit",
+      "description": "Explain why the normal force on an astronaut is zero although gravity is not."
+    },
+    {
+      "code": "T09.1",
+      "topic": "T09",
+      "title": "Drawing electric fields",
+      "description": "Describe the field around one or two charges and between charged plates."
+    },
+    {
+      "code": "T09.2",
+      "topic": "T09",
+      "title": "Point charges",
+      "description": "Use E = kQ/r² and F = kq₁q₂/r²."
+    },
+    {
+      "code": "T09.3",
+      "topic": "T09",
+      "title": "Uniform fields between plates",
+      "description": "Use E = V/d and F = qE."
+    },
+    {
+      "code": "T09.4",
+      "topic": "T09",
+      "title": "Accelerating charges",
+      "description": "Use W = qV = ½mv² to find the speed or energy a charge gains."
+    },
+    {
+      "code": "T09.5",
+      "topic": "T09",
+      "title": "Charges moving across a field",
+      "description": "Describe and calculate the path of a charge that enters a uniform field sideways."
+    },
+    {
+      "code": "T09.6",
+      "topic": "T09",
+      "title": "Comparing the three fields",
+      "description": "Compare gravitational, electric and magnetic fields by source, direction and dependence on distance."
+    },
+    {
+      "code": "T10.1",
+      "topic": "T10",
+      "title": "Drawing magnetic fields",
+      "description": "Describe the fields of magnets, straight wires, loops and solenoids, including direction."
+    },
+    {
+      "code": "T10.2",
+      "topic": "T10",
+      "title": "Force on a moving charge",
+      "description": "Use F = qvB, and know when the force is zero."
+    },
+    {
+      "code": "T10.3",
+      "topic": "T10",
+      "title": "Direction of the force",
+      "description": "Use a right-hand rule for positive charges, and reverse it for negative ones."
+    },
+    {
+      "code": "T10.4",
+      "topic": "T10",
+      "title": "Circular paths",
+      "description": "Use r = mv/(qB) and explain why the speed doesn't change."
+    },
+    {
+      "code": "T10.5",
+      "topic": "T10",
+      "title": "Particle accelerators",
+      "description": "Explain what electric and magnetic fields each do in an accelerator, and combine the two steps."
+    },
+    {
+      "code": "T11.1",
+      "topic": "T11",
+      "title": "Force on a wire",
+      "description": "Use F = nIlB, including when the wire is parallel to the field."
+    },
+    {
+      "code": "T11.2",
+      "topic": "T11",
+      "title": "Direction of the force on a wire",
+      "description": "Work out the direction of the force on a current in a magnetic field."
+    },
+    {
+      "code": "T11.3",
+      "topic": "T11",
+      "title": "How a DC motor turns",
+      "description": "Explain the forces on each side of the coil as it turns."
+    },
+    {
+      "code": "T11.4",
+      "topic": "T11",
+      "title": "The split ring commutator",
+      "description": "Explain when and why the commutator reverses the current in the coil."
+    },
+    {
+      "code": "T11.5",
+      "topic": "T11",
+      "title": "Changing the torque",
+      "description": "Predict how current, field strength, number of loops and coil size affect the turning effect."
+    },
+    {
+      "code": "T12.1",
+      "topic": "T12",
+      "title": "Magnetic flux",
+      "description": "Use Φ = BA for a field at right angles to a loop, and know when the flux is zero."
+    },
+    {
+      "code": "T12.2",
+      "topic": "T12",
+      "title": "Size of the induced emf",
+      "description": "Use ε = −NΔΦ/Δt to find an average emf, time, flux change or number of loops."
+    },
+    {
+      "code": "T12.3",
+      "topic": "T12",
+      "title": "Direction of the induced current",
+      "description": "Use Lenz's law to find which way an induced current flows."
+    },
+    {
+      "code": "T12.4",
+      "topic": "T12",
+      "title": "Flux and emf graphs",
+      "description": "Link the gradient of a flux–time graph to the emf–time graph."
+    },
+    {
+      "code": "T12.5",
+      "topic": "T12",
+      "title": "Moving loops and magnets",
+      "description": "Explain when a loop or magnet that moves will induce an emf, and what makes it bigger."
+    },
+    {
+      "code": "T13.1",
+      "topic": "T13",
+      "title": "A coil turning in a field",
+      "description": "Explain how flux and emf change through one turn, and when each is greatest."
+    },
+    {
+      "code": "T13.2",
+      "topic": "T13",
+      "title": "Slip rings and split rings",
+      "description": "Compare the output of an alternator with slip rings and a DC generator with a split ring commutator."
+    },
+    {
+      "code": "T13.3",
+      "topic": "T13",
+      "title": "Changing the output",
+      "description": "Predict how speed, field, area and number of loops change the peak emf and the frequency."
+    },
+    {
+      "code": "T13.4",
+      "topic": "T13",
+      "title": "Photovoltaic cells and inverters",
+      "description": "Describe how solar cells supply DC, and why an inverter is used."
+    },
+    {
+      "code": "T14.1",
+      "topic": "T14",
+      "title": "Describing AC",
+      "description": "Read or calculate the period, frequency, peak and peak-to-peak values of an AC supply."
+    },
+    {
+      "code": "T14.2",
+      "topic": "T14",
+      "title": "Root mean square values",
+      "description": "Convert between peak and rms values, and explain rms as the DC value that gives the same power."
+    },
+    {
+      "code": "T14.3",
+      "topic": "T14",
+      "title": "How transformers work",
+      "description": "Explain how a transformer works and why it needs AC."
+    },
+    {
+      "code": "T14.4",
+      "topic": "T14",
+      "title": "Transformer calculations",
+      "description": "Use N₁/N₂ = V₁/V₂ = I₂/I₁ for an ideal transformer."
+    },
+    {
+      "code": "T14.5",
+      "topic": "T14",
+      "title": "Losses in transmission lines",
+      "description": "Use P = I²R and V = IR to find power lost and voltage dropped in the lines."
+    },
+    {
+      "code": "T14.6",
+      "topic": "T14",
+      "title": "Why use high voltage",
+      "description": "Explain and calculate the effect of stepping up the voltage on the current and the power lost."
+    },
+    {
+      "code": "T15.1",
+      "topic": "T15",
+      "title": "Electromagnetic waves",
+      "description": "Describe electromagnetic waves, compare regions of the spectrum, and use c = fλ."
+    },
+    {
+      "code": "T15.2",
+      "topic": "T15",
+      "title": "Standing waves",
+      "description": "Explain how standing waves form, and find wavelengths and frequencies with a node at each end."
+    },
+    {
+      "code": "T15.3",
+      "topic": "T15",
+      "title": "Diffraction",
+      "description": "Use the ratio λ/w to predict how much a wave spreads, and what that means for seeing fine detail."
+    },
+    {
+      "code": "T15.4",
+      "topic": "T15",
+      "title": "Path difference and interference",
+      "description": "Use path differences of nλ and (n + ½)λ to explain bright and dark bands."
+    },
+    {
+      "code": "T15.5",
+      "topic": "T15",
+      "title": "Fringe spacing",
+      "description": "Use Δx = λL/d, and predict what happens when one quantity changes."
+    },
+    {
+      "code": "T15.6",
+      "topic": "T15",
+      "title": "Why Young's experiment mattered",
+      "description": "Explain why the double slit pattern supports a wave model of light."
+    },
+    {
+      "code": "T16.1",
+      "topic": "T16",
+      "title": "Photon energy",
+      "description": "Use E = hf = hc/λ in joules and electronvolts, and find numbers of photons."
+    },
+    {
+      "code": "T16.2",
+      "topic": "T16",
+      "title": "Threshold frequency and work function",
+      "description": "Explain and calculate the smallest frequency that frees electrons."
+    },
+    {
+      "code": "T16.3",
+      "topic": "T16",
+      "title": "Maximum kinetic energy and stopping voltage",
+      "description": "Use E_k max = hf − φ and link it to the stopping voltage."
+    },
+    {
+      "code": "T16.4",
+      "topic": "T16",
+      "title": "Reading photoelectric graphs",
+      "description": "Read h, φ and the threshold frequency from an E_k–f graph, and read current–voltage graphs."
+    },
+    {
+      "code": "T16.5",
+      "topic": "T16",
+      "title": "Changing the light",
+      "description": "Predict what a change in brightness or frequency does to the current and the stopping voltage."
+    },
+    {
+      "code": "T16.6",
+      "topic": "T16",
+      "title": "Why the wave model fails",
+      "description": "Compare the predictions of the wave model with what is seen."
+    },
+    {
+      "code": "T17.1",
+      "topic": "T17",
+      "title": "De Broglie wavelength",
+      "description": "Use λ = h/(mv), and explain why everyday objects show no wave behaviour."
+    },
+    {
+      "code": "T17.2",
+      "topic": "T17",
+      "title": "Electron diffraction",
+      "description": "Explain what electron diffraction patterns show, and how speed changes them."
+    },
+    {
+      "code": "T17.3",
+      "topic": "T17",
+      "title": "Comparing photons and electrons",
+      "description": "Compare momentum, energy and wavelength for photons and electrons with matching patterns."
+    },
+    {
+      "code": "T17.4",
+      "topic": "T17",
+      "title": "One particle at a time",
+      "description": "Explain what a double slit pattern built from single photons or electrons shows about light and matter."
+    },
+    {
+      "code": "T17.5",
+      "topic": "T17",
+      "title": "Energy levels and photons",
+      "description": "Use ΔE = hf = hc/λ with an energy level diagram."
+    },
+    {
+      "code": "T17.6",
+      "topic": "T17",
+      "title": "Emission and absorption spectra",
+      "description": "Explain bright and dark lines, and why each element has its own set."
+    },
+    {
+      "code": "T18.1",
+      "topic": "T18",
+      "title": "Postulates and frames",
+      "description": "State Einstein's two postulates, recognise inertial frames, and contrast them with classical ideas."
+    },
+    {
+      "code": "T18.2",
+      "topic": "T18",
+      "title": "The Michelson–Morley result",
+      "description": "Explain what the experiment looked for, what it found, and how that fits relativity."
+    },
+    {
+      "code": "T18.3",
+      "topic": "T18",
+      "title": "Proper time and time dilation",
+      "description": "Pick out the proper time and use t = γt₀."
+    },
+    {
+      "code": "T18.4",
+      "topic": "T18",
+      "title": "Proper length and length contraction",
+      "description": "Pick out the proper length and use L = L₀/γ."
+    },
+    {
+      "code": "T18.5",
+      "topic": "T18",
+      "title": "The Lorentz factor",
+      "description": "Calculate γ from a speed or a speed from γ, and say when relativity matters."
+    },
+    {
+      "code": "T18.6",
+      "topic": "T18",
+      "title": "Muons, accelerators and GPS",
+      "description": "Use relativity to explain muons reaching the ground, accelerator design and GPS clock corrections."
+    },
+    {
+      "code": "T19.1",
+      "topic": "T19",
+      "title": "Rest energy and total energy",
+      "description": "Use E₀ = mc² and E_tot = γmc²."
+    },
+    {
+      "code": "T19.2",
+      "topic": "T19",
+      "title": "Relativistic kinetic energy",
+      "description": "Use E_k = (γ − 1)mc², and compare it with ½mv²."
+    },
+    {
+      "code": "T19.3",
+      "topic": "T19",
+      "title": "Mass lost in the Sun",
+      "description": "Link the energy given out by nuclear fusion to a fall in mass."
+    },
+    {
+      "code": "T19.4",
+      "topic": "T19",
+      "title": "Annihilation and making particles",
+      "description": "Use mass–energy to analyse electron–positron annihilation and particles made in accelerators."
+    },
+    {
+      "code": "T20.1",
+      "topic": "T20",
+      "title": "Variables and method",
+      "description": "Identify variables, write a testable hypothesis, and plan a fair and safe method."
+    },
+    {
+      "code": "T20.2",
+      "topic": "T20",
+      "title": "Accuracy, precision and errors",
+      "description": "Tell apart accuracy, precision, repeatability, reproducibility, and random and systematic errors."
+    },
+    {
+      "code": "T20.3",
+      "topic": "T20",
+      "title": "Uncertainty",
+      "description": "Give and use the uncertainty in a measurement or a set of repeats."
+    },
+    {
+      "code": "T20.4",
+      "topic": "T20",
+      "title": "Making a graph linear",
+      "description": "Choose what to plot to get a straight line."
+    },
+    {
+      "code": "T20.5",
+      "topic": "T20",
+      "title": "Using gradients and intercepts",
+      "description": "Find a physical quantity from the gradient or intercept of a line of best fit."
+    },
+    {
+      "code": "T20.6",
+      "topic": "T20",
+      "title": "Conclusions and models",
+      "description": "Write conclusions the data support, and discuss limits, outliers and improvements."
+    }
+  ]
+}
