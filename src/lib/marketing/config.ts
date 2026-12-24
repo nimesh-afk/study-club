@@ -7,8 +7,8 @@
 // 20261219120000_marketing. Steps: docs/ROADMAP.md, job 21a.
 export const PUBLIC_PAGES_OPEN: boolean = true;
 
-// Change this when the site gets its own address.
-export const SITE_URL = "https://study-club-dun.vercel.app";
+// The site's own address, since 24 December 2026. The old one (study-club-dun.vercel.app) still works.
+export const SITE_URL = "https://thestudyclub.au";
 
 // ONE test at a time. A new test needs a new id and start date, so old and new
 // numbers never mix. The first variant is the one shown if a test is stopped.
