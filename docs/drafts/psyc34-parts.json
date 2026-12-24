@@ -1,0 +1,810 @@
+{
+  "subject": "PSYC34",
+  "about": "Draft parts (skills) for VCE Psychology Units 3 and 4, in Study Club's own words. Each part belongs to one topic (objectives.code) and is small enough to be tested by a few questions. Drafted by Claude on 24 December 2026 from the 20 approved topics and their key points. Loaded only after Nimesh's yes.",
+  "parts": [
+    {
+      "code": "T01.1",
+      "topic": "T01",
+      "title": "Brain, spinal cord and nerves",
+      "description": "Explain how the central and peripheral nervous systems share the work of sensing, processing and responding."
+    },
+    {
+      "code": "T01.2",
+      "topic": "T01",
+      "title": "The somatic nervous system",
+      "description": "Describe how the somatic nervous system carries sensory messages in and motor messages out to skeletal muscles."
+    },
+    {
+      "code": "T01.3",
+      "topic": "T01",
+      "title": "Sympathetic and parasympathetic",
+      "description": "Compare how the two divisions of the autonomic nervous system change the body, and say which one is dominant."
+    },
+    {
+      "code": "T01.4",
+      "topic": "T01",
+      "title": "Conscious and unconscious responses",
+      "description": "Tell conscious responses from unconscious ones, using awareness, intention and control."
+    },
+    {
+      "code": "T01.5",
+      "topic": "T01",
+      "title": "The spinal reflex",
+      "description": "Explain the path of a spinal reflex and why it happens before the brain is aware of it."
+    },
+    {
+      "code": "T02.1",
+      "topic": "T02",
+      "title": "Passing a message across a synapse",
+      "description": "Describe how a neurotransmitter carries a message from one neuron to the next."
+    },
+    {
+      "code": "T02.2",
+      "topic": "T02",
+      "title": "Glutamate and GABA",
+      "description": "Compare excitatory and inhibitory effects, using glutamate and GABA."
+    },
+    {
+      "code": "T02.3",
+      "topic": "T02",
+      "title": "Neuromodulators",
+      "description": "Explain how neuromodulators such as dopamine and serotonin differ from neurotransmitters, and what they affect."
+    },
+    {
+      "code": "T02.4",
+      "topic": "T02",
+      "title": "Long-term potentiation",
+      "description": "Explain how strong, repeated stimulation makes a connection between neurons stronger for a long time."
+    },
+    {
+      "code": "T02.5",
+      "topic": "T02",
+      "title": "Long-term depression",
+      "description": "Explain how repeated low-level stimulation makes a connection between neurons weaker for a long time."
+    },
+    {
+      "code": "T02.6",
+      "topic": "T02",
+      "title": "Sprouting, rerouting and pruning",
+      "description": "Describe how neurons grow, change and lose connections during learning and recovery."
+    },
+    {
+      "code": "T03.1",
+      "topic": "T03",
+      "title": "Stressors and stress responses",
+      "description": "Tell internal stressors from external ones, and psychological responses from physiological ones."
+    },
+    {
+      "code": "T03.2",
+      "topic": "T03",
+      "title": "The flight-or-fight response",
+      "description": "Explain how the body gets ready to face or escape a threat in acute stress."
+    },
+    {
+      "code": "T03.3",
+      "topic": "T03",
+      "title": "The freeze response",
+      "description": "Explain what happens in the freeze response, how it can help, and how it differs from flight or fight."
+    },
+    {
+      "code": "T03.4",
+      "topic": "T03",
+      "title": "Cortisol and chronic stress",
+      "description": "Explain what cortisol does in the body, and the harm of high cortisol over a long time."
+    },
+    {
+      "code": "T03.5",
+      "topic": "T03",
+      "title": "How the gut and brain communicate",
+      "description": "Describe the gut-brain axis as two-way communication, including the vagus nerve."
+    },
+    {
+      "code": "T03.6",
+      "topic": "T03",
+      "title": "Gut microbiota, stress and mood",
+      "description": "Explain how gut microbiota can affect stress and mood, and how stress can affect gut microbiota."
+    },
+    {
+      "code": "T03.7",
+      "topic": "T03",
+      "title": "Judging gut-brain research",
+      "description": "Decide what studies of the gut and brain do and don't show in an emerging area of research."
+    },
+    {
+      "code": "T04.1",
+      "topic": "T04",
+      "title": "Selye: the alarm reaction",
+      "description": "Describe shock and countershock, and recognise them in an example."
+    },
+    {
+      "code": "T04.2",
+      "topic": "T04",
+      "title": "Selye: resistance and exhaustion",
+      "description": "Describe the resistance and exhaustion stages, and recognise them in an example."
+    },
+    {
+      "code": "T04.3",
+      "topic": "T04",
+      "title": "Judging Selye's model",
+      "description": "Give strengths and limitations of the General Adaptation Syndrome, and use them on an example."
+    },
+    {
+      "code": "T04.4",
+      "topic": "T04",
+      "title": "Primary appraisal",
+      "description": "Explain how a person decides what a situation means, including harm or loss, threat and challenge."
+    },
+    {
+      "code": "T04.5",
+      "topic": "T04",
+      "title": "Secondary appraisal",
+      "description": "Explain how a person weighs up their coping resources, and how this leads to stress or not."
+    },
+    {
+      "code": "T04.6",
+      "topic": "T04",
+      "title": "Judging the Transactional Model",
+      "description": "Give strengths and limitations of Lazarus and Folkman's model, and compare it with Selye's."
+    },
+    {
+      "code": "T04.7",
+      "topic": "T04",
+      "title": "Approach and avoidance strategies",
+      "description": "Tell approach strategies from avoidance strategies, and give benefits and costs of each."
+    },
+    {
+      "code": "T04.8",
+      "topic": "T04",
+      "title": "Matching the strategy to the stressor",
+      "description": "Use context-specific effectiveness and coping flexibility to judge how a person copes."
+    },
+    {
+      "code": "T05.1",
+      "topic": "T05",
+      "title": "Naming the stimuli and responses",
+      "description": "Identify the neutral, unconditioned and conditioned stimuli and the responses in an example."
+    },
+    {
+      "code": "T05.2",
+      "topic": "T05",
+      "title": "The three phases",
+      "description": "Describe what happens before, during and after classical conditioning."
+    },
+    {
+      "code": "T05.3",
+      "topic": "T05",
+      "title": "Timing and repeated pairings",
+      "description": "Explain why the order, timing and number of pairings matter."
+    },
+    {
+      "code": "T05.4",
+      "topic": "T05",
+      "title": "Involuntary, passive learning",
+      "description": "Explain why classical conditioning is a behaviourist approach with involuntary responses and a passive learner."
+    },
+    {
+      "code": "T05.5",
+      "topic": "T05",
+      "title": "Explaining a learned response",
+      "description": "Use classical conditioning to explain in full how a person or animal learned a response."
+    },
+    {
+      "code": "T05.6",
+      "topic": "T05",
+      "title": "Conditioning studies",
+      "description": "Interpret results from classical conditioning studies, and plan them ethically."
+    },
+    {
+      "code": "T06.1",
+      "topic": "T06",
+      "title": "Antecedent, behaviour, consequence",
+      "description": "Identify the three phases of operant conditioning in an example."
+    },
+    {
+      "code": "T06.2",
+      "topic": "T06",
+      "title": "Positive reinforcement",
+      "description": "Explain how adding something pleasant makes a behaviour more likely."
+    },
+    {
+      "code": "T06.3",
+      "topic": "T06",
+      "title": "Negative reinforcement",
+      "description": "Explain how removing something unpleasant makes a behaviour more likely, and why it isn't punishment."
+    },
+    {
+      "code": "T06.4",
+      "topic": "T06",
+      "title": "Punishment",
+      "description": "Explain how positive and negative punishment make a behaviour less likely."
+    },
+    {
+      "code": "T06.5",
+      "topic": "T06",
+      "title": "Changing behaviour with consequences",
+      "description": "Plan or judge a program that uses consequences, and predict what happens when they change."
+    },
+    {
+      "code": "T06.6",
+      "topic": "T06",
+      "title": "Operant and classical conditioning",
+      "description": "Compare the two types of conditioning, including voluntary behaviour and the learner's role."
+    },
+    {
+      "code": "T07.1",
+      "topic": "T07",
+      "title": "Attention and retention",
+      "description": "Explain the first two stages of observational learning, and what helps each one."
+    },
+    {
+      "code": "T07.2",
+      "topic": "T07",
+      "title": "Reproduction",
+      "description": "Explain why a learner must be physically and mentally able to copy the behaviour."
+    },
+    {
+      "code": "T07.3",
+      "topic": "T07",
+      "title": "Motivation and reinforcement",
+      "description": "Explain why a learner chooses to copy a behaviour, including direct, vicarious and self-reinforcement."
+    },
+    {
+      "code": "T07.4",
+      "topic": "T07",
+      "title": "Observational learning as an approach",
+      "description": "Explain why observational learning is social-cognitive, and compare it with other approaches to learning."
+    },
+    {
+      "code": "T07.5",
+      "topic": "T07",
+      "title": "Learning in relationships and on Country",
+      "description": "Describe learning as part of a system of relationships between people, community and Country."
+    },
+    {
+      "code": "T07.6",
+      "topic": "T07",
+      "title": "Multimodal systems of knowledge",
+      "description": "Explain how knowledge is shared in many ways that work together, such as story, song, art and activity."
+    },
+    {
+      "code": "T08.1",
+      "topic": "T08",
+      "title": "Sensory memory",
+      "description": "Describe the job, capacity and duration of sensory memory, including iconic and echoic memory."
+    },
+    {
+      "code": "T08.2",
+      "topic": "T08",
+      "title": "Short-term memory",
+      "description": "Describe the capacity and duration of short-term memory, and how to work within its limits."
+    },
+    {
+      "code": "T08.3",
+      "topic": "T08",
+      "title": "Long-term memory",
+      "description": "Describe the capacity and duration of long-term memory, and how information is stored and retrieved."
+    },
+    {
+      "code": "T08.4",
+      "topic": "T08",
+      "title": "Attention, rehearsal and encoding",
+      "description": "Explain how attention and rehearsal move information between stores."
+    },
+    {
+      "code": "T08.5",
+      "topic": "T08",
+      "title": "Judging the multi-store model",
+      "description": "Use evidence to give strengths and limitations of the multi-store model."
+    },
+    {
+      "code": "T09.1",
+      "topic": "T09",
+      "title": "Episodic and semantic memory",
+      "description": "Tell the two types of explicit memory apart, and give examples."
+    },
+    {
+      "code": "T09.2",
+      "topic": "T09",
+      "title": "Implicit memory",
+      "description": "Recognise procedural memories and conditioned responses, and compare them with explicit memory."
+    },
+    {
+      "code": "T09.3",
+      "topic": "T09",
+      "title": "The hippocampus",
+      "description": "Explain the role of the hippocampus in forming new explicit memories."
+    },
+    {
+      "code": "T09.4",
+      "topic": "T09",
+      "title": "The amygdala",
+      "description": "Explain the role of the amygdala in emotional memories."
+    },
+    {
+      "code": "T09.5",
+      "topic": "T09",
+      "title": "The neocortex",
+      "description": "Explain the role of the neocortex in storing explicit memories."
+    },
+    {
+      "code": "T09.6",
+      "topic": "T09",
+      "title": "The basal ganglia and cerebellum",
+      "description": "Explain the roles of the basal ganglia and cerebellum in habits, skills and coordinated movement."
+    },
+    {
+      "code": "T09.7",
+      "topic": "T09",
+      "title": "Brain regions working together",
+      "description": "Explain how regions interact, and use evidence from brain injury to work out what each one does."
+    },
+    {
+      "code": "T10.1",
+      "topic": "T10",
+      "title": "Remembering events from your life",
+      "description": "Explain how episodic and semantic memory work together in autobiographical memory."
+    },
+    {
+      "code": "T10.2",
+      "topic": "T10",
+      "title": "Imagining possible futures",
+      "description": "Explain how episodic and semantic memory are used to imagine future events."
+    },
+    {
+      "code": "T10.3",
+      "topic": "T10",
+      "title": "Changes in the brain in Alzheimer's disease",
+      "description": "Describe amyloid plaques, neurofibrillary tangles and the loss of neurons."
+    },
+    {
+      "code": "T10.4",
+      "topic": "T10",
+      "title": "Memory loss in Alzheimer's disease",
+      "description": "Explain which memories are affected first in Alzheimer's disease, and which last longer."
+    },
+    {
+      "code": "T10.5",
+      "topic": "T10",
+      "title": "Brain scans and post-mortem studies",
+      "description": "Compare what brain imaging and post-mortem studies can show."
+    },
+    {
+      "code": "T10.6",
+      "topic": "T10",
+      "title": "Aphantasia",
+      "description": "Explain what aphantasia is, and how it affects memories and imagined futures."
+    },
+    {
+      "code": "T11.1",
+      "topic": "T11",
+      "title": "Acronyms",
+      "description": "Describe how acronyms work, and make or recognise one."
+    },
+    {
+      "code": "T11.2",
+      "topic": "T11",
+      "title": "Acrostics",
+      "description": "Describe how acrostics work, and make or recognise one."
+    },
+    {
+      "code": "T11.3",
+      "topic": "T11",
+      "title": "The method of loci",
+      "description": "Explain how linking items to places on a familiar route helps memory."
+    },
+    {
+      "code": "T11.4",
+      "topic": "T11",
+      "title": "Songlines and sung narrative",
+      "description": "Describe how Aboriginal peoples' songlines carry knowledge through song, story and Country."
+    },
+    {
+      "code": "T11.5",
+      "topic": "T11",
+      "title": "Why mnemonics work",
+      "description": "Explain how mnemonics help with encoding, storage and retrieval."
+    },
+    {
+      "code": "T11.6",
+      "topic": "T11",
+      "title": "Written and oral cultures",
+      "description": "Compare mnemonics used by written cultures with those used by oral cultures."
+    },
+    {
+      "code": "T12.1",
+      "topic": "T12",
+      "title": "Sleep as a psychological construct",
+      "description": "Explain what a psychological construct is, and why sleep is one."
+    },
+    {
+      "code": "T12.2",
+      "topic": "T12",
+      "title": "Sleep as an altered state",
+      "description": "Compare sleep with normal waking consciousness and with other altered states."
+    },
+    {
+      "code": "T12.3",
+      "topic": "T12",
+      "title": "REM and NREM sleep",
+      "description": "Compare the features of REM sleep and the stages of NREM sleep."
+    },
+    {
+      "code": "T12.4",
+      "topic": "T12",
+      "title": "EEG and brain waves",
+      "description": "Explain what an EEG measures, and read brain waves by frequency and amplitude."
+    },
+    {
+      "code": "T12.5",
+      "topic": "T12",
+      "title": "EMG and EOG",
+      "description": "Explain what an EMG and an EOG measure, and what they show in each type of sleep."
+    },
+    {
+      "code": "T12.6",
+      "topic": "T12",
+      "title": "Sleep diaries and video monitoring",
+      "description": "Describe what sleep diaries and video monitoring can tell us, with their strengths and limits."
+    },
+    {
+      "code": "T12.7",
+      "topic": "T12",
+      "title": "Choosing measures of sleep",
+      "description": "Choose and combine measures of sleep, and use a set of recordings to work out a person's state."
+    },
+    {
+      "code": "T13.1",
+      "topic": "T13",
+      "title": "Circadian and ultradian rhythms",
+      "description": "Tell circadian rhythms from ultradian rhythms, using the length of the cycle."
+    },
+    {
+      "code": "T13.2",
+      "topic": "T13",
+      "title": "The body clock and melatonin",
+      "description": "Explain how light, the suprachiasmatic nucleus and melatonin control when we feel sleepy."
+    },
+    {
+      "code": "T13.3",
+      "topic": "T13",
+      "title": "Sleep through one night",
+      "description": "Describe how NREM and REM sleep change from the first sleep cycle to the last."
+    },
+    {
+      "code": "T13.4",
+      "topic": "T13",
+      "title": "How much sleep we need",
+      "description": "Describe how the total amount of sleep changes from birth to old age."
+    },
+    {
+      "code": "T13.5",
+      "topic": "T13",
+      "title": "Proportion of REM and NREM",
+      "description": "Work with the proportion and the amount of REM and NREM sleep at different ages."
+    },
+    {
+      "code": "T13.6",
+      "topic": "T13",
+      "title": "Why sleep changes with age",
+      "description": "Give biological and social reasons for the changes in sleep across the life span."
+    },
+    {
+      "code": "T14.1",
+      "topic": "T14",
+      "title": "Partial and full sleep deprivation",
+      "description": "Tell partial from full sleep deprivation, including poor quality sleep."
+    },
+    {
+      "code": "T14.2",
+      "topic": "T14",
+      "title": "Affective effects",
+      "description": "Recognise and explain the effects of sleep deprivation on emotions."
+    },
+    {
+      "code": "T14.3",
+      "topic": "T14",
+      "title": "Behavioural effects",
+      "description": "Recognise and explain the effects of sleep deprivation on actions."
+    },
+    {
+      "code": "T14.4",
+      "topic": "T14",
+      "title": "Cognitive effects",
+      "description": "Recognise and explain the effects of sleep deprivation on thinking, attention and memory."
+    },
+    {
+      "code": "T14.5",
+      "topic": "T14",
+      "title": "Sleep loss and blood alcohol",
+      "description": "Compare time awake with blood alcohol readings of 0.05 and 0.10."
+    },
+    {
+      "code": "T15.1",
+      "topic": "T15",
+      "title": "Delayed Sleep Phase Syndrome",
+      "description": "Describe the sleep pattern in DSPS, what causes it, and how it affects a person."
+    },
+    {
+      "code": "T15.2",
+      "topic": "T15",
+      "title": "Advanced Sleep Phase Disorder",
+      "description": "Describe the sleep pattern in ASPD, what causes it, and how it affects a person."
+    },
+    {
+      "code": "T15.3",
+      "topic": "T15",
+      "title": "Shift work",
+      "description": "Explain how shift work puts sleep out of step with the body clock, and what can help."
+    },
+    {
+      "code": "T15.4",
+      "topic": "T15",
+      "title": "Bright light therapy",
+      "description": "Explain how and when bright light therapy is used to move the sleep-wake cycle."
+    },
+    {
+      "code": "T15.5",
+      "topic": "T15",
+      "title": "Daylight and blue light",
+      "description": "Explain how light acts as a zeitgeber, and how to use it well."
+    },
+    {
+      "code": "T15.6",
+      "topic": "T15",
+      "title": "Temperature, eating and drinking",
+      "description": "Explain how temperature, food and drink affect the sleep-wake cycle."
+    },
+    {
+      "code": "T15.7",
+      "topic": "T15",
+      "title": "Sleep hygiene and wellbeing",
+      "description": "Suggest better sleep habits, and explain how they improve mental wellbeing."
+    },
+    {
+      "code": "T16.1",
+      "topic": "T16",
+      "title": "Levels of functioning",
+      "description": "Describe high and low levels of functioning in everyday life."
+    },
+    {
+      "code": "T16.2",
+      "topic": "T16",
+      "title": "Resilience",
+      "description": "Explain resilience as coping with and managing change and uncertainty."
+    },
+    {
+      "code": "T16.3",
+      "topic": "T16",
+      "title": "The elements of SEWB",
+      "description": "Name and describe the connected elements of social and emotional wellbeing."
+    },
+    {
+      "code": "T16.4",
+      "topic": "T16",
+      "title": "SEWB as a holistic framework",
+      "description": "Explain what makes the SEWB framework multidimensional and holistic, and use it on an example."
+    },
+    {
+      "code": "T16.5",
+      "topic": "T16",
+      "title": "The mental wellbeing continuum",
+      "description": "Explain why mental wellbeing is a continuum, and how a person can move along it."
+    },
+    {
+      "code": "T16.6",
+      "topic": "T16",
+      "title": "Internal and external factors",
+      "description": "Identify factors that influence mental wellbeing, and explain how they interact."
+    },
+    {
+      "code": "T16.7",
+      "topic": "T16",
+      "title": "Stress, anxiety and phobia",
+      "description": "Tell stress, anxiety and phobia apart, and compare their effects."
+    },
+    {
+      "code": "T17.1",
+      "topic": "T17",
+      "title": "GABA dysfunction",
+      "description": "Explain how low or poorly working GABA can contribute to a phobia."
+    },
+    {
+      "code": "T17.2",
+      "topic": "T17",
+      "title": "Long-term potentiation in phobia",
+      "description": "Explain how long-term potentiation strengthens the link between an object and fear."
+    },
+    {
+      "code": "T17.3",
+      "topic": "T17",
+      "title": "How a phobia starts",
+      "description": "Use classical conditioning to explain how a phobia is precipitated."
+    },
+    {
+      "code": "T17.4",
+      "topic": "T17",
+      "title": "How a phobia keeps going",
+      "description": "Use operant conditioning and avoidance to explain how a phobia is perpetuated."
+    },
+    {
+      "code": "T17.5",
+      "topic": "T17",
+      "title": "Memory bias and catastrophic thinking",
+      "description": "Recognise these cognitive biases, and explain how they perpetuate a phobia."
+    },
+    {
+      "code": "T17.6",
+      "topic": "T17",
+      "title": "Environmental triggers and stigma",
+      "description": "Explain how a specific environmental trigger and stigma around treatment contribute to a phobia."
+    },
+    {
+      "code": "T17.7",
+      "topic": "T17",
+      "title": "Putting the factors together",
+      "description": "Combine biological, psychological and social factors, and judge their influence."
+    },
+    {
+      "code": "T18.1",
+      "topic": "T18",
+      "title": "Benzodiazepines",
+      "description": "Explain how short-acting benzodiazepines reduce phobic anxiety, and their limits."
+    },
+    {
+      "code": "T18.2",
+      "topic": "T18",
+      "title": "Breathing retraining",
+      "description": "Explain how slow, controlled breathing reduces the physical signs of phobic anxiety."
+    },
+    {
+      "code": "T18.3",
+      "topic": "T18",
+      "title": "Cognitive behavioural therapy",
+      "description": "Explain how CBT changes unhelpful thoughts and behaviours in a person with a phobia."
+    },
+    {
+      "code": "T18.4",
+      "topic": "T18",
+      "title": "Systematic desensitisation",
+      "description": "Describe relaxation, the fear hierarchy and gradual exposure, and why they work."
+    },
+    {
+      "code": "T18.5",
+      "topic": "T18",
+      "title": "Psychoeducation",
+      "description": "Explain how families and supporters can challenge unrealistic thoughts and not encourage avoidance."
+    },
+    {
+      "code": "T18.6",
+      "topic": "T18",
+      "title": "Comparing treatments",
+      "description": "Classify, compare and judge treatments for a phobia, using evidence."
+    },
+    {
+      "code": "T19.1",
+      "topic": "T19",
+      "title": "Food, water and sleep",
+      "description": "Explain how good nutrition, hydration and sleep protect mental wellbeing."
+    },
+    {
+      "code": "T19.2",
+      "topic": "T19",
+      "title": "Cognitive behavioural strategies",
+      "description": "Explain how changing unhelpful thoughts and behaviours protects mental wellbeing."
+    },
+    {
+      "code": "T19.3",
+      "topic": "T19",
+      "title": "Mindfulness meditation",
+      "description": "Explain how attention and acceptance in mindfulness protect mental wellbeing."
+    },
+    {
+      "code": "T19.4",
+      "topic": "T19",
+      "title": "Authentic and energising support",
+      "description": "Explain what makes social support authentic and energising, and how it protects wellbeing."
+    },
+    {
+      "code": "T19.5",
+      "topic": "T19",
+      "title": "A biopsychosocial approach",
+      "description": "Combine biological, psychological and social protective factors for one person."
+    },
+    {
+      "code": "T19.6",
+      "topic": "T19",
+      "title": "Cultural continuity",
+      "description": "Explain how keeping and passing on culture supports Aboriginal and Torres Strait Islander wellbeing."
+    },
+    {
+      "code": "T19.7",
+      "topic": "T19",
+      "title": "Self-determination",
+      "description": "Explain how communities making their own decisions supports Aboriginal and Torres Strait Islander wellbeing."
+    },
+    {
+      "code": "T20.1",
+      "topic": "T20",
+      "title": "Variables",
+      "description": "Identify independent, dependent, controlled, extraneous and confounding variables."
+    },
+    {
+      "code": "T20.2",
+      "topic": "T20",
+      "title": "Aims and hypotheses",
+      "description": "Write and judge a hypothesis with the population, the variables and a direction."
+    },
+    {
+      "code": "T20.3",
+      "topic": "T20",
+      "title": "Choosing a methodology",
+      "description": "Choose a suitable type of investigation, such as an experiment, correlational study or case study."
+    },
+    {
+      "code": "T20.4",
+      "topic": "T20",
+      "title": "Experimental designs",
+      "description": "Compare within-subjects, between-subjects and mixed designs, and deal with order effects."
+    },
+    {
+      "code": "T20.5",
+      "topic": "T20",
+      "title": "Sampling and allocation",
+      "description": "Describe populations, samples, random and stratified sampling, and random allocation."
+    },
+    {
+      "code": "T20.6",
+      "topic": "T20",
+      "title": "Ethics in research",
+      "description": "Apply ethical concepts and guidelines to a study."
+    },
+    {
+      "code": "T20.7",
+      "topic": "T20",
+      "title": "Percentages and averages",
+      "description": "Calculate percentages, percentage change, mean, median and mode, and choose a suitable average."
+    },
+    {
+      "code": "T20.8",
+      "topic": "T20",
+      "title": "Standard deviation",
+      "description": "Use standard deviation to describe how spread out results are."
+    },
+    {
+      "code": "T20.9",
+      "topic": "T20",
+      "title": "Types of data, tables and graphs",
+      "description": "Classify data, and present it in a suitable table or graph."
+    },
+    {
+      "code": "T20.10",
+      "topic": "T20",
+      "title": "Accuracy, precision and error",
+      "description": "Tell accuracy from precision, and random errors from systematic errors."
+    },
+    {
+      "code": "T20.11",
+      "topic": "T20",
+      "title": "Repeatability and reproducibility",
+      "description": "Decide whether results are repeatable or reproducible, and how to test this."
+    },
+    {
+      "code": "T20.12",
+      "topic": "T20",
+      "title": "Validity",
+      "description": "Judge whether a study measures what it claims to, and whether its results apply more widely."
+    },
+    {
+      "code": "T20.13",
+      "topic": "T20",
+      "title": "Conclusions from evidence",
+      "description": "Draw a conclusion that the data support, and explain why others aren't justified."
+    },
+    {
+      "code": "T20.14",
+      "topic": "T20",
+      "title": "Implications and other groups",
+      "description": "Tell implications from conclusions, and judge whether findings apply to other cultural groups."
+    }
+  ]
+}
