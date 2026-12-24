@@ -191,6 +191,7 @@ export function Landing({ variant, display }: { variant: Variant; display: strin
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-10 text-base text-[#5a6780] sm:px-8">
           <p className="flex flex-wrap gap-x-6">
             <Link href="/privacy" className={`flex min-h-11 items-center ${link}`}>Privacy and safety</Link>
+            <Link href="/refunds" className={`flex min-h-11 items-center ${link}`}>Refunds and contact</Link>
             <Link href="/guides" className={`flex min-h-11 items-center ${link}`}>Guides for parents</Link>
             <Link href="/waitlist/leave" className={`flex min-h-11 items-center ${link}`}>Leave the waitlist</Link>
             <Link href="/login" className={`flex min-h-11 items-center ${link}`}>Log in</Link>

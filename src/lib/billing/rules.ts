@@ -5,6 +5,9 @@
 export const PRICE_CENTS = 2000;
 export const CURRENCY = "aud";
 export const SELLER = "Geval Pty Ltd, trading as Study Club";
+export const ABN = "85 154 155 718";
+// Shown to the public on /refunds and the plan page (Nimesh, 24 December 2026).
+export const CONTACT_EMAIL = "thestudyclub@geval.com.au";
 
 // The subjects Premium covers, named on the plan page. Study Club is VCE Units 3/4 only
 // (Nimesh, 23 December 2026). Add a subject here when it's ready to be sold.

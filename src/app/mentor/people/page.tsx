@@ -186,8 +186,8 @@ function PaymentNote({
       )}
       {refundAt && (
         <p className="text-amber-900">
-          Refunded {showDate(refundAt)}. What a refund changes isn&apos;t decided yet, so the tier wasn&apos;t changed: set it by hand
-          if needed.
+          Refunded {showDate(refundAt)}. A refund doesn&apos;t change the tier or stop the plan. To end Premium now, cancel the
+          subscription in Stripe.
         </p>
       )}
     </div>
