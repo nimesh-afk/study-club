@@ -21,6 +21,9 @@ export function PublicPage({ children }: { children: ReactNode }) {
           <Link href="/privacy" className={`inline-flex min-h-11 items-center ${link}`}>
             Privacy and safety
           </Link>
+          <Link href="/refunds" className={`ml-6 inline-flex min-h-11 items-center ${link}`}>
+            Refunds and contact
+          </Link>
           <p className="mt-2">
             VCE® is a registered trade mark of the Victorian Curriculum and Assessment Authority (VCAA). Study Club is independent. It
             isn&apos;t connected with or endorsed by the VCAA.

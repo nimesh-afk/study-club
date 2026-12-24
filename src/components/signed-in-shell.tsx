@@ -61,6 +61,10 @@ export function SignedInShell({
           Privacy and safety
         </Link>
         {" · "}
+        <Link href="/refunds" className="hover:text-zinc-900">
+          Refunds and contact
+        </Link>
+        {" · "}
         <Link href={feedbackHref} className="hover:text-zinc-900">
           {profile.role === "admin" ? "Feedback board" : "Your feedback"}
         </Link>

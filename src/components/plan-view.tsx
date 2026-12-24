@@ -1,4 +1,5 @@
-import { SELLER, givesAccess, price } from "@/lib/billing/rules";
+import Link from "next/link";
+import { CONTACT_EMAIL, SELLER, givesAccess, price } from "@/lib/billing/rules";
 import type { BillingMode } from "@/lib/billing/rules";
 import type { Plan } from "@/lib/billing/plan";
 import { showDate } from "@/lib/dates";
@@ -72,7 +73,11 @@ export function PlanView({ plan, mode, paid, self }: { plan: Plan; mode: Billing
         </div>
       )}
       <p className="mt-8 text-sm text-zinc-600">
-        Sold by {SELLER}. Payments are handled by Stripe, and we never see or keep card numbers.
+        Sold by {SELLER}. Payments are handled by Stripe, and we never see or keep card numbers.{" "}
+        <Link href="/refunds" className="underline">
+          Cancelling and refunds
+        </Link>
+        . Questions: <a href={`mailto:${CONTACT_EMAIL}`} className="break-words underline">{CONTACT_EMAIL}</a>
       </p>
     </>
   );
