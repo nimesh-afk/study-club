@@ -25,7 +25,12 @@ export default function RefundsPage() {
             <a href={`mailto:${CONTACT_EMAIL}`} className="break-words underline">
               {CONTACT_EMAIL}
             </a>{" "}
-            about payments, refunds, your account or anything else. Study Club is run by {SELLER} (ABN {ABN}).
+            about payments, refunds, your account or anything else. An AI assistant answers most emails; ask for a person if you&apos;d
+            rather have one. Quick answers are on the{" "}
+            <Link href="/help" className="underline">
+              help page
+            </Link>
+            . Study Club is run by {SELLER} (ABN {ABN}).
           </p>
           <p className="mt-2">
             We don&apos;t read emails straight away, so please don&apos;t use this for urgent help. Kids Helpline is{" "}

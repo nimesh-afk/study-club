@@ -27,6 +27,11 @@ export default async function LoginPage({
       )}
       <LoginForm />
       <p className="text-sm text-zinc-600">
+        <Link href="/help#no-code" className="underline">
+          Can&apos;t log in?
+        </Link>
+      </p>
+      <p className="text-sm text-zinc-600">
         Some checking in Study Club is done by an AI, not a person.{" "}
         <Link href="/privacy" className="underline">
           Privacy and safety

@@ -59,6 +59,16 @@ D. ☐ **Chemistry parts map.**
    5. ☑ Loaded 24 December with his yes: database change `20261224130000_topic_parts` applied and recorded, 114 parts and 1,238 tags (all 1,051 questions; every part has at least one). Test Student's answers so far give 1 green, 2 amber and 9 "not enough answers yet". ☐ Still to see it signed in as Test Student and Test Parent (the workspace can't log in).
    Done when: Test Student sees the Chemistry map, practises a red part and sees it change, Test Parent sees the same map without answers, and every part has at least 6 of our own questions.
 
+## Asked for by Nimesh, 24 December 2026: job H, customer support
+
+His words: help in the app and by email, all managed by Claude, so he doesn't touch it. How it runs: `docs/SUPPORT.md`.
+
+H. ☐ **Customer support.**
+   1. ☐ Help centre at `/help`, linked from every footer and the log-in page. New privacy wording comes with it: AI reads and answers support emails. Needs his yes.
+   2. ☐ A support mailbox Claude can read and send from as Study Club: `support@thestudyclub.au`, made 24 December (A$11.80 a month, his yes). ☐ Nimesh signs in, turns on 2-step verification and adds it to Claude's Gmail connector beside his own.
+   3. ☐ A scheduled support run that follows `docs/SUPPORT.md`. Only once 1 and 2 are done.
+   Done when: a test email from Test Parent's address gets a correct reply from the Study Club address with nobody touching it, and a made-up safety email reaches Nimesh's phone.
+
 ## The three tiers (Nimesh, 19 December 2026)
 
 | Tier | What they get | Rough cost per student each month |
