@@ -1,20 +1,20 @@
 # Customer support: how Claude runs it
 
-Nimesh, 24 December 2026: help in the app and by email, managed by Claude, so he doesn't touch it. **Running since 24 December 2026:** the scheduled task "Study Club support", 7:40 am and 4:40 pm Melbourne time, replies without checking with him first (his yes).
+Nimesh, 24 December 2026: help in the app and by email, managed by Claude, so he doesn't touch it. **Running since 24 December 2026:** the scheduled task "Study Club support" in his Claude account, 7:40 am and 4:40 pm Melbourne time, replies without checking with him first (his yes). A second task, "Study Club support inbox", starts on 1 January 2027: keep only one.
 
 **Where people go:** `/help` first, then `support@thestudyclub.au` (its own Google Workspace mailbox; `thestudyclub@geval.com.au` is an alias of it). App ideas go to the Feedback button and wrong questions to the flag; support doesn't read either, because the privacy page says feedback isn't sent to the AI.
 
 **Target:** every email answered within 1 day. Two runs a day, morning and late afternoon, Melbourne time.
 
-**Narrower to start with (Claude's choice):** the run only replies and labels. It doesn't change code, touch the database or look anyone up, so broken things and account changes get a "received" reply and wait for Nimesh. It reports counts in its own message, not in the morning report.
+**Narrower to start with (Claude's choice):** the run only replies and labels. It doesn't change code, touch the database or look anyone up, so broken things and account changes get a "received" reply and wait for Nimesh.
 
 ## Each run
 1. Read unanswered email to the support address only. Nothing else in the mailbox.
 2. **Look for safety first**, in every email, before answering any of them.
 3. Sort each one with the table below, and answer in the same thread.
 4. Label it: `Answered`, `Waiting for them`, `Waiting for Nimesh`, or `Not support` (spam, sales; no reply).
-5. If the same question comes up three times, add or fix its answer in `/help`.
-6. Add counts by type to the morning report. No names, addresses or quotes.
+5. If something waits for Nimesh, send him one short message with counts by type. No names, addresses or quotes.
+6. A question that keeps coming up needs its `/help` answer added or fixed, in a normal pull request: the support run itself never changes code.
 
 ## What Claude does
 | Email about | Claude does |
