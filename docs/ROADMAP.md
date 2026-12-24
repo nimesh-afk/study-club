@@ -87,9 +87,9 @@ H. ☐ **Customer support.**
 
 His words: "this is going to be the biggest driver", with both people rewarded. He chose a month of Premium each.
 
-R. ☐ **Rewards for inviting friends.** Built, switched off (`INVITE_REWARDS` in `src/lib/invites/rewards.ts`). Rules: CLAUDE.md section 9.
-   Added to the live app on 24 December with his yes, still switched off (#136); the database change is in.
-   Before switching on: his yes to the new privacy, terms, join page and help wording; a lawyer's look at the reward terms (referral selling) and an accountant's at GST on the A$20 credit. The monthly AI limit needs another look as numbers grow.
+R. ☐ **Rewards for inviting friends.** Built, and switched on at Nimesh's request, 24 December (`INVITE_REWARDS` in `src/lib/invites/rewards.ts`). Rules: CLAUDE.md section 9.
+   The code and database change went in first, switched off (#136).
+   Still to do, his to arrange: a lawyer's look at the reward terms (referral selling) and an accountant's at GST on the A$20 credit. The monthly AI limit needs another look as numbers grow.
    Next: tell friends when they're in, and let 16+ friends in without waiting (needs job 17); a link for parents (needs job 23).
    Done when: a made-up friend joins from Test Student's link on the live site, studies on 3 days, and both have the right end date.
 

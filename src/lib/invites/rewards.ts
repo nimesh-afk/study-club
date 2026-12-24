@@ -6,9 +6,9 @@ import { paysForSelf, stillBilling } from "../billing/rules.ts";
 import { melbourneDate } from "../progress/plan.ts";
 
 // The switch. While it's false nobody new earns anything, and no screen or page mentions rewards.
-// Switch it on only with Nimesh's yes to the privacy, terms and join page wording.
+// On since Nimesh said yes (24 December 2026).
 // Switching it off again keeps every promise already made: friends already counted still count.
-export const INVITE_REWARDS: boolean = false;
+export const INVITE_REWARDS: boolean = true;
 
 export const REWARD_DAYS = 30;
 export const STUDY_DAYS_NEEDED = 3; // different days, in the friend's first REWARD_DAYS days
