@@ -3,7 +3,7 @@
 // Never log what Stripe sends: it can hold a parent's details.
 import { createAdminClient } from "@/lib/supabase/admin";
 import { chargeIdOf, customerIdOf, givesAccess, stillBilling, subjectOnFree, subscriptionIdOf } from "./rules";
-import { stripe, type StripeInvoicePayments, type StripeSubscription } from "./stripe";
+import { stripe, type StripeInvoicePayments, type StripeInvoices, type StripeSubscription } from "./stripe";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type Admin = ReturnType<typeof createAdminClient>;
@@ -68,6 +68,8 @@ export async function syncSubscription(subscriptionId: string, admin: Admin = cr
   const { student_id: studentId, payer_id: payerId } = sub.metadata;
   // Not one of ours (another product on the same Stripe account).
   if (!UUID.test(studentId ?? "") || !UUID.test(payerId ?? "")) return;
+  // Before the checks below, so it also happens for an old plan or a deleted account.
+  if (sub.status === "canceled") await voidUnpaidInvoices(sub.id);
 
   const { data: people, error: peopleError } = await admin.from("profiles").select("id, role, tier").in("id", [studentId, payerId]);
   if (peopleError) throw new Error("Could not read the accounts.");
@@ -121,6 +123,14 @@ export async function syncSubscription(subscriptionId: string, admin: Admin = cr
   // Not paid for yet (the first payment is still going through): nothing changes.
   if (sub.status === "incomplete" || sub.status === "incomplete_expired") return;
   await setTier(admin, studentId, student.tier, givesAccess(sub.status, paymentFailedAt), freeSubjectId);
+}
+
+// A plan that ended because a card kept failing leaves its last bill open, and the payer could still
+// pay it on Stripe's page and get nothing for it. So the bill is cancelled. Safe to run twice: a
+// cancelled bill is no longer open. If one is paid at that moment, Stripe refuses and tries us again.
+async function voidUnpaidInvoices(subscriptionId: string): Promise<void> {
+  const open = await stripe<StripeInvoices>("GET", `/invoices?subscription=${encodeURIComponent(subscriptionId)}&status=open&limit=100`);
+  for (const invoice of open.data) await stripe("POST", `/invoices/${encodeURIComponent(invoice.id)}/void`);
 }
 
 // Gives back what a duplicate subscription was charged. Safe to run twice: the key stops a second refund.

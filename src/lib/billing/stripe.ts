@@ -52,3 +52,5 @@ export type StripePrice = {
 };
 
 export type StripeInvoicePayments = { data: { payment: { payment_intent?: string | null } }[] };
+
+export type StripeInvoices = { data: { id: string }[] };
