@@ -1,6 +1,7 @@
 // The public page for students (/try), passed on by word of mouth. It asks for
 // nothing and saves nothing. Rules: docs/MARKETING.md.
 import Link from "next/link";
+import { JOINING_OPEN } from "@/lib/invites/rules";
 import { NO_VARIANT } from "@/lib/marketing/config";
 import { QuickQuiz } from "./quick-quiz";
 import { ShareButton } from "./share-button";
@@ -59,9 +60,17 @@ export function StudentPage({ display }: { display: string }) {
           <div className="mx-auto grid w-full max-w-6xl gap-x-16 gap-y-6 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1.6fr]">
             <h2 className={h2}>Want in?</h2>
             <div className="max-w-2xl">
-              <p className="text-xl">It&apos;s invite-only. Ask whoever sent you this, and they can get you added.</p>
-              <p className="mt-3">If you&apos;re 16 or over, you decide for yourself. Under 16, a parent or carer has to say yes first.</p>
+              <p className="text-xl">Tell us your first name, email and subject, type the code we send you, and start.</p>
+              <p className="mt-3">If you&apos;re 16 or over, you decide for yourself. Under 16, a parent or carer has to say yes first. If a friend sent you their own join link, use that one.</p>
               <div className="mt-6 flex flex-wrap gap-3">
+                {JOINING_OPEN && (
+                  <Link
+                    href="/join"
+                    className="inline-flex min-h-13 items-center bg-[#1d3c9e] px-6 text-lg font-semibold text-white outline-offset-2 hover:bg-[#162f7d] focus-visible:outline-2 focus-visible:outline-[#1d3c9e]"
+                  >
+                    Join
+                  </Link>
+                )}
                 <ShareButton label="Send it to a friend" text="Try three questions:" path="/try?from=friend" />
               </div>
               <p className="mt-5 text-base text-[#5a6780]">

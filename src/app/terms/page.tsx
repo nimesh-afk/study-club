@@ -31,9 +31,9 @@ export default function TermsPage() {
         <section>
           <h2 className="font-semibold">Who can join</h2>
           <ul className="mt-1 list-disc space-y-1 pl-5">
-            <li>Study Club is invite-only. We decide who can join, and we may say no.</li>
-            <li>A student under 16 needs a parent or carer to agree before they start, and to these terms for them.</li>
-            <li>A student of 16 or over can agree for themself. If you&apos;re unsure about anything here, talk to an adult you trust first.</li>
+            <li>Any student of 16 or over can join for themself. We may limit how many people join, and we may say no.</li>
+            <li>A student under 16 needs a parent or carer to agree before they start, and to these terms for them. They email us, and we set up the account.</li>
+            <li>You need to use your own email address and tell us your age group truthfully. If you&apos;re unsure about anything here, talk to an adult you trust first.</li>
           </ul>
         </section>
 

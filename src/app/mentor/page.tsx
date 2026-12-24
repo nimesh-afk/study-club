@@ -11,6 +11,8 @@ import { reviewSafetyFlag } from "./actions";
 import { BackLink } from "@/components/back-link";
 
 // Mentors (and the admin): safety flags, their students' dashboard, then the tools.
+const weekAgo = () => new Date(Date.now() - 7 * 86_400_000).toISOString();
+
 export default async function MentorHome({ searchParams }: PageProps<"/mentor">) {
   const profile = await requireRole(["mentor", "admin"]);
   const { student: id } = await searchParams;
@@ -35,8 +37,11 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
       : { count: 0 };
   // Parents who asked for an account to be deleted (RLS: admins, and the parents themselves).
   const { count: deletions } = await supabase.from("deletion_requests").select("student_id", { count: "exact", head: true });
-  // Friends waiting for a yes (RLS: admins only).
-  const { count: asking } = await supabase.from("join_requests").select("id", { count: "exact", head: true });
+  // Students who joined by themselves this week. Nobody says yes to them first, so tell the admin.
+  const { count: joined } =
+    profile.role === "admin"
+      ? await supabase.from("profiles").select("id", { count: "exact", head: true }).eq("agrees_for_self", true).gte("created_at", weekAgo())
+      : { count: 0 };
   // Questions students flagged that still need a decision (RLS: linked students, or all for an admin).
   const { count: flagged } = await supabase.from("question_flags").select("id", { count: "exact", head: true }).eq("status", "open");
   const nameOf = new Map((people ?? []).map((p) => [p.id, p.display_name]));
@@ -54,10 +59,10 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
   return (
     <SignedInShell profile={profile}>
       <h1 className="text-2xl font-semibold">Mentor area</h1>
-      {(asking ?? 0) > 0 && (
+      {(joined ?? 0) > 0 && (
         <p className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-1">
           <Link href="/mentor/people" className="flex min-h-11 items-center font-medium underline">
-            {asking === 1 ? "1 person is" : `${asking} people are`} asking to join
+            {joined === 1 ? "1 student" : `${joined} students`} joined in the last 7 days
           </Link>
         </p>
       )}

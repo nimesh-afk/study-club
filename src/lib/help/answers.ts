@@ -3,7 +3,7 @@
 import { GRACE_DAYS, price } from "../billing/rules.ts";
 import { SESSION_SIZE } from "../srs/config.ts";
 import { INVITE_REWARDS, MAX_REWARDS_PER_YEAR, REWARD_DAYS, STUDY_DAYS_NEEDED } from "../invites/rewards.ts";
-import { REQUEST_DAYS } from "../invites/rules.ts";
+import { UNFINISHED_DAYS } from "../invites/rules.ts";
 
 export const GROUPS = ["Logging in", "Studying", "For parents", "Plans and payments", "Privacy and accounts"] as const;
 export type Group = (typeof GROUPS)[number];
@@ -45,9 +45,10 @@ export const ANSWERS: Answer[] = [
     group: "Logging in",
     question: "How do I join?",
     answer: [
-      "Study Club is invite-only. A student can send a friend their own link, and the friend asks to join from there. A person says yes to each request, so it can take a day or two.",
-      `Students need to be 16 or over to ask for themselves. If you're younger, a parent or carer needs to agree first, so ask them to email us. Requests nobody answers are deleted after ${REQUEST_DAYS} days.`,
+      `If you're 16 or over, fill in the form and type the code we email you. That's it. If you don't type the code within ${UNFINISHED_DAYS} days, we delete what you gave us.`,
+      "If a friend sent you their link, join from that instead. If you're under 16, a parent or carer needs to agree first, so ask them to email us.",
     ],
+    link: { href: "/join", label: "Join Study Club" },
     words: "sign up register account invite friend new age under 16",
   },
   ...(INVITE_REWARDS

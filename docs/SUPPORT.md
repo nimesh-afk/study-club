@@ -24,7 +24,7 @@ Nimesh, 24 December 2026: help in the app and by email, managed by Claude, so he
 | Something broken | Thanks them, tries to repeat it with a test account, opens a fix under the usual rules, writes back when it's live |
 | Change of email, name, subject or year level | Checks who's asking (below), then puts the change in the morning report, because it changes the live database |
 | Linking a parent | As above. The student (16 or over) or the adult who set up the account must agree first |
-| Joining | Explains invite links. Under 16, talks to the parent only |
+| Joining | 16 or over: sends the link to `/join`, or says to use their friend's link. Under 16: talks to the parent only, and puts it in the morning report, because Nimesh sets up the account |
 | Complaint, or "I want a person" | Acknowledges it, says a person will read it, passes it to Nimesh the same day |
 | Press, partnerships, legal letters | Passes to Nimesh. No answer beyond "received" |
 
