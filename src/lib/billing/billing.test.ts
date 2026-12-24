@@ -71,26 +71,24 @@ test("Premium covers the five VCE Units 3/4 subjects, and only Units 3/4", () =>
   for (const code of COVERED) assert.match(code, /34$/);
 });
 
-const student = (year: number | null, self: boolean, agreed: boolean) => ({
-  id: "s1", year_level: year, agrees_for_self: self, self_agreed_at: agreed ? "2027-01-01T00:00:00Z" : null,
+const student = (self: boolean, agreed: boolean) => ({
+  id: "s1", role: "student", agrees_for_self: self, self_agreed_at: agreed ? "2027-01-01T00:00:00Z" : null,
 });
 
 test("a linked parent can pay; an unlinked one can't", () => {
-  assert.equal(mayPay({ id: "p1", role: "parent" }, student(9, false, false), ["p1"]), true);
-  assert.equal(mayPay({ id: "p2", role: "parent" }, student(9, false, false), ["p1"]), false);
+  assert.equal(mayPay({ id: "p1", role: "parent" }, student(false, false), ["p1"]), true);
+  assert.equal(mayPay({ id: "p2", role: "parent" }, student(false, false), ["p1"]), false);
 });
 
-test("a student pays only for themself, only at 16+ having agreed for themself", () => {
-  assert.equal(mayPay({ id: "s1", role: "student" }, student(12, true, true), []), true);
-  assert.equal(mayPay({ id: "s1", role: "student" }, student(12, true, false), []), false);
-  assert.equal(mayPay({ id: "s1", role: "student" }, student(12, false, false), []), false);
-  assert.equal(mayPay({ id: "s1", role: "student" }, student(9, true, true), []), false);
-  assert.equal(mayPay({ id: "s1", role: "student" }, student(null, true, true), []), false);
-  assert.equal(mayPay({ id: "s2", role: "student" }, student(12, true, true), []), false);
+test("any student can pay, but only for themself, and not before they've agreed", () => {
+  assert.equal(mayPay({ id: "s1", role: "student" }, student(true, true), []), true);
+  assert.equal(mayPay({ id: "s1", role: "student" }, student(false, false), []), true); // a parent agreed
+  assert.equal(mayPay({ id: "s1", role: "student" }, student(true, false), []), false); // hasn't agreed yet
+  assert.equal(mayPay({ id: "s2", role: "student" }, student(true, true), []), false);
 });
 
 test("mentors and admins never pay", () => {
-  for (const role of ["mentor", "admin"]) assert.equal(mayPay({ id: "m", role }, student(12, true, true), ["m"]), false);
+  for (const role of ["mentor", "admin"]) assert.equal(mayPay({ id: "m", role }, student(true, true), ["m"]), false);
 });
 
 test("when Premium ends, the Free subject is the one they had before paying", () => {

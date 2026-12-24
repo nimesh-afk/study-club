@@ -61,7 +61,7 @@ export async function startPaying(_previous: string, formData: FormData): Promis
       line_items: [{ price: priceId, quantity: 1 }],
       // GST is worked out by Stripe from the payer's address, and is inside the A$20.
       automatic_tax: { enabled: true },
-      // No buy now, pay later: some payers are 16.
+      // No buy now, pay later: some payers are under 18.
       excluded_payment_method_types: ["klarna", "afterpay_clearpay", "zip"],
       integration_identifier: "hosted_web_0001",
       ...(customer ? { customer, customer_update: { address: "auto" }, billing_address_collection: "required" } : login.user?.email ? { customer_email: login.user.email } : {}),

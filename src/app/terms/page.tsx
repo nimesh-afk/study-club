@@ -83,7 +83,7 @@ export default function TermsPage() {
               <strong>It renews by itself each month</strong>, and the same card or account is charged, until whoever pays cancels. They can
               cancel at any time on the plan page.
             </li>
-            <li>Only a parent or carer linked to the student, or a student of 16 or over who agreed for themself, can pay.</li>
+            <li>The student can pay, or a parent or carer linked to them. Nobody else can.</li>
             <li>
               If a payment fails, Premium stays on for {GRACE_DAYS} days while it&apos;s tried again. After that the account moves to Free
               until a payment goes through. Progress is kept.

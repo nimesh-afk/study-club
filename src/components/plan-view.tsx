@@ -6,7 +6,7 @@ import { showDate } from "@/lib/dates";
 import { TIER_RULES } from "@/lib/tiers";
 import { CancelForm, PayButton, PortalButton, SubjectsForm } from "./plan-forms";
 
-// One student's plan, for a linked parent or for a student of 16+ who pays for themself.
+// One student's plan, for a linked parent or for a student who pays for themself.
 // The wording here needs Nimesh's yes before real families see it (roadmap job A).
 export function PlanView({ plan, mode, paid, self }: { plan: Plan; mode: BillingMode; paid: boolean; self: boolean }) {
   const { student, live } = plan;

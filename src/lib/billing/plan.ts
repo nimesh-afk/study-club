@@ -1,6 +1,6 @@
 // Server-only: who may see and pay for one student's plan, and what it is now.
 // Reads with the admin client, but only after checking that the person asking is a parent
-// linked to the student, or the student themself (16 or over, agreed for themself).
+// linked to the student, or the student themself.
 import type { Profile } from "@/lib/auth";
 import { rewardDaysEnd } from "@/lib/invites/rewards-service";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -21,7 +21,7 @@ export type PlanSubscription = {
 
 export type Plan = {
   student: { id: string; name: string; tier: Tier };
-  // Can this person start paying (a linked parent, or the student at 16+)?
+  // Can this person start paying (a linked parent, or the student)?
   canPay: boolean;
   // The subscription, if one is still billing.
   live: PlanSubscription | null;
@@ -39,7 +39,7 @@ export async function loadPlan(viewer: Profile, studentId: string): Promise<Plan
   if (viewer.role === "student" && viewer.id !== studentId) return null;
   const admin = createAdminClient();
   const [{ data: student }, { data: links }, { data: sub }, { data: subjects }, { data: enrolled }, rewardUntil] = await Promise.all([
-    admin.from("profiles").select("id, role, display_name, tier, year_level, agrees_for_self, self_agreed_at").eq("id", studentId).maybeSingle(),
+    admin.from("profiles").select("id, role, display_name, tier, agrees_for_self, self_agreed_at").eq("id", studentId).maybeSingle(),
     admin.from("student_links").select("linked_user_id").eq("student_id", studentId).eq("relationship", "parent"),
     admin
       .from("subscriptions")
@@ -52,7 +52,7 @@ export async function loadPlan(viewer: Profile, studentId: string): Promise<Plan
   ]);
   if (!student || student.role !== "student") return null;
   const parents = (links ?? []).map((l) => l.linked_user_id as string);
-  // Parents linked to the student see it; the student only if they could pay for themself.
+  // Parents linked to the student see it; so does the student, once they've agreed to join.
   if (viewer.role === "parent" && !parents.includes(viewer.id)) return null;
   if (viewer.role === "student" && !paysForSelf(student)) return null;
   if (viewer.role !== "parent" && viewer.role !== "student") return null;
