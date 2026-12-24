@@ -52,11 +52,11 @@ export default async function PeoplePage() {
   // Invite rewards. Empty until that table exists.
   const [{ data: rewardDays }, { data: referrals }] = await Promise.all([
     supabase.from("reward_days").select("student_id, ends_at"),
-    supabase.from("referrals").select("friend_id, inviter_id, friend_studied_at"),
+    supabase.from("referrals").select("friend_id, inviter_id, friend_paid_at"),
   ]);
   const inviterOf = (id: string) => {
     const r = (referrals ?? []).find((x) => x.friend_id === id);
-    return r ? `Invited by ${nameById.get(r.inviter_id) ?? "someone who has left"}${r.friend_studied_at ? ", and has studied on enough days" : ""}.` : null;
+    return r ? `Invited by ${nameById.get(r.inviter_id) ?? "someone who has left"}${r.friend_paid_at ? ", and has started paying" : ""}.` : null;
   };
   const subscriptionFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && stillBilling(s.status)) ?? null;
   const refundFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && s.last_refund_at)?.last_refund_at ?? null;

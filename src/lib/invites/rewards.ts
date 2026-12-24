@@ -1,9 +1,8 @@
 // Rewards for inviting friends (Nimesh, 24 December 2026): a month of Premium each.
 // Pure rules, with tests. The database side is in rewards-service.ts.
-// The friend's month starts when they start. The inviter's comes once the friend has studied on
-// 3 different days, so a sign-up nobody uses earns nothing. Only ever study time: no cash or gifts.
+// The friend's month starts when they start. The inviter's comes when someone starts paying for the
+// friend's Premium (Nimesh, later that day; it was 3 study days). No cash or gifts, only Premium.
 import { paysForSelf, stillBilling } from "../billing/rules.ts";
-import { melbourneDate } from "../progress/plan.ts";
 
 // The switch. While it's false nobody new earns anything, and no screen or page mentions rewards.
 // On since Nimesh said yes (24 December 2026).
@@ -11,17 +10,13 @@ import { melbourneDate } from "../progress/plan.ts";
 export const INVITE_REWARDS: boolean = true;
 
 export const REWARD_DAYS = 30;
-export const STUDY_DAYS_NEEDED = 3; // different days, in the friend's first REWARD_DAYS days
 export const MAX_REWARDS_PER_YEAR = 5; // for one student, by calendar year
 export const REWARD_AI_CENTS = 200; // US cents of AI a month on reward days (paid Premium has more: tiers.ts)
 
-const DAY_MS = 86_400_000;
-
-// Has the friend studied on enough different days (Melbourne) since they started?
-export function hasStudiedEnough(studiedAt: string[], startedAt: string): boolean {
-  const start = Date.parse(startedAt);
-  const inTime = studiedAt.filter((at) => Date.parse(at) >= start && Date.parse(at) < start + REWARD_DAYS * DAY_MS);
-  return new Set(inTime.map((at) => melbourneDate(new Date(at)))).size >= STUDY_DAYS_NEEDED;
+// Does this friend's plan earn the inviter a reward? The first payment has gone through ("active"),
+// and none of the payer's money has been given back.
+export function friendPays(plan: { status: string; last_refund_at: string | null }): boolean {
+  return plan.status === "active" && plan.last_refund_at === null;
 }
 
 export type Inviter = {

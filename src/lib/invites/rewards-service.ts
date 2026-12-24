@@ -1,13 +1,14 @@
 // Server-only jobs for invite rewards (rules in rewards.ts). Uses the admin client, because
 // nobody may write their own reward or tier. Never logs who anyone is.
 import { createAdminClient } from "@/lib/supabase/admin";
+import { allRows } from "@/lib/supabase/all-rows";
 import { CURRENCY, PRICE_CENTS, givesAccess } from "@/lib/billing/rules";
 import { currentBillingMode, stripe } from "@/lib/billing/stripe";
 import { loadStudentAnswers } from "@/lib/progress/service";
-import { MAX_REWARDS_PER_YEAR, REWARD_DAYS, hasStudiedEnough, rewardFor, subjectToKeep, type Inviter } from "./rewards";
+import { MAX_REWARDS_PER_YEAR, REWARD_DAYS, friendPays, rewardFor, subjectToKeep, type Inviter } from "./rewards";
 
 type Admin = ReturnType<typeof createAdminClient>;
-type Referral = { id: string; inviter_id: string; friend_id: string; friend_started_at: string };
+type Referral = { id: string; inviter_id: string };
 
 // Until when this student has Premium from inviting or being invited, or null. Also null if the
 // table can't be read: then nothing about the account changes.
@@ -37,7 +38,7 @@ export async function startFriendDays(admin: Admin, friendId: string): Promise<b
 export async function runInviteRewards(): Promise<boolean> {
   const admin = createAdminClient();
   // Rewards first, so days that end tonight are carried on by a reward earned today.
-  const steps = [startMissedFriends, findFriendsWhoStudied, giveRewards, endFinishedDays];
+  const steps = [startMissedFriends, findFriendsWhoPay, giveRewards, endFinishedDays];
   let worked = true;
   for (const step of steps) if (!(await step(admin))) worked = false;
   return worked;
@@ -61,19 +62,25 @@ async function startMissedFriends(admin: Admin) {
   return forEach("reward starts", rows, (r) => startFriendDays(admin, r.friend_id));
 }
 
-async function findFriendsWhoStudied(admin: Admin) {
-  // Two extra days, so a friend whose third day was their last still counts.
-  const since = new Date(Date.now() - (REWARD_DAYS + 2) * 86_400_000).toISOString();
-  const rows = await admin
-    .from("referrals")
-    .select("id, friend_id, friend_started_at")
-    .is("friend_studied_at", null)
-    .gte("friend_started_at", since)
-    .limit(1000);
-  return forEach("friends' study days", rows as { data: Referral[] | null; error: typeof rows.error }, async (r) => {
-    const { quizzes, reviews } = await loadStudentAnswers(admin, r.friend_id);
-    if (!hasStudiedEnough([...quizzes, ...reviews].map((s) => s.at), r.friend_started_at)) return true;
-    const { error } = await admin.from("referrals").update({ friend_studied_at: new Date().toISOString() }).eq("id", r.id);
+async function findFriendsWhoPay(admin: Admin) {
+  let waiting: { id: string; friend_id: string }[];
+  let plans: { student_id: string; status: string; last_refund_at: string | null }[];
+  try {
+    [waiting, plans] = await Promise.all([
+      allRows<(typeof waiting)[number]>((from, to) =>
+        admin.from("referrals").select("id, friend_id").is("friend_paid_at", null).order("id").range(from, to),
+      ),
+      allRows<(typeof plans)[number]>((from, to) =>
+        admin.from("subscriptions").select("student_id, status, last_refund_at").eq("status", "active").order("student_id").range(from, to),
+      ),
+    ]);
+  } catch {
+    console.error("friends' plans couldn't be read");
+    return false;
+  }
+  const paying = new Set(plans.filter(friendPays).map((p) => p.student_id));
+  return forEach("friends' plans", { data: waiting.filter((r) => paying.has(r.friend_id)), error: null }, async (r) => {
+    const { error } = await admin.from("referrals").update({ friend_paid_at: new Date().toISOString() }).eq("id", r.id);
     return !error;
   });
 }
@@ -82,10 +89,10 @@ async function giveRewards(admin: Admin) {
   const rows = await admin
     .from("referrals")
     .select("id, inviter_id")
-    .not("friend_studied_at", "is", null)
+    .not("friend_paid_at", "is", null)
     .is("reward", null)
     .not("inviter_id", "is", null)
-    .order("friend_studied_at")
+    .order("friend_paid_at")
     .limit(1000);
   return forEach("rewards", rows as { data: Referral[] | null; error: typeof rows.error }, (r) => giveReward(admin, r));
 }

@@ -4,8 +4,9 @@ import { SubjectsForm } from "@/components/plan-forms";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { requireRole } from "@/lib/auth";
 import { COVERED } from "@/lib/billing/rules";
+import { currentBillingMode } from "@/lib/billing/stripe";
 import { showDate } from "@/lib/dates";
-import { INVITE_REWARDS, MAX_REWARDS_PER_YEAR, REWARD_DAYS, STUDY_DAYS_NEEDED, mayEarn } from "@/lib/invites/rewards";
+import { INVITE_REWARDS, MAX_REWARDS_PER_YEAR, REWARD_DAYS, mayEarn } from "@/lib/invites/rewards";
 import { rewardDaysEnd, rewardsEarned } from "@/lib/invites/rewards-service";
 import { inviteCodeFor } from "@/lib/invites/service";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -52,16 +53,17 @@ export default async function InvitePage() {
             <li>
               <strong>You:</strong>{" "}
               {paid
-                ? `a month off the next bill for your plan, once your friend has studied on ${STUDY_DAYS_NEEDED} different days in their first ${REWARD_DAYS} days.`
+                ? "a month off the next bill for your plan, if your friend goes on to pay for Premium."
                 : hasEverything
                   ? "you already have everything, so there's nothing extra to add."
-                  : `${REWARD_DAYS} days too, once your friend has studied on ${STUDY_DAYS_NEEDED} different days in their first ${REWARD_DAYS} days.`}
+                  : `a month free (${REWARD_DAYS} days of the same), if your friend goes on to pay for Premium.`}
             </li>
           </ul>
           {(!hasEverything || paid) && (
             <p className="mt-3 text-sm text-zinc-600">
               {earned > 0 && <strong className="text-zinc-900">Earned so far: {earned}. </strong>}
-              Up to {MAX_REWARDS_PER_YEAR} a year. It&apos;s added overnight.
+              Up to {MAX_REWARDS_PER_YEAR} a year. It&apos;s added overnight. Your friend never has to pay to keep using Study Club.
+              {currentBillingMode() !== "real" && " Premium isn't on sale yet, so these start when it is."}
             </p>
           )}
         </section>

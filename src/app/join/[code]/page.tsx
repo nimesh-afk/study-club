@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Bitter } from "next/font/google";
 import Link from "next/link";
-import { INVITE_REWARDS, REWARD_DAYS, STUDY_DAYS_NEEDED } from "@/lib/invites/rewards";
+import { INVITE_REWARDS, REWARD_DAYS } from "@/lib/invites/rewards";
 import { studentBehind } from "@/lib/invites/service";
 import { JoinForm } from "./join-form";
 
@@ -51,8 +51,8 @@ export default async function JoinPage({ params }: PageProps<"/join/[code]">) {
               </ul>
               {INVITE_REWARDS && (
                 <p className="mt-5 max-w-md text-base">
-                  Your friend may get a reward if you study on {STUDY_DAYS_NEEDED} different days in your first {REWARD_DAYS} days. They see that a reward
-                  arrived, not your progress or answers.
+                  Your friend may get a month free if you go on to pay for Premium. You never have to. They see that a reward arrived, not
+                  your progress or answers.
                 </p>
               )}
               <p className="mt-5 max-w-md text-base">

@@ -89,9 +89,10 @@ His words: "this is going to be the biggest driver", with both people rewarded. 
 
 R. ☐ **Rewards for inviting friends.** Built, and switched on at Nimesh's request, 24 December (`INVITE_REWARDS` in `src/lib/invites/rewards.ts`). Rules: CLAUDE.md section 9.
    The code and database change went in first, switched off (#136).
+   Nimesh changed the inviter's rule the same day: a month free when the friend starts paying for Premium, not after 3 study days. Nobody can earn one until Premium is on sale (job A).
    Still to do, his to arrange: a lawyer's look at the reward terms (referral selling) and an accountant's at GST on the A$20 credit. The monthly AI limit needs another look as numbers grow.
    Next: tell friends when they're in, and let 16+ friends in without waiting (needs job 17); a link for parents (needs job 23).
-   Done when: a made-up friend joins from Test Student's link on the live site, studies on 3 days, and both have the right end date.
+   Done when: a made-up friend joins from Test Student's link on the live site, gets 30 days, then pays for Premium, and Test Student gets a month.
 
 ## The three tiers (Nimesh, 19 December 2026)
 
