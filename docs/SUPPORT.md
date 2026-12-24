@@ -2,7 +2,7 @@
 
 Nimesh, 24 December 2026: help in the app and by email, managed by Claude, so he doesn't touch it. **Not running yet:** see job H in `docs/ROADMAP.md`.
 
-**Where people go:** `/help` first, then `thestudyclub@geval.com.au`. App ideas go to the Feedback button and wrong questions to the flag; support doesn't read either, because the privacy page says feedback isn't sent to the AI.
+**Where people go:** `/help` first, then `support@thestudyclub.au` (its own Google Workspace mailbox; `thestudyclub@geval.com.au` is an alias of it). App ideas go to the Feedback button and wrong questions to the flag; support doesn't read either, because the privacy page says feedback isn't sent to the AI.
 
 **Target:** every email answered within 1 day. Two runs a day, morning and late afternoon, Melbourne time.
 

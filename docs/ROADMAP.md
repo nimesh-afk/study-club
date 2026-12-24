@@ -65,7 +65,7 @@ His words: help in the app and by email, all managed by Claude, so he doesn't to
 
 H. ☐ **Customer support.**
    1. ☐ Help centre at `/help`, linked from every footer and the log-in page. New privacy wording comes with it: AI reads and answers support emails. Needs his yes.
-   2. ☐ A support mailbox Claude can read and send from as Study Club. The Gmail connected now is Nimesh's own, so replies would show his private address.
+   2. ☐ A support mailbox Claude can read and send from as Study Club: `support@thestudyclub.au`, made 24 December (A$11.80 a month, his yes). ☐ Nimesh signs in, turns on 2-step verification and adds it to Claude's Gmail connector beside his own.
    3. ☐ A scheduled support run that follows `docs/SUPPORT.md`. Only once 1 and 2 are done.
    Done when: a test email from Test Parent's address gets a correct reply from the Study Club address with nobody touching it, and a made-up safety email reaches Nimesh's phone.
 
