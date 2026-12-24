@@ -1,4 +1,4 @@
-import { INVITE_REWARDS, MAX_REWARDS_PER_YEAR, REWARD_DAYS } from "@/lib/invites/rewards";
+import { INVITE_REWARDS, MAX_REWARDS_PER_YEAR, REWARDS, REWARD_DAYS, STUDY_DAYS_NEEDED } from "@/lib/invites/rewards";
 import Link from "next/link";
 import { currentBillingMode } from "@/lib/billing/stripe";
 import { ABN, CONTACT_EMAIL, GRACE_DAYS, SELLER, price } from "@/lib/billing/rules";
@@ -105,13 +105,24 @@ export default function TermsPage() {
           <section>
             <h2 className="font-semibold">Rewards for inviting friends</h2>
             <ul className="mt-1 list-disc space-y-1 pl-5">
-              <li>A student who joins from a friend&apos;s link gets {REWARD_DAYS} days of Premium from the day they start. Then the account moves to Free.</li>
+              <li>A student who joins from a friend&apos;s link gets {REWARD_DAYS} days of Premium from the day they start. Then the account moves to Free and keeps its progress.</li>
               <li>
-                A student of 16 or over who agreed for themself gets a reward when someone starts paying for Premium for a friend they
-                invited, once the first payment has gone through and hasn&apos;t been refunded: {REWARD_DAYS} days of Premium or, if someone already pays for their Premium,{" "}
-                {price()} off the next bill. Someone whose Premium is free from us already has everything, so nothing is added.
+                A student of any age can earn two rewards for each friend they invite:
+                <ul className="mt-1 list-disc space-y-1 pl-5">
+                  <li>
+                    {REWARDS.study.days} days of Premium when the friend has studied on {STUDY_DAYS_NEEDED} different days in their first {REWARD_DAYS}, and
+                  </li>
+                  <li>
+                    {REWARDS.paid.days} days of Premium when someone starts paying for the friend&apos;s Premium, once the first payment has gone
+                    through and hasn&apos;t been refunded.
+                  </li>
+                </ul>
               </li>
-              <li>At most {MAX_REWARDS_PER_YEAR} rewards for each student in a calendar year, and one for each friend. Nobody has to buy anything: a friend can stay on Free.</li>
+              <li>
+                If someone already pays for the student&apos;s own Premium, they get {price(REWARDS.study.creditCents)} or {price(REWARDS.paid.creditCents)} off
+                the next bill instead of days. Someone whose Premium is free from us already has everything, so nothing is added.
+              </li>
+              <li>At most {MAX_REWARDS_PER_YEAR} rewards for each student in a calendar year. Nobody has to buy anything: a friend can stay on Free.</li>
               <li>
                 Premium from an invite includes less AI checking each month than Premium that&apos;s paid for. Rewards can&apos;t be sold, given to
                 someone else or swapped for cash.
