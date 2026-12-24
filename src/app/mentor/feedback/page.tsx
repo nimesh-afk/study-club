@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { FeedbackBoard } from "@/components/feedback-board";
 import type { FeedbackItem } from "@/components/feedback-list";
@@ -7,6 +6,7 @@ import { showDate } from "@/lib/dates";
 import { topicIdIn } from "@/lib/feedback";
 import { allRows } from "@/lib/supabase/all-rows";
 import { createClient } from "@/lib/supabase/server";
+import { BackLink } from "@/components/back-link";
 
 type Row = FeedbackItem & { user_id: string; page: string | null; device: string | null };
 
@@ -40,10 +40,8 @@ export default async function FeedbackBoardPage() {
   }));
   return (
     <SignedInShell profile={profile} wide>
-      <Link href="/mentor" className="text-sm text-zinc-600 hover:text-zinc-900">
-        ← Back to mentor area
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Feedback</h1>
+      <BackLink href="/mentor">Back to mentor area</BackLink>
+      <h1 className="text-2xl font-semibold">Feedback</h1>
       <p className="mt-2 mb-6 text-zinc-600">
         The sender sees which column their note is in, and your reply. You can pin notes yourself with the Feedback button.
       </p>

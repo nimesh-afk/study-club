@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { showDateTime } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import type { NotesAiResult } from "@/lib/notes/service";
 import { decideNotes } from "./actions";
+import { BackLink } from "@/components/back-link";
 
 type Submission = {
   id: string;
@@ -61,10 +61,8 @@ export default async function MentorNotesPage() {
 
   return (
     <SignedInShell profile={profile}>
-      <Link href="/mentor" className="text-sm text-zinc-600">
-        ← Mentor area
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Students&apos; notes</h1>
+      <BackLink href="/mentor">Mentor area</BackLink>
+      <h1 className="text-2xl font-semibold">Students&apos; notes</h1>
       <p className="mt-1 text-zinc-600">
         The AI checks each set of notes against the topic&apos;s key points. You can change its
         decision. Photos are deleted 30 days after a decision.

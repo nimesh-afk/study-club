@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   // Opens without the browser's bars from an iPhone or iPad home screen.
   appleWebApp: { capable: true, title: "Study Club", statusBarStyle: "default" },
 };
+
+// "cover" lets the page reach the bottom edge of the phone; the tab bar and buttons there
+// leave room for the home bar themselves (env(safe-area-inset-bottom)). Zooming stays on.
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

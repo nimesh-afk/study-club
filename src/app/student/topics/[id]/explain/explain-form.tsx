@@ -2,6 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useRef } from "react";
 import { EXPLAIN_MAX_CHARS } from "@/lib/explain/rules";
+import { ActionBar, barPrimary } from "@/components/action-bar";
 import { submitExplanation } from "./actions";
 
 // `start` is the student's last try, so they can improve it. What they type is
@@ -61,17 +62,18 @@ export function ExplainForm({ topicId, start }: { topicId: string; start: string
           className="rounded-lg border border-zinc-300 px-3 py-2.5 text-base font-normal"
         />
       </label>
-      <button
-        disabled={busy}
-        className="self-start rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
-      >
-        {busy ? "The AI is reading it…" : "Check my explanation"}
-      </button>
-      {message && !busy && (
-        <p role="alert" className="text-sm text-red-700">
-          {message}
-        </p>
-      )}
+      <ActionBar>
+        {message && !busy && (
+          <p role="alert" className="mb-2 text-sm text-red-700">
+            {message}
+          </p>
+        )}
+        <div className="flex">
+          <button disabled={busy} className={barPrimary}>
+            {busy ? "The AI is reading it…" : "Check my explanation"}
+          </button>
+        </div>
+      </ActionBar>
     </form>
   );
 }

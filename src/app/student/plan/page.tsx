@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { PlanView } from "@/components/plan-view";
 import { loadPlan } from "@/lib/billing/plan";
 import { currentBillingMode } from "@/lib/billing/stripe";
+import { BackLink } from "@/components/back-link";
 
 // A student's own plan page: only for students of 16 or over who agreed for themselves
 // (loadPlan checks). Younger students get "not found", so they never reach a checkout.
@@ -18,10 +18,8 @@ export default async function StudentPlanPage({ searchParams }: PageProps<"/stud
   const { paid } = await searchParams;
   return (
     <SignedInShell profile={profile}>
-      <Link href="/student" className="text-sm text-zinc-600">
-        ← Home
-      </Link>
-      <div className="mt-2">
+      <BackLink href="/student">Home</BackLink>
+      <div className="">
         <PlanView plan={plan} mode={mode} paid={paid === "1"} self />
       </div>
     </SignedInShell>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -7,6 +6,7 @@ import { SignedInShell } from "@/components/signed-in-shell";
 import { PartsMap } from "@/components/parts-map";
 import { loadPartsMap } from "@/lib/parts/service";
 import { loadStudentAnswers } from "@/lib/progress/service";
+import { BackLink } from "@/components/back-link";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -36,10 +36,8 @@ export default async function ProgressPartsPage(props: PageProps<"/progress/part
 
   return (
     <SignedInShell profile={profile}>
-      <Link href={back} className="text-sm text-zinc-600">
-        ← {student.display_name}
-      </Link>
-      <p className="mt-2 text-sm text-zinc-600">
+      <BackLink href={back}>{student.display_name}</BackLink>
+      <p className="text-sm text-zinc-600">
         {student.display_name} · {subject.name}
       </p>
       <h1 className="text-2xl font-semibold">Parts map</h1>

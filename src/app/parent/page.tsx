@@ -8,6 +8,7 @@ import { currentBillingMode } from "@/lib/billing/stripe";
 import { showDate } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { loadDashboards } from "@/lib/progress/dashboards";
+import { BackLink } from "@/components/back-link";
 
 // Parents: the dashboard for their child, or a list first if they have more than one.
 export default async function ParentHome({ searchParams }: PageProps<"/parent">) {
@@ -25,9 +26,7 @@ export default async function ParentHome({ searchParams }: PageProps<"/parent">)
       {shown ? (
         <>
           {students.length > 1 && (
-            <Link href="/parent" className="text-sm text-zinc-600">
-              ← Your children
-            </Link>
+            <BackLink href="/parent">Your children</BackLink>
           )}
           <FeedbackNews userId={profile.id} />
           <div className="mt-2">

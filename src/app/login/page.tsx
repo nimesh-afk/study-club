@@ -27,7 +27,7 @@ export default async function LoginPage({
       )}
       <LoginForm />
       <p className="text-sm text-zinc-600">
-        <Link href="/help#no-code" className="underline">
+        <Link href="/help#no-code" className="inline-flex min-h-11 items-center underline">
           Can&apos;t log in?
         </Link>
       </p>

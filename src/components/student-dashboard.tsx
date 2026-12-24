@@ -117,7 +117,7 @@ export function StudentDashboard({ student }: { student: DashboardStudent }) {
             <Collapsible
               id={`${id}:${subject.id}:topics`}
               defaultOpen={false}
-              className="mt-4 rounded-xl border border-zinc-200"
+              className="mt-2 rounded-xl border border-zinc-200"
               summary={<h3 className="font-semibold">All topics and scores</h3>}
             >
               <SubjectTopics studentId={id} subject={subject} topics={topics} stageOf={stageOf} scores={scores} />
@@ -137,10 +137,10 @@ export function StudentDashboard({ student }: { student: DashboardStudent }) {
 // A link to a subject's parts map (heat map), for the dashboards and the student's subject cards.
 export function PartsMapLink({ href }: { href: string }) {
   return (
-    <Link href={href} className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-zinc-300 p-4 hover:bg-zinc-50">
+    <Link href={href} className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-zinc-300 px-4 py-3 hover:bg-zinc-50">
       <span>
         <span className="block font-semibold">Parts map</span>
-        <span className="block text-sm text-zinc-600">How it&apos;s going on each small part of every topic</span>
+        <span className="block text-sm text-zinc-600">Strong and weak spots, topic by topic</span>
       </span>
       <span aria-hidden>→</span>
     </Link>

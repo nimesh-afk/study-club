@@ -75,7 +75,7 @@ export const ANSWERS: Answer[] = [
     group: "Studying",
     question: "A question or its answer looks wrong",
     answer: [
-      "Tap the flag in the corner of the question and choose a reason. A person checks it, and the decision shows under “Your feedback” at the bottom of every page.",
+      "Tap the flag in the corner of the question and choose a reason. A person checks it, and the decision shows under “Your feedback” at the bottom of your home page.",
       "Flagging doesn't change your score.",
     ],
     words: "mistake error incorrect report flag marking",
@@ -103,7 +103,7 @@ export const ANSWERS: Answer[] = [
     question: "Something isn't working",
     answer: [
       "Refresh the page first, then try signing out and back in.",
-      "If it's still broken, press Feedback in the corner of that page and tap the thing that's wrong. If you can't log in, email us and say what device you're on and what you saw.",
+      "If it's still broken, press Feedback on that page and tap the thing that's wrong. If you can't log in, email us and say what device you're on and what you saw.",
     ],
     words: "bug broken error crash blank loading slow freeze",
   },

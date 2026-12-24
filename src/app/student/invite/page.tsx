@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { InviteShare } from "@/components/invite-share";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { requireRole } from "@/lib/auth";
 import { inviteCodeFor } from "@/lib/invites/service";
+import { BackLink } from "@/components/back-link";
 
 export const metadata: Metadata = { title: "Invite a friend · Study Club" };
 
@@ -12,10 +12,8 @@ export default async function InvitePage() {
   const code = await inviteCodeFor(profile.id);
   return (
     <SignedInShell profile={profile}>
-      <Link href="/student" className="inline-flex min-h-11 items-center text-sm text-zinc-600">
-        ← Home
-      </Link>
-      <h1 className="mt-1 text-2xl font-semibold">Invite a friend</h1>
+      <BackLink href="/student">Home</BackLink>
+      <h1 className="text-2xl font-semibold">Invite a friend</h1>
       <p className="mt-2 max-w-xl text-zinc-600">
         It works best with someone doing the same subjects. Send them your link, and they ask to join.
       </p>

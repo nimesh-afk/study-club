@@ -3,8 +3,8 @@
 import { useActionState, useState } from "react";
 import { chooseSubjects, openPortal, setEnding, startPaying } from "@/lib/billing/actions";
 
-const primary = "rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50";
-const plain = "rounded-lg border border-zinc-300 px-4 py-2.5 font-medium disabled:opacity-50";
+const primary = "min-h-12 w-full rounded-lg sm:w-auto bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50";
+const plain = "min-h-12 w-full rounded-lg sm:w-auto border border-zinc-300 px-4 py-2.5 font-medium disabled:opacity-50";
 
 function Message({ text }: { text: string }) {
   if (!text) return null;

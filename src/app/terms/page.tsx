@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { currentBillingMode } from "@/lib/billing/stripe";
 import { ABN, CONTACT_EMAIL, GRACE_DAYS, SELLER, price } from "@/lib/billing/rules";
+import { BackLink } from "@/components/back-link";
 
 // Public terms of use. These are promises to families: change them only with Nimesh's yes.
 // Keep them fair both ways (Australian unfair contract terms law): no changing the deal without
@@ -12,10 +13,8 @@ export const metadata = { title: "Terms of use · Study Club" };
 export default function TermsPage() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
-      <Link href="/" className="text-sm text-zinc-600">
-        ← Study Club
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Terms of use</h1>
+      <BackLink href="/">Study Club</BackLink>
+      <h1 className="text-2xl font-semibold">Terms of use</h1>
       <p className="mt-1 text-sm text-zinc-600">Last updated 24 December 2026</p>
 
       <div className="mt-6 flex flex-col gap-6 leading-relaxed">

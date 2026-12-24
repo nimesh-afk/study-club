@@ -10,6 +10,7 @@ import { reviewSession } from "@/lib/srs/queue";
 import { SESSION_SIZE, TIME_ZONE } from "@/lib/srs/config";
 import { TIER_RULES } from "@/lib/tiers";
 import { ReviewCard } from "./review-card";
+import { BackLink } from "@/components/back-link";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -43,10 +44,8 @@ export default async function ReviewPage(props: PageProps<"/student/review">) {
   if (!subject || !queue) {
     return (
       <SignedInShell profile={profile}>
-        <Link href="/student" className="text-sm text-zinc-600">
-          ← My topics
-        </Link>
-        <h1 className="mt-2 mb-4 text-2xl font-semibold">Daily review</h1>
+        <BackLink href="/student">My topics</BackLink>
+        <h1 className="mb-4 text-2xl font-semibold">Daily review</h1>
         {subjects.length > 0 ? (
           <>
             <p className="mb-3 text-zinc-600">Which subject?</p>
@@ -66,25 +65,20 @@ export default async function ReviewPage(props: PageProps<"/student/review">) {
   const others = subjects.filter((s) => s.id !== subject.id && (queues.get(s.id)?.cards.length ?? 0) > 0);
 
   return (
-    <SignedInShell profile={profile}>
-      <Link href="/student" className="text-sm text-zinc-600">
-        ← My topics
-      </Link>
-      <p className="mt-2 text-sm text-zinc-600">{subject.name}</p>
-      <h1 className="text-2xl font-semibold">Daily review</h1>
+    <SignedInShell profile={profile} focus={current ? { href: "/student", label: "My topics" } : undefined}>
+      {!current && <BackLink href="/student">My topics</BackLink>}
+      <p className="text-sm text-zinc-600">{subject.name}</p>
+      <h1 className="text-xl font-semibold sm:text-2xl">Daily review</h1>
       <p className="mt-1 text-sm text-zinc-600">
         {session.left > 0 ? `${session.left} to go in this session · ` : ""}
         {done} done today
       </p>
-      <p className="mt-1 text-sm text-zinc-600">
-        The app marks multiple-choice and number answers. You mark your own written answers
-        {aiCheck ? ", and an AI (not a person) can check them first" : ""}.
-      </p>
 
       {current ? (
-        <div className="mt-6">
+        <div className="mt-4 sm:mt-6">
           {/* key: a fresh card each time, so nothing from the last answer stays on screen. */}
           <ReviewCard key={`${current.cardId}-${current.reps}`} question={current} subjectCode={subject.code} aiCheck={aiCheck} />
+          <HowItIsMarked aiCheck={aiCheck} />
         </div>
       ) : (
         <section className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4">
@@ -100,7 +94,7 @@ export default async function ReviewPage(props: PageProps<"/student/review">) {
               <p className="mt-1 text-sm">You can stop here, or keep going if you feel like it.</p>
               <Link
                 href={sessionLink(subject.code, done)}
-                className="mt-3 inline-block rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white"
+                className="mt-3 flex min-h-12 items-center justify-center rounded-lg bg-zinc-900 px-4 font-medium text-white sm:inline-flex"
               >
                 Start another session
               </Link>
@@ -143,26 +137,20 @@ async function PartPracticePage({ profileId, part, after }: { profileId: string;
   const current = practice && session && session.left > 0 ? await questionForCard(admin, profileId, practice.cards[0].id) : null;
 
   return (
-    <SignedInShell profile={profile}>
-      <Link href={back} className="text-sm text-zinc-600">
-        ← Parts map
-      </Link>
+    <SignedInShell profile={profile} focus={{ href: back, label: "Parts map" }}>
       {practice && session ? (
         <>
           <p className="mt-2 text-sm text-zinc-600">{practice.subject.name}</p>
-          <h1 className="text-2xl font-semibold">Practise: {practice.part.title}</h1>
+          <h1 className="text-xl font-semibold sm:text-2xl">Practise: {practice.part.title}</h1>
           <p className="mt-1 text-sm text-zinc-600">{practice.part.description}</p>
           <p className="mt-1 text-sm text-zinc-600">
             {session.left > 0 ? `${session.left} to go · ` : ""}
             {practice.answersToday} answered on this part today. Answers here count in your daily review too.
           </p>
-          <p className="mt-1 text-sm text-zinc-600">
-            The app marks multiple-choice and number answers. You mark your own written answers
-            {aiCheck ? ", and an AI (not a person) can check them first" : ""}.
-          </p>
           {current ? (
-            <div className="mt-6">
+            <div className="mt-4 sm:mt-6">
               <ReviewCard key={`${current.cardId}-${current.reps}`} question={current} subjectCode={practice.subject.code} aiCheck={aiCheck} />
+              <HowItIsMarked aiCheck={aiCheck} />
             </div>
           ) : (
             <section className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4">
@@ -172,7 +160,7 @@ async function PartPracticePage({ profileId, part, after }: { profileId: string;
               {practice.cards.length > 0 ? (
                 <Link
                   href={`/student/review?part=${practice.part.id}&after=${practice.answersToday}`}
-                  className="mt-3 inline-block rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white"
+                  className="mt-3 flex min-h-12 items-center justify-center rounded-lg bg-zinc-900 px-4 font-medium text-white sm:inline-flex"
                 >
                   Practise some more
                 </Link>
@@ -183,7 +171,7 @@ async function PartPracticePage({ profileId, part, after }: { profileId: string;
                     : "Pass this topic's quiz to add its questions, then you can practise them here."}
                 </p>
               )}
-              <Link href={back} className="mt-3 block text-sm underline">
+              <Link href={back} className="mt-2 flex min-h-11 items-center text-sm underline">
                 Back to the parts map
               </Link>
             </section>
@@ -193,5 +181,15 @@ async function PartPracticePage({ profileId, part, after }: { profileId: string;
         <p className="mt-4 text-zinc-600">That part isn&apos;t available.</p>
       )}
     </SignedInShell>
+  );
+}
+
+// Under the question, not above it, so the question comes first on a phone.
+function HowItIsMarked({ aiCheck }: { aiCheck: boolean }) {
+  return (
+    <p className="mt-4 text-sm text-zinc-600">
+      The app marks multiple-choice and number answers. You mark your own written answers
+      {aiCheck ? ", and an AI (not a person) can check them first" : ""}.
+    </p>
   );
 }

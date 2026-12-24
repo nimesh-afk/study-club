@@ -83,7 +83,8 @@ export function AnswerBox({
       </label>
       {help && !readOnly && (
         <>
-          <div role="group" aria-label="Symbols" className="flex flex-wrap gap-1.5">
+          {/* One row that slides sideways on a phone, so the answer stays on screen above the keyboard. */}
+          <div role="group" aria-label="Symbols" className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             {help.keys.map((key) => (
               <button
                 key={key.label}
@@ -92,7 +93,7 @@ export function AnswerBox({
                 // Keeps the cursor in the box, so a phone's keyboard stays open.
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => insert(key.insert)}
-                className="min-h-10 min-w-11 rounded-lg border border-zinc-300 bg-white px-2.5 text-base hover:bg-zinc-50"
+                className="min-h-11 min-w-11 shrink-0 rounded-lg border border-zinc-300 bg-white px-2.5 text-base hover:bg-zinc-50"
               >
                 {key.label}
               </button>

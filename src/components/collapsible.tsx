@@ -44,7 +44,7 @@ export function Collapsible({
     <details ref={ref} open={defaultOpen} className={className}>
       <summary
         onClick={remember}
-        className="flex cursor-pointer list-none items-start gap-3 rounded-xl p-4 hover:bg-zinc-50 [&::-webkit-details-marker]:hidden [details[open]>&>svg]:rotate-90"
+        className="flex cursor-pointer list-none items-start gap-3 rounded-xl px-4 py-3 hover:bg-zinc-50 [&::-webkit-details-marker]:hidden [details[open]>&>svg]:rotate-90"
       >
         <svg aria-hidden viewBox="0 0 20 20" className="mt-1 h-4 w-4 shrink-0 text-zinc-500 transition-transform">
           <path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

@@ -8,6 +8,7 @@ import { loadDashboards } from "@/lib/progress/dashboards";
 import { PUBLIC_PAGES_OPEN } from "@/lib/marketing/config";
 import { createClient } from "@/lib/supabase/server";
 import { reviewSafetyFlag } from "./actions";
+import { BackLink } from "@/components/back-link";
 
 // Mentors (and the admin): safety flags, their students' dashboard, then the tools.
 export default async function MentorHome({ searchParams }: PageProps<"/mentor">) {
@@ -43,10 +44,8 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
   if (shown)
     return (
       <SignedInShell profile={profile}>
-        <Link href="/mentor" className="text-sm text-zinc-600">
-          ← All students
-        </Link>
-        <div className="mt-2">
+        <BackLink href="/mentor">All students</BackLink>
+        <div className="">
           <StudentDashboard student={shown} />
         </div>
       </SignedInShell>
@@ -56,8 +55,8 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
     <SignedInShell profile={profile}>
       <h1 className="text-2xl font-semibold">Mentor area</h1>
       {(asking ?? 0) > 0 && (
-        <p className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
-          <Link href="/mentor/people" className="font-medium underline">
+        <p className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-1">
+          <Link href="/mentor/people" className="flex min-h-11 items-center font-medium underline">
             {asking === 1 ? "1 person is" : `${asking} people are`} asking to join
           </Link>
         </p>
@@ -112,77 +111,77 @@ export default async function MentorHome({ searchParams }: PageProps<"/mentor">)
         )}
       </section>
       <h2 className="mt-8 text-lg font-semibold">Tools</h2>
-      <div className="mt-3 flex flex-wrap gap-3">
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
         <Link
           href="/mentor/flags"
-          className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+          className="flex min-h-12 items-center justify-between gap-1 rounded-lg border border-zinc-300 px-3 font-medium sm:min-h-0 sm:px-4 sm:py-2"
         >
-          Flagged questions →
+          Flagged questions
         </Link>
         <Link
           href="/mentor/ranking"
-          className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+          className="flex min-h-12 items-center justify-between gap-1 rounded-lg border border-zinc-300 px-3 font-medium sm:min-h-0 sm:px-4 sm:py-2"
         >
-          Student ranking →
+          Student ranking
         </Link>
         <Link
           href="/mentor/notes"
-          className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+          className="flex min-h-12 items-center justify-between gap-1 rounded-lg border border-zinc-300 px-3 font-medium sm:min-h-0 sm:px-4 sm:py-2"
         >
-          Students&apos; notes →
+          Students&apos; notes
         </Link>
         <Link
           href="/mentor/explanations"
-          className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+          className="flex min-h-12 items-center justify-between gap-1 rounded-lg border border-zinc-300 px-3 font-medium sm:min-h-0 sm:px-4 sm:py-2"
         >
-          Students&apos; explanations →
+          Students&apos; explanations
         </Link>
       </div>
       {profile.role === "admin" && (
-        <div className="mt-3 flex flex-wrap gap-3">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
           <Link
             href="/mentor/sources"
-            className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+            className="flex min-h-12 items-center justify-between gap-1 rounded-lg border border-zinc-300 px-3 font-medium sm:min-h-0 sm:px-4 sm:py-2"
           >
-            Source documents →
+            Source documents
           </Link>
           <Link
             href="/mentor/objectives"
-            className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+            className="flex min-h-12 items-center justify-between gap-1 rounded-lg border border-zinc-300 px-3 font-medium sm:min-h-0 sm:px-4 sm:py-2"
           >
-            Topics →
+            Topics
           </Link>
           <Link
             href="/mentor/questions"
-            className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+            className="flex min-h-12 items-center justify-between gap-1 rounded-lg border border-zinc-300 px-3 font-medium sm:min-h-0 sm:px-4 sm:py-2"
           >
-            Question bank →
+            Question bank
           </Link>
           <Link
             href="/mentor/people"
-            className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+            className="flex min-h-12 items-center justify-between gap-1 rounded-lg border border-zinc-300 px-3 font-medium sm:min-h-0 sm:px-4 sm:py-2"
           >
-            Manage people →
+            Manage people
           </Link>
           {PUBLIC_PAGES_OPEN && (
             <Link
               href="/mentor/marketing"
-              className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+              className="flex min-h-12 items-center justify-between gap-1 rounded-lg border border-zinc-300 px-3 font-medium sm:min-h-0 sm:px-4 sm:py-2"
             >
-              Marketing →
+              Marketing
             </Link>
           )}
           <Link
             href="/mentor/ai-check"
-            className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+            className="flex min-h-12 items-center justify-between gap-1 rounded-lg border border-zinc-300 px-3 font-medium sm:min-h-0 sm:px-4 sm:py-2"
           >
-            AI check →
+            AI check
           </Link>
           <Link
             href="/mentor/feedback"
-            className="inline-block rounded-lg border border-zinc-300 px-4 py-2 font-medium"
+            className="flex min-h-12 items-center justify-between gap-1 rounded-lg border border-zinc-300 px-3 font-medium sm:min-h-0 sm:px-4 sm:py-2"
           >
-            Feedback board{waiting ? ` (${waiting} new)` : ""} →
+            Feedback board{waiting ? ` (${waiting} new)` : ""}
           </Link>
         </div>
       )}

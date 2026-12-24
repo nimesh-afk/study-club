@@ -15,7 +15,7 @@ export function YourChildsData({ studentId, name, requestedOn }: { studentId: st
       <a
         href={`/parent/download?student=${studentId}`}
         download
-        className="mt-3 inline-block rounded-lg border border-zinc-300 px-4 py-2.5 font-medium"
+        className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-zinc-300 px-4 font-medium"
       >
         Download
       </a>

@@ -12,6 +12,7 @@ import { percent } from "@/lib/progress/scores";
 import { LEVEL_LABEL, type QuestionRating } from "@/lib/ratings/ratings";
 import { showTime } from "@/lib/ratings/times";
 import { subjectRatings } from "@/lib/ratings/service";
+import { BackLink } from "@/components/back-link";
 
 // AI extraction of a whole paper can take a few minutes. 300 s is the Vercel Hobby maximum.
 export const maxDuration = 300;
@@ -137,17 +138,15 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
 
   return (
     <SignedInShell profile={profile}>
-      <Link href="/mentor" className="text-sm text-zinc-600">
-        ← Mentor area
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Question bank</h1>
+      <BackLink href="/mentor">Mentor area</BackLink>
+      <h1 className="text-2xl font-semibold">Question bank</h1>
 
-      <nav className="mt-3 flex flex-wrap gap-2" aria-label="Subjects">
+      <nav className="mt-3 -mx-4 flex overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 gap-2" aria-label="Subjects">
         {(subjects ?? []).map((s) => (
           <Link
             key={s.id}
             href={`/mentor/questions?subject=${s.code}`}
-            className={`rounded-full border px-3 py-1 text-sm ${
+            className={`flex min-h-11 shrink-0 items-center rounded-full border px-3 text-sm sm:min-h-0 sm:py-1 ${
               s.id === subject.id ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 text-zinc-700"
             }`}
           >
@@ -197,7 +196,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
           <Link
             key={s}
             href={here({ status: s })}
-            className={`rounded-lg border px-3 py-1.5 text-sm ${
+            className={`flex min-h-11 items-center rounded-lg border px-3 py-1.5 text-sm sm:min-h-0 ${
               s === status ? "border-zinc-900 font-medium" : "border-zinc-200 text-zinc-600"
             }`}
           >
@@ -209,7 +208,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
       <form method="get" action="/mentor/questions" className="mt-3 flex flex-wrap items-end gap-2">
         <input type="hidden" name="subject" value={subject.code} />
         <input type="hidden" name="status" value={status} />
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="flex w-full min-w-0 flex-col gap-1 text-sm sm:w-auto">
           Topic
           <select name="topic" defaultValue={topicFilter} className="rounded-lg border border-zinc-300 px-3 py-2 text-base">
             <option value="">All topics</option>
@@ -217,7 +216,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
             <TopicOptions topics={topicList} groupingLabel={subject.grouping_label} />
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="flex w-full min-w-0 flex-col gap-1 text-sm sm:w-auto">
           Order
           <select name="sort" defaultValue={sort} className="rounded-lg border border-zinc-300 px-3 py-2 text-base">
             {Object.entries(SORTS).map(([value, label]) => (
@@ -274,7 +273,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
               <select
                 name="objective_id"
                 defaultValue={q.objective_id ?? ""}
-                className="max-w-full rounded-lg border border-zinc-300 px-2 py-1.5 text-sm"
+                className="max-w-full rounded-lg border border-zinc-300 px-2 py-1.5 text-base sm:text-sm"
                 aria-label="Topic"
               >
                 <option value="">No topic</option>
@@ -285,7 +284,7 @@ export default async function QuestionsPage(props: PageProps<"/mentor/questions"
             <div className="mt-3 flex flex-wrap gap-2">
               <Link
                 href={`/mentor/questions/${q.id}`}
-                className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium"
+                className="inline-flex min-h-11 items-center rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium sm:min-h-0"
               >
                 View / edit
               </Link>

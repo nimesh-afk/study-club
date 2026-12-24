@@ -6,8 +6,10 @@ import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { NOTES_REQUIRED, STAGE_LABEL, canStartTopic, canTakeCheckpoint, reached, type Stage } from "@/lib/progress/stages";
 import type { NotesAiResult } from "@/lib/notes/service";
+import { barPlain, barPrimary } from "@/components/action-bar";
 import { NotesUpload } from "./notes-upload";
 import { Science } from "@/components/science";
+import { BackLink } from "@/components/back-link";
 
 // The AI notes check can take up to a minute.
 export const maxDuration = 120;
@@ -53,10 +55,8 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
 
   return (
     <SignedInShell profile={profile}>
-      <Link href="/student" className="text-sm text-zinc-600">
-        ← My topics
-      </Link>
-      <p className="mt-2 text-sm text-zinc-600">{subject?.name}</p>
+      <BackLink href="/student">My topics</BackLink>
+      <p className="text-sm text-zinc-600">{subject?.name}</p>
       <h1 className="text-2xl font-semibold">{topic.title ?? topic.statement}</h1>
       {topic.title && <p className="mt-1 text-zinc-700"><Science text={topic.statement} /></p>}
       <p className="mt-2 text-sm">
@@ -65,7 +65,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
 
       <section className="mt-6">
         <h2 className="font-semibold">{NOTES_REQUIRED ? "What your notes need to cover" : "Key points"}</h2>
-        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
+        <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[15px] sm:text-sm">
           {keyPoints.map((k) => (
             <li key={k}><Science text={k} /></li>
           ))}
@@ -98,7 +98,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
           </p>
           <Link
             href={`/student/topics/${topic.id}/checkpoint`}
-            className="mt-3 inline-block rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white"
+            className="mt-3 flex min-h-12 items-center justify-center rounded-lg bg-zinc-900 px-4 text-base font-medium text-white sm:inline-flex"
           >
             Go to the checkpoint
           </Link>
@@ -108,16 +108,15 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
       {reached(stage, "checkpoint_passed") && (
         <section className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm">
           <p className="font-medium">Checkpoint passed.</p>
-          <p className="mt-1">
-            This topic&apos;s questions are in your{" "}
-            <Link href={`/student/review?subject=${subject?.code ?? ""}`} className="underline">
-              daily review
+          <p className="mt-1">This topic&apos;s questions are in your daily review.</p>
+          <div className="mt-3 flex gap-3">
+            <Link href={`/student/topics/${topic.id}/checkpoint`} className={barPlain}>
+              See your quiz
             </Link>
-            .{" "}
-            <Link href={`/student/topics/${topic.id}/checkpoint`} className="underline">
-              See your checkpoint
+            <Link href={`/student/review?subject=${subject?.code ?? ""}`} className={barPrimary}>
+              Daily review
             </Link>
-          </p>
+          </div>
         </section>
       )}
 
@@ -132,7 +131,7 @@ export default async function StudentTopicPage(props: PageProps<"/student/topics
           </p>
           <Link
             href={`/student/topics/${topic.id}/explain`}
-            className="mt-3 inline-block rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white"
+            className="mt-3 flex min-h-12 items-center justify-center rounded-lg bg-zinc-900 px-4 text-base font-medium text-white sm:inline-flex"
           >
             {stage === "explained" ? "Explain it again" : "Explain it"}
           </Link>

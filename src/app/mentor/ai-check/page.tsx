@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { spendThisMonthCents } from "@/lib/ai/budget";
 import { AiCheckButton } from "./ai-check-button";
+import { BackLink } from "@/components/back-link";
 
 function dollars(cents: number): string {
   return `US$${(cents / 100).toFixed(2)}`;
@@ -23,10 +23,8 @@ export default async function AiCheckPage() {
 
   return (
     <SignedInShell profile={profile}>
-      <Link href="/mentor" className="text-sm text-zinc-600">
-        ← Mentor area
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">AI check</h1>
+      <BackLink href="/mentor">Mentor area</BackLink>
+      <h1 className="text-2xl font-semibold">AI check</h1>
       <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
         <dt className="text-zinc-600">API key</dt>
         <dd>{hasKey ? "set" : "missing"}</dd>
