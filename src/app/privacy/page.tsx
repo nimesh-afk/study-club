@@ -1,3 +1,4 @@
+import { INVITE_REWARDS, REWARD_DAYS, STUDY_DAYS_NEEDED } from "@/lib/invites/rewards";
 import Link from "next/link";
 import { ABN, CONTACT_EMAIL } from "@/lib/billing/rules";
 import { currentBillingMode } from "@/lib/billing/stripe";
@@ -70,6 +71,14 @@ export default function PrivacyPage() {
             you give us, when you asked, and whose link it was. Only the club admin sees them, to decide if you can join. If the
             answer is no, or nobody answers within 30 days, they&apos;re deleted. If it&apos;s yes, they become your account.
           </p>
+          {INVITE_REWARDS && (
+            <p className="mt-2">
+              If you join from a friend&apos;s link, we also keep who invited you, when you started, and whether you studied on{" "}
+              {STUDY_DAYS_NEEDED} different days in your first {REWARD_DAYS}, because that can earn your friend a reward. They see how many
+              rewards they&apos;ve earned, not names, progress or answers, though they may be able to work out it was you. We keep this until
+              your account is deleted. If the reward is money off a paid plan, we send Stripe a code number for it, not your details.
+            </p>
+          )}
           <p className="mt-2">
             We don&apos;t save what a student types for a written answer in the daily review. If they ask the AI to check
             it, the answer is sent to the AI, and we keep only that a check was made, when, and what it cost.

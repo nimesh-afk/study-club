@@ -76,6 +76,15 @@ H. ☐ **Customer support.**
    5. ☑ How the privacy page describes the AI for support emails: they're read in Nimesh's own Claude account, not through the commercial API that the paragraph above it describes. Merged 24 December with his yes (#128).
    Done when: a test email from Test Parent's address gets a correct reply from the Study Club address with nobody touching it, and a made-up safety email reaches Nimesh's phone.
 
+## Asked for by Nimesh, 24 December 2026: job R, rewards for inviting friends
+
+His words: "this is going to be the biggest driver", with both people rewarded. He chose a month of Premium each.
+
+R. ☐ **Rewards for inviting friends.** Built, switched off (`INVITE_REWARDS` in `src/lib/invites/rewards.ts`). Rules: CLAUDE.md section 9.
+   Before switching on: his yes to the database change (`20261224170000_invite_rewards`), and to the new privacy, terms, join page and help wording; a lawyer's look at the reward terms (referral selling) and an accountant's at GST on the A$20 credit. The monthly AI limit needs another look as numbers grow.
+   Next: tell friends when they're in, and let 16+ friends in without waiting (needs job 17); a link for parents (needs job 23).
+   Done when: a made-up friend joins from Test Student's link on the live site, studies on 3 days, and both have the right end date.
+
 ## The three tiers (Nimesh, 19 December 2026)
 
 | Tier | What they get | Rough cost per student each month |

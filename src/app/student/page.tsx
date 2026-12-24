@@ -4,8 +4,11 @@ import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { ScoresNote } from "@/components/progress-dashboard";
 import { MyRatings } from "@/components/my-ratings";
+import { RewardNote } from "@/components/reward-note";
 import { FeedbackNews } from "@/components/feedback-news";
 import { SubjectCard } from "@/components/subject-card";
+import { INVITE_REWARDS, REWARD_DAYS, STUDY_DAYS_NEEDED, mayEarn } from "@/lib/invites/rewards";
+import { rewardDaysEnd } from "@/lib/invites/rewards-service";
 import { PLAN } from "@/lib/progress/plan";
 import { loadStudentAnswers } from "@/lib/progress/service";
 import { subjectWeek, weekTotal } from "@/lib/progress/week";
@@ -26,7 +29,7 @@ export default async function StudentHome() {
   const queues = await loadQueues(admin, profile.id);
 
   // RLS: students see every subject and only approved topics.
-  const [{ data: subjects }, { data: topics }, { data: progress }, answers, partsSubjects] = await Promise.all([
+  const [{ data: subjects }, { data: topics }, { data: progress }, answers, partsSubjects, rewardUntil] = await Promise.all([
     supabase.from("subjects").select("id, code, name, grouping_label").order("name"),
     supabase
       .from("objectives")
@@ -36,6 +39,7 @@ export default async function StudentHome() {
     supabase.from("topic_progress").select("objective_id, stage").eq("student_id", profile.id),
     loadStudentAnswers(admin, profile.id),
     subjectsWithParts(admin),
+    rewardDaysEnd(admin, profile.id),
   ]);
   const stages = new Map((progress ?? []).map((p) => [p.objective_id, p.stage as Stage]));
   const stageOf = (id: string) => stages.get(id) ?? "locked";
@@ -72,6 +76,7 @@ export default async function StudentHome() {
       </p>
 
       <FeedbackNews userId={profile.id} />
+      {rewardUntil && <RewardNote until={rewardUntil} />}
 
       {cards.length > 0 ? (
         <>
@@ -110,6 +115,12 @@ export default async function StudentHome() {
         <Link href="/student/invite" className="flex min-h-12 items-center justify-center rounded-lg border border-zinc-300 px-4 font-medium sm:inline-flex">
           Invite a friend
         </Link>
+        {INVITE_REWARDS && mayEarn(profile) && (profile.tier === "free" || rewardUntil) && (
+          <span className="mt-2 block text-sm text-zinc-600">
+            They get {REWARD_DAYS} days of every subject and the AI checks. You get {REWARD_DAYS} days too, once they&apos;ve studied on{" "}
+            {STUDY_DAYS_NEEDED} different days.
+          </span>
+        )}
       </p>
     </SignedInShell>
   );
