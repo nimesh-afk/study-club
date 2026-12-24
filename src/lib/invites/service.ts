@@ -9,14 +9,18 @@ const daysAgo = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 10
 // This student's own code, made the first time they ask for it. Call after requireRole.
 export async function inviteCodeFor(studentId: string): Promise<string | null> {
   const admin = createAdminClient();
-  const saved = async () =>
-    (await admin.from("invite_links").select("code").eq("student_id", studentId).maybeSingle()).data?.code ?? null;
-  const code = await saved();
-  if (code) return code;
-  await admin
+  const { data: saved } = await admin.from("invite_links").select("code").eq("student_id", studentId).maybeSingle();
+  if (saved) return saved.code;
+  const { data: made } = await admin
     .from("invite_links")
-    .upsert({ student_id: studentId, code: codeFrom(randomBytes(12)) }, { onConflict: "student_id", ignoreDuplicates: true });
-  return saved(); // reads it back, in case two tabs asked at once
+    .upsert({ student_id: studentId, code: codeFrom(randomBytes(12)) }, { onConflict: "student_id", ignoreDuplicates: true })
+    .select("code")
+    .maybeSingle();
+  if (made) return made.code;
+  // Another tab made it first. This must not be the same query as above: Next.js gives a repeated
+  // read in one page load the first answer again, so it would still say there's no link.
+  const { data: other } = await admin.from("invite_links").select("code, created_at").eq("student_id", studentId).maybeSingle();
+  return other?.code ?? null;
 }
 
 export async function studentBehind(code: string): Promise<string | null> {

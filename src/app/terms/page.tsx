@@ -1,3 +1,4 @@
+import { INVITE_REWARDS, MAX_REWARDS_PER_YEAR, REWARD_DAYS, STUDY_DAYS_NEEDED } from "@/lib/invites/rewards";
 import Link from "next/link";
 import { currentBillingMode } from "@/lib/billing/stripe";
 import { ABN, CONTACT_EMAIL, GRACE_DAYS, SELLER, price } from "@/lib/billing/rules";
@@ -99,6 +100,29 @@ export default function TermsPage() {
             </li>
           </ul>
         </section>
+
+        {INVITE_REWARDS && (
+          <section>
+            <h2 className="font-semibold">Rewards for inviting friends</h2>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              <li>A student who joins from a friend&apos;s link gets {REWARD_DAYS} days of Premium from the day they start. Then the account moves to Free.</li>
+              <li>
+                A student of 16 or over who agreed for themself gets a reward when a friend they invited studies on {STUDY_DAYS_NEEDED} different
+                days in the friend&apos;s first {REWARD_DAYS}: {REWARD_DAYS} days of Premium or, if someone already pays for their Premium,{" "}
+                {price()} off the next bill. Someone whose Premium is free from us already has everything, so nothing is added.
+              </li>
+              <li>At most {MAX_REWARDS_PER_YEAR} rewards for each student in a calendar year. Nobody has to buy anything.</li>
+              <li>
+                Premium from an invite includes less AI checking each month than Premium that&apos;s paid for. Rewards can&apos;t be sold, given to
+                someone else or swapped for cash.
+              </li>
+              <li>
+                We may refuse a reward for made-up accounts or links posted publicly. We may change or stop rewards, but you keep any you&apos;ve
+                already earned, and friends who have already joined still count.
+              </li>
+            </ul>
+          </section>
+        )}
 
         <section>
           <h2 className="font-semibold">Changes, and closing an account</h2>

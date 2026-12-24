@@ -11,6 +11,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { givesAccess, priceMatches } from "./rules";
 import { existingCustomer, loadPlan } from "./plan";
+import { saveSubjects } from "./subjects";
 import { syncSubscription } from "./service";
 import { currentBillingMode, stripe, type StripePrice } from "./stripe";
 
@@ -126,16 +127,7 @@ export async function chooseSubjects(_previous: string, formData: FormData): Pro
   if (wanted.length === 0) return "Choose at least one subject.";
 
   const admin = createAdminClient();
-  const { error: addError } = await admin
-    .from("student_subjects")
-    .upsert(wanted.map((id) => ({ student_id: plan.student.id, subject_id: id })), { onConflict: "student_id,subject_id", ignoreDuplicates: true });
-  const { error: removeError } = addError
-    ? { error: addError }
-    : await admin
-        .from("student_subjects")
-        .delete()
-        .eq("student_id", plan.student.id)
-        .in("subject_id", [...allowed].filter((id) => !wanted.includes(id)));
+  const saved = await saveSubjects(admin, plan.student.id, wanted, [...allowed]);
   revalidatePath("/", "layout");
-  return removeError ? "Something went wrong. Please check the subjects below and try again." : "Saved.";
+  return saved ? "Saved." : "Something went wrong. Please check the subjects below and try again.";
 }

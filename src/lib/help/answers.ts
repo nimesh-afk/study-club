@@ -2,6 +2,7 @@
 // changes, change its answer in the same pull request. docs/SUPPORT.md says how emails are handled.
 import { GRACE_DAYS, price } from "../billing/rules.ts";
 import { SESSION_SIZE } from "../srs/config.ts";
+import { INVITE_REWARDS, MAX_REWARDS_PER_YEAR, REWARD_DAYS, STUDY_DAYS_NEEDED } from "../invites/rewards.ts";
 import { REQUEST_DAYS } from "../invites/rules.ts";
 
 export const GROUPS = ["Logging in", "Studying", "For parents", "Plans and payments", "Privacy and accounts"] as const;
@@ -49,6 +50,20 @@ export const ANSWERS: Answer[] = [
     ],
     words: "sign up register account invite friend new age under 16",
   },
+  ...(INVITE_REWARDS
+    ? [
+        {
+          id: "invite-reward",
+          group: "Logging in" as const,
+          question: "What do I get for inviting a friend?",
+          answer: [
+            `Your friend gets ${REWARD_DAYS} days of every subject and the AI checks from the day they start. You get ${REWARD_DAYS} days too, once they've studied on ${STUDY_DAYS_NEEDED} different days in their first ${REWARD_DAYS}. If someone pays for your plan, a month comes off the next bill instead.`,
+            `It's added overnight, up to ${MAX_REWARDS_PER_YEAR} times a year, for students of 16 or over who agreed to join for themselves. When the days end, you keep the subject you've studied most, and all your progress.`,
+          ],
+          words: "referral refer reward invite friend free days premium ended subjects gone",
+        },
+      ]
+    : []),
   {
     id: "quiz-pass",
     group: "Studying",

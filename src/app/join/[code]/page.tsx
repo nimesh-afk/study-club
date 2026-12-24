@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bitter } from "next/font/google";
 import Link from "next/link";
+import { INVITE_REWARDS, REWARD_DAYS, STUDY_DAYS_NEEDED } from "@/lib/invites/rewards";
 import { studentBehind } from "@/lib/invites/service";
 import { JoinForm } from "./join-form";
 
@@ -37,10 +38,23 @@ export default async function JoinPage({ params }: PageProps<"/join/[code]">) {
                 Study Club is practice for Year 12 that remembers what you don&apos;t. Get something wrong and it comes back until you know it.
               </p>
               <ul className="mt-5 flex max-w-md list-disc flex-col gap-2 pl-5">
-                <li>It&apos;s free while we&apos;re getting started.</li>
+                {INVITE_REWARDS ? (
+                  <li>
+                    Your first {REWARD_DAYS} days have every subject and the AI checks, free. After that you keep one subject free, and all your
+                    progress. Nobody asks for a card.
+                  </li>
+                ) : (
+                  <li>It&apos;s free while we&apos;re getting started.</li>
+                )}
                 <li>No streaks to lose if you miss a day.</li>
                 <li>AI marks some written answers, and it can be wrong.</li>
               </ul>
+              {INVITE_REWARDS && (
+                <p className="mt-5 max-w-md text-base">
+                  Your friend may get a reward if you study on {STUDY_DAYS_NEEDED} different days in your first {REWARD_DAYS} days. They see that a reward
+                  arrived, not your progress or answers.
+                </p>
+              )}
               <p className="mt-5 max-w-md text-base">
                 Under 16? A parent or carer has to say yes first. Show them{" "}
                 <Link href="/privacy" className={link}>

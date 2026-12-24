@@ -63,8 +63,10 @@ export function CancelForm({ studentId, ending, until }: { studentId: string; en
 
 type Subject = { id: string; name: string };
 
-export function SubjectsForm({ studentId, subjects, current }: { studentId: string; subjects: Subject[]; current: string[] }) {
-  const [message, action, busy] = useActionState(chooseSubjects, "");
+type Save = (previous: string, formData: FormData) => Promise<string>;
+
+export function SubjectsForm({ studentId, subjects, current, save = chooseSubjects }: { studentId: string; subjects: Subject[]; current: string[]; save?: Save }) {
+  const [message, action, busy] = useActionState(save, "");
   const [ticked, setTicked] = useState(current.filter((id) => subjects.some((s) => s.id === id)));
   return (
     <form action={action}>

@@ -49,6 +49,11 @@ export function PlanView({ plan, mode, paid, self }: { plan: Plan; mode: Billing
           <PortalButton studentId={student.id} />
           <CancelForm studentId={student.id} ending={live.ending} until={until} />
         </div>
+      ) : student.tier !== "free" && plan.rewardUntil ? (
+        <p className="mt-6">
+          Premium is included until {showDate(plan.rewardUntil)}, as part of inviting friends, so there&apos;s nothing to pay before then. After that
+          the account moves to Free, with one subject. Progress is kept.
+        </p>
       ) : student.tier !== "free" ? (
         <p className="mt-6">This plan already includes everything, so there&apos;s nothing to pay.</p>
       ) : paid || !plan.canPay ? null : (

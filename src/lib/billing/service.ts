@@ -2,6 +2,7 @@
 // Uses the admin client because nobody may write a subscription or a tier themselves.
 // Never log what Stripe sends: it can hold a parent's details.
 import { createAdminClient } from "@/lib/supabase/admin";
+import { rewardDaysEnd } from "@/lib/invites/rewards-service";
 import { chargeIdOf, customerIdOf, givesAccess, stillBilling, subjectOnFree, subscriptionIdOf } from "./rules";
 import { stripe, type StripeInvoicePayments, type StripeInvoices, type StripeSubscription } from "./stripe";
 
@@ -149,6 +150,9 @@ async function refundLatestPayment(sub: StripeSubscription): Promise<void> {
 async function setTier(admin: Admin, studentId: string, current: string, paid: boolean, freeSubjectId: string | null) {
   // Only between Free and Premium: a Mentor tier the admin chose stays as it is.
   if (paid ? current !== "free" : current !== "premium") return;
+  // Days earned by inviting a friend carry on after a paid plan stops.
+  const earned = paid ? null : await rewardDaysEnd(admin, studentId);
+  if (earned && new Date(earned) > new Date()) return;
   const tier = paid ? "premium" : "free";
   if (!paid) {
     const { data: enrolled, error } = await admin.from("student_subjects").select("subject_id, subjects (name)").eq("student_id", studentId);

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
 import { canAgreeForSelf } from "@/lib/consent";
+import { INVITE_REWARDS } from "@/lib/invites/rewards";
 import { isTier, subjectLimitProblem, type Tier } from "@/lib/tiers";
 import { TUTORS_OPEN } from "@/lib/tutors/rules";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -260,6 +261,9 @@ export async function updateTier(_previous: InviteState, formData: FormData): Pr
     .eq("role", "student")
     .select("id");
   if (error || data.length === 0) return fail("Couldn't save the tier. Please try again.");
+  // The admin's choice replaces any Premium days from inviting, so they don't end it later.
+  const { error: daysError } = await admin.from("reward_days").delete().eq("student_id", studentId);
+  if (daysError) return fail("The tier is saved, but their invite days weren't cleared. Please save it again.");
 
   revalidatePath("/mentor/people");
   return { message: "Tier saved.", isError: false };
@@ -400,7 +404,12 @@ export async function answerJoinRequest(_previous: InviteState, formData: FormDa
     await admin.auth.admin.deleteUser(newId);
     return fail("Couldn't set up their account. Nothing was created; please try again.");
   }
+  // For the invite rewards. If it fails they're still in, and the admin is told.
+  const { error: referralError } = INVITE_REWARDS
+    ? await admin.from("referrals").insert({ inviter_id: request.invited_by, friend_id: newId })
+    : { error: null };
   await remove();
   revalidatePath("/mentor/people");
+  if (referralError) return fail(`${request.display_name} is in, but who invited them didn't save, so neither gets the invite reward. They stay on Premium.`);
   return { message: `${request.display_name} is in. Tell them, or the friend who invited them, to log in with ${request.email}.`, isError: false };
 }

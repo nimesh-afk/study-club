@@ -6,6 +6,8 @@
 // Server code only.
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Role } from "@/lib/auth";
+import { REWARD_AI_CENTS } from "@/lib/invites/rewards";
+import { rewardDaysEnd } from "@/lib/invites/rewards-service";
 import { TIER_RULES, type Tier } from "@/lib/tiers";
 
 // Max Claude calls per student in any rolling 24 hours. Catches loops and bugs.
@@ -58,12 +60,15 @@ export async function checkBudget(user: { id: string; role: Role } | null) {
 
   if (user?.role === "student") {
     const admin = createAdminClient();
-    const [{ data: account }, spent] = await Promise.all([
+    const [{ data: account }, spent, rewardEnd] = await Promise.all([
       admin.from("profiles").select("tier").eq("id", user.id).maybeSingle(),
       personSpendThisMonthCents(user.id),
+      rewardDaysEnd(admin, user.id),
     ]);
     if (!account) throw new Error("Could not read the student's tier.");
-    if (spent >= TIER_RULES[account.tier as Tier].aiCentsPerMonth) throw new AiPausedError("account_budget");
+    const limit = TIER_RULES[account.tier as Tier].aiCentsPerMonth;
+    // Premium from an invite has a smaller share of the AI budget than Premium that's paid for.
+    if (spent >= (rewardEnd ? Math.min(limit, REWARD_AI_CENTS) : limit)) throw new AiPausedError("account_budget");
 
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
     const { count, error } = await admin

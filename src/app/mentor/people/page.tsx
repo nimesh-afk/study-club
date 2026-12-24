@@ -49,6 +49,15 @@ export default async function PeoplePage() {
   const { data: subscriptions } = await supabase
     .from("subscriptions")
     .select("student_id, payer_id, status, paid_until, ending, payment_failed_at, last_refund_at, last_dispute_at");
+  // Invite rewards. Empty until that table exists.
+  const [{ data: rewardDays }, { data: referrals }] = await Promise.all([
+    supabase.from("reward_days").select("student_id, ends_at"),
+    supabase.from("referrals").select("friend_id, inviter_id, friend_studied_at"),
+  ]);
+  const inviterOf = (id: string) => {
+    const r = (referrals ?? []).find((x) => x.friend_id === id);
+    return r ? `Invited by ${nameById.get(r.inviter_id) ?? "someone who has left"}${r.friend_studied_at ? ", and has studied on enough days" : ""}.` : null;
+  };
   const subscriptionFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && stillBilling(s.status)) ?? null;
   const refundFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && s.last_refund_at)?.last_refund_at ?? null;
   const disputeFor = (id: string) => (subscriptions ?? []).find((s) => s.student_id === id && s.last_dispute_at)?.last_dispute_at ?? null;
@@ -132,7 +141,8 @@ export default async function PeoplePage() {
                   {!linksOf(p.id).some((l) => l.relationship === "mentor") && (
                     <p className="mt-1 text-sm text-amber-900">No mentor: only admins see this student&apos;s safety alerts.</p>
                   )}
-                  <TierForm studentId={p.id} tier={p.tier as Tier} aiCents={aiCents.get(p.id) ?? 0} />
+                  <TierForm studentId={p.id} tier={p.tier as Tier} aiCents={aiCents.get(p.id) ?? 0} rewardUntil={(rewardDays ?? []).find((r) => r.student_id === p.id)?.ends_at ?? null} />
+                  {inviterOf(p.id) && <p className="mt-1 text-sm text-zinc-600">{inviterOf(p.id)}</p>}
                   <PaymentNote subscription={subscriptionFor(p.id)} refundAt={refundFor(p.id)} disputeAt={disputeFor(p.id)} payer={nameById.get(subscriptionFor(p.id)?.payer_id ?? "") ?? null} />
                   <ExamQuestionsForm studentId={p.id} allowed={p.exam_questions} />
                   <LinksForm studentId={p.id} adults={adults} linked={linksOf(p.id).map((l) => l.linked_user_id)} />

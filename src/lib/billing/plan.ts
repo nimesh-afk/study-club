@@ -2,6 +2,7 @@
 // Reads with the admin client, but only after checking that the person asking is a parent
 // linked to the student, or the student themself (16 or over, agreed for themself).
 import type { Profile } from "@/lib/auth";
+import { rewardDaysEnd } from "@/lib/invites/rewards-service";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Tier } from "@/lib/tiers";
 import { COVERED, mayPay, paysForSelf, stillBilling } from "./rules";
@@ -28,6 +29,8 @@ export type Plan = {
   isPayer: boolean;
   covered: { id: string; name: string }[];
   enrolled: string[];
+  // Premium from inviting a friend or being invited, until this moment.
+  rewardUntil: string | null;
 };
 
 // Null if this person may not see this student's plan.
@@ -35,7 +38,7 @@ export async function loadPlan(viewer: Profile, studentId: string): Promise<Plan
   if (!UUID.test(studentId)) return null;
   if (viewer.role === "student" && viewer.id !== studentId) return null;
   const admin = createAdminClient();
-  const [{ data: student }, { data: links }, { data: sub }, { data: subjects }, { data: enrolled }] = await Promise.all([
+  const [{ data: student }, { data: links }, { data: sub }, { data: subjects }, { data: enrolled }, rewardUntil] = await Promise.all([
     admin.from("profiles").select("id, role, display_name, tier, year_level, agrees_for_self, self_agreed_at").eq("id", studentId).maybeSingle(),
     admin.from("student_links").select("linked_user_id").eq("student_id", studentId).eq("relationship", "parent"),
     admin
@@ -45,6 +48,7 @@ export async function loadPlan(viewer: Profile, studentId: string): Promise<Plan
       .maybeSingle(),
     admin.from("subjects").select("id, name").in("code", COVERED).order("name"),
     admin.from("student_subjects").select("subject_id").eq("student_id", studentId),
+    rewardDaysEnd(admin, studentId),
   ]);
   if (!student || student.role !== "student") return null;
   const parents = (links ?? []).map((l) => l.linked_user_id as string);
@@ -61,6 +65,7 @@ export async function loadPlan(viewer: Profile, studentId: string): Promise<Plan
     isPayer: live?.payer_id === viewer.id,
     covered: subjects ?? [],
     enrolled: (enrolled ?? []).map((e) => e.subject_id as string),
+    rewardUntil,
   };
 }
 
