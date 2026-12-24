@@ -441,7 +441,7 @@ npm test           # once tests are set up
 - **Not checked yet:** Claude has worked the Chemistry, Biology and Psychology originals twice (finished 18 December), but no person has checked any original question's answer; a teacher could start with `docs/TEACHER-CHECK.md` (`ai_suggested`, approved: 729 CHEM34, 570 BIOL34, 529 PSYC34, 320 GENM34, 272 METH34). The 1,266 new questions of 19 December haven't been tried in a real quiz. Nothing has been tested on a real iPhone or iPad. The new parent page has only been seen with made-up data.
 - **Thin topics:** none now. 157 more originals were loaded and approved by Nimesh on 19 December (`source_ref` like `Original T05, General Maths top-up draft 3`), so every topic has at least 16 quiz questions. A quiz draws 8, so a second try can be all new, but a third can't.
 
-**Live:** https://study-club-dun.vercel.app · Vercel team `mithuru`, Hobby plan, functions in `syd1`.
+**Live:** https://thestudyclub.au (bought at GoDaddy by Geval Pty Ltd, DNS kept there; `www` redirects to it; the old https://study-club-dun.vercel.app still works) · Vercel team `mithuru`, Pro plan, functions in `syd1`.
 Preview links look like `https://study-club-git-<branch>-mithuru.vercel.app` (Vercel login required to view).
 **Supabase:** project `study-club` (ref `gufkqduptkzclhsoazbu`), Sydney, org "Mithuru", free plan. Public sign-ups OFF; "automatically expose new tables" OFF; Site URL = live site; redirect allow-list = live `/auth/callback` + `http://localhost:3000/auth/callback`.
 **Email:** Resend, domain `mail.piyatissa.com` (verified, Tokyo region, tracking off). The root domain piyatissa.com uses Google Workspace: never touch its DNS records.
