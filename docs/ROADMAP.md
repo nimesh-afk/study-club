@@ -66,7 +66,7 @@ His words: help in the app and by email, all managed by Claude, so he doesn't to
 H. ☐ **Customer support.**
    1. ☑ Help centre at `/help` and the new privacy wording: #125, merged 24 December with his yes.
    2. ☑ Mailbox `support@thestudyclub.au` (A$11.80 a month), connected to Claude beside his own Gmail on 24 December.
-   3. ☑ Scheduled task "Study Club support inbox", 7:40 am and 4:40 pm, answering from 1 January 2027 (his yes). Tested with a one-off run on 24 December: it read, answered and labelled a made-up safety email.
+   3. ☑ Scheduled task "Study Club support", 7:40 am and 4:40 pm from 24 December, replying without checking with Nimesh first (his yes). Tested with a one-off run: it read, answered and labelled a made-up safety email, and the alert reached his phone. ☐ A second task from another chat, "Study Club support inbox", does the same job from 1 January 2027: one must be switched off before then, or people get two replies.
    4. ☐ Check that replies reach mail outside his Google account (a parent's Gmail or Outlook) and don't land in spam.
    5. ☐ How the privacy page describes the AI for support emails: they're read in Nimesh's own Claude account, not through the commercial API that the paragraph above it describes. Needs his yes on wording.
    Done when: a test email from Test Parent's address gets a correct reply from the Study Club address with nobody touching it, and a made-up safety email reaches Nimesh's phone.
