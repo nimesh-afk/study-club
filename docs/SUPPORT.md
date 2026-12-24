@@ -1,6 +1,6 @@
 # Customer support: how Claude runs it
 
-Nimesh, 24 December 2026: help in the app and by email, managed by Claude, so he doesn't touch it. **Not running yet:** see job H in `docs/ROADMAP.md`.
+Nimesh, 24 December 2026: help in the app and by email, managed by Claude, so he doesn't touch it. **Starts 1 January 2027** (his yes): the scheduled task "Study Club support inbox" in his Claude account, 7:40 am and 4:40 pm. Until then nobody answers the mailbox automatically.
 
 **Where people go:** `/help` first, then `support@thestudyclub.au` (its own Google Workspace mailbox; `thestudyclub@geval.com.au` is an alias of it). App ideas go to the Feedback button and wrong questions to the flag; support doesn't read either, because the privacy page says feedback isn't sent to the AI.
 
@@ -11,8 +11,8 @@ Nimesh, 24 December 2026: help in the app and by email, managed by Claude, so he
 2. **Look for safety first**, in every email, before answering any of them.
 3. Sort each one with the table below, and answer in the same thread.
 4. Label it: `Answered`, `Waiting for them`, `Waiting for Nimesh`, or `Not support` (spam, sales; no reply).
-5. If the same question comes up three times, add or fix its answer in `/help`.
-6. Add counts by type to the morning report. No names, addresses or quotes.
+5. If something waits for Nimesh, send him one short message with counts by type. No names, addresses or quotes.
+6. A question that keeps coming up needs its `/help` answer added or fixed, in a normal pull request: the support run itself never changes code.
 
 ## What Claude does
 | Email about | Claude does |
