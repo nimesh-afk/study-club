@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { StudentDashboard, StudentList } from "@/components/student-dashboard";
 import { loadDashboards } from "@/lib/progress/dashboards";
 import { TUTORS_OPEN } from "@/lib/tutors/rules";
 import { recentQuizCounts } from "@/lib/tutors/service";
+import { BackLink } from "@/components/back-link";
 
 // Tutors (roadmap job B): the same dashboard parents see, for each of their own students, plus
 // how many quizzes were tried and passed this week. Never answers, notes or failed questions.
@@ -30,9 +30,7 @@ export default async function TutorHome({ searchParams }: PageProps<"/tutor">) {
       {shown ? (
         <>
           {students.length > 1 && (
-            <Link href="/tutor" className="text-sm text-zinc-600">
-              ← Your students
-            </Link>
+            <BackLink href="/tutor">Your students</BackLink>
           )}
           <div className="mt-2">
             <StudentDashboard student={shown} />

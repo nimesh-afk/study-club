@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { PlanView } from "@/components/plan-view";
 import { loadPlan } from "@/lib/billing/plan";
 import { currentBillingMode } from "@/lib/billing/stripe";
+import { BackLink } from "@/components/back-link";
 
 // A parent's page for one child's plan: pay for Premium, change card or cancel (roadmap job A).
 export default async function ParentPlanPage({ searchParams }: PageProps<"/parent/plan">) {
@@ -16,10 +16,8 @@ export default async function ParentPlanPage({ searchParams }: PageProps<"/paren
   if (!plan) notFound();
   return (
     <SignedInShell profile={profile}>
-      <Link href={`/parent?student=${plan.student.id}`} className="text-sm text-zinc-600">
-        ← {plan.student.name}
-      </Link>
-      <div className="mt-2">
+      <BackLink href={`/parent?student=${plan.student.id}`}>{plan.student.name}</BackLink>
+      <div className="">
         <PlanView plan={plan} mode={mode} paid={paid === "1"} self={false} />
       </div>
     </SignedInShell>

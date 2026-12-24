@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { currentBillingMode } from "@/lib/billing/stripe";
 import { ABN, CONTACT_EMAIL, SELLER, price } from "@/lib/billing/rules";
+import { BackLink } from "@/components/back-link";
 
 // Public page: how to cancel, when money comes back, and how to reach us. Anyone can read it.
 // The refund rule is a promise to families: change it only with Nimesh's yes. Australian consumer
@@ -11,10 +12,8 @@ export const metadata = { title: "Refunds and contact · Study Club" };
 export default function RefundsPage() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
-      <Link href="/" className="text-sm text-zinc-600">
-        ← Study Club
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Refunds and contact</h1>
+      <BackLink href="/">Study Club</BackLink>
+      <h1 className="text-2xl font-semibold">Refunds and contact</h1>
       <p className="mt-1 text-sm text-zinc-600">Last updated 24 December 2026</p>
 
       <div className="mt-6 flex flex-col gap-6 leading-relaxed">

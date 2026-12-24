@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ABN, CONTACT_EMAIL } from "@/lib/billing/rules";
 import { currentBillingMode } from "@/lib/billing/stripe";
 import { PUBLIC_PAGES_OPEN } from "@/lib/marketing/config";
+import { BackLink } from "@/components/back-link";
 
 // Public privacy page (CLAUDE.md 6.3). Anyone can read it, logged in or not.
 // Keep it in plain words, and update it whenever what we collect changes.
@@ -11,10 +12,8 @@ export const metadata = { title: "Privacy · Study Club" };
 export default function PrivacyPage() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
-      <Link href="/" className="text-sm text-zinc-600">
-        ← Study Club
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Privacy and safety</h1>
+      <BackLink href="/">Study Club</BackLink>
+      <h1 className="text-2xl font-semibold">Privacy and safety</h1>
       <p className="mt-1 text-sm text-zinc-600">Last updated 24 December 2026</p>
 
       <div className="mt-6 flex flex-col gap-6 leading-relaxed">

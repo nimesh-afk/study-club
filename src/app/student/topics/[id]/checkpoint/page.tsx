@@ -9,6 +9,7 @@ import { CHECKPOINT_MAX, CHECKPOINT_MIN } from "@/lib/checkpoint/rules";
 import { reached } from "@/lib/progress/stages";
 import { checkpointAccess } from "@/lib/progress/access";
 import { startCheckpoint } from "./actions";
+import { ActionBar, barPlain, barPrimary } from "@/components/action-bar";
 import { QuizForm } from "./quiz-form";
 import { FlagQuestion } from "@/components/flag-question";
 import { ExamLabel } from "@/components/exam-label";
@@ -56,16 +57,20 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
   const questionById = new Map(questions.map((q) => [q.id, q]));
 
   return (
-    <SignedInShell profile={profile}>
-      <Link href={`/student/topics/${id}`} className="text-sm text-zinc-600">
-        ← {title}
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Checkpoint quiz</h1>
-      <p className="mt-1 text-zinc-600">
-        {CHECKPOINT_MIN}–{CHECKPOINT_MAX} questions on this topic. Get them all right to pass. Every
-        try gives you new questions where possible, and you can try again straight away. Written
-        answers are marked by an AI, not a person.
-      </p>
+    <SignedInShell profile={profile} focus={{ href: `/student/topics/${id}`, label: title }}>
+      <h1 className="text-2xl font-semibold">Checkpoint quiz</h1>
+      {/* Short while a quiz is open, so the question is near the top of a phone screen. */}
+      {shown?.status === "open" ? (
+        <p className="mt-1 text-sm text-zinc-600">
+          Get them all right to pass. Written answers are marked by an AI, not a person.
+        </p>
+      ) : (
+        <p className="mt-1 text-zinc-600">
+          {CHECKPOINT_MIN}–{CHECKPOINT_MAX} questions on this topic. Get them all right to pass. Every
+          try gives you new questions where possible, and you can try again straight away. Written
+          answers are marked by an AI, not a person.
+        </p>
+      )}
 
       {care && (
         <section className="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm">
@@ -86,7 +91,7 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
       )}
 
       {shown?.status === "open" && (
-        <section className="mt-6">
+        <section className="mt-3 sm:mt-6">
           <QuizForm attemptId={shown.id} objectiveId={id} subjectCode={subjectCode} questions={questions} />
         </section>
       )}
@@ -144,23 +149,25 @@ export default async function CheckpointPage(props: PageProps<"/student/topics/[
       )}
 
       {shown?.status !== "open" && !(shown?.passed) && (
-        <form action={startCheckpoint} className="mt-6">
-          <input type="hidden" name="objective_id" value={id} />
-          <button className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white">
-            {shown ? "Try a fresh set" : "Start the checkpoint"}
-          </button>
-        </form>
+        <ActionBar className="mt-6">
+          <form action={startCheckpoint} className="flex">
+            <input type="hidden" name="objective_id" value={id} />
+            <button className={barPrimary}>{shown ? "Try a fresh set" : "Start the checkpoint"}</button>
+          </form>
+        </ActionBar>
       )}
 
       {shown?.passed && (
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href={`/student/review?subject=${subjectCode}`} className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white">
-            Daily review
-          </Link>
-          <Link href="/student" className="rounded-lg border border-zinc-300 px-4 py-2.5 font-medium">
-            Back to my topics
-          </Link>
-        </div>
+        <ActionBar className="mt-6">
+          <div className="flex gap-3">
+            <Link href="/student" className={barPlain}>
+              My topics
+            </Link>
+            <Link href={`/student/review?subject=${subjectCode}`} className={barPrimary}>
+              Daily review
+            </Link>
+          </div>
+        </ActionBar>
       )}
     </SignedInShell>
   );

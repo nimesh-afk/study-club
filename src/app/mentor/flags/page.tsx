@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { FlaggedQuestionCard } from "@/components/flagged-question";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { loadOpenFlags } from "@/lib/flags/service";
 import { createClient } from "@/lib/supabase/server";
+import { BackLink } from "@/components/back-link";
 
 // Questions students flagged, for their mentors (and the admin) to decide on.
 export default async function FlaggedQuestionsPage() {
@@ -11,10 +11,8 @@ export default async function FlaggedQuestionsPage() {
   const questions = await loadOpenFlags(await createClient());
   return (
     <SignedInShell profile={profile}>
-      <Link href="/mentor" className="text-sm text-zinc-600">
-        ← Mentor area
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Flagged questions</h1>
+      <BackLink href="/mentor">Mentor area</BackLink>
+      <h1 className="text-2xl font-semibold">Flagged questions</h1>
       <p className="mt-1 mb-6 text-zinc-600">
         {profile.role === "admin"
           ? "Edit or retire the question first if it needs it, then record what you decided."

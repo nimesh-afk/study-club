@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { requireRole } from "@/lib/auth";
@@ -10,6 +9,7 @@ import { TEST_MIN_DAYS, TEST_MIN_VISITS, rate, testVerdict } from "@/lib/marketi
 import { deleteOldSignups } from "@/lib/marketing/service";
 import { allRows } from "@/lib/supabase/all-rows";
 import { createClient } from "@/lib/supabase/server";
+import { BackLink } from "@/components/back-link";
 
 export const metadata: Metadata = { title: "Marketing · Study Club" };
 
@@ -41,10 +41,8 @@ export default async function MarketingPage() {
 
   return (
     <SignedInShell profile={profile}>
-      <Link href="/mentor" className="text-sm text-zinc-600">
-        ← Mentor area
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Marketing</h1>
+      <BackLink href="/mentor">Mentor area</BackLink>
+      <h1 className="text-2xl font-semibold">Marketing</h1>
       <p className="mt-1 text-zinc-600">The one result that counts: parents joining the Mentor waitlist.</p>
 
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">

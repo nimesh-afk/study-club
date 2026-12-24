@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -8,6 +7,7 @@ import { PartsMap } from "@/components/parts-map";
 import { loadPartsMap } from "@/lib/parts/service";
 import { loadStudentAnswers } from "@/lib/progress/service";
 import { ensureDeck, loadPartPractice } from "@/lib/srs/service";
+import { BackLink } from "@/components/back-link";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -31,10 +31,8 @@ export default async function StudentPartsPage(props: PageProps<"/student/parts"
 
   return (
     <SignedInShell profile={profile}>
-      <Link href="/student" className="text-sm text-zinc-600">
-        ← My topics
-      </Link>
-      <p className="mt-2 text-sm text-zinc-600">{subject.name}</p>
+      <BackLink href="/student">My topics</BackLink>
+      <p className="text-sm text-zinc-600">{subject.name}</p>
       <h1 className="text-2xl font-semibold">Parts map</h1>
       <p className="mt-1 text-zinc-600">
         Each topic is split into small parts. Tap a square to see how you&apos;re going on it, and practise the ones that need

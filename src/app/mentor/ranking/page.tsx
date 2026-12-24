@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -8,6 +7,7 @@ import { RatingChange } from "@/components/rating-change";
 import { percent } from "@/lib/progress/scores";
 import { rankStudents, STUDENT_MIN_TRIES } from "@/lib/ratings/ratings";
 import { subjectRatings } from "@/lib/ratings/service";
+import { BackLink } from "@/components/back-link";
 
 // Mentors and admins only (CLAUDE.md 9, 17 Dec 2026): students ranked in each
 // subject. Mentors see the students linked to them, admins see everyone (RLS).
@@ -35,10 +35,8 @@ export default async function RankingPage() {
 
   return (
     <SignedInShell profile={profile}>
-      <Link href="/mentor" className="text-sm text-zinc-600">
-        ← Mentor area
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Student ranking</h1>
+      <BackLink href="/mentor">Mentor area</BackLink>
+      <h1 className="text-2xl font-semibold">Student ranking</h1>
       <p className="mt-1 text-zinc-600">
         {profile.role === "admin" ? "Every student." : "Students linked to you."} Only mentors and the admin see this page.
         Students see just their own rating, and parents see neither.
@@ -53,7 +51,7 @@ export default async function RankingPage() {
           <h2 className="font-semibold">{subject.name}</h2>
           <ol className="mt-2 divide-y divide-zinc-200 rounded-xl border border-zinc-200">
             {rows.map((s) => (
-              <li key={s.id} className="flex items-center gap-4 p-4">
+              <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 p-4 sm:flex-nowrap">
                 <span className="w-6 shrink-0 text-center text-lg font-semibold">{s.place ?? "–"}</span>
                 <div className="min-w-0 flex-1">
                   <p className="font-medium">{s.display_name}</p>
@@ -62,7 +60,7 @@ export default async function RankingPage() {
                       ? `${s.rating.tries} first ${s.rating.tries === 1 ? "try" : "tries"} · ${percent(s.rating.right, s.rating.tries)}% right`
                       : "No answers yet"}
                   </p>
-                  <p className="text-sm text-zinc-600">
+                  <p className="hidden text-sm text-zinc-600 sm:block">
                     <ImprovementText improvement={s.improvement} />
                   </p>
                 </div>
@@ -75,9 +73,13 @@ export default async function RankingPage() {
                       </p>
                     </>
                   ) : (
-                    <p className="text-sm text-zinc-600">Not enough answers yet</p>
+                    <p className="text-sm text-zinc-600">Not enough yet</p>
                   )}
                 </div>
+                {/* Its own full-width line on a phone. */}
+                <p className="w-full pl-10 text-sm text-zinc-600 sm:hidden">
+                  <ImprovementText improvement={s.improvement} />
+                </p>
               </li>
             ))}
           </ol>

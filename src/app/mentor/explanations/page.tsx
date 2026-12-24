@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { showDateTime } from "@/lib/dates";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -7,6 +6,7 @@ import { SignedInShell } from "@/components/signed-in-shell";
 import { ExplanationResult } from "@/components/explanation-result";
 import { EXPLANATION_COLUMNS, deleteOldExplanationText, type ExplanationRow } from "@/lib/explain/service";
 import { EXPLAIN_TEXT_DAYS } from "@/lib/explain/rules";
+import { BackLink } from "@/components/back-link";
 
 type Row = ExplanationRow & {
   student_id: string;
@@ -33,10 +33,8 @@ export default async function MentorExplanationsPage() {
 
   return (
     <SignedInShell profile={profile}>
-      <Link href="/mentor" className="text-sm text-zinc-600">
-        ← Mentor area
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Students&apos; explanations</h1>
+      <BackLink href="/mentor">Mentor area</BackLink>
+      <h1 className="text-2xl font-semibold">Students&apos; explanations</h1>
       <p className="mt-1 text-zinc-600">
         Students explain topics they know well, and the AI compares the explanation with the key
         points. The text is deleted after {EXPLAIN_TEXT_DAYS} days; the result stays.

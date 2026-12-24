@@ -16,6 +16,7 @@ import { LinksForm } from "./links-form";
 import { SubjectsForm } from "./subjects-form";
 import { InviteForm, type PersonOption } from "./invite-form";
 import { TUTORS_OPEN } from "@/lib/tutors/rules";
+import { BackLink } from "@/components/back-link";
 
 const roleLabel: Record<PersonOption["role"], string> = {
   student: "Student",
@@ -83,12 +84,10 @@ export default async function PeoplePage() {
 
   return (
     <SignedInShell profile={profile}>
-      <Link href="/mentor" className="text-sm text-zinc-600 hover:text-zinc-900">
-        ← Back to mentor area
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">People</h1>
+      <BackLink href="/mentor">Back to mentor area</BackLink>
+      <h1 className="text-2xl font-semibold">People</h1>
       <p className="mt-1 text-sm">
-        <Link href="/mentor/tutors" className="text-zinc-600 underline hover:text-zinc-900">
+        <Link href="/mentor/tutors" className="inline-flex min-h-11 items-center text-zinc-600 underline hover:text-zinc-900">
           Tutors and their active students{TUTORS_OPEN ? "" : " (switched off)"}
         </Link>
       </p>

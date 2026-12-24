@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { Revealed, ReviewQuestion } from "@/lib/srs/service";
 import type { AnswerCheck } from "@/lib/review-check/rules";
 import { answerCard, checkWithAi, rateCard, showAnswer } from "./actions";
+import { ActionBar, barPlain, barPrimary } from "@/components/action-bar";
 import { AiCheckResult } from "@/components/ai-check-result";
 import { AnswerBox } from "@/components/answer-box";
 import { FlagQuestion } from "@/components/flag-question";
@@ -62,6 +63,7 @@ export function ReviewCard({
     const card = cardRef.current;
     if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
   }, []);
+  const formId = `answer-${question.cardId}`;
   const written = question.kind === "short" || question.kind === "extended";
 
   function next() {
@@ -127,7 +129,7 @@ export function ReviewCard({
 
   return (
     <div ref={cardRef} className="flex scroll-mt-4 flex-col gap-4">
-      <section className="rounded-xl border border-zinc-200 p-4">
+      <section className="sm:rounded-xl sm:border sm:border-zinc-200 sm:p-4">
         <FlagQuestion questionId={question.questionId} place="review" answerShown={revealed !== null} />
         <p className="text-sm text-zinc-600">
           {question.topicTitle}
@@ -140,6 +142,7 @@ export function ReviewCard({
 
         {!written && (
           <form
+            id={formId}
             onSubmit={(e) => {
               e.preventDefault();
               if (!rated) submitAuto(e.currentTarget);
@@ -149,8 +152,8 @@ export function ReviewCard({
             {question.kind === "mcq" && question.options && (
               <div className="flex flex-col gap-2">
                 {question.options.map((o) => (
-                  <label key={o.label} className="flex items-start gap-3 rounded-lg border border-zinc-200 p-3">
-                    <input type="radio" name="response" value={o.label} required disabled={rated} className="mt-1" />
+                  <label key={o.label} className="flex items-start gap-3 rounded-lg border border-zinc-300 p-3 has-checked:border-zinc-900 has-checked:bg-zinc-100">
+                    <input type="radio" name="response" value={o.label} required disabled={rated} className="mt-0.5" />
                     <span>
                       <span className="font-medium">{o.label}.</span> <Science text={o.text} />
                     </span>
@@ -162,13 +165,8 @@ export function ReviewCard({
               <label className="flex flex-col gap-1 text-sm">
                 Your answer (a number{question.unit && <>, in <Science text={question.unit} /></>}; e.g. 0.025, -3/8 or 2.5 x 10^-2)
                 {/* Not "decimal": the iPhone number pad has no minus sign, slash or ^. */}
-                <input name="response" inputMode="text" autoComplete="off" required disabled={rated} className={inputClass} />
+                <input name="response" inputMode="text" enterKeyHint="go" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} required disabled={rated} className={inputClass} />
               </label>
-            )}
-            {!rated && (
-              <button disabled={pending} className="self-start rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50">
-                {pending ? "Checking…" : "Check"}
-              </button>
             )}
           </form>
         )}
@@ -181,34 +179,10 @@ export function ReviewCard({
               rows={4}
               readOnly={!!revealed || checking}
             />
-            {!revealed && (
-              <>
-                <div className="flex flex-wrap gap-2">
-                  {aiCheck && (
-                    <button
-                      type="button"
-                      onClick={askAi}
-                      disabled={pending}
-                      className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
-                    >
-                      {checking ? "The AI is reading it…" : "Check with AI"}
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={reveal}
-                    disabled={pending}
-                    className={`rounded-lg px-4 py-2.5 font-medium disabled:opacity-50 ${aiCheck ? "border border-zinc-300" : "bg-zinc-900 text-white"}`}
-                  >
-                    {pending && !checking ? "Loading…" : "Show the answer"}
-                  </button>
-                </div>
-                {aiCheck && (
-                  <p className="text-sm text-zinc-600">
-                    Check with AI sends your answer to an AI, not a person. Please leave out names and anything personal.
-                  </p>
-                )}
-              </>
+            {!revealed && aiCheck && (
+              <p className="text-sm text-zinc-600">
+                Check with AI sends your answer to an AI, not a person. Please leave out names and anything personal.
+              </p>
             )}
           </div>
         )}
@@ -217,7 +191,7 @@ export function ReviewCard({
       {revealed && !written && (
         <section
           ref={resultRef}
-          className={`rounded-xl p-4 ${correct ? "border border-green-200 bg-green-50" : "border border-amber-200 bg-amber-50"}`}
+          className={`scroll-mb-24 rounded-xl p-4 ${correct ? "border border-green-200 bg-green-50" : "border border-amber-200 bg-amber-50"}`}
         >
           <p className="font-semibold">{correct ? "Correct" : "Not quite"}</p>
           {!correct && (
@@ -231,14 +205,6 @@ export function ReviewCard({
           <p className="mt-2 text-sm text-zinc-600">
             {correct ? "This card comes back in a while." : "This card comes back soon so you can try again."}
           </p>
-          <button
-            type="button"
-            onClick={next}
-            disabled={pending}
-            className="mt-3 rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
-          >
-            Next card
-          </button>
         </section>
       )}
 
@@ -266,7 +232,7 @@ export function ReviewCard({
       )}
 
       {revealed && written && !care && (
-        <section ref={check ? undefined : resultRef} className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+        <section ref={check ? undefined : resultRef} className="scroll-mt-4 rounded-xl border border-zinc-200 bg-zinc-50 p-4">
           <p className="font-semibold">Model answer</p>
           {revealed.modelAnswer && <p className="mt-1 whitespace-pre-line text-sm"><Science text={revealed.modelAnswer} /></p>}
           {/* The AI's check already lists the marking points. */}
@@ -280,30 +246,64 @@ export function ReviewCard({
               </ul>
             </>
           )}
-          <p className="mt-4 text-sm font-medium">How did you go?</p>
-          {check && (
-            <p className="text-sm text-zinc-600">
-              The AI suggests <strong>{RATINGS.find((r) => r.value === check.suggested)?.label}</strong>. You decide.
-            </p>
-          )}
-          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {RATINGS.map((r) => (
-              <button
-                key={r.value}
-                type="button"
-                onClick={() => rate(r.value)}
-                disabled={pending || rated}
-                className={`rounded-lg border bg-white px-3 py-2.5 text-left disabled:opacity-50 ${r.style} ${check?.suggested === r.value ? "ring-2 ring-zinc-900" : ""}`}
-              >
-                <span className="block font-medium">{r.label}</span>
-                <span className="block text-xs">{r.hint}</span>
-              </button>
-            ))}
-          </div>
         </section>
       )}
 
-      {message && <p role="status" className="text-sm text-zinc-600">{message}</p>}
+      {/* The next thing to press, always at the bottom of a phone screen. */}
+      {!(written && care) && (
+        <ActionBar>
+          {message && <p role="status" className="mb-2 text-sm text-zinc-700">{message}</p>}
+          {!written && (
+            <div className="flex">
+              {revealed ? (
+                <button key="next" type="button" onClick={next} disabled={pending} className={barPrimary}>
+                  Next card
+                </button>
+              ) : (
+                <button key="check" form={formId} disabled={pending || rated} className={barPrimary}>
+                  {pending ? "Checking…" : "Check"}
+                </button>
+              )}
+            </div>
+          )}
+          {written && !revealed && (
+            <div className="flex gap-3">
+              <button type="button" onClick={reveal} disabled={pending} className={aiCheck ? barPlain : barPrimary}>
+                {pending && !checking ? "Loading…" : "Show the answer"}
+              </button>
+              {aiCheck && (
+                <button type="button" onClick={askAi} disabled={pending} className={barPrimary}>
+                  {checking ? "The AI is reading…" : "Check with AI"}
+                </button>
+              )}
+            </div>
+          )}
+          {written && revealed && (
+            <>
+            <p className="text-sm font-medium">How did you go?</p>
+            {check && (
+              <p className="text-sm text-zinc-600">
+                The AI suggests <strong>{RATINGS.find((r) => r.value === check.suggested)?.label}</strong>. You decide.
+              </p>
+            )}
+            <div className="mt-2 grid grid-cols-4 gap-2">
+              {RATINGS.map((r) => (
+                <button
+                  key={r.value}
+                  type="button"
+                  onClick={() => rate(r.value)}
+                  disabled={pending || rated}
+                  className={`rounded-lg border bg-white px-1 py-2 text-center sm:px-3 sm:text-left disabled:opacity-50 ${r.style} ${check?.suggested === r.value ? "ring-2 ring-zinc-900" : ""}`}
+                >
+                  <span className="block font-medium">{r.label}</span>
+                  <span className="block text-xs leading-tight">{r.hint}</span>
+                </button>
+              ))}
+            </div>
+            </>
+          )}
+        </ActionBar>
+      )}
     </div>
   );
 }

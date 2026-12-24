@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -53,11 +52,8 @@ export default async function ExplainPage(props: PageProps<"/student/topics/[id]
   const title = topic.title ?? topic.statement;
 
   return (
-    <SignedInShell profile={profile}>
-      <Link href={`/student/topics/${id}`} className="text-sm text-zinc-600">
-        ← {title}
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Teach this topic</h1>
+    <SignedInShell profile={profile} focus={{ href: `/student/topics/${id}`, label: title }}>
+      <h1 className="text-2xl font-semibold">Teach this topic</h1>
 
       {care && (
         <section className="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm">
@@ -80,7 +76,7 @@ export default async function ExplainPage(props: PageProps<"/student/topics/[id]
         </section>
       )}
 
-      <section className="mt-6">
+      <section className="mt-3 sm:mt-6">
         <p>
           Explain <strong>{title}</strong> to a Year 10 student, in your own words. Cover the main
           ideas and say why, not only what.

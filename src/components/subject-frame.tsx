@@ -24,11 +24,11 @@ export function SubjectFrame({
   const pace = topicPace(done, total, new Date());
   return (
     <section className="min-w-0 overflow-hidden rounded-xl border border-zinc-200">
-      <div className={`flex items-center gap-3 px-4 py-3 ${subjectLook(subject.code).tint}`}>
+      <div className={`flex items-center gap-3 px-4 py-2 sm:py-3 ${subjectLook(subject.code).tint}`}>
         <SubjectSymbol code={subject.code} />
         <h2 className="text-lg font-semibold">{subject.name}</h2>
       </div>
-      <div className="p-4">
+      <div className="p-3 sm:p-4">
         <div className="flex items-center gap-4">
           <ProgressRing value={percent(done, total)} />
           <div className="min-w-0">
@@ -38,7 +38,7 @@ export function SubjectFrame({
             {pace && <p className={`text-sm ${pace.behind ? "font-medium text-amber-800" : "text-zinc-600"}`}>{pace.text}</p>}
           </div>
         </div>
-        <div className="mt-4">
+        <div className="mt-3 sm:mt-4">
           <SubjectWeek week={week} />
         </div>
         {children}

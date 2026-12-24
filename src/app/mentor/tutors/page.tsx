@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { allRows } from "@/lib/supabase/all-rows";
 import { TUTORS_OPEN, activeStudentsByTutor, melbourneMonth, previousMonth } from "@/lib/tutors/rules";
+import { BackLink } from "@/components/back-link";
 
 // Admin only (roadmap job B): each tutor's students, and how many were active this month and
 // last month (answered a daily review question or tried a quiz). Counts only, no names of students.
@@ -42,10 +42,8 @@ export default async function TutorsPage() {
 
   return (
     <SignedInShell profile={profile}>
-      <Link href="/mentor/people" className="text-sm text-zinc-600 hover:text-zinc-900">
-        ← People
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Tutors</h1>
+      <BackLink href="/mentor/people">People</BackLink>
+      <h1 className="text-2xl font-semibold">Tutors</h1>
       {!TUTORS_OPEN && (
         <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm">
           <strong>Switched off.</strong> Tutors can&apos;t be added or linked, and a tutor who logs in sees &quot;not open yet&quot;.

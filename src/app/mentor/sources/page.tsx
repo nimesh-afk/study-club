@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { showDate } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { SignedInShell } from "@/components/signed-in-shell";
 import { UploadForm, type SubjectOption } from "./upload-form";
 import { ExtractButton } from "./extract-button";
+import { BackLink } from "@/components/back-link";
 
 // Text extraction runs in a server action on this page and can take a while
 // for a big textbook. 300 seconds is the Vercel Hobby maximum.
@@ -39,10 +39,8 @@ export default async function SourcesPage() {
 
   return (
     <SignedInShell profile={profile}>
-      <Link href="/mentor" className="text-sm text-zinc-600">
-        ← Mentor area
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Source documents</h1>
+      <BackLink href="/mentor">Mentor area</BackLink>
+      <h1 className="text-2xl font-semibold">Source documents</h1>
       <p className="mt-1 text-zinc-600">
         Curriculum, textbooks, past exams, marking guides and notes. Stored privately for club
         members only; never share them outside the club.

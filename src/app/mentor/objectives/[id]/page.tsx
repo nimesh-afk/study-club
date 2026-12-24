@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { showDate } from "@/lib/dates";
@@ -7,6 +6,7 @@ import { SignedInShell } from "@/components/signed-in-shell";
 import { changeObjectiveStatus } from "../actions";
 import { EditForm } from "./edit-form";
 import { DeleteDraftButton } from "./delete-draft-button";
+import { BackLink } from "@/components/back-link";
 
 export default async function EditTopicPage(props: PageProps<"/mentor/objectives/[id]">) {
   const profile = await requireRole(["admin"]);
@@ -32,10 +32,8 @@ export default async function EditTopicPage(props: PageProps<"/mentor/objectives
 
   return (
     <SignedInShell profile={profile}>
-      <Link href={`/mentor/objectives?subject=${subject.code}`} className="text-sm text-zinc-600">
-        ← All {subject.name} topics
-      </Link>
-      <h1 className="mt-2 text-xl font-semibold">
+      <BackLink href={`/mentor/objectives?subject=${subject.code}`}>All {subject.name} topics</BackLink>
+      <h1 className="text-xl font-semibold">
         <span className="font-mono text-zinc-600">{topic.code}</span> {topic.title ?? ""}
       </h1>
       <p className="mt-1 text-sm text-zinc-600">

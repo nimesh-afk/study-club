@@ -59,6 +59,11 @@ D. ☐ **Chemistry parts map.**
    5. ☑ Loaded 24 December with his yes: database change `20261224130000_topic_parts` applied and recorded, 114 parts and 1,238 tags (all 1,051 questions; every part has at least one). Test Student's answers so far give 1 green, 2 amber and 9 "not enough answers yet". ☐ Still to see it signed in as Test Student and Test Parent (the workspace can't log in).
    Done when: Test Student sees the Chemistry map, practises a red part and sees it change, Test Parent sees the same map without answers, and every part has at least 6 of our own questions.
 
+## Asked for by Nimesh, 24 December 2026: job E, phones first
+
+E. ☐ **The whole app made for phones**, because that's what students will use. Bottom tab bar, main buttons under the thumb, the question near the top of the screen, nothing covering the answers, and bigger things to tap, for students, parents, mentors and the admin. Built and tried in a phone-sized browser on the real app with made-up accounts.
+   Done when: Nimesh has said yes to the pull request, and a quiz, a daily review session and the parent page have been used on a real iPhone.
+
 ## Asked for by Nimesh, 24 December 2026: job H, customer support
 
 His words: help in the app and by email, all managed by Claude, so he doesn't touch it. How it runs: `docs/SUPPORT.md`.

@@ -5,6 +5,7 @@ import { SignedInShell } from "@/components/signed-in-shell";
 import { groupByArea } from "@/lib/areas";
 import { ProposeButton } from "./propose-button";
 import { ApproveAllButton } from "./approve-all-button";
+import { BackLink } from "@/components/back-link";
 
 // The AI proposal can take a couple of minutes. 300 s is the Vercel Hobby maximum.
 export const maxDuration = 300;
@@ -53,17 +54,15 @@ export default async function TopicsPage(props: PageProps<"/mentor/objectives">)
 
   return (
     <SignedInShell profile={profile}>
-      <Link href="/mentor" className="text-sm text-zinc-600">
-        ← Mentor area
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Topics</h1>
+      <BackLink href="/mentor">Mentor area</BackLink>
+      <h1 className="text-2xl font-semibold">Topics</h1>
 
-      <nav className="mt-3 flex flex-wrap gap-2" aria-label="Subjects">
+      <nav className="mt-3 -mx-4 flex overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 gap-2" aria-label="Subjects">
         {(subjects ?? []).map((s) => (
           <Link
             key={s.id}
             href={`/mentor/objectives?subject=${s.code}`}
-            className={`rounded-full border px-3 py-1 text-sm ${
+            className={`flex min-h-11 shrink-0 items-center rounded-full border px-3 text-sm sm:min-h-0 sm:py-1 ${
               s.id === subject?.id
                 ? "border-zinc-900 bg-zinc-900 text-white"
                 : "border-zinc-300 text-zinc-700"

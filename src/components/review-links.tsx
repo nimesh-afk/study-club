@@ -45,7 +45,7 @@ export function ReviewLink({
     <div>
       <Link
         href={sessionLink(subject.code, done)}
-        className={`flex items-center justify-between gap-3 rounded-xl border p-4 ${left > 0 ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-200"}`}
+        className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 ${left > 0 ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-200"}`}
       >
         <span>
           <span className="block font-semibold">{title}</span>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import { sendFeedback } from "@/app/feedback/actions";
 import { FEEDBACK_MAX_CHARS, type Spot } from "@/lib/feedback";
 import { spotLabel } from "@/lib/feedback-spot";
@@ -11,8 +12,18 @@ type Pin = { spot: Spot; left: number; top: number }; // left/top: where on the 
 type Outline = { left: number; top: number; width: number; height: number };
 
 // The Feedback button on every signed-in page: tap it, tap what you mean, write a note.
+// On a phone it never covers the page: it's the last tab at the bottom, or (place="header",
+// on pages with one job, such as a quiz) a button at the top. On a bigger screen it floats in the corner.
 // It records the name of what was tapped and where, never a picture of the screen.
-export function FeedbackButton({ isStudent, listHref }: { isStudent: boolean; listHref: string }) {
+export function FeedbackButton({
+  isStudent,
+  listHref,
+  place = "tab",
+}: {
+  isStudent: boolean;
+  listHref: string;
+  place?: "tab" | "header";
+}) {
   const path = usePathname();
   const router = useRouter();
   const [mode, setMode] = useState<"off" | "picking" | "writing" | "sent">("off");
@@ -75,19 +86,22 @@ export function FeedbackButton({ isStudent, listHref }: { isStudent: boolean; li
     });
   }
 
-  if (mode === "off")
-    return (
-      <button
-        type="button"
-        onClick={() => setMode("picking")}
-        className="fixed right-4 bottom-4 z-40 flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium shadow-md hover:bg-zinc-50"
-      >
-        <PinIcon className="h-4 w-4" />
-        Feedback
-      </button>
-    );
+  const button = (
+    <button
+      type="button"
+      onClick={() => setMode("picking")}
+      className={`flex items-center justify-center font-medium sm:fixed sm:right-4 sm:bottom-4 sm:z-40 sm:min-h-0 sm:flex-none sm:flex-row sm:gap-1.5 sm:rounded-full sm:border sm:border-zinc-300 sm:bg-white sm:px-4 sm:py-2.5 sm:text-sm sm:text-zinc-900 sm:shadow-md sm:hover:bg-zinc-50 ${
+        place === "tab" ? "min-h-14 flex-1 flex-col gap-0.5 text-xs text-zinc-600" : "min-h-11 gap-1.5 px-1 text-sm text-zinc-600"
+      } ${mode === "off" ? "" : "invisible"}`}
+    >
+      <PinIcon className={place === "tab" ? "h-6 w-6 sm:h-4 sm:w-4" : "h-4 w-4"} />
+      Feedback
+    </button>
+  );
+  if (mode === "off") return button;
 
-  return (
+  // Drawn straight onto the page's body: the tab bar is fixed, and the pin's place is counted from the page's top.
+  const sheets = (
     <>
       {mode === "picking" && (
         <>
@@ -113,7 +127,7 @@ export function FeedbackButton({ isStudent, listHref }: { isStudent: boolean; li
           />
           {outline && <div aria-hidden className="pointer-events-none fixed z-40 rounded-md outline-2 outline-blue-600" style={outline} />}
           {/* At the bottom, where the footer leaves room, so nothing on the page is out of reach. */}
-          <div role="region" aria-label="Feedback" className="fixed inset-x-0 bottom-0 z-50 flex flex-wrap items-center gap-x-4 gap-y-2 bg-zinc-900 px-4 py-3 text-white">
+          <div role="region" aria-label="Feedback" className="fixed inset-x-0 bottom-0 z-50 flex flex-wrap items-center gap-x-4 gap-y-2 bg-zinc-900 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-white">
             <p className="font-medium">Tap what you want to talk about</p>
             <div className="flex gap-2 text-sm">
               <button type="button" onClick={() => write(null)} className="rounded-lg border border-zinc-500 px-3 py-1.5">
@@ -138,7 +152,7 @@ export function FeedbackButton({ isStudent, listHref }: { isStudent: boolean; li
         <div
           role="dialog"
           aria-label="Feedback"
-          className="fixed inset-x-0 bottom-0 z-50 rounded-t-2xl border border-zinc-300 bg-white p-4 shadow-xl sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-96 sm:rounded-2xl"
+          className="fixed inset-x-0 bottom-0 z-50 rounded-t-2xl border border-zinc-300 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-xl sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-96 sm:rounded-2xl"
         >
           {mode === "sent" ? (
             <>
@@ -209,6 +223,12 @@ export function FeedbackButton({ isStudent, listHref }: { isStudent: boolean; li
           )}
         </div>
       )}
+    </>
+  );
+  return (
+    <>
+      {button}
+      {createPortal(sheets, document.body)}
     </>
   );
 }

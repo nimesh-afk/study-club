@@ -47,7 +47,7 @@ export function PartsMap({
       </p>
 
       {picked && (
-        <section id="part" className="mt-4 rounded-xl border border-zinc-300 p-4">
+        <section id="part" className="mt-4 scroll-mt-4 rounded-xl border border-zinc-300 p-4">
           <p className="text-sm text-zinc-600">
             {picked.topic.title} · part {partNumber(picked.part.code)}
           </p>
@@ -63,7 +63,7 @@ export function PartsMap({
             (() => {
               const href = practiceHref(picked.part);
               return href ? (
-                <Link href={href} className="mt-3 inline-block rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white">
+                <Link href={href} className="mt-3 flex min-h-12 items-center justify-center rounded-lg bg-zinc-900 px-4 font-medium text-white sm:inline-flex">
                   Practise this part
                 </Link>
               ) : (
@@ -77,14 +77,14 @@ export function PartsMap({
         {topics.map((topic) => (
           <section key={topic.id}>
             <h3 className="text-sm font-medium">{topic.title}</h3>
-            <ul className="mt-1 flex flex-wrap gap-1.5">
+            <ul className="mt-1 grid max-w-md grid-cols-7 gap-1.5">
               {topic.parts.map((part) => (
                 <li key={part.id}>
                   <Link
                     href={`${hrefFor(part.id)}#part`}
                     aria-label={`${part.title}: ${LOOK[part.level].label}. ${scoreText(part)}`}
                     aria-current={part.id === selectedId ? "true" : undefined}
-                    className={`flex h-11 w-11 items-center justify-center rounded-md text-sm font-semibold ${LOOK[part.level].box} ${
+                    className={`flex h-11 items-center justify-center rounded-md text-sm font-semibold ${LOOK[part.level].box} ${
                       part.id === selectedId ? "ring-2 ring-zinc-900 ring-offset-2" : ""
                     }`}
                   >

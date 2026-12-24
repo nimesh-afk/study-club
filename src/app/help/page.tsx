@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/billing/rules";
 import { currentBillingMode } from "@/lib/billing/stripe";
 import { HelpSearch } from "./help-search";
+import { BackLink } from "@/components/back-link";
 
 // Public, so someone who can't log in can still read it.
 export const metadata = { title: "Help · Study Club", description: "Answers about logging in, studying, payments and privacy." };
@@ -9,10 +9,8 @@ export const metadata = { title: "Help · Study Club", description: "Answers abo
 export default function HelpPage() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
-      <Link href="/" className="text-sm text-zinc-600">
-        ← Study Club
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Help</h1>
+      <BackLink href="/">Study Club</BackLink>
+      <h1 className="text-2xl font-semibold">Help</h1>
       <HelpSearch onSale={currentBillingMode() === "real"} />
 
       <section id="contact" className="mt-10 rounded-xl border border-zinc-200 p-4 leading-relaxed">

@@ -9,7 +9,7 @@ import { SubjectCard } from "@/components/subject-card";
 import { PLAN } from "@/lib/progress/plan";
 import { loadStudentAnswers } from "@/lib/progress/service";
 import { subjectWeek, weekTotal } from "@/lib/progress/week";
-import { NOTES_REQUIRED, type Stage } from "@/lib/progress/stages";
+import { NOTES_REQUIRED, reached, type Stage } from "@/lib/progress/stages";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ownRating } from "@/lib/ratings/service";
 import { countQuestions, ensureDeck, loadQueues } from "@/lib/srs/service";
@@ -60,10 +60,12 @@ export default async function StudentHome() {
   return (
     <SignedInShell profile={profile}>
       <h1 className="text-2xl font-semibold">Hi {profile.display_name}</h1>
-      <p className="mt-2 text-zinc-600">
-        {NOTES_REQUIRED
-          ? "Pick a topic. Step 1 is sending photos of your handwritten notes; then a short checkpoint quiz unlocks daily review."
-          : "Pick a topic and take its checkpoint quiz. Passing it adds the topic to your daily review."}{" "}
+      <p className="mt-1 text-sm text-zinc-600 sm:text-base">
+        {/* How it works, until they've passed a quiz. */}
+        {![...stages.values()].some((stage) => reached(stage, "checkpoint_passed")) &&
+          (NOTES_REQUIRED
+            ? "Pick a topic. Step 1 is sending photos of your handwritten notes; then a short checkpoint quiz unlocks daily review. "
+            : "Pick a topic and take its checkpoint quiz. Passing it adds the topic to your daily review. ")}
         {NOTES_REQUIRED
           ? "Notes checks and written-answer marking are done by an AI, not a person."
           : "Written quiz answers are marked by an AI, not a person."}
@@ -73,7 +75,7 @@ export default async function StudentHome() {
 
       {cards.length > 0 ? (
         <>
-          <p className="mt-4 rounded-xl bg-zinc-50 p-4">
+          <p className="mt-4 rounded-xl bg-zinc-50 p-3 sm:p-4">
             <strong>
               {total.studied} of {total.goal} study days this week
             </strong>
@@ -105,7 +107,7 @@ export default async function StudentHome() {
 
       {ratings.length > 0 && <MyRatings ratings={ratings} />}
       <p className="mt-8">
-        <Link href="/student/invite" className="inline-flex min-h-11 items-center rounded-lg border border-zinc-300 px-4 font-medium">
+        <Link href="/student/invite" className="flex min-h-12 items-center justify-center rounded-lg border border-zinc-300 px-4 font-medium sm:inline-flex">
           Invite a friend
         </Link>
       </p>

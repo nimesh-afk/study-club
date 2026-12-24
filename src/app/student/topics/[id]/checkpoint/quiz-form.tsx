@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import type { StudentQuestion } from "@/lib/checkpoint/service";
 import { submitCheckpoint, type CheckpointState } from "./actions";
+import { ActionBar, barPlain, barPrimary } from "@/components/action-bar";
 import { AnswerBox } from "@/components/answer-box";
 import { FlagQuestion } from "@/components/flag-question";
 import { ExamLabel } from "@/components/exam-label";
@@ -147,12 +148,12 @@ export function QuizForm({
         setAnswered(answeredNow(e.currentTarget));
         setGap("");
       }}
-      className="flex scroll-mt-4 flex-col gap-4"
+      className="flex scroll-mt-2 flex-col gap-4"
     >
       <input type="hidden" name="attempt_id" value={attemptId} />
       <input type="hidden" name="objective_id" value={objectiveId} />
 
-      <nav aria-label="Questions" className="flex flex-wrap gap-1.5">
+      <nav aria-label="Questions" className="flex sm:gap-1.5">
         {questions.map((q, i) => {
           const done = answered.has(q.id);
           return (
@@ -163,19 +164,24 @@ export function QuizForm({
               disabled={pending}
               aria-current={i === step ? "step" : undefined}
               aria-label={`Question ${i + 1}${done ? ", answered" : ""}`}
-              className={`h-9 w-9 rounded-full border text-sm font-medium ${
-                done ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 text-zinc-700"
-              } ${i === step ? "ring-2 ring-zinc-900 ring-offset-2" : ""}`}
+              // The whole width of a phone is shared out, so the space around each circle can be tapped too.
+              className="flex h-11 max-w-14 flex-1 items-center justify-center sm:w-9 sm:flex-none"
             >
-              {i + 1}
+              <span
+                className={`flex h-8 w-8 items-center justify-center rounded-full border text-sm font-medium sm:h-9 sm:w-9 ${
+                  done ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 text-zinc-700"
+                } ${i === step ? "ring-2 ring-zinc-900 ring-offset-2" : ""}`}
+              >
+                {i + 1}
+              </span>
             </button>
           );
         })}
       </nav>
 
       {questions.map((q, i) => (
-        <fieldset key={q.id} hidden={i !== step} className="min-w-0 rounded-xl border border-zinc-200 p-4">
-          <legend tabIndex={-1} className="px-1 text-sm font-medium text-zinc-600 outline-none">
+        <fieldset key={q.id} hidden={i !== step} className="min-w-0 sm:rounded-xl sm:border sm:border-zinc-200 sm:p-4">
+          <legend tabIndex={-1} className="text-sm font-medium text-zinc-600 outline-none sm:px-1">
             Question {i + 1} of {questions.length}
             {q.marks ? ` · ${q.marks} mark${q.marks > 1 ? "s" : ""}` : ""}
           </legend>
@@ -189,9 +195,9 @@ export function QuizForm({
               {q.options.map((o) => (
                 <label
                   key={o.label}
-                  className="flex items-start gap-3 rounded-lg border border-zinc-200 p-3 has-checked:border-zinc-900 has-checked:bg-zinc-50"
+                  className="flex items-start gap-3 rounded-lg border border-zinc-300 p-3 has-checked:border-zinc-900 has-checked:bg-zinc-100"
                 >
-                  <input type="radio" name={`q_${q.id}`} value={o.label} className="mt-1" />
+                  <input type="radio" name={`q_${q.id}`} value={o.label} className="mt-0.5" />
                   <span>
                     <span className="font-medium">{o.label}.</span> <Science text={o.text} />
                   </span>
@@ -203,7 +209,7 @@ export function QuizForm({
             <label className="mt-3 flex flex-col gap-1 text-sm">
               Your answer (a number{q.unit && <>, in <Science text={q.unit} /></>}; e.g. 0.025, -3/8 or 2.5 x 10^-2)
               {/* Not "decimal": the iPhone number pad has no minus sign, slash or ^. */}
-              <input name={`q_${q.id}`} inputMode="text" autoComplete="off" className={inputClass} />
+              <input name={`q_${q.id}`} inputMode="text" enterKeyHint={i < last ? "next" : "send"} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} className={inputClass} />
             </label>
           )}
           {q.kind === "short" && (
@@ -214,35 +220,37 @@ export function QuizForm({
         </fieldset>
       ))}
 
-      {gap && (
-        <p role="alert" className="text-sm text-red-700">
-          {gap}
-        </p>
-      )}
-      <div className="flex gap-3">
-        {step > 0 && (
-          <button
-            type="button"
-            onClick={() => goTo(step - 1)}
-            disabled={pending}
-            className="rounded-lg border border-zinc-300 px-4 py-2.5 font-medium disabled:opacity-50"
-          >
-            Back
-          </button>
+      <ActionBar>
+        {gap && (
+          <p role="alert" className="mb-2 text-sm text-red-700">
+            {gap}
+          </p>
         )}
-        <button
-          type="submit"
-          disabled={pending}
-          className="rounded-lg bg-zinc-900 px-4 py-2.5 font-medium text-white disabled:opacity-50"
-        >
-          {pending ? "Marking…" : step < last ? "Next" : "Submit answers"}
-        </button>
-      </div>
-      {state.message && (
-        <p role="status" className={state.isError ? "text-red-700" : "text-green-700"}>
-          {state.message}
-        </p>
-      )}
+        {state.message && (
+          <p role="status" className={`mb-2 text-sm ${state.isError ? "text-red-700" : "text-green-700"}`}>
+            {state.message}
+          </p>
+        )}
+        <div className="flex gap-3">
+          {step > 0 && (
+            <button
+              type="button"
+              onClick={() => goTo(step - 1)}
+              disabled={pending}
+              className={barPlain}
+            >
+              Back
+            </button>
+          )}
+          <button
+            type="submit"
+            disabled={pending}
+            className={barPrimary}
+          >
+            {pending ? "Marking…" : step < last ? "Next" : "Submit answers"}
+          </button>
+        </div>
+      </ActionBar>
     </form>
   );
 }

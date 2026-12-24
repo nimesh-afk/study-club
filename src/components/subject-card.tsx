@@ -36,7 +36,7 @@ export function SubjectCard({
   const next = nextQuizTopic(topics, stageOf);
   return (
     <SubjectFrame subject={subject} done={done} total={topics.length} week={week}>
-      <div className="mt-4 flex flex-col gap-2">
+      <div className="mt-3 flex flex-col gap-2 sm:mt-4">
         {queue ? (
           <ReviewLink subject={subject} queue={queue} title="Daily review" questions={questions} />
         ) : (
@@ -45,7 +45,7 @@ export function SubjectCard({
         {next && (
           <Link
             href={`/student/topics/${next.id}`}
-            className="flex items-center justify-between gap-3 rounded-xl border border-zinc-300 p-4 hover:bg-zinc-50"
+            className="flex items-center justify-between gap-3 rounded-xl border border-zinc-300 px-4 py-3 hover:bg-zinc-50"
           >
             <span>
               <span className="block font-semibold">Next quiz</span>
