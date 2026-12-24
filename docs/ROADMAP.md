@@ -20,7 +20,7 @@ What this changes (Claude's reading, each change waiting for Nimesh's yes; jobs 
 - Free should hold most of the content, not one subject as now.
 - A large audience needs public sign-up, not only invite links. Under 16, a parent still agrees first.
 - Selling to tutors needs tutor accounts: their own students, dashboard and billing. Today every account is separate and there are no groups.
-- Free content is still distributed content: jobs 13 and 14 (VCAA and Edrolo rights, key points in our own words) apply before a large free audience, not only before anyone pays. So do jobs 15 and 17 (privacy and safety review, who answers safety flags), because the audience is children.
+- Free content is still distributed content: jobs 13 and 14 (VCAA and Edrolo rights, key points in our own words) apply before a large free audience, not only before anyone pays. So does job 17 (who answers safety flags), because the audience is children. The outside privacy and safety review (job 15) comes later: see "Professional advice" below.
 - Paid tiers are sold to parents, and to students of 16 or over who agree for themselves. Students still see no adverts for other tiers.
 - Suggested order: a free audience while the rights are sorted, then Premium for parents, then the Mentor tier, then tutors once real use shows students keep coming back.
 
@@ -90,7 +90,7 @@ His words: "this is going to be the biggest driver", with both people rewarded. 
 R. ☐ **Rewards for inviting friends.** Built, and switched on at Nimesh's request, 24 December (`INVITE_REWARDS` in `src/lib/invites/rewards.ts`). Rules: CLAUDE.md section 9.
    The code and database change went in first, switched off (#136).
    The reward for paying can't be earned until Premium is on sale (job A).
-   Still to do, his to arrange: a lawyer's look at the reward terms (referral selling) and an accountant's at GST on the A$5 and A$20 credits. The monthly AI limit needs another look as numbers grow.
+   Later, at 100 paying students: a lawyer's look at the reward terms (referral selling) and an accountant's at GST on the A$5 and A$20 credits. The monthly AI limit needs another look as numbers grow.
    Next: a link for parents (needs job 23, part 2). Friends of 16 or over no longer wait for a yes (job 23, part 1).
    Done when: a made-up friend joins from Test Student's link on the live site, gets 30 days, studies on 5 of them, and Test Student gets 7 days.
 
@@ -105,8 +105,8 @@ R. ☐ **Rewards for inviting friends.** Built, and switched on at Nimesh's requ
 - Nimesh asked for three tiers, with AI checking in Premium and a weekly person in the waitlist tier. What goes in Free, and the rest of each list, is Claude's suggestion until he changes it.
 - Costs are estimates. Premium: 20 checks a day for 22 days at about 1.2 US cents each. Mentor: 30 minutes a week at A$50 an hour. No prices have been chosen.
 - Safety help and safety flags are the same in every tier, never a paid extra.
-- Tiers are in the app from job 20a, set by the admin. Everyone in the club is on Premium, and nothing can be bought until jobs 13 to 19 are done.
-- Order: AI checking (job 8a) in January; jobs 15 to 17 in February and March; then a small paid trial (job 20) with the Mentor waitlist open (job 21).
+- Tiers are in the app from job 20a, set by the admin. Everyone in the club is on Premium, and nothing can be bought until jobs 13, 14 and 16 to 19 are done.
+- Order: AI checking (job 8a) in January; jobs 16 and 17 in February and March; then a small paid trial (job 20) with the Mentor waitlist open (job 21).
 
 ## Commercial from 1 January 2027 (Nimesh's aim, 19 December 2026)
 
@@ -116,9 +116,8 @@ In this order. A parent can pay only when every line is done; until then, the wa
 |---|---|---|
 | Written permission for VCAA questions, and for selling the Edrolo-modelled ones | Nimesh | 13, 14 |
 | Vercel Pro and Supabase Pro (over A$60 a month together, so check the A$100 limit) | Nimesh | 7, 18 |
-| Privacy and child safety review by someone qualified | Nimesh | 15 |
 | Who answers safety alerts, and how fast | Nimesh | 17 |
-| ABN and GST: done. Refund rule: on `/refunds` (his yes, 24 December). Terms: on `/terms`, Claude's draft; still to be read by a lawyer (seller: Geval Pty Ltd, trading as Study Club; Premium A$20 a month per student, all subjects: Nimesh, 23 December) | Nimesh | 19 |
+| ABN and GST: done. Refund rule: on `/refunds` (his yes, 24 December). Terms: on `/terms`, Claude's draft, his yes on 24 December; a lawyer reads them later, see "Professional advice" (seller: Geval Pty Ltd, trading as Study Club; Premium A$20 a month per student, all subjects: Nimesh, 23 December) | Nimesh | 19 |
 | Parents download and ask to delete (#89) | Claude: done | 19b |
 | A version without VCAA questions (#90): new accounts don't see them unless the admin switches them on | Claude: done | 13 |
 | Key points in our own words: they're VCAA's text now. All five subjects drafted (General Maths and Methods 21 December; Chemistry, Biology and Psychology 22 December), waiting for Nimesh's yes to load them | Claude: drafted | 13 |
@@ -166,12 +165,12 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
 **Merged on 24 December with Nimesh's yes ("merge all", in the chat after the morning report):** #108, #109 and #110, each after lint, tests and the production build passed again, with its database change in first. `20261224100000_subscriptions` was already in the live database and recorded (matching the final version, empty), although these notes said it wasn't; `20261224110000_tutors` and `20261224120000_writing_flags` were applied and recorded that morning. Payments, tutors and English all stay switched off. CLAUDE.md's Premium price line reworded (his yes).
 
 **Waiting for Nimesh's yes**
-1. **Payments:** tried in test mode, refund rule (#122) and terms (#123) live, #91 closed. Left for him: finish Stripe's activation form (support email `support@thestudyclub.au`, links to `/terms`, `/privacy` and `/refunds`); ask Curve whether "Study Club" is registered as a business name; a lawyer to read the terms, including whether 16 and 17 year olds may pay; delete the Vercel bypass secret when Stripe testing is over.
+1. **Payments:** tried in test mode, refund rule (#122) and terms (#123) live, #91 closed. Left for him: finish Stripe's activation form (support email `support@thestudyclub.au`, links to `/terms`, `/privacy` and `/refunds`); ask Curve whether "Study Club" is registered as a business name; delete the Vercel bypass secret when Stripe testing is over.
 2. **Tutors (#109):** stays switched off until there are 100+ free or 10+ Premium students. Before switching on: privacy page wording saying tutors see progress, and tutor billing.
 3. **English (#110):** before students use it, an English teacher checks 20 sample pieces of feedback and the 48 answers; more questions (towards 16 a topic); the draft topics and questions are still in a file, not loaded; saving drafts would need new privacy wording (not built).
 4. **Key points in our own words, all five subjects:** General Maths and Methods (sent in the chat on 21 December) and Chemistry, Biology and Psychology (sent on 22 December), each with an update script. His yes is needed to load them into the live database; nothing has been changed there. **The files are only in those two nightly build chats** (looked for on 24 December: not in the repo, on the Mac or in email), so the quickest way is his yes in each of those chats, which still have the files. Save the current wording first. After loading: try "Teach this topic" once as Test Student in a few subjects to see that the AI still marks fairly. Premium's plan page lists these five subjects, and their key points are still VCAA's words until then.
 5. **Landing page (job 21a): opened on 24 December 2026** at Nimesh's request ("open them now", a week before his planned 1 January), with the Vercel team already on Pro. Done: the database change `20261219120000_marketing` rehearsed on the live database with a rollback (server writes and counts; only the admin reads; students, parents, mentors and logged-out visitors get nothing), then applied and recorded; `PUBLIC_PAGES_OPEN` set to `true`, the privacy page dated 24 December, and the headline test started that day. Nimesh's rule: it can open as soon as he has seen exactly what goes live, not wait for 1 January. Still to do, details in `docs/LANDING-LAUNCH.md`:
-    1. ☑ His yes to the privacy, terms and refunds pages as they were live on 24 December, with the three fixes. This is his own review: a lawyer reading the terms (job 19) and the qualified privacy and safety review (job 15) are still to do.
+    1. ☑ His yes to the privacy, terms and refunds pages as they were live on 24 December, with the three fixes. This is his own review. A lawyer and a privacy reviewer look later: see "Professional advice".
     2. The nightly marketing run: prompt ready in `docs/MARKETING-RUN.md`, not set up. Needs his yes for that scheduled task.
     3. ☑ `thestudyclub.au` points at the site (24 December), and logging in there works.
     4. A person checks the 15 answers on the students' page `/try`. Claude worked them again on 24 December and found none wrong.
@@ -224,15 +223,25 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
 12. ☐ **Feynman step, part 2:** recorded voice. Only if part 1 is used. *Needs Nimesh: a new service and new privacy wording.*
     Done when: a student can speak for two minutes, see the text, fix it and have it checked, and no audio is kept.
 
+## Professional advice: at 100 paying students
+
+Nimesh, 24 December 2026: he engages a lawyer, an accountant and a privacy reviewer only then, so none of them holds up payments. Until then nobody qualified has checked these, and no page may say otherwise. VCAA and Edrolo permission (jobs 13 and 14) is separate and still comes first.
+
+- **Lawyer:** the terms and refunds pages, whether 16 and 17 year olds may pay, and the invite reward terms.
+- **Accountant:** GST on Premium and on the A$5 and A$20 credits.
+- **Privacy and child safety (job 15):** the privacy page, how families agree, and whether the Children's Online Privacy Code applies.
+
+Two dates don't wait for that: new subscription rules on 1 July 2027 and the Children's Online Privacy Code on 10 December 2027. Claude checks our pages against both beforehand.
+
 ## Before anyone pays
 
-Nothing here is legal advice. None of it can be skipped: each one could stop the app or break a promise to a family. *All need Nimesh.*
+Nothing here is legal advice. None of it can be skipped, except job 15, which Nimesh has moved to later: each one could stop the app or break a promise to a family. *All need Nimesh.*
 
 13. ☐ **Exam questions** (Nimesh is sorting the publishing rights, 19 December 2026; nothing in writing yet)**:** ask VCAA for permission for paid use, or build a version with original questions only.
     Done when: there is written permission, or no VCAA question can reach a paying family.
 14. ☐ **Textbook-modelled questions** (Nimesh is sorting this too)**:** the Edrolo permission is for the club. Check that the originals can be sold.
     Done when: there is written advice or permission, and any question in doubt is kept out of the paid version.
-15. ☐ **Privacy and safety review** by someone qualified, including the Children's Online Privacy Code.
+15. ☐ **Privacy and safety review** by someone qualified, including the Children's Online Privacy Code. *Moved by Nimesh, 24 December 2026: at 100 paying students, not before anyone pays.*
     Done when: the advice is in writing and each point is done or has a job here.
 16. ☑ **Separate accounts** (Nimesh, 19 December 2026: each account, not just each family; #85). *Not tried signed in yet.* Students' data was already separate; this closes the question bank and source documents to mentors, and lets the admin remove a link.
     Done when: access tests with two unrelated sets of accounts show no shared rows for any role, and it's live.
@@ -246,7 +255,7 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: Test Parent has downloaded a file, asked and changed their mind, and a made-up account has been deleted with nothing left behind.
 20a. ☐ **Tiers in the app:** each student account has a tier and its own monthly AI limit. *Merged 19 December 2026 (#86, Nimesh's yes), database change applied. Not tried signed in yet.*
     Done when: it's live, and Test Student has been seen on Free and on Premium.
-20. ☐ **A small paid trial.** *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
+20. ☐ **A small paid trial.** *The trial needs jobs 13, 14 and 16 to 19 first, and Nimesh's prices.*
     Done when: a test family on each tier sees only what that tier includes, and safety help works the same in all of them.
 21a. ☐ **Landing page and marketing results** (Nimesh, 19 December 2026). Built and merged (#87), **open since 24 December 2026** (#114): landing page, waitlist, guides, headline test and results page. Plan and rules: `docs/MARKETING.md`. The steps to open it are at the top of this file.
     Done when: the page is live, a test sign-up shows on `/mentor/marketing` and can leave the list, and the daily marketing run has reported once.
@@ -259,8 +268,8 @@ Each of these waits for Nimesh's yes before it is built, and none comes before t
 
 22. ☐ **Free holds most of the content:** every subject's quizzes, daily review and progress free; AI checking and "Teach this topic" stay in Premium. *Changes a product rule (`src/lib/tiers.ts`): needs Nimesh's yes. Depends on jobs 13 and 14.*
     Done when: Test Student on Free can study every subject, and sees no AI checking or adverts.
-23. ☐ **Public sign-up** for students of 16 or over and for parents, with a parent agreeing first under 16. *Log-ins, accounts and consent: group 3, needs Nimesh's yes for each part. Depends on jobs 15, 17 and 19.*
-    1. Students of 16 or over join by themselves: built 24 December at Nimesh's request ("anyone can join automatically"), #140, before jobs 15, 17 and 19 are done.
+23. ☐ **Public sign-up** for students of 16 or over and for parents, with a parent agreeing first under 16. *Log-ins, accounts and consent: group 3, needs Nimesh's yes for each part. Depends on jobs 17 and 19.*
+    1. Students of 16 or over join by themselves: built 24 December at Nimesh's request ("anyone can join automatically"), #140, before jobs 17 and 19 are done.
     2. ☐ Parents join by themselves and add a child under 16. Not built: it needs a decision on how we know the person agreeing really is a parent. Until then they email us.
     Done when: a test family can join without an invite link, and a student under 16 can't start until a parent agrees.
 24. ☐ **Study Club for tutors:** a tutor runs the app with their own students, sees their dashboard and pays for each student. *Nimesh, 23 December: build it now, switched off, as job B above; no tutors invited until 100+ free or 10+ Premium students.*
