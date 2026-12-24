@@ -44,9 +44,9 @@ Live address: `https://thestudyclub.au` (the old `https://study-club-dun.vercel.
 
 **Against docs/MARKETING.md:** no promise about marks, no ATAR, no results, no testimonials, no prices; the example student is labelled as made up. The nearest thing to marketing to students is `/try` with its "Send it to a friend" button: rule 5 allows it, passed on by word of mouth only.
 
-## 3. Privacy wording: needs Nimesh's yes
+## 3. Privacy wording: Nimesh's yes, 24 December 2026
 
-This is live now, from #114. **If any of it is wrong, say so and it's corrected first.**
+He reviewed the live policy pages and said yes. The three fixes below are live too. This went live in #114. **If any of it is wrong, say so and it's corrected first.**
 
 Under "Who we are":
 
@@ -105,7 +105,7 @@ People have to log in once more at the new address. To undo it: put `SITE_URL` a
 ## 6. The yeses, in order
 
 1. **Database change:** none needed. Applied and recorded on 24 December.
-2. **Privacy wording:** yes to the wording in part 3 as it stands, and yes or no to the suggested fixes.
+2. **Privacy wording:** done, his yes on 24 December.
 3. **Merging this pull request:** documents only.
 4. **Marketing run:** set up the nightly task in `docs/MARKETING-RUN.md`.
 5. **Domain:** the steps in part 5.

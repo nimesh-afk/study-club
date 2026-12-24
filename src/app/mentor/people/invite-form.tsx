@@ -129,8 +129,8 @@ export function InviteForm({
           <label className="flex items-start gap-2">
             <input type="radio" name="consent" value="guardian" className="mt-1" />
             <span>
-              A parent or guardian has agreed, including to AI tutoring (powered by Anthropic&apos;s Claude) and storage of their study
-              progress. Always needed under 16.
+              A parent or guardian has seen the privacy page and the terms of use, and has agreed to both, including to an AI (Anthropic&apos;s
+              Claude) checking their child&apos;s work. Always needed under 16.
             </span>
           </label>
         </fieldset>
