@@ -14,8 +14,16 @@ const LOOKS: Record<string, Look> = {
   GENM34: { tint: "bg-rose-50", ink: "text-rose-800", path: "M4 20h16M7 20v-6M12 20V5M17 20v-10" },
   // Curve on axes
   METH34: { tint: "bg-sky-50", ink: "text-sky-800", path: "M4 3v17h17M6 16c3 0 4-10 7-10s3 7 7 7" },
+  // Atom
+  PHYS34: {
+    tint: "bg-indigo-50",
+    ink: "text-indigo-800",
+    path: "M12 12h.01M19.07 19.07a10 4 45 0 1-14.14-14.14 10 4 45 0 1 14.14 14.14zM19.07 4.93a10 4 -45 0 1-14.14 14.14 10 4 -45 0 1 14.14-14.14z",
+  },
   // The letter psi
   PSYC34: { tint: "bg-violet-50", ink: "text-violet-800", path: "M12 3v18M5 5v4a7 6 0 0 0 14 0V5" },
+  // Integral sign
+  SPEC34: { tint: "bg-fuchsia-50", ink: "text-fuchsia-800", path: "M16.5 4.5c-2-1.6-3.7-.4-4.1 2.5l-1.3 10c-.4 2.9-2.1 4.1-4.1 2.5" },
 };
 
 export const subjectLook = (code: string): Look => LOOKS[code] ?? PLAIN;

@@ -1,0 +1,272 @@
+{
+  "subject": "PHYS34",
+  "about": "Draft topics for VCE Physics Units 3 and 4, in Study Club's own words. Drafted by Claude on 24 December 2026. Loaded and approved on 25 December 2026 with Nimesh's yes.",
+  "topics": [
+    {
+      "code": "T01",
+      "unit": "Unit 3",
+      "area_of_study": "How do physicists explain motion in two dimensions?",
+      "title": "Newton's laws in two dimensions",
+      "statement": "Use Newton's three laws to explain and calculate how forces change motion along a line and on a slope.",
+      "sort_order": 1,
+      "key_points": [
+        "Newton's three laws of motion, used to explain what happens to objects",
+        "resolving forces into components at right angles and finding the net force in one or two dimensions",
+        "solving problems with several forces, including slopes and connected objects"
+      ]
+    },
+    {
+      "code": "T02",
+      "unit": "Unit 3",
+      "area_of_study": "How do physicists explain motion in two dimensions?",
+      "title": "Circular motion in a horizontal plane",
+      "statement": "Explain and calculate uniform circular motion on flat roads, on banked tracks and on a string.",
+      "sort_order": 2,
+      "key_points": [
+        "speed, period, frequency and acceleration in uniform circular motion",
+        "the net force towards the centre and what provides it: friction on a flat road, or tension in a string",
+        "banked tracks, including the design speed at which no sideways friction is needed"
+      ]
+    },
+    {
+      "code": "T03",
+      "unit": "Unit 3",
+      "area_of_study": "How do physicists explain motion in two dimensions?",
+      "title": "Circular motion in a vertical plane",
+      "statement": "Use Newton's second law at the highest and lowest points of a vertical circle.",
+      "sort_order": 3,
+      "key_points": [
+        "the forces on an object at the highest and lowest points of a vertical circle",
+        "finding the normal force or the tension at those points, and the speed at which it becomes zero"
+      ]
+    },
+    {
+      "code": "T04",
+      "unit": "Unit 3",
+      "area_of_study": "How do physicists explain motion in two dimensions?",
+      "title": "Projectile motion",
+      "statement": "Analyse projectiles near Earth's surface, and describe what air resistance does.",
+      "sort_order": 4,
+      "key_points": [
+        "horizontal and vertical parts of a projectile's motion treated separately",
+        "time, height, range and velocity of a projectile near Earth's surface",
+        "the effect of air resistance, described in words"
+      ]
+    },
+    {
+      "code": "T05",
+      "unit": "Unit 3",
+      "area_of_study": "How do physicists explain motion in two dimensions?",
+      "title": "Momentum and impulse",
+      "statement": "Use impulse and conservation of momentum to analyse forces and collisions along a line.",
+      "sort_order": 5,
+      "key_points": [
+        "impulse as the change in momentum, FΔt = mΔv, including from the area under a force–time graph",
+        "conservation of momentum in collisions and explosions along a line, in an isolated system",
+        "elastic and inelastic collisions, told apart by kinetic energy"
+      ]
+    },
+    {
+      "code": "T06",
+      "unit": "Unit 3",
+      "area_of_study": "How do physicists explain motion in two dimensions?",
+      "title": "Work, energy and springs",
+      "statement": "Follow energy as it is transferred by work, gravity, springs and friction.",
+      "sort_order": 6,
+      "key_points": [
+        "work done by a force, as force times displacement or the area under a force–displacement graph",
+        "kinetic energy, and gravitational potential energy near Earth's surface",
+        "elastic potential energy in ideal springs that obey Hooke's law",
+        "energy changes in a system, including energy dissipated by friction"
+      ]
+    },
+    {
+      "code": "T07",
+      "unit": "Unit 3",
+      "area_of_study": "How do things move without contact?",
+      "title": "Gravitational fields",
+      "statement": "Describe gravitational fields and calculate field strength, force and energy changes.",
+      "sort_order": 7,
+      "key_points": [
+        "the field model for gravity: shape, direction and strength around a mass",
+        "the inverse square law for field strength and for the force between two masses",
+        "uniform and non-uniform fields, and changes in potential energy as a mass moves",
+        "energy changes from force–distance and field–distance graphs"
+      ]
+    },
+    {
+      "code": "T08",
+      "unit": "Unit 3",
+      "area_of_study": "How do things move without contact?",
+      "title": "Satellites and orbits",
+      "statement": "Model satellites as uniform circular motion with gravity as the only force.",
+      "sort_order": 8,
+      "key_points": [
+        "satellites as uniform circular motion with gravity as the net force",
+        "the links between orbital radius, speed, period and the mass at the centre",
+        "gravity and the normal force on people in orbit"
+      ]
+    },
+    {
+      "code": "T09",
+      "unit": "Unit 3",
+      "area_of_study": "How do things move without contact?",
+      "title": "Electric fields",
+      "statement": "Describe electric fields and calculate forces, energy and motion of charges.",
+      "sort_order": 9,
+      "key_points": [
+        "the field model for electricity: shape and direction around charges and between plates",
+        "the inverse square law for field strength and force between point charges",
+        "uniform fields between plates: field strength, force and work done on a charge",
+        "similarities and differences between gravitational, electric and magnetic fields"
+      ]
+    },
+    {
+      "code": "T10",
+      "unit": "Unit 3",
+      "area_of_study": "How do things move without contact?",
+      "title": "Magnetic fields and moving charges",
+      "statement": "Describe magnetic fields and how they steer moving charges.",
+      "sort_order": 10,
+      "key_points": [
+        "magnetic fields around bar magnets, wires, loops and solenoids",
+        "the force on a charge moving at right angles to a magnetic field",
+        "the circular path of a charge in a magnetic field, and how particle accelerators use electric and magnetic fields"
+      ]
+    },
+    {
+      "code": "T11",
+      "unit": "Unit 3",
+      "area_of_study": "How do things move without contact?",
+      "title": "Forces on currents and DC motors",
+      "statement": "Find the force on a current in a magnetic field and explain how a simple DC motor turns.",
+      "sort_order": 11,
+      "key_points": [
+        "the force on a current-carrying conductor at right angles to a magnetic field, or parallel to it",
+        "how a simple DC motor turns, including the split ring commutator",
+        "what changes the size of the torque on a motor's coil"
+      ]
+    },
+    {
+      "code": "T12",
+      "unit": "Unit 3",
+      "area_of_study": "How are fields used in electricity generation?",
+      "title": "Magnetic flux and induced emf",
+      "statement": "Calculate magnetic flux and use its rate of change to find an induced emf and its direction.",
+      "sort_order": 12,
+      "key_points": [
+        "magnetic flux through an area at right angles to a field, and when the area turns",
+        "induced emf from the rate of change of flux and the number of loops",
+        "the direction of an induced current, which opposes the change in flux"
+      ]
+    },
+    {
+      "code": "T13",
+      "unit": "Unit 3",
+      "area_of_study": "How are fields used in electricity generation?",
+      "title": "Generators, alternators and solar cells",
+      "statement": "Explain how generators, alternators and photovoltaic cells produce electricity.",
+      "sort_order": 13,
+      "key_points": [
+        "how a coil turning in a magnetic field makes an emf",
+        "DC generators with split ring commutators and AC alternators with slip rings",
+        "photovoltaic cells, and why an inverter is needed to supply a home"
+      ]
+    },
+    {
+      "code": "T14",
+      "unit": "Unit 3",
+      "area_of_study": "How are fields used in electricity generation?",
+      "title": "AC power, transformers and transmission",
+      "statement": "Describe AC supplies and explain how transformers reduce losses in transmission lines.",
+      "sort_order": 14,
+      "key_points": [
+        "period, frequency, peak, peak-to-peak and rms values of AC voltage and current",
+        "ideal transformers, and why they need a changing current",
+        "power loss and voltage drop in transmission lines, and why high voltages are used"
+      ]
+    },
+    {
+      "code": "T15",
+      "unit": "Unit 4",
+      "area_of_study": "How has understanding about the physical world changed?",
+      "title": "Light as a wave",
+      "statement": "Use the wave model to explain electromagnetic waves, standing waves, diffraction and interference.",
+      "sort_order": 15,
+      "key_points": [
+        "light as a transverse electromagnetic wave made by accelerating charges, travelling at c in a vacuum",
+        "standing waves with a node at each end",
+        "diffraction, and how it depends on wavelength and the size of a gap or obstacle",
+        "interference in Young's double slit experiment, including path difference and fringe spacing"
+      ]
+    },
+    {
+      "code": "T16",
+      "unit": "Unit 4",
+      "area_of_study": "How has understanding about the physical world changed?",
+      "title": "The photoelectric effect",
+      "statement": "Use photons to explain the photoelectric effect, and say why the wave model can't.",
+      "sort_order": 16,
+      "key_points": [
+        "photon energy, E = hf = hc/λ",
+        "the results of photoelectric experiments, including threshold frequency, work function and stopping voltage",
+        "the maximum kinetic energy of photoelectrons, E_k max = hf − φ",
+        "why the photoelectric effect can't be explained by a wave model of light"
+      ]
+    },
+    {
+      "code": "T17",
+      "unit": "Unit 4",
+      "area_of_study": "How has understanding about the physical world changed?",
+      "title": "Matter waves and atomic spectra",
+      "statement": "Explain evidence that matter behaves like waves, and how atoms absorb and emit light.",
+      "sort_order": 17,
+      "key_points": [
+        "electron diffraction as evidence that matter has a wave side",
+        "the de Broglie wavelength, λ = h/p, and comparing electrons with photons",
+        "single photons or electrons building up a double slit pattern",
+        "absorption and emission spectra, and photon energy as the difference between two states of an atom"
+      ]
+    },
+    {
+      "code": "T18",
+      "unit": "Unit 4",
+      "area_of_study": "How has understanding about the physical world changed?",
+      "title": "Special relativity: time and length",
+      "statement": "Use Einstein's postulates to explain and calculate time dilation and length contraction.",
+      "sort_order": 18,
+      "key_points": [
+        "the two postulates of special relativity, and how they differ from classical physics",
+        "the null result of the Michelson–Morley experiment",
+        "proper time and time dilation; proper length and length contraction",
+        "evidence and uses: muons, particle accelerators and satellite navigation"
+      ]
+    },
+    {
+      "code": "T19",
+      "unit": "Unit 4",
+      "area_of_study": "How has understanding about the physical world changed?",
+      "title": "Mass and energy",
+      "statement": "Use the equivalence of mass and energy for fast particles and nuclear changes.",
+      "sort_order": 19,
+      "key_points": [
+        "rest energy, total energy and kinetic energy at speeds near c",
+        "mass changing into energy in the Sun, in annihilation and in particle accelerators"
+      ]
+    },
+    {
+      "code": "T20",
+      "unit": "Unit 4",
+      "area_of_study": "How is scientific inquiry used to investigate fields, motion or light?",
+      "title": "Scientific investigation and data skills",
+      "statement": "Plan investigations, handle uncertainty, and draw conclusions from data.",
+      "sort_order": 20,
+      "key_points": [
+        "variables, hypotheses and fair testing in a physics investigation",
+        "accuracy, precision, repeatability, reproducibility, validity, errors and uncertainty",
+        "graphs of data, including plotting changed variables to get a straight line and using its gradient",
+        "conclusions that match the evidence, with limits and improvements"
+      ]
+    }
+  ]
+}
