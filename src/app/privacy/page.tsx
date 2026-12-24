@@ -133,7 +133,8 @@ export default function PrivacyPage() {
           </p>
           <p className="mt-2">
             If you email us for help, an AI assistant (Claude) reads your email, with your name and address, and usually writes the
-            reply. It passes safety worries, refunds and account deletions to a person, and you can always ask for a person. We keep
+            reply. This happens in the club admin&apos;s own Claude account, not through the service described above. The setting that
+            lets Anthropic use those emails to train its models is switched off. It passes safety worries, refunds and account deletions to a person, and you can always ask for a person. We keep
             the email in our mailbox, run by Google, for up to 12 months, unless you ask us to delete it sooner.
           </p>
         </section>
