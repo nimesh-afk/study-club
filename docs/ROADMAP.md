@@ -78,6 +78,20 @@ D3. ☐ **Psychology parts map** (Nimesh, 24 December: "lets do psychology heat 
    4. ☑ Loaded and approved 24 December with his yes: 134 parts, 976 tags on the 742 earlier questions, and the 313 questions with one tag each. Every row was compared with the files. Before approving, 10 explanations that named an answer by its position ("the second option") were reworded, because the order had been shuffled since they were written. ☐ Still to see it signed in as Test Student and Test Parent (the workspace can't log in).
    Done when: Test Student sees the Psychology map and practises a part, and every part has at least 6 of our own questions.
 
+D4. ☐ **Methods parts map** (Nimesh, 24 December: "Yes build out the subjects"). Done the same way as Psychology, and loaded on 25 December.
+   1. ☑ 97 parts, in our own words: `docs/drafts/meth34-parts.json`.
+   2. ☑ Every approved METH34 question (592) tagged with its main part and at most one more: `docs/drafts/meth34-question-parts.json`. The keys are `source_ref`, because `source_seq` isn't unique among the Methods questions.
+   3. ☑ 272 new questions drafted (110 multiple choice, 91 number, 71 short), `source_seq` 72117 to 73740. Counting only our own questions, 89 of the 97 parts had fewer than 6; with these, every part has at least 6, counting main and second parts (28 have fewer than 6 as a main part). A second Claude worked them all without the answers. Every multiple-choice and number answer matched except in a question it found a fault in; the 6 it raised were fixed afterwards (a second right option, a rule that jumped, and wording). They were compared with the VCAA questions in the app and with the text of past papers, and none is a copy; a few pairs are the same standard skill with different numbers. No teacher has checked them. The file is in the project's files, not in this public repo. The 2024 papers and the 2025 NHT paper are scans, so for those only the questions already in the app were compared.
+   4. ☑ Loaded and approved 25 December with his yes: 97 parts, 710 tags on the 592 earlier questions, and the 272 questions with one tag each. Every row was compared with the files. ☐ Still to see it signed in as Test Student and Test Parent (the workspace can't log in).
+   Done when: Test Student sees the Methods map and practises a part, and every part has at least 6 of our own questions.
+
+D5. ☐ **General Maths parts map** (Nimesh, 24 December: "Yes build out the subjects"). Done the same way as Psychology, and loaded on 25 December.
+   1. ☑ 103 parts, in our own words: `docs/drafts/genm34-parts.json`.
+   2. ☑ Every approved GENM34 question (360) tagged with its main part and at most one more: `docs/drafts/genm34-question-parts.json`. The keys are `source_ref`, the same as Methods.
+   3. ☑ 273 new questions drafted (97 multiple choice, 115 number, 61 short), `source_seq` 83106 to 85024. Counting only our own questions, 96 of the 103 parts had fewer than 6; with these, every part has at least 6, counting main and second parts (23 have fewer than 6 as a main part). A second Claude worked them all without the answers. Every multiple-choice and number answer matched; 3 it found unclear or too close to call were reworded afterwards. They were compared with the VCAA questions in the app and with the text of past papers, and none is a copy; a few pairs are the same standard skill with different numbers. No teacher has checked them. The file is in the project's files, not in this public repo. The 2024 papers and the 2025 NHT papers are scans, and only VCAA 2025 Exam 1 is in the app for this subject, so the new questions weren't compared with those four papers.
+   4. ☑ Loaded and approved 25 December with his yes: 103 parts, 397 tags on the 360 earlier questions, and the 273 questions with one tag each. Every row was compared with the files. ☐ Still to see it signed in as Test Student and Test Parent (the workspace can't log in).
+   Done when: Test Student sees the General Maths map and practises a part, and every part has at least 6 of our own questions.
+
 ## Asked for by Nimesh, 24 December 2026: job H, customer support
 
 His words: help in the app and by email, all managed by Claude, so he doesn't touch it. How it runs: `docs/SUPPORT.md`.
@@ -182,6 +196,7 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
     3. ☑ `thestudyclub.au` points at the site (24 December), and logging in there works.
     4. A person checks the 15 answers on the students' page `/try`. Claude worked them again on 24 December and found none wrong.
 6. **Parts map, Chemistry (job D):** merged (#118) and loaded on 24 December. The 244 new questions for thin parts were loaded and approved the same day. Nothing is waiting here.
+7. **Parts maps, Methods and General Maths (jobs D4 and D5):** 200 parts, the tags and 545 new questions were loaded and approved on 25 December with his yes. Nothing is waiting here.
 - Already on the landing page at his request (19 December): he has mentored Year 12 kids for 20 years; mentors are real people with a passion for teaching, at least 20 years of tutoring and at most 20 students each a year. Still open: will he be one of the mentors himself?
 
 **Answered by Nimesh on 19 December**

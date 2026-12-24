@@ -1,0 +1,588 @@
+{
+  "subject": "METH34",
+  "about": "Parts (skills) for VCE Mathematical Methods Units 3 and 4, in Study Club's own words. Each part belongs to one topic (objectives.code) and is small enough to be tested by a few questions. Drafted by Claude on 24 December 2026 from the 17 approved topics and their key points. Loaded and approved on 25 December 2026 (Melbourne time) with Nimesh's yes.",
+  "parts": [
+    {
+      "code": "T01.1",
+      "topic": "T01",
+      "title": "Quadratics and the discriminant",
+      "description": "Find turning points and intercepts of parabolas, and use the discriminant to count real solutions."
+    },
+    {
+      "code": "T01.2",
+      "topic": "T01",
+      "title": "Factors and remainders",
+      "description": "Use the factor and remainder theorems to find unknown values and to factorise polynomials."
+    },
+    {
+      "code": "T01.3",
+      "topic": "T01",
+      "title": "Solving polynomial equations",
+      "description": "Solve polynomial equations exactly, or numerically with technology, and count their real solutions."
+    },
+    {
+      "code": "T01.4",
+      "topic": "T01",
+      "title": "Shapes of cubics and quartics",
+      "description": "Link intercepts, repeated factors and end behaviour to the shape of a polynomial graph."
+    },
+    {
+      "code": "T01.5",
+      "topic": "T01",
+      "title": "Finding a polynomial's rule",
+      "description": "Find the rule of a polynomial from features of its graph, such as intercepts and points."
+    },
+    {
+      "code": "T02.1",
+      "topic": "T02",
+      "title": "Index laws",
+      "description": "Simplify expressions with whole number, negative and fractional powers."
+    },
+    {
+      "code": "T02.2",
+      "topic": "T02",
+      "title": "Logarithm laws",
+      "description": "Combine, split and evaluate logarithms, including changing the base."
+    },
+    {
+      "code": "T02.3",
+      "topic": "T02",
+      "title": "Exponential graphs",
+      "description": "Find the asymptote, intercepts, range and rule of an exponential graph."
+    },
+    {
+      "code": "T02.4",
+      "topic": "T02",
+      "title": "Logarithm graphs",
+      "description": "Find the asymptote, intercepts, domain and rule of a logarithm graph."
+    },
+    {
+      "code": "T02.5",
+      "topic": "T02",
+      "title": "Power function graphs",
+      "description": "Describe the graphs of power functions, including negative and fractional powers."
+    },
+    {
+      "code": "T02.6",
+      "topic": "T02",
+      "title": "Exponential and log equations",
+      "description": "Solve equations that contain exponentials or logarithms, and reject answers that don't fit."
+    },
+    {
+      "code": "T03.1",
+      "topic": "T03",
+      "title": "Exact values and symmetry",
+      "description": "Use exact values, the unit circle and symmetry to evaluate sine, cosine and tangent."
+    },
+    {
+      "code": "T03.2",
+      "topic": "T03",
+      "title": "Sine and cosine graphs",
+      "description": "Find the amplitude, period, range and mean line of sine and cosine graphs."
+    },
+    {
+      "code": "T03.3",
+      "topic": "T03",
+      "title": "Tangent graphs",
+      "description": "Find the period, intercepts and asymptotes of tangent graphs."
+    },
+    {
+      "code": "T03.4",
+      "topic": "T03",
+      "title": "Solving over an interval",
+      "description": "Find every solution of a circular equation in a given interval."
+    },
+    {
+      "code": "T03.5",
+      "topic": "T03",
+      "title": "General solutions",
+      "description": "Write all the solutions of a circular equation using an integer n."
+    },
+    {
+      "code": "T03.6",
+      "topic": "T03",
+      "title": "Finding a circular rule",
+      "description": "Find the rule of a sine or cosine graph from its maximum, minimum and period."
+    },
+    {
+      "code": "T04.1",
+      "topic": "T04",
+      "title": "Images of points",
+      "description": "Find where a point goes under a set of transformations."
+    },
+    {
+      "code": "T04.2",
+      "topic": "T04",
+      "title": "Finding the image rule",
+      "description": "Find the rule of a graph after dilations, reflections and translations."
+    },
+    {
+      "code": "T04.3",
+      "topic": "T04",
+      "title": "Describing transformations",
+      "description": "Describe, in a correct order, the transformations that map one graph to another."
+    },
+    {
+      "code": "T04.4",
+      "topic": "T04",
+      "title": "Working backwards",
+      "description": "Undo transformations to find the original graph or the inverse transformation."
+    },
+    {
+      "code": "T04.5",
+      "topic": "T04",
+      "title": "Effects on features",
+      "description": "Predict how a transformation or a changing parameter alters intercepts, domain, range and turning points."
+    },
+    {
+      "code": "T05.1",
+      "topic": "T05",
+      "title": "Rules of composite functions",
+      "description": "Find the rule or value of f(g(x)), and spot the two functions inside a composite."
+    },
+    {
+      "code": "T05.2",
+      "topic": "T05",
+      "title": "When a composite exists",
+      "description": "Check whether the range of the inside function fits in the domain of the outside one, and restrict it if not."
+    },
+    {
+      "code": "T05.3",
+      "topic": "T05",
+      "title": "Domain and range of composites",
+      "description": "Find the domain and range of a composite function."
+    },
+    {
+      "code": "T05.4",
+      "topic": "T05",
+      "title": "Sums and differences",
+      "description": "Describe graphs, domains and values of sums and differences of functions."
+    },
+    {
+      "code": "T05.5",
+      "topic": "T05",
+      "title": "Products of functions",
+      "description": "Describe graphs, intercepts and values of products of functions."
+    },
+    {
+      "code": "T06.1",
+      "topic": "T06",
+      "title": "When an inverse exists",
+      "description": "Decide whether a function is one-to-one, and restrict its domain so that it is."
+    },
+    {
+      "code": "T06.2",
+      "topic": "T06",
+      "title": "Finding the inverse's rule",
+      "description": "Swap x and y to find the rule of an inverse function."
+    },
+    {
+      "code": "T06.3",
+      "topic": "T06",
+      "title": "Domain and range of an inverse",
+      "description": "Use the function's range and domain to state the domain and range of its inverse."
+    },
+    {
+      "code": "T06.4",
+      "topic": "T06",
+      "title": "Graphs of inverses",
+      "description": "Use reflection in y = x to find points, asymptotes and intersections of a function and its inverse."
+    },
+    {
+      "code": "T06.5",
+      "topic": "T06",
+      "title": "Solving with inverses",
+      "description": "Use inverse functions to undo a function and solve an equation."
+    },
+    {
+      "code": "T07.1",
+      "topic": "T07",
+      "title": "Graphs and numerical solutions",
+      "description": "Use graphs or technology to count and find solutions over an interval."
+    },
+    {
+      "code": "T07.2",
+      "topic": "T07",
+      "title": "Newton's method",
+      "description": "Use Newton's method to improve an estimate, and explain when it fails."
+    },
+    {
+      "code": "T07.3",
+      "topic": "T07",
+      "title": "Literal equations",
+      "description": "Solve for x when the coefficients are letters."
+    },
+    {
+      "code": "T07.4",
+      "topic": "T07",
+      "title": "Equations with a parameter",
+      "description": "Find the values of a parameter that give no, one or more solutions."
+    },
+    {
+      "code": "T07.5",
+      "topic": "T07",
+      "title": "Simultaneous equations",
+      "description": "Set up and solve systems of linear equations."
+    },
+    {
+      "code": "T07.6",
+      "topic": "T07",
+      "title": "No solution or infinitely many",
+      "description": "Find when two linear equations have no solution, one solution or infinitely many."
+    },
+    {
+      "code": "T08.1",
+      "topic": "T08",
+      "title": "Polynomial and power models",
+      "description": "Use polynomial and power functions to model a situation and answer questions about it."
+    },
+    {
+      "code": "T08.2",
+      "topic": "T08",
+      "title": "Exponential and log models",
+      "description": "Use exponential and logarithmic functions to model growth, decay and cooling."
+    },
+    {
+      "code": "T08.3",
+      "topic": "T08",
+      "title": "Circular models",
+      "description": "Use sine and cosine functions to model things that repeat."
+    },
+    {
+      "code": "T08.4",
+      "topic": "T08",
+      "title": "Piecewise models",
+      "description": "Use functions with different rules on different intervals, and make the pieces join."
+    },
+    {
+      "code": "T08.5",
+      "topic": "T08",
+      "title": "Choosing a model",
+      "description": "Recognise which type of function fits data, a table or a description."
+    },
+    {
+      "code": "T09.1",
+      "topic": "T09",
+      "title": "Graph of the derivative",
+      "description": "Work out features of the gradient graph from the graph of a function."
+    },
+    {
+      "code": "T09.2",
+      "topic": "T09",
+      "title": "Graph of an anti-derivative",
+      "description": "Work out features of an anti-derivative's graph from the graph of a function."
+    },
+    {
+      "code": "T09.3",
+      "topic": "T09",
+      "title": "Derivatives of standard functions",
+      "description": "Differentiate powers, exponentials, logarithms and circular functions."
+    },
+    {
+      "code": "T09.4",
+      "topic": "T09",
+      "title": "Chain rule",
+      "description": "Differentiate a function inside another function."
+    },
+    {
+      "code": "T09.5",
+      "topic": "T09",
+      "title": "Product rule",
+      "description": "Differentiate two functions multiplied together."
+    },
+    {
+      "code": "T09.6",
+      "topic": "T09",
+      "title": "Quotient rule",
+      "description": "Differentiate one function divided by another."
+    },
+    {
+      "code": "T10.1",
+      "topic": "T10",
+      "title": "Tangents and perpendicular lines",
+      "description": "Find the equation or gradient of a tangent, or of a line perpendicular to a curve."
+    },
+    {
+      "code": "T10.2",
+      "topic": "T10",
+      "title": "Stationary points",
+      "description": "Find stationary points and decide whether each is a maximum, a minimum or a point of inflection."
+    },
+    {
+      "code": "T10.3",
+      "topic": "T10",
+      "title": "Increasing and decreasing",
+      "description": "Find where a function is strictly increasing or strictly decreasing."
+    },
+    {
+      "code": "T10.4",
+      "topic": "T10",
+      "title": "Points of inflection",
+      "description": "Find where a graph changes the way it bends, and where its gradient is greatest or least."
+    },
+    {
+      "code": "T10.5",
+      "topic": "T10",
+      "title": "Greatest and least values",
+      "description": "Find the greatest and least values on an interval, including at its end points."
+    },
+    {
+      "code": "T10.6",
+      "topic": "T10",
+      "title": "Optimisation problems",
+      "description": "Set up a function for a real situation and find its best value."
+    },
+    {
+      "code": "T10.7",
+      "topic": "T10",
+      "title": "Rates of change",
+      "description": "Find and interpret average and instantaneous rates of change."
+    },
+    {
+      "code": "T11.1",
+      "topic": "T11",
+      "title": "Anti-derivatives of powers",
+      "description": "Anti-differentiate powers of x and of ax + b."
+    },
+    {
+      "code": "T11.2",
+      "topic": "T11",
+      "title": "Exponential and circular functions",
+      "description": "Anti-differentiate exponential, sine and cosine functions, and 1/(ax + b)."
+    },
+    {
+      "code": "T11.3",
+      "topic": "T11",
+      "title": "Finding f from its derivative",
+      "description": "Use a known point to find the constant and the rule of a function."
+    },
+    {
+      "code": "T11.4",
+      "topic": "T11",
+      "title": "Anti-differentiation by recognition",
+      "description": "Use a derivative you already know to find an anti-derivative."
+    },
+    {
+      "code": "T11.5",
+      "topic": "T11",
+      "title": "Evaluating definite integrals",
+      "description": "Work out a definite integral, or find an unknown end point."
+    },
+    {
+      "code": "T11.6",
+      "topic": "T11",
+      "title": "Properties of definite integrals",
+      "description": "Split, reverse, add and scale definite integrals."
+    },
+    {
+      "code": "T12.1",
+      "topic": "T12",
+      "title": "Area under a curve",
+      "description": "Use integrals for areas above and below the x-axis."
+    },
+    {
+      "code": "T12.2",
+      "topic": "T12",
+      "title": "Area between curves",
+      "description": "Find where two graphs meet and the area between them."
+    },
+    {
+      "code": "T12.3",
+      "topic": "T12",
+      "title": "Trapezium rule and limits",
+      "description": "Estimate an area with trapeziums, and explain how the estimate improves."
+    },
+    {
+      "code": "T12.4",
+      "topic": "T12",
+      "title": "Average value",
+      "description": "Find and use the average value of a function over an interval."
+    },
+    {
+      "code": "T12.5",
+      "topic": "T12",
+      "title": "Total change from a rate",
+      "description": "Integrate a rate of change to find a total or a final amount."
+    },
+    {
+      "code": "T13.1",
+      "topic": "T13",
+      "title": "Distributions of discrete variables",
+      "description": "Recognise discrete random variables and use the fact that their probabilities add to 1."
+    },
+    {
+      "code": "T13.2",
+      "topic": "T13",
+      "title": "Expected value",
+      "description": "Calculate and interpret the mean of a discrete random variable, including in games."
+    },
+    {
+      "code": "T13.3",
+      "topic": "T13",
+      "title": "Variance and standard deviation",
+      "description": "Calculate and compare the spread of discrete random variables."
+    },
+    {
+      "code": "T13.4",
+      "topic": "T13",
+      "title": "Scaling and shifting",
+      "description": "Find the mean and variance of aX + b."
+    },
+    {
+      "code": "T13.5",
+      "topic": "T13",
+      "title": "Probabilities of events",
+      "description": "Find probabilities for values and intervals, including choosing without replacement."
+    },
+    {
+      "code": "T13.6",
+      "topic": "T13",
+      "title": "Conditional probability",
+      "description": "Find the probability of one event when another is known to have happened."
+    },
+    {
+      "code": "T14.1",
+      "topic": "T14",
+      "title": "Recognising binomial variables",
+      "description": "Decide whether a situation has a binomial distribution, and why."
+    },
+    {
+      "code": "T14.2",
+      "topic": "T14",
+      "title": "Exact number of successes",
+      "description": "Find the probability of an exact number of successes, or p from a probability."
+    },
+    {
+      "code": "T14.3",
+      "topic": "T14",
+      "title": "At least and at most",
+      "description": "Find probabilities for a range of values, and the number of trials needed."
+    },
+    {
+      "code": "T14.4",
+      "topic": "T14",
+      "title": "Mean and variance",
+      "description": "Find and use the mean, variance and standard deviation of a binomial variable."
+    },
+    {
+      "code": "T14.5",
+      "topic": "T14",
+      "title": "Shape of the graph",
+      "description": "Explain how n and p change the graph of a binomial distribution."
+    },
+    {
+      "code": "T15.1",
+      "topic": "T15",
+      "title": "What makes a density function",
+      "description": "Check that a function is a probability density function, or find the constant that makes it one."
+    },
+    {
+      "code": "T15.2",
+      "topic": "T15",
+      "title": "Probabilities from areas",
+      "description": "Use an area under a density function to find a probability."
+    },
+    {
+      "code": "T15.3",
+      "topic": "T15",
+      "title": "Conditional probabilities",
+      "description": "Find conditional probabilities for a continuous random variable."
+    },
+    {
+      "code": "T15.4",
+      "topic": "T15",
+      "title": "Mean",
+      "description": "Find the mean of a continuous random variable, by integration or symmetry."
+    },
+    {
+      "code": "T15.5",
+      "topic": "T15",
+      "title": "Variance and standard deviation",
+      "description": "Find the spread of a continuous random variable."
+    },
+    {
+      "code": "T15.6",
+      "topic": "T15",
+      "title": "Median and percentiles",
+      "description": "Find the value with a given probability below it."
+    },
+    {
+      "code": "T16.1",
+      "topic": "T16",
+      "title": "Symmetry and the 68–95–99.7% rule",
+      "description": "Use symmetry and the known percentages of a normal curve."
+    },
+    {
+      "code": "T16.2",
+      "topic": "T16",
+      "title": "Standardising",
+      "description": "Change a value to a z-score and link X with the standard normal variable Z."
+    },
+    {
+      "code": "T16.3",
+      "topic": "T16",
+      "title": "Normal probabilities",
+      "description": "Find normal probabilities with technology, including conditional ones."
+    },
+    {
+      "code": "T16.4",
+      "topic": "T16",
+      "title": "Finding cut-off values",
+      "description": "Find the value that has a given probability above or below it."
+    },
+    {
+      "code": "T16.5",
+      "topic": "T16",
+      "title": "Finding the mean or spread",
+      "description": "Find an unknown mean or standard deviation from a probability."
+    },
+    {
+      "code": "T16.6",
+      "topic": "T16",
+      "title": "Effect of the mean and spread",
+      "description": "Explain how the mean and standard deviation move and stretch the curve."
+    },
+    {
+      "code": "T17.1",
+      "topic": "T17",
+      "title": "Populations and samples",
+      "description": "Tell a population parameter from a sample statistic."
+    },
+    {
+      "code": "T17.2",
+      "topic": "T17",
+      "title": "Sample proportion as a variable",
+      "description": "List the values a sample proportion can take and find exact probabilities."
+    },
+    {
+      "code": "T17.3",
+      "topic": "T17",
+      "title": "Mean and spread of the proportion",
+      "description": "Find the mean and standard deviation of the sample proportion."
+    },
+    {
+      "code": "T17.4",
+      "topic": "T17",
+      "title": "Normal approximation",
+      "description": "Use a normal distribution to estimate probabilities for a sample proportion."
+    },
+    {
+      "code": "T17.5",
+      "topic": "T17",
+      "title": "Calculating confidence intervals",
+      "description": "Find an approximate confidence interval, or the sample proportion behind one."
+    },
+    {
+      "code": "T17.6",
+      "topic": "T17",
+      "title": "Meaning of a confidence interval",
+      "description": "Explain what a confidence interval does and doesn't say."
+    },
+    {
+      "code": "T17.7",
+      "topic": "T17",
+      "title": "Width and sample size",
+      "description": "Explain what changes an interval's width, and find the sample size needed."
+    }
+  ]
+}
