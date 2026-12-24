@@ -41,6 +41,7 @@ export async function checkExplanation(input: {
       {
         purpose: "check_explanation",
         tier: "main",
+        use: "feedback",
         user: { id: studentId, role: "student" },
         instructions: CHECK_EXPLANATION_INSTRUCTIONS,
         prompt: buildExplanationPrompt(topic, text),

@@ -199,6 +199,7 @@ export async function markAttempt(input: {
           {
             purpose: "mark_checkpoint",
             tier: "cheap",
+            use: "marking",
             user: { id: studentId, role: "student" },
             instructions: MARK_ANSWERS_INSTRUCTIONS,
             prompt: buildMarkAnswersPrompt(

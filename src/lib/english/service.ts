@@ -39,6 +39,7 @@ export async function argumentFeedback(input: { admin: Admin; studentId: string;
       {
         purpose: FEEDBACK_PURPOSE, // logged in ai_usage with its cost by client.ts
         tier: "main",
+        use: "feedback",
         user: { id: studentId, role: "student" },
         instructions: ARGUMENT_FEEDBACK_INSTRUCTIONS,
         prompt: buildArgumentFeedbackPrompt({ ...text, analysis }),
