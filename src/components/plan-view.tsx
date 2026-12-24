@@ -69,6 +69,13 @@ export function PlanView({ plan, mode, paid, self }: { plan: Plan; mode: Billing
             {price()} a month in Australian dollars, including GST, renewing each month until it&apos;s cancelled. Cancel here any time and keep Premium
             until the end of the month that&apos;s been paid for. Going back to Free never deletes progress.
           </p>
+          <p className="mb-3 text-sm text-zinc-600">
+            By paying you agree to the{" "}
+            <Link href="/terms" className="underline">
+              terms of use
+            </Link>
+            .
+          </p>
           <PayButton studentId={student.id} />
         </div>
       )}

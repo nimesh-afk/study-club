@@ -77,6 +77,7 @@ export function StudentPage({ display }: { display: string }) {
           <p className="flex flex-wrap gap-x-6">
             <Link href="/privacy" className={`flex min-h-11 items-center ${link}`}>Privacy and safety</Link>
             <Link href="/refunds" className={`flex min-h-11 items-center ${link}`}>Refunds and contact</Link>
+            <Link href="/terms" className={`flex min-h-11 items-center ${link}`}>Terms</Link>
             <Link href="/" className={`flex min-h-11 items-center ${link}`}>For parents</Link>
           </p>
         </div>

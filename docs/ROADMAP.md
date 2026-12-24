@@ -83,7 +83,7 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | Vercel Pro and Supabase Pro (over A$60 a month together, so check the A$100 limit) | Nimesh | 7, 18 |
 | Privacy and child safety review by someone qualified | Nimesh | 15 |
 | Who answers safety alerts, and how fast | Nimesh | 17 |
-| ABN and GST: done. Refund rule: on `/refunds`, his with the yes to its pull request. The full terms are still to write (seller: Geval Pty Ltd, trading as Study Club; Premium A$20 a month per student, all subjects: Nimesh, 23 December) | Nimesh | 19 |
+| ABN and GST: done. Refund rule: on `/refunds` (his yes, 24 December). Terms: on `/terms`, Claude's draft; still to be read by a lawyer (seller: Geval Pty Ltd, trading as Study Club; Premium A$20 a month per student, all subjects: Nimesh, 23 December) | Nimesh | 19 |
 | Parents download and ask to delete (#89) | Claude: done | 19b |
 | A version without VCAA questions (#90): new accounts don't see them unless the admin switches them on | Claude: done | 13 |
 | Key points in our own words: they're VCAA's text now. All five subjects drafted (General Maths and Methods 21 December; Chemistry, Biology and Psychology 22 December), waiting for Nimesh's yes to load them | Claude: drafted | 13 |
