@@ -11,7 +11,7 @@ const bitter = Bitter({ subsets: ["latin"], weight: ["600"] });
 
 const title = "Study Club: VCE® practice, with a real person checking in";
 const description =
-  "Daily practice for Year 12 Biology, Chemistry, Psychology, General Maths and Methods. Parents can join the waitlist for weekly check-ins with a mentor.";
+  "Daily practice for Year 12 Biology, Chemistry, Physics, Psychology, General Maths, Methods and Specialist Maths. Parents can join the waitlist for weekly check-ins with a mentor.";
 
 const openMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),

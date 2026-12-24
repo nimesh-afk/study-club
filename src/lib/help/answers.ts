@@ -112,7 +112,7 @@ export const ANSWERS: Answer[] = [
     group: "Studying",
     question: "A subject is missing or wrong",
     answer: ["Email us from the address you log in with and tell us which subject to add or take away. Your progress is kept either way."],
-    words: "change add remove chemistry biology psychology methods general maths",
+    words: "change add remove chemistry biology physics psychology methods general specialist maths",
   },
   {
     id: "not-working",

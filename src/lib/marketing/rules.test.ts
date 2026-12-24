@@ -21,6 +21,7 @@ test("a sign-up needs an email, a year, a subject and the tick", () => {
     { year: "9" },
     { year: "" },
     { subjects: ["nope"] },
+    { subjects: ["BIOL34", "CHEM34", "GENM34", "METH34", "PHYS34", "SPEC34"] }, // the database takes five
     { agreed: false },
   ])
     assert.equal(checkWaitlistEntry({ ...good, ...bad }).ok, false, JSON.stringify(bad));

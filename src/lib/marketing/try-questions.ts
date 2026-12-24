@@ -93,6 +93,31 @@ export const TRY_QUESTIONS: Record<string, TryQuestion[]> = {
       why: "Sine is positive in the first and second quadrants, so there's one in each: π/6 and 5π/6.",
     },
   ],
+  PHYS34: [
+    {
+      q: "You throw a ball straight up. What is its acceleration at the very top?",
+      options: ["Zero", "9.8 m s^−2 upwards", "9.8 m s^−2 downwards", "It depends how hard you threw it"],
+      right: 2,
+      why: "Its velocity is zero for an instant, but gravity never stops pulling it down.",
+    },
+    {
+      q: "Light is knocking electrons out of a metal. You make the light brighter but keep the same colour. What changes?",
+      options: [
+        "Each electron can leave with more energy",
+        "More electrons leave each second",
+        "The metal's work function goes up",
+        "Nothing changes",
+      ],
+      right: 1,
+      why: "Brighter light means more photons each second. Each photon has the same energy, because the colour is the same.",
+    },
+    {
+      q: "An ideal transformer has 100 turns on the primary coil and 500 on the secondary. You put in 12 V AC. What comes out?",
+      options: ["60 V", "2.4 V", "12 V", "500 V"],
+      right: 0,
+      why: "The secondary has five times the turns, so it has five times the voltage: 5 × 12 = 60 V.",
+    },
+  ],
   PSYC34: [
     {
       q: "Your phone is taken away for a day, and you stop using it in class. What was that?",
@@ -116,6 +141,26 @@ export const TRY_QUESTIONS: Record<string, TryQuestion[]> = {
       ],
       right: 2,
       why: "Hot days could explain both. A correlation never shows cause by itself.",
+    },
+  ],
+  SPEC34: [
+    {
+      q: "If z = 3 + 4i, what do you get when you multiply z by its conjugate?",
+      options: ["7", "25", "−7", "9 − 16i"],
+      right: 1,
+      why: "(3 + 4i)(3 − 4i) = 9 + 16 = 25. A complex number times its conjugate is always real.",
+    },
+    {
+      q: "Two vectors, neither of them zero, have a dot product of 0. What does that tell you?",
+      options: ["They're parallel", "They're the same length", "They point in opposite directions", "They're at right angles"],
+      right: 3,
+      why: "The dot product is |a||b| cos(θ). If neither length is zero, then cos(θ) = 0, so the angle is 90°.",
+    },
+    {
+      q: "Which substitution makes the integral of 2x cos(x^2) easy?",
+      options: ["u = x^2", "u = 2x", "u = cos(x)", "u = cos(x^2)"],
+      right: 0,
+      why: "The derivative of x^2 is 2x, which is already there. You're left with the integral of cos(u).",
     },
   ],
 };

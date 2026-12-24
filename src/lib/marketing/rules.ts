@@ -1,5 +1,5 @@
 // Rules for the landing page and its numbers. Pure functions (tests beside it).
-import { NEEDS, PRICE_BANDS, SOURCES, WAITLIST_MONTHS, WAITLIST_SUBJECTS, type Source, type Variant } from "./config.ts";
+import { MAX_SUBJECTS, NEEDS, PRICE_BANDS, SOURCES, WAITLIST_MONTHS, WAITLIST_SUBJECTS, type Source, type Variant } from "./config.ts";
 
 // Where a visitor came from: our own ?from= label first, then the site they clicked on.
 export function sourceFrom(label: string | null, referrer: string, ownHost: string): Source {
@@ -49,6 +49,7 @@ export function checkWaitlistEntry(input: {
   if (![10, 11, 12].includes(year)) return { ok: false, message: "Choose your child's year level in 2027." };
   const subjects = WAITLIST_SUBJECTS.map((s) => s.code as string).filter((code) => input.subjects.includes(code));
   if (subjects.length === 0) return { ok: false, message: "Choose at least one subject." };
+  if (subjects.length > MAX_SUBJECTS) return { ok: false, message: `Choose up to ${MAX_SUBJECTS} subjects.` };
   if (!input.agreed) return { ok: false, message: "Tick the box to say you're the parent or carer and we can email you." };
   return {
     ok: true,

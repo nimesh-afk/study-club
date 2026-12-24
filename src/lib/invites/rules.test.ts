@@ -27,3 +27,9 @@ test("without a friend's link you start on Free with one subject", () => {
   assert.equal(checkJoinRequest(two, subjectsOnJoining(false)).ok, false);
   assert.equal(checkJoinRequest(two, subjectsOnJoining(true)).ok, tierOnJoining(true) === "premium");
 });
+
+test("at most five subjects, because the database refuses more", () => {
+  const six = ["BIOL34", "CHEM34", "GENM34", "METH34", "PHYS34", "SPEC34"];
+  assert.equal(checkJoinRequest({ ...good, subjects: six }, Infinity).ok, false);
+  assert.equal(checkJoinRequest({ ...good, subjects: six.slice(1) }, Infinity).ok, true);
+});
