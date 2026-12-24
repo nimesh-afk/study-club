@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Study Club",
     short_name: "Study Club",
-    description: "Daily practice for Year 12 Biology, Chemistry, Psychology, General Maths and Methods.",
+    description: "Daily practice for Year 12 Biology, Chemistry, Physics, Psychology, General Maths, Methods and Specialist Maths.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

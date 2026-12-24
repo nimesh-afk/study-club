@@ -66,8 +66,8 @@ test("A$20 a month per student, whatever the subjects", () => {
   assert.equal(priceMatches({ active: false, currency: "aud", unit_amount: 2000, recurring: { interval: "month" }, tax_behavior: "inclusive" }), false);
 });
 
-test("Premium covers the five VCE Units 3/4 subjects, and only Units 3/4", () => {
-  assert.deepEqual([...COVERED].sort(), ["BIOL34", "CHEM34", "GENM34", "METH34", "PSYC34"]);
+test("Premium covers the seven VCE Units 3/4 subjects, and only Units 3/4", () => {
+  assert.deepEqual([...COVERED].sort(), ["BIOL34", "CHEM34", "GENM34", "METH34", "PHYS34", "PSYC34", "SPEC34"]);
   for (const code of COVERED) assert.match(code, /34$/);
 });
 

@@ -2,7 +2,7 @@
 // Anyone of 16 or over can join by themselves (Nimesh, 24 December 2026). Under 16, a parent or
 // carer agrees first, and an admin adds the student on the People page.
 import { canAgreeForSelf } from "../consent.ts";
-import { WAITLIST_SUBJECTS } from "../marketing/config.ts";
+import { MAX_SUBJECTS, WAITLIST_SUBJECTS } from "../marketing/config.ts";
 import { TIER_RULES, type Tier } from "../tiers.ts";
 import { INVITE_REWARDS } from "./rewards.ts";
 
@@ -45,6 +45,7 @@ export function checkJoinRequest(
   const subjects = WAITLIST_SUBJECTS.map((s) => s.code as string).filter((code) => input.subjects.includes(code));
   if (subjects.length === 0) return { ok: false, message: maxSubjects === 1 ? "Choose a subject." : "Choose at least one subject." };
   if (subjects.length > maxSubjects) return { ok: false, message: "Choose one subject to start with." };
+  if (subjects.length > MAX_SUBJECTS) return { ok: false, message: `Choose up to ${MAX_SUBJECTS} subjects.` };
   if (!input.agreed)
     return { ok: false, message: "Tick the box if you're 16 or over. If you're younger, ask a parent or carer to email us." };
   return { ok: true, request: { email, display_name: name, year_level: year, subjects } };

@@ -64,8 +64,13 @@ export const WAITLIST_SUBJECTS = [
   { code: "CHEM34", name: "Chemistry" },
   { code: "GENM34", name: "General Mathematics" },
   { code: "METH34", name: "Mathematical Methods" },
+  { code: "PHYS34", name: "Physics" },
   { code: "PSYC34", name: "Psychology" },
+  { code: "SPEC34", name: "Specialist Mathematics" },
 ] as const;
+
+// The most one form can choose. The database checks this too (mentor_waitlist, join_requests).
+export const MAX_SUBJECTS = 5;
 
 export const NEEDS = [
   { id: "routine", label: "Keeping a steady routine" },

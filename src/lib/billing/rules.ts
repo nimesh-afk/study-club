@@ -12,7 +12,7 @@ export const CONTACT_EMAIL = "support@thestudyclub.au";
 
 // The subjects Premium covers, named on the plan page. Study Club is VCE Units 3/4 only
 // (Nimesh, 23 December 2026). Add a subject here when it's ready to be sold.
-export const COVERED = ["BIOL34", "CHEM34", "GENM34", "METH34", "PSYC34"];
+export const COVERED = ["BIOL34", "CHEM34", "GENM34", "METH34", "PHYS34", "PSYC34", "SPEC34"];
 
 // While this is false, real cards can't be charged, whatever key is set. Turn it on only when
 // Nimesh says yes to live payments and every job under "Before anyone pays" is done.

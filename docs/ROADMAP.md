@@ -96,14 +96,16 @@ D6. ☐ **Specialist Maths Units 3/4, a new subject** (Nimesh, 24 December: "Yes
    1. ☑ 19 topics and 94 parts, in our own words, key points included: `docs/drafts/spec34-topics.json` and `docs/drafts/spec34-parts.json`.
    2. ☑ 541 original questions drafted (212 multiple choice, 147 number, 182 short), `source_seq` 110101 to 111929. Every topic has at least 22 quiz questions and every part at least 6, counting main and second parts. The file is in the project's files, not in this public repo.
    3. ☑ In the app's code: the subject (`SPEC34`, migration `20261225090000_add_specialist34_and_physics34`, applied), its symbol, and symbol keys for typing maths.
-   4. ☑ Loaded and approved 25 December with his yes: every topic, part, question and part tag was compared with the files first. Two explanations that named an answer by its position were reworded. ☐ Still to do: see it signed in, and decide when to offer it. The join form, the public pages and the plan page (`WAITLIST_SUBJECTS`, `COVERED`) still list five subjects; until then an admin enrols students on the People page.
+   4. ☑ Loaded and approved 25 December with his yes: every topic, part, question and part tag was compared with the files first. Two explanations that named an answer by its position were reworded. ☐ Still to do: see it signed in.
+   5. ☑ Offered to new students from 25 December (Nimesh: "Add them"): the join form, the public pages, the three questions on `/try` and the plan page.
    Done when: Test Student does a Specialist quiz and sees its map.
 
 D7. ☐ **Physics Units 3/4, a new subject** (same request). Loaded and approved on 25 December with his yes.
    1. ☑ 20 topics and 103 parts, in our own words: `docs/drafts/phys34-topics.json` and `docs/drafts/phys34-parts.json`.
    2. ☑ 581 original questions drafted (212 multiple choice, 178 number, 131 short, 60 extended), `source_seq` 100101 to 102033. Every topic has at least 20 quiz questions and 3 extended, and every part at least 6, counting main and second parts.
    3. ☑ In the app's code: as for Specialist (`PHYS34`, the same migration).
-   4. ☑ Loaded and approved as for Specialist. ☐ The same two things are still to do.
+   4. ☑ Loaded and approved as for Specialist. ☐ Still to do: see it signed in.
+   5. ☑ Offered to new students, as for Specialist.
    Done when: Test Student does a Physics quiz and sees its map.
 
    **Checks on both:** a second Claude worked every question without the answers, and all 750 multiple-choice and number answers matched, using the app's own marking. It raised 7 unclear questions, which were reworded and worked again. The questions were compared by computer with the text of the past VCAA papers (Physics from 2002, Specialist from 2006; scans were read by computer too), and the closest pairs were read: 4 Physics questions were too close and were changed. Many others are the same standard skill with different numbers. For Specialist, symbols don't copy well from the papers, so short calculations could only be compared roughly. No teacher has checked them.
