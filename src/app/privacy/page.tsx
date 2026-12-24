@@ -165,7 +165,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="font-semibold">Paying for Premium</h2>
             <p className="mt-1">
-              A parent, or a student of 16 or over who agreed for themself, can pay for Premium on a page run by Stripe, a payments
+              A student, or a parent linked to them, can pay for Premium on a page run by Stripe, a payments
               company, which may process details outside Australia. We send Stripe the payer&apos;s email and code numbers for the
               accounts, but never the student&apos;s name or work. Stripe also asks for the payer&apos;s
               address, to work out GST. Card details go straight to Stripe: we never see or keep them. We keep

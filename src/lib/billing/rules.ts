@@ -1,4 +1,5 @@
 // Prices and payment rules (roadmap job A). Pure functions, with tests.
+import { stillHasToAgree } from "../consent.ts";
 
 // Nimesh, 23 December 2026: Premium is A$20 a month per student, for every subject.
 // The price itself lives in Stripe (its id in STRIPE_PRICE_ID); the app checks it matches these.
@@ -70,21 +71,19 @@ export function priceMatches(p: {
   return p.active === true && p.tax_behavior === "inclusive" && p.currency === CURRENCY && p.unit_amount === PRICE_CENTS && p.recurring?.interval === "month";
 }
 
-// Who may pay for a student: a parent linked to them, or the student themself if they're 16 or
-// over and agreed for themself. A student under 16 never sees a checkout.
-export function mayPay(
-  payer: { id: string; role: string },
-  student: { id: string; year_level: number | null; agrees_for_self: boolean; self_agreed_at: string | null },
-  linkedParentIds: string[],
-): boolean {
+type StudentPayer = { role: string; agrees_for_self: boolean; self_agreed_at: string | null };
+
+// Who may pay for a student: a parent linked to them, or the student themself. We don't check
+// ages for paying (Nimesh, 24 December 2026: "anyone can pay").
+export function mayPay(payer: { id: string; role: string }, student: StudentPayer & { id: string }, linkedParentIds: string[]): boolean {
   if (payer.role === "parent") return linkedParentIds.includes(payer.id);
   if (payer.role === "student") return payer.id === student.id && paysForSelf(student);
   return false;
 }
 
-export function paysForSelf(s: { year_level: number | null; agrees_for_self: boolean; self_agreed_at: string | null }): boolean {
-  // Years 10 to 12 only, as for agreeing (src/lib/consent.ts).
-  return s.agrees_for_self && s.self_agreed_at !== null && s.year_level !== null && s.year_level >= 10;
+// Any student, once whoever has to agree to them using Study Club has agreed.
+export function paysForSelf(s: StudentPayer): boolean {
+  return s.role === "student" && !stillHasToAgree(s);
 }
 
 // Which subjects a student keeps when Premium ends: the one they had on Free before paying, if

@@ -88,7 +88,7 @@ export function SignedInShell({
         <FooterLink href="/refunds">Refunds and contact</FooterLink>
         <FooterLink href="/terms">Terms</FooterLink>
         <FooterLink href={feedbackHref}>{profile.role === "admin" ? "Feedback board" : "Your feedback"}</FooterLink>
-        {/* Only students of 16+ who agreed for themselves can pay for themselves. A plain link, not an advert. */}
+        {/* Any student can pay for themself. A plain link, not an advert. */}
         {profile.role === "student" && paysForSelf(profile) && currentBillingMode() !== "off" && (
           <FooterLink href="/student/plan">Your plan</FooterLink>
         )}

@@ -148,7 +148,7 @@ export const ANSWERS: Answer[] = [
     question: "What does Premium cost, and who can pay?",
     answer: [
       `${price()} a month for each student, including GST, for every subject we cover. It renews each month until it's cancelled.`,
-      "A linked parent can pay, or a student of 16 or over who agreed to join for themself. Payments go through Stripe, and we never see card numbers. Please don't email us card details.",
+      "The student can pay, or a parent linked to them. Payments go through Stripe, and we never see card numbers. Please don't email us card details.",
     ],
     words: "price pricing subscription buy upgrade card stripe gst free",
     link: { href: "/refunds", label: "Premium, cancelling and refunds" },

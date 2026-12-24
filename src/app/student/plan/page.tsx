@@ -6,9 +6,8 @@ import { loadPlan } from "@/lib/billing/plan";
 import { currentBillingMode } from "@/lib/billing/stripe";
 import { BackLink } from "@/components/back-link";
 
-// A student's own plan page: only for students of 16 or over who agreed for themselves
-// (loadPlan checks). Younger students get "not found", so they never reach a checkout.
-// Nothing links here except the plain "Your plan" link in the footer, shown only to them.
+// A student's own plan page: any student can pay for themself (Nimesh, 24 December 2026).
+// Nothing links here except the plain "Your plan" link in the footer.
 export default async function StudentPlanPage({ searchParams }: PageProps<"/student/plan">) {
   const profile = await requireRole(["student"]);
   const mode = currentBillingMode();
