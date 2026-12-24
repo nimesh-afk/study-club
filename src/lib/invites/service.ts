@@ -44,6 +44,10 @@ export async function askToJoin(invitedBy: string, request: JoinRequest): Promis
   return error ? "failed" : "saved";
 }
 
-export async function deleteOldRequests() {
-  await createAdminClient().from("join_requests").delete().lt("created_at", daysAgo(REQUEST_DAYS));
+// Nobody answered in time. Runs every day by itself (/api/clean-up), when a friend asks
+// to join, and when an admin opens the People page.
+export async function deleteOldRequests(): Promise<boolean> {
+  const { error } = await createAdminClient().from("join_requests").delete().lt("created_at", daysAgo(REQUEST_DAYS));
+  if (error) console.error("join requests clean-up failed", error.code);
+  return !error;
 }

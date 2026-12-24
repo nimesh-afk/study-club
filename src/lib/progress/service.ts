@@ -12,6 +12,8 @@ const GOOD = 3; // Written answers rate themselves: Good or Easy counts as right
 
 export type StudentAnswers = {
   scores: Map<string, Score>; // by topic
+  // Every answer, right or wrong only (never what was written), for the parts map.
+  answers: AnswerRecord[];
   // For study days: every quiz marked, and every review question answered.
   quizzes: Studied[];
   reviews: Studied[];
@@ -65,5 +67,5 @@ export async function loadStudentAnswers(
     }
     if (data.length < PAGE) break;
   }
-  return { scores: topicScores(answers), quizzes, reviews };
+  return { scores: topicScores(answers), answers, quizzes, reviews };
 }

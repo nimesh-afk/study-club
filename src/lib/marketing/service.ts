@@ -3,8 +3,8 @@
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { HEADLINE_TEST, MAX_SIGNUPS_PER_DAY, WAITLIST_MONTHS, CONSENT_VERSION, type MarketingEvent, type Source } from "./config";
-import { pickVariant, type WaitlistEntry } from "./rules";
+import { HEADLINE_TEST, MAX_SIGNUPS_PER_DAY, CONSENT_VERSION, type MarketingEvent, type Source } from "./config";
+import { pickVariant, signupCutoff, type WaitlistEntry } from "./rules";
 
 // Which wording this visitor sees. Made from their connection and browser each
 // time, then thrown away: nothing about them is stored.
@@ -57,9 +57,13 @@ export async function leaveWaitlist(email: string): Promise<boolean> {
   return !error;
 }
 
-// Sign-ups aren't kept for ever. Runs when an admin opens the marketing page.
-export async function deleteOldSignups() {
-  const cutoff = new Date();
-  cutoff.setMonth(cutoff.getMonth() - WAITLIST_MONTHS);
-  await createAdminClient().from("mentor_waitlist").delete().lt("created_at", cutoff.toISOString());
+// Sign-ups aren't kept for ever: the privacy page promises it. Runs every day by itself
+// (/api/clean-up, timed in vercel.json) and when an admin opens the marketing page.
+export async function deleteOldSignups(): Promise<boolean> {
+  const { error } = await createAdminClient()
+    .from("mentor_waitlist")
+    .delete()
+    .lt("created_at", signupCutoff(new Date()).toISOString());
+  if (error) console.error("waitlist clean-up failed", error.code);
+  return !error;
 }

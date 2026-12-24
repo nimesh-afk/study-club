@@ -109,7 +109,7 @@ Suggested message to families, at least two weeks before the switch:
 ## Turning one on, in order
 
 Each step needs Nimesh's yes.
-1. The database change `20261224130000_ai_usage_host.sql` (adds the `host` column). Undo: `alter table public.ai_usage drop column host;` which loses only the host of each call.
+1. The database change `20261224160000_ai_usage_host.sql` (adds the `host` column). Undo: `alter table public.ai_usage drop column host;` which loses only the host of each call.
 2. The key and credit for the comparison. Run it, and read the results.
 3. For marking or feedback: the privacy wording goes live and families are told. Then `FAMILIES_TOLD` becomes `true`.
 4. `AI_GATEWAY_API_KEY` in Vercel's settings (server only), with a monthly spending limit on it.

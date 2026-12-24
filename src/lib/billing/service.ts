@@ -35,8 +35,8 @@ export async function handleEvent(event: StripeEvent): Promise<void> {
     if (error) throw new Error("Could not save the payment.");
   }
   if (event.type === "charge.refunded") {
-    // The refund rule isn't chosen yet (Nimesh), so a refund changes no tier: it's recorded for
-    // the admin. A charge names its customer; a parent paying for two children has one customer.
+    // Refunds are given by hand in Stripe (the rule is on /refunds), and one changes no tier: it's
+    // recorded for the admin. A charge names its customer; a parent paying for two children has one customer.
     const customer = customerIdOf(object);
     if (customer) {
       const { error } = await admin.from("subscriptions").update({ last_refund_at: at }).eq("stripe_customer_id", customer);

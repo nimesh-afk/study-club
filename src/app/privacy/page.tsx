@@ -20,8 +20,8 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-semibold">Who we are</h2>
           <p className="mt-1">
-            Study Club is a small, private study app for one family study club. You can only use it
-            if the person who runs the club has said yes to you. Most of our students are under 18, and students
+            Study Club is a small, invite-only study app for VCE students, run by Geval Pty Ltd, trading as Study Club.
+            You can only use it if the person who runs the club has said yes to you. Most of our students are under 18, and students
             of 16 or over agree for themselves before they start. For anyone younger, a parent or guardian agrees first.
             {PUBLIC_PAGES_OPEN && " Our front page and guides are public, and parents can join a waitlist there."}
           </p>
@@ -68,7 +68,8 @@ export default function PrivacyPage() {
           </p>
           <p className="mt-2">
             We don&apos;t collect dates of birth, addresses, phone numbers, school ID numbers or photos of people. We
-            don&apos;t use advertising, analytics or tracking tools, and we never sell or share your information.
+            don&apos;t use advertising, analytics or tracking tools, and we never sell your information, or share it for advertising. The
+            companies that help us run the app are named below.
           </p>
         </section>
 
@@ -111,6 +112,9 @@ export default function PrivacyPage() {
             </li>
             <li>Only you and the club admin see the feedback you send about the app. It isn&apos;t sent to the AI.</li>
             <li>The club admin can see everything, to run the app.</li>
+            <li>
+              If you email us for help, the club admin and our AI assistant can read it (see below).
+            </li>
           </ul>
         </section>
 
@@ -126,6 +130,11 @@ export default function PrivacyPage() {
             The AI is Claude, made by Anthropic. When something needs checking, we send Anthropic the question, the
             answer, explanation or notes photo, and the marking guide, but never your name or email. Anthropic may process this
             outside Australia. Under Anthropic&apos;s commercial terms, it isn&apos;t used to train their models.
+          </p>
+          <p className="mt-2">
+            If you email us for help, an AI assistant (Claude) reads your email, with your name and address, and usually writes the
+            reply. It passes safety worries, refunds and account deletions to a person, and you can always ask for a person. We keep
+            the email in our mailbox, run by Google, for up to 12 months, unless you ask us to delete it sooner.
           </p>
         </section>
 

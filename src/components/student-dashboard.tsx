@@ -15,6 +15,7 @@ export type DashboardStudent = {
   stages: Map<string, Stage>;
   scores: Map<string, Score>;
   overview: ReturnType<typeof studentOverview<DashboardSubject & { code: string }, DashboardTopic>>;
+  partsSubjects: Set<string>; // subjects that have a parts map
 };
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -62,7 +63,7 @@ function Tile({ label, value, note }: { label: string; value: string; note?: str
 }
 
 export function StudentDashboard({ student }: { student: DashboardStudent }) {
-  const { id, name, yearLevel, stages, scores, overview: o } = student;
+  const { id, name, yearLevel, stages, scores, overview: o, partsSubjects } = student;
   const stageOf = (topicId: string): Stage => stages.get(topicId) ?? "locked";
   return (
     <>
@@ -112,6 +113,7 @@ export function StudentDashboard({ student }: { student: DashboardStudent }) {
       <div className="mt-6 mb-4 grid items-start gap-4 sm:grid-cols-2">
         {o.subjects.map(({ subject, topics, done, week }) => (
           <SubjectFrame key={subject.id} subject={subject} done={done} total={topics.length} week={week}>
+            {partsSubjects.has(subject.id) && <PartsMapLink href={`/progress/parts?student=${id}&subject=${subject.id}`} />}
             <Collapsible
               id={`${id}:${subject.id}:topics`}
               defaultOpen={false}
@@ -129,5 +131,18 @@ export function StudentDashboard({ student }: { student: DashboardStudent }) {
       </p>
       <ScoresNote />
     </>
+  );
+}
+
+// A link to a subject's parts map (heat map), for the dashboards and the student's subject cards.
+export function PartsMapLink({ href }: { href: string }) {
+  return (
+    <Link href={href} className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-zinc-300 p-4 hover:bg-zinc-50">
+      <span>
+        <span className="block font-semibold">Parts map</span>
+        <span className="block text-sm text-zinc-600">How it&apos;s going on each small part of every topic</span>
+      </span>
+      <span aria-hidden>→</span>
+    </Link>
   );
 }

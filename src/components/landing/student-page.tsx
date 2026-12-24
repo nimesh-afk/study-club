@@ -75,7 +75,10 @@ export function StudentPage({ display }: { display: string }) {
       <footer className="border-t border-[#b9cbe6]">
         <div className="mx-auto w-full max-w-6xl px-5 py-8 text-[#5a6780] sm:px-8">
           <p className="flex flex-wrap gap-x-6">
+            <Link href="/help" className={`flex min-h-11 items-center ${link}`}>Help</Link>
             <Link href="/privacy" className={`flex min-h-11 items-center ${link}`}>Privacy and safety</Link>
+            <Link href="/refunds" className={`flex min-h-11 items-center ${link}`}>Refunds and contact</Link>
+            <Link href="/terms" className={`flex min-h-11 items-center ${link}`}>Terms</Link>
             <Link href="/" className={`flex min-h-11 items-center ${link}`}>For parents</Link>
           </p>
         </div>

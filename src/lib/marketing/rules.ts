@@ -1,5 +1,5 @@
 // Rules for the landing page and its numbers. Pure functions (tests beside it).
-import { NEEDS, PRICE_BANDS, SOURCES, WAITLIST_SUBJECTS, type Source, type Variant } from "./config.ts";
+import { NEEDS, PRICE_BANDS, SOURCES, WAITLIST_MONTHS, WAITLIST_SUBJECTS, type Source, type Variant } from "./config.ts";
 
 // Where a visitor came from: our own ?from= label first, then the site they clicked on.
 export function sourceFrom(label: string | null, referrer: string, ownHost: string): Source {
@@ -110,4 +110,11 @@ export function testVerdict(results: VariantResult[], days: number): Verdict | n
   if (enough && chance >= TEST_SURE) return { state: "winner", ...found };
   if (days >= TEST_MAX_DAYS) return { state: "no-difference", ...found };
   return { state: "collecting", ...found };
+}
+
+// Sign-ups made before this are deleted.
+export function signupCutoff(now: Date): Date {
+  const cutoff = new Date(now);
+  cutoff.setUTCMonth(cutoff.getUTCMonth() - WAITLIST_MONTHS);
+  return cutoff;
 }

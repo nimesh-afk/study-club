@@ -46,6 +46,11 @@ export default async function WelcomePage() {
         <Link href="/privacy" className="underline">
           Read the full privacy page
         </Link>
+        {" and the "}
+        <Link href="/terms" className="underline">
+          terms of use
+        </Link>
+        , which you&apos;re also agreeing to.
       </p>
       <AgreeForm />
       <form action={signOut} className="text-zinc-600">

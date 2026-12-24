@@ -47,6 +47,30 @@ C. ☐ **English 3/4, starting with argument analysis** (exam Section C). Study 
    *Design and first build, switched off, in #110 (24 December): three pieces, draft topics and 48 questions (8 a topic), Premium feedback. Merged 24 December with Nimesh's yes, database change in, still switched off. Waiting for an English teacher.*
    Done when: argument analysis practice works for a test student on Free, and essay feedback for a test student on Premium, with the teacher's check and the privacy wording still listed as waiting.
 
+## Asked for by Nimesh, 24 December 2026: job D, the parts map (heat map)
+
+His words: break the whole syllabus into finer parts, make sure there are questions for each part, and give students a heat map of how they're doing on each part from the questions they answer. Parents see it too. Chemistry first, other subjects later; the number of parts is Claude's to decide.
+
+D. ☐ **Chemistry parts map.**
+   1. ☑ 114 parts, in our own words: `docs/drafts/chem34-parts.json`.
+   2. ☑ Every approved CHEM34 question (1,051) tagged with its main part and at most one more: `docs/drafts/chem34-question-parts.json`. 27 fitted a part in another topic better and are tagged with that part.
+   3. ☐ **Our own questions for the thin parts.** Counting every question, 101 of the 114 parts have 6 or more. Counting only our own (what new and paying accounts see), 87 parts have fewer than 6, and two have none. About 240 new original questions would give every part 6 of our own. Write them as drafts in a file, following `docs/NEW-QUESTIONS.md` and the chemistry rules in CLAUDE.md section 9, each tagged with its part, `source_ref` starting `Original `; then his yes to load and approve them. Gap list: run the coverage count in the pull request again.
+   4. ☑ The map, for students and parents, with "practise this part": #118, merged 24 December with his yes.
+   5. ☑ Loaded 24 December with his yes: database change `20261224130000_topic_parts` applied and recorded, 114 parts and 1,238 tags (all 1,051 questions; every part has at least one). Test Student's answers so far give 1 green, 2 amber and 9 "not enough answers yet". ☐ Still to see it signed in as Test Student and Test Parent (the workspace can't log in).
+   Done when: Test Student sees the Chemistry map, practises a red part and sees it change, Test Parent sees the same map without answers, and every part has at least 6 of our own questions.
+
+## Asked for by Nimesh, 24 December 2026: job H, customer support
+
+His words: help in the app and by email, all managed by Claude, so he doesn't touch it. How it runs: `docs/SUPPORT.md`.
+
+H. ☐ **Customer support.**
+   1. ☑ Help centre at `/help` and the new privacy wording: #125, merged 24 December with his yes.
+   2. ☑ Mailbox `support@thestudyclub.au` (A$11.80 a month), connected to Claude beside his own Gmail on 24 December.
+   3. ☑ Scheduled task "Study Club support inbox", 7:40 am and 4:40 pm, answering from 1 January 2027 (his yes). Tested with a one-off run on 24 December: it read, answered and labelled a made-up safety email.
+   4. ☐ Check that replies reach mail outside his Google account (a parent's Gmail or Outlook) and don't land in spam.
+   5. ☐ How the privacy page describes the AI for support emails: they're read in Nimesh's own Claude account, not through the commercial API that the paragraph above it describes. Needs his yes on wording.
+   Done when: a test email from Test Parent's address gets a correct reply from the Study Club address with nobody touching it, and a made-up safety email reaches Nimesh's phone.
+
 ## The three tiers (Nimesh, 19 December 2026)
 
 | Tier | What they get | Rough cost per student each month |
@@ -71,7 +95,7 @@ In this order. A parent can pay only when every line is done; until then, the wa
 | Vercel Pro and Supabase Pro (over A$60 a month together, so check the A$100 limit) | Nimesh | 7, 18 |
 | Privacy and child safety review by someone qualified | Nimesh | 15 |
 | Who answers safety alerts, and how fast | Nimesh | 17 |
-| ABN, GST or not, and refund rule for the terms (seller: Geval Pty Ltd, trading as Study Club; Premium A$20 a month per student, all subjects: Nimesh, 23 December) | Nimesh | 19 |
+| ABN and GST: done. Refund rule: on `/refunds` (his yes, 24 December). Terms: on `/terms`, Claude's draft; still to be read by a lawyer (seller: Geval Pty Ltd, trading as Study Club; Premium A$20 a month per student, all subjects: Nimesh, 23 December) | Nimesh | 19 |
 | Parents download and ask to delete (#89) | Claude: done | 19b |
 | A version without VCAA questions (#90): new accounts don't see them unless the admin switches them on | Claude: done | 13 |
 | Key points in our own words: they're VCAA's text now. All five subjects drafted (General Maths and Methods 21 December; Chemistry, Biology and Psychology 22 December), waiting for Nimesh's yes to load them | Claude: drafted | 13 |
@@ -123,10 +147,12 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
 2. **Tutors (#109):** stays switched off until there are 100+ free or 10+ Premium students. Before switching on: privacy page wording saying tutors see progress, and tutor billing.
 3. **English (#110):** before students use it, an English teacher checks 20 sample pieces of feedback and the 48 answers; more questions (towards 16 a topic); the draft topics and questions are still in a file, not loaded; saving drafts would need new privacy wording (not built).
 4. **Key points in our own words, all five subjects:** General Maths and Methods (sent in the chat on 21 December) and Chemistry, Biology and Psychology (sent on 22 December), each with an update script. His yes is needed to load them into the live database; nothing has been changed there. After loading: try "Teach this topic" once as Test Student in a few subjects to see that the AI still marks fairly. Premium's plan page lists these five subjects, and their key points are still VCAA's words until then.
-5. **Landing page (job 21a): opened on 24 December 2026** at Nimesh's request ("open them now", a week before his planned 1 January), with the Vercel team already on Pro. Done: the database change `20261219120000_marketing` rehearsed on the live database with a rollback (server writes and counts; only the admin reads; students, parents, mentors and logged-out visitors get nothing), then applied and recorded; `PUBLIC_PAGES_OPEN` set to `true`, the privacy page dated 24 December, and the headline test started that day. Still to do:
-    1. The nightly marketing run (a scheduled task following `docs/MARKETING.md`) and its results in the morning report: needs his yes for that scheduled task.
-    2. A person checks the 15 answers on the students' page `/try` (`src/lib/marketing/try-questions.ts`); it opened with the rest before that check.
-    3. He chooses a web address. Free on 19 December: `studyclubvic.com`, `thestudyclub.app`.
+5. **Landing page (job 21a): opened on 24 December 2026** at Nimesh's request ("open them now", a week before his planned 1 January), with the Vercel team already on Pro. Done: the database change `20261219120000_marketing` rehearsed on the live database with a rollback (server writes and counts; only the admin reads; students, parents, mentors and logged-out visitors get nothing), then applied and recorded; `PUBLIC_PAGES_OPEN` set to `true`, the privacy page dated 24 December, and the headline test started that day. Nimesh's rule: it can open as soon as he has seen exactly what goes live, not wait for 1 January. Still to do, details in `docs/LANDING-LAUNCH.md`:
+    1. His yes to the privacy wording now live, and to three suggested fixes.
+    2. The nightly marketing run: prompt ready in `docs/MARKETING-RUN.md`, not set up. Needs his yes for that scheduled task.
+    3. Point `thestudyclub.au` (bought at GoDaddy) at Vercel: steps ready, needs his yes.
+    4. A person checks the 15 answers on the students' page `/try`. Claude worked them again on 24 December and found none wrong.
+6. **Parts map, Chemistry (job D):** merged (#118) and loaded on 24 December. Next: the ~240 new questions for thin parts, as drafts for his yes.
 - Already on the landing page at his request (19 December): he has mentored Year 12 kids for 20 years; mentors are real people with a passion for teaching, at least 20 years of tutoring and at most 20 students each a year. Still open: will he be one of the mentors himself?
 
 **Answered by Nimesh on 19 December**
@@ -137,7 +163,7 @@ Checked on 19 December: VCAA needs a permission form for commercial use, may cha
 
 **Merged on 19 December, still to be seen working by a person**
 - Students of 16 or over agree for themselves (#98, Nimesh's yes; database change applied). To test: an admin adds a made-up student of Year 12 who agrees for themself, logs in, sees the welcome page and nothing else, agrees, and gets in.
-- The students' page `/try` (#97). It opens with the parents' page on 1 January, behind the same switch. A person should check its 15 answers first (`src/lib/marketing/try-questions.ts`).
+- The students' page `/try` (#97). Open since 24 December with the parents' page. A person should still check its 15 answers (`src/lib/marketing/try-questions.ts`).
 
 **Merged on 18 December, still to be seen working by a person**
 - The home page with one card per subject, the quiz one question at a time, help with typing equations, the Feedback button and board, the shared dashboard for parents and mentors, and flags on questions (#70 to #78).
@@ -199,7 +225,7 @@ Nothing here is legal advice. None of it can be skipped: each one could stop the
     Done when: it's live, and Test Student has been seen on Free and on Premium.
 20. ☐ **A small paid trial.** *The trial needs jobs 13 to 19 first, and Nimesh's prices.*
     Done when: a test family on each tier sees only what that tier includes, and safety help works the same in all of them.
-21a. ☐ **Landing page and marketing results** (Nimesh, 19 December 2026). Built and merged (#87), **switched off until 1 January 2027**: landing page, waitlist, guides, headline test and results page. Plan and rules: `docs/MARKETING.md`. The steps to open it are at the top of this file.
+21a. ☐ **Landing page and marketing results** (Nimesh, 19 December 2026). Built and merged (#87), **open since 24 December 2026** (#114): landing page, waitlist, guides, headline test and results page. Plan and rules: `docs/MARKETING.md`. The steps to open it are at the top of this file.
     Done when: the page is live, a test sign-up shows on `/mentor/marketing` and can leave the list, and the daily marketing run has reported once.
 21. ☐ **Mentor tier waitlist.** *The form is built with job 21a.* A parent (not the student) can ask to join. Before any mentor starts: at least 20 years of tutoring and at most 20 students each a year (both promised on the landing page), a Working with Children Check, contact rules, and notes a parent can read. *New data and new privacy wording: needs Nimesh.*
     Done when: a parent can join and leave the list, and Nimesh can see how many are waiting.

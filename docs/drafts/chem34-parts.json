@@ -1,0 +1,690 @@
+{
+  "subject": "CHEM34",
+  "about": "Draft parts (skills) for VCE Chemistry Units 3 and 4, in Study Club's own words. Each part belongs to one topic (objectives.code) and is small enough to be tested by a few questions. Drafted by Claude on 24 December 2026 from the 20 approved topics and their 72 key points; waiting for Nimesh's yes before loading.",
+  "parts": [
+    {
+      "code": "T01.1",
+      "topic": "T01",
+      "title": "Fossil fuels and biofuels",
+      "description": "Sort fuels into fossil fuels and biofuels and explain what makes a fuel renewable."
+    },
+    {
+      "code": "T01.2",
+      "topic": "T01",
+      "title": "Energy in food types",
+      "description": "Compare how much energy per gram carbohydrates, proteins and fats give the body."
+    },
+    {
+      "code": "T01.3",
+      "topic": "T01",
+      "title": "Photosynthesis",
+      "description": "Write the photosynthesis equation and explain how it stores light energy as chemical energy."
+    },
+    {
+      "code": "T01.4",
+      "topic": "T01",
+      "title": "Cellular respiration",
+      "description": "Write the equation for cellular respiration and explain why glucose is the body's main fuel."
+    },
+    {
+      "code": "T01.5",
+      "topic": "T01",
+      "title": "Making bioethanol",
+      "description": "Write the fermentation equation and explain how distillation turns it into a transport fuel."
+    },
+    {
+      "code": "T02.1",
+      "topic": "T02",
+      "title": "Exothermic and endothermic",
+      "description": "Use bond breaking and bond making to explain whether a reaction releases or absorbs energy, and give the sign of ΔH."
+    },
+    {
+      "code": "T02.2",
+      "topic": "T02",
+      "title": "Energy profile diagrams",
+      "description": "Draw and read energy profile diagrams, showing ΔH and activation energy."
+    },
+    {
+      "code": "T02.3",
+      "topic": "T02",
+      "title": "Enthalpy units and energy from ΔH",
+      "description": "Move between kJ, kJ mol⁻¹ and kJ g⁻¹, and use ΔH to work out the energy released or absorbed by an amount of fuel."
+    },
+    {
+      "code": "T02.4",
+      "topic": "T02",
+      "title": "Limiting reactant",
+      "description": "Find the limiting reactant and use it to work out how much product forms."
+    },
+    {
+      "code": "T02.5",
+      "topic": "T02",
+      "title": "Complete combustion equations",
+      "description": "Write balanced thermochemical equations, with states and ΔH, for complete combustion."
+    },
+    {
+      "code": "T02.6",
+      "topic": "T02",
+      "title": "Incomplete combustion",
+      "description": "Predict the products of incomplete combustion and write its balanced equations."
+    },
+    {
+      "code": "T03.1",
+      "topic": "T03",
+      "title": "Mass stoichiometry",
+      "description": "Use mole ratios to turn a mass of fuel into masses of reactants and products."
+    },
+    {
+      "code": "T03.2",
+      "topic": "T03",
+      "title": "Gas volumes at SLC",
+      "description": "Use the molar volume at SLC for mass-volume and volume-volume calculations, including greenhouse gases made."
+    },
+    {
+      "code": "T03.3",
+      "topic": "T03",
+      "title": "Heat from burning",
+      "description": "Use the specific heat capacity of water to work out the energy released by burning a fuel or food."
+    },
+    {
+      "code": "T03.4",
+      "topic": "T03",
+      "title": "Calibration factor",
+      "description": "Find a calorimeter's calibration factor, electrically or chemically, and use it."
+    },
+    {
+      "code": "T03.5",
+      "topic": "T03",
+      "title": "Temperature-time graphs",
+      "description": "Read temperature-time graphs from calorimetry and allow for heat lost to the surroundings."
+    },
+    {
+      "code": "T03.6",
+      "topic": "T03",
+      "title": "Energy efficiency",
+      "description": "Calculate the percentage of chemical energy turned into useful energy."
+    },
+    {
+      "code": "T03.7",
+      "topic": "T03",
+      "title": "Energy values of foods",
+      "description": "Calculate and compare the energy in foods from their carbohydrate, protein and fat content."
+    },
+    {
+      "code": "T04.1",
+      "topic": "T04",
+      "title": "Oxidation numbers",
+      "description": "Assign oxidation numbers and use them to spot oxidation and reduction."
+    },
+    {
+      "code": "T04.2",
+      "topic": "T04",
+      "title": "Oxidants, reductants, pairs",
+      "description": "Name the oxidising agent, reducing agent and conjugate redox pairs in a reaction."
+    },
+    {
+      "code": "T04.3",
+      "topic": "T04",
+      "title": "Half-equations in acid",
+      "description": "Write balanced half-equations and overall equations, with states, in acidic conditions."
+    },
+    {
+      "code": "T04.4",
+      "topic": "T04",
+      "title": "Half-equations in base",
+      "description": "Write balanced half-equations and overall equations, with states, in basic conditions."
+    },
+    {
+      "code": "T04.5",
+      "topic": "T04",
+      "title": "Galvanic cell design",
+      "description": "Label a galvanic cell's anode, cathode, polarities, electron flow, ion flow and salt bridge."
+    },
+    {
+      "code": "T04.6",
+      "topic": "T04",
+      "title": "Predicting redox reactions",
+      "description": "Use the electrochemical series to predict whether a reaction happens and write its overall equation."
+    },
+    {
+      "code": "T04.7",
+      "topic": "T04",
+      "title": "Cell voltage and limits",
+      "description": "Work out the maximum cell voltage and explain the limits of the electrochemical series."
+    },
+    {
+      "code": "T05.1",
+      "topic": "T05",
+      "title": "Fuel cell design",
+      "description": "Explain how fuel cells work, including porous electrodes, and how they differ from other galvanic cells."
+    },
+    {
+      "code": "T05.2",
+      "topic": "T05",
+      "title": "Fuel cell equations",
+      "description": "Write the electrode and overall equations for a fuel cell with an acidic or alkaline electrolyte."
+    },
+    {
+      "code": "T05.3",
+      "topic": "T05",
+      "title": "Faraday in galvanic cells",
+      "description": "Use Faraday's laws to link charge, current and time to amounts used or made in a galvanic or fuel cell."
+    },
+    {
+      "code": "T05.4",
+      "topic": "T05",
+      "title": "Fuel cell innovation",
+      "description": "Explain how new fuel cell designs use energy efficiency and renewable feedstocks."
+    },
+    {
+      "code": "T06.1",
+      "topic": "T06",
+      "title": "Collision theory",
+      "description": "Explain reaction rate using how often particles collide, with enough energy and the right orientation."
+    },
+    {
+      "code": "T06.2",
+      "topic": "T06",
+      "title": "Temperature and rate",
+      "description": "Use energy distribution curves to explain why temperature changes the rate."
+    },
+    {
+      "code": "T06.3",
+      "topic": "T06",
+      "title": "Concentration, pressure, surface area",
+      "description": "Explain how concentration, gas pressure and surface area change the rate."
+    },
+    {
+      "code": "T06.4",
+      "topic": "T06",
+      "title": "Catalysts",
+      "description": "Explain how a catalyst gives a lower activation energy pathway, and show it on an energy profile."
+    },
+    {
+      "code": "T06.5",
+      "topic": "T06",
+      "title": "Measuring rate",
+      "description": "Measure and compare rates in open and closed systems from data and graphs."
+    },
+    {
+      "code": "T07.1",
+      "topic": "T07",
+      "title": "Reversible reactions, rate and extent",
+      "description": "Tell reversible from irreversible reactions, and the rate of a reaction from its extent."
+    },
+    {
+      "code": "T07.2",
+      "topic": "T07",
+      "title": "Dynamic equilibrium",
+      "description": "Describe what is happening in a system at dynamic equilibrium."
+    },
+    {
+      "code": "T07.3",
+      "topic": "T07",
+      "title": "Concentration-time graphs",
+      "description": "Read and draw concentration-time graphs for reactions reaching and changing equilibrium."
+    },
+    {
+      "code": "T07.4",
+      "topic": "T07",
+      "title": "Adding or removing a species",
+      "description": "Predict how equilibrium shifts when a reactant or product is added or removed."
+    },
+    {
+      "code": "T07.5",
+      "topic": "T07",
+      "title": "Volume and pressure changes",
+      "description": "Predict how equilibrium shifts when volume or pressure changes, including dilution and adding an inert gas."
+    },
+    {
+      "code": "T07.6",
+      "topic": "T07",
+      "title": "Temperature and yield",
+      "description": "Predict how temperature changes equilibrium, and choose conditions that favour yield."
+    },
+    {
+      "code": "T08.1",
+      "topic": "T08",
+      "title": "Kc expressions and units",
+      "description": "Write the equilibrium expression and units for a homogeneous equilibrium."
+    },
+    {
+      "code": "T08.2",
+      "topic": "T08",
+      "title": "Calculating Kc",
+      "description": "Calculate Kc or an equilibrium concentration from amounts in a closed system."
+    },
+    {
+      "code": "T08.3",
+      "topic": "T08",
+      "title": "Kc and the equation",
+      "description": "Work out how Kc changes when the equation is reversed or multiplied."
+    },
+    {
+      "code": "T08.4",
+      "topic": "T08",
+      "title": "Kc and temperature",
+      "description": "Predict how Kc changes with temperature for exothermic and endothermic reactions."
+    },
+    {
+      "code": "T08.5",
+      "topic": "T08",
+      "title": "Reaction quotient Q",
+      "description": "Compare Q with Kc to tell which way a reaction will go."
+    },
+    {
+      "code": "T08.6",
+      "topic": "T08",
+      "title": "Rate versus yield in industry",
+      "description": "Explain how industry balances rate and yield using catalysts and energy efficiency."
+    },
+    {
+      "code": "T09.1",
+      "topic": "T09",
+      "title": "Electrolytic cell basics",
+      "description": "Label an electrolytic cell's anode, cathode and polarities, and compare it with a galvanic cell."
+    },
+    {
+      "code": "T09.2",
+      "topic": "T09",
+      "title": "Electrolysis of molten compounds",
+      "description": "Predict the products of electrolysing a molten compound."
+    },
+    {
+      "code": "T09.3",
+      "topic": "T09",
+      "title": "Electrolysis of solutions",
+      "description": "Predict the products of electrolysing a solution, allowing for water and the electrode materials."
+    },
+    {
+      "code": "T09.4",
+      "topic": "T09",
+      "title": "Electrolysis equations",
+      "description": "Write the electrode and overall equations, with states, for an electrolytic cell."
+    },
+    {
+      "code": "T09.5",
+      "topic": "T09",
+      "title": "Commercial cell design",
+      "description": "Explain the choice of electrodes, electrolyte and additives, and why products are removed as they form."
+    },
+    {
+      "code": "T10.1",
+      "topic": "T10",
+      "title": "Rechargeable cells",
+      "description": "Explain how a rechargeable cell discharges as a galvanic cell and recharges as an electrolytic cell."
+    },
+    {
+      "code": "T10.2",
+      "topic": "T10",
+      "title": "Recharging reactions",
+      "description": "Give the electrode polarities and reactions while recharging, and the conditions needed to reverse them."
+    },
+    {
+      "code": "T10.3",
+      "topic": "T10",
+      "title": "Green hydrogen by PEM",
+      "description": "Explain how PEM electrolysis powered by solar or wind makes green hydrogen, with equations in acid."
+    },
+    {
+      "code": "T10.4",
+      "topic": "T10",
+      "title": "Artificial photosynthesis",
+      "description": "Explain how water oxidation and proton reduction catalysts make green hydrogen."
+    },
+    {
+      "code": "T10.5",
+      "topic": "T10",
+      "title": "Faraday in electrolysis",
+      "description": "Use Faraday's laws to link current and time to the amounts made or used in electrolysis."
+    },
+    {
+      "code": "T11.1",
+      "topic": "T11",
+      "title": "Why carbon is diverse",
+      "description": "Explain why carbon forms so many compounds, from its valence, bond strengths and multiple bonds."
+    },
+    {
+      "code": "T11.2",
+      "topic": "T11",
+      "title": "Structural isomers",
+      "description": "Recognise and draw structural isomers."
+    },
+    {
+      "code": "T11.3",
+      "topic": "T11",
+      "title": "Organic formulas",
+      "description": "Move between molecular, structural, semi-structural and skeletal formulas."
+    },
+    {
+      "code": "T11.4",
+      "topic": "T11",
+      "title": "Functional groups",
+      "description": "Identify functional groups and homologous series, including primary, secondary and tertiary alcohols."
+    },
+    {
+      "code": "T11.5",
+      "topic": "T11",
+      "title": "Naming hydrocarbons",
+      "description": "Name alkanes, alkenes and haloalkanes with IUPAC rules."
+    },
+    {
+      "code": "T11.6",
+      "topic": "T11",
+      "title": "Naming O and N compounds",
+      "description": "Name alcohols, aldehydes, ketones, carboxylic acids, amines and esters with IUPAC rules."
+    },
+    {
+      "code": "T11.7",
+      "topic": "T11",
+      "title": "Physical property trends",
+      "description": "Explain trends in boiling point, melting point and viscosity using structure and intermolecular forces."
+    },
+    {
+      "code": "T12.1",
+      "topic": "T12",
+      "title": "Substitution reactions",
+      "description": "Make primary haloalkanes and primary alcohols by substitution."
+    },
+    {
+      "code": "T12.2",
+      "topic": "T12",
+      "title": "Addition to alkenes",
+      "description": "Predict the products of addition reactions of alkenes."
+    },
+    {
+      "code": "T12.3",
+      "topic": "T12",
+      "title": "Esterification",
+      "description": "Write esterification reactions and name the ester formed."
+    },
+    {
+      "code": "T12.4",
+      "topic": "T12",
+      "title": "Ester hydrolysis",
+      "description": "Predict the products when an ester is hydrolysed."
+    },
+    {
+      "code": "T12.5",
+      "topic": "T12",
+      "title": "Making amines and acids",
+      "description": "Give the steps to make primary amines and carboxylic acids, including oxidising primary alcohols."
+    },
+    {
+      "code": "T12.6",
+      "topic": "T12",
+      "title": "Planning reaction pathways",
+      "description": "Plan multi-step pathways with the reagents, conditions and catalysts for each step."
+    },
+    {
+      "code": "T12.7",
+      "topic": "T12",
+      "title": "Making biodiesel",
+      "description": "Write the transesterification of a plant triglyceride into biodiesel."
+    },
+    {
+      "code": "T12.8",
+      "topic": "T12",
+      "title": "Breaking down biomolecules",
+      "description": "Show how hydrolysis breaks proteins, carbohydrates and fats into smaller molecules."
+    },
+    {
+      "code": "T12.9",
+      "topic": "T12",
+      "title": "Building biomolecules",
+      "description": "Show how condensation builds proteins, starch, glycogen and fats."
+    },
+    {
+      "code": "T13.1",
+      "topic": "T13",
+      "title": "Percentage yield",
+      "description": "Calculate percentage yield for one step and for a whole pathway."
+    },
+    {
+      "code": "T13.2",
+      "topic": "T13",
+      "title": "Atom economy",
+      "description": "Calculate the atom economy of a reaction or pathway."
+    },
+    {
+      "code": "T13.3",
+      "topic": "T13",
+      "title": "Why atom economy matters",
+      "description": "Explain the benefits of a high atom economy for society and for industry."
+    },
+    {
+      "code": "T13.4",
+      "topic": "T13",
+      "title": "Green chemistry in production",
+      "description": "Judge how sustainable a process is using renewable feedstocks, catalysis and safer chemicals."
+    },
+    {
+      "code": "T14.1",
+      "topic": "T14",
+      "title": "Tests for functional groups",
+      "description": "Choose and explain tests for carbon-carbon double bonds, hydroxyl groups and carboxyl groups."
+    },
+    {
+      "code": "T14.2",
+      "topic": "T14",
+      "title": "Melting point and purity",
+      "description": "Use melting point to judge the purity and identity of a substance."
+    },
+    {
+      "code": "T14.3",
+      "topic": "T14",
+      "title": "Distillation",
+      "description": "Explain how simple and fractional distillation separate and check substances."
+    },
+    {
+      "code": "T14.4",
+      "topic": "T14",
+      "title": "Degree of unsaturation",
+      "description": "Work out how unsaturated a compound is, from its formula or by its reaction with iodine."
+    },
+    {
+      "code": "T14.5",
+      "topic": "T14",
+      "title": "Titration technique",
+      "description": "Explain redox titration methods: equipment, rinsing, end points and standard solutions."
+    },
+    {
+      "code": "T14.6",
+      "topic": "T14",
+      "title": "Titration calculations",
+      "description": "Use redox titration results to work out amounts, concentrations and the reactant in excess."
+    },
+    {
+      "code": "T15.1",
+      "topic": "T15",
+      "title": "Molecular ion and mass",
+      "description": "Find the molecular ion peak and the molecular mass in a mass spectrum."
+    },
+    {
+      "code": "T15.2",
+      "topic": "T15",
+      "title": "Mass spectrum fragments",
+      "description": "Identify simple fragments from the peaks in a mass spectrum."
+    },
+    {
+      "code": "T15.3",
+      "topic": "T15",
+      "title": "Bonds from IR",
+      "description": "Identify bonds from their characteristic IR absorption bands."
+    },
+    {
+      "code": "T15.4",
+      "topic": "T15",
+      "title": "Telling compounds apart by IR",
+      "description": "Use IR spectra to tell similar compounds apart, such as an alcohol from a carboxylic acid."
+    },
+    {
+      "code": "T16.1",
+      "topic": "T16",
+      "title": "Carbon environments",
+      "description": "Count the different carbon environments in a molecule, using its symmetry."
+    },
+    {
+      "code": "T16.2",
+      "topic": "T16",
+      "title": "13C chemical shifts",
+      "description": "Use 13C-NMR chemical shifts to identify the kinds of carbon present."
+    },
+    {
+      "code": "T16.3",
+      "topic": "T16",
+      "title": "Proton environments and shifts",
+      "description": "Count the proton environments and use 1H-NMR chemical shifts to identify them."
+    },
+    {
+      "code": "T16.4",
+      "topic": "T16",
+      "title": "Integration",
+      "description": "Use integration curves to find the ratio of protons in each environment."
+    },
+    {
+      "code": "T16.5",
+      "topic": "T16",
+      "title": "Splitting and the n+1 rule",
+      "description": "Use peak splitting and the n+1 rule to work out neighbouring protons."
+    },
+    {
+      "code": "T17.1",
+      "topic": "T17",
+      "title": "How chromatography works",
+      "description": "Explain separation using the stationary phase, mobile phase and polarity."
+    },
+    {
+      "code": "T17.2",
+      "topic": "T17",
+      "title": "HPLC retention times",
+      "description": "Use retention times to identify components of a mixture."
+    },
+    {
+      "code": "T17.3",
+      "topic": "T17",
+      "title": "Calibration curves",
+      "description": "Build and use a calibration curve to find a concentration, without extrapolating."
+    },
+    {
+      "code": "T17.4",
+      "topic": "T17",
+      "title": "Combining spectra",
+      "description": "Combine MS, IR and NMR data to work out a structure."
+    },
+    {
+      "code": "T17.5",
+      "topic": "T17",
+      "title": "Choosing an analysis method",
+      "description": "Choose laboratory or instrumental methods to check purity or identify compounds in a mixture."
+    },
+    {
+      "code": "T18.1",
+      "topic": "T18",
+      "title": "Extracting plant compounds",
+      "description": "Explain how solvent extraction and distillation get possible medicines from plants."
+    },
+    {
+      "code": "T18.2",
+      "topic": "T18",
+      "title": "Functional groups in medicines",
+      "description": "Identify the functional groups in the structure of a medicine."
+    },
+    {
+      "code": "T18.3",
+      "topic": "T18",
+      "title": "Chiral centres",
+      "description": "Find chiral centres: carbon atoms with four different groups attached."
+    },
+    {
+      "code": "T18.4",
+      "topic": "T18",
+      "title": "Isomers and medicines",
+      "description": "Explain why different isomers of a medicine can work differently in the body."
+    },
+    {
+      "code": "T19.1",
+      "topic": "T19",
+      "title": "Protein structure",
+      "description": "Describe the primary, secondary, tertiary and quaternary structure of proteins and the bonds that hold each."
+    },
+    {
+      "code": "T19.2",
+      "topic": "T19",
+      "title": "Temperature and enzymes",
+      "description": "Tell denaturation at high temperature from lowered activity at low temperature."
+    },
+    {
+      "code": "T19.3",
+      "topic": "T19",
+      "title": "pH and enzymes",
+      "description": "Explain how pH changes the charges on an enzyme, including zwitterions, and can denature it."
+    },
+    {
+      "code": "T19.4",
+      "topic": "T19",
+      "title": "How enzymes catalyse",
+      "description": "Explain how a substrate binds a complementary active site and the activation energy is lowered."
+    },
+    {
+      "code": "T19.5",
+      "topic": "T19",
+      "title": "Competitive inhibitor medicines",
+      "description": "Explain how a competitive inhibitor blocks the active site and stops the substrate binding."
+    },
+    {
+      "code": "T20.1",
+      "topic": "T20",
+      "title": "Variables and fair tests",
+      "description": "Identify independent, dependent and controlled variables, and design a fair test."
+    },
+    {
+      "code": "T20.2",
+      "topic": "T20",
+      "title": "Aims and hypotheses",
+      "description": "Write a testable aim and hypothesis for an investigation."
+    },
+    {
+      "code": "T20.3",
+      "topic": "T20",
+      "title": "Measurement quality",
+      "description": "Use accuracy, precision, repeatability, reproducibility, resolution and validity correctly."
+    },
+    {
+      "code": "T20.4",
+      "topic": "T20",
+      "title": "Errors and uncertainty",
+      "description": "Tell random from systematic errors and say how to reduce each, including their effect on results."
+    },
+    {
+      "code": "T20.5",
+      "topic": "T20",
+      "title": "Analysing data",
+      "description": "Organise data into tables and graphs, and find patterns, relationships and outliers."
+    },
+    {
+      "code": "T20.6",
+      "topic": "T20",
+      "title": "Evidence and conclusions",
+      "description": "Decide whether evidence supports or refutes a hypothesis, and state limitations."
+    },
+    {
+      "code": "T20.7",
+      "topic": "T20",
+      "title": "Safety and ethics",
+      "description": "Identify health, safety and ethical issues in an investigation and how to manage them."
+    },
+    {
+      "code": "T20.8",
+      "topic": "T20",
+      "title": "Communicating results",
+      "description": "Report results clearly: poster sections, scientific language, units and significant figures."
+    },
+    {
+      "code": "T20.9",
+      "topic": "T20",
+      "title": "Investigation types and models",
+      "description": "Choose a suitable type of investigation, and judge the strengths and limits of a model."
+    }
+  ]
+}
