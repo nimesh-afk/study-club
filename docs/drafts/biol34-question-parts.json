@@ -1,6 +1,6 @@
 {
   "subject": "BIOL34",
-  "about": "Which parts (docs/drafts/biol34-parts.json) each approved BIOL34 question tests, the main part first. The keys are questions.source_seq, which is unique among the approved BIOL34 questions, not question ids as in the Chemistry file. Numbers only, never question text. Tagged by Claude on 24 December 2026 by reading every question; waiting for Nimesh's yes before loading.",
+  "about": "Which parts (docs/drafts/biol34-parts.json) each approved BIOL34 question tests, the main part first. The keys are questions.source_seq, which is unique among the approved BIOL34 questions, not question ids as in the Chemistry file. Numbers only, never question text. Tagged by Claude on 24 December 2026 by reading every question; loaded the same day with Nimesh's yes.",
   "questions": {
     "1001": ["T20.1"],
     "1002": ["T04.2", "T04.3"],
