@@ -28,7 +28,7 @@ commit;
 
 ## 2. Everything that is public
 
-Live address: `https://study-club-dun.vercel.app`. Seen at 375 px from a production build, with no database behind it: nothing is wider than the screen, no page errors, no cookies.
+Live address: `https://thestudyclub.au` (the old `https://study-club-dun.vercel.app` still works). Seen at 375 px from a production build, with no database behind it: nothing is wider than the screen, no page errors, no cookies.
 
 | Page | What it is | At 375 px |
 |---|---|---|
@@ -84,7 +84,9 @@ Claude worked all 15 again. **None look wrong**, and each explanation supports i
 
 ## 5. Pointing thestudyclub.au at the site: needs Nimesh's yes
 
-Looked up on 24 December: the domain uses GoDaddy's name servers and shows GoDaddy's parking page. It isn't in the Vercel project. Keep the name servers at GoDaddy.
+**Done 24 December 2026:** Vercel, GoDaddy, Supabase and the pull request (#121). Kept for reference.
+
+Looked up on 24 December, before the change: the domain uses GoDaddy's name servers and shows GoDaddy's parking page. It isn't in the Vercel project. Keep the name servers at GoDaddy.
 
 1. **Vercel** (Claude can do this after the yes): project `study-club` → Settings → Domains → add `thestudyclub.au`, then `www.thestudyclub.au` set to redirect to it.
 2. **GoDaddy** (Nimesh): My Products → `thestudyclub.au` → DNS.
