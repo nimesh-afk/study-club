@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentProfile, homeFor } from "@/lib/auth";
 import { signOut } from "@/lib/auth-actions";
+import { CONTACT_EMAIL } from "@/lib/billing/rules";
 import { stillHasToAgree } from "@/lib/consent";
 import { AgreeForm } from "./agree-form";
 
@@ -39,7 +40,11 @@ export default async function WelcomePage() {
           they can check in. Nobody watches it around the clock. For help now, call Kids Helpline on 1800 55 1800, or 000 in an emergency.
         </li>
         <li>
-          <strong>You can change your mind.</strong> Ask the person who added you, and your account and everything in it is deleted.
+          <strong>You can change your mind.</strong> Email{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="break-words underline">
+            {CONTACT_EMAIL}
+          </a>{" "}
+          and we&apos;ll delete your account and everything in it.
         </li>
       </ul>
       <p>

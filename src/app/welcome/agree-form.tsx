@@ -11,7 +11,7 @@ export function AgreeForm() {
     <form action={action} className="flex flex-col gap-4">
       <label className="flex min-h-11 items-start gap-3 rounded-lg border border-zinc-300 p-4">
         <input type="checkbox" name="sixteen" value="yes" className="mt-0.5 h-5 w-5 shrink-0" />
-        <span>I&apos;m 16 or over, and I agree to Study Club keeping and using my information like this.</span>
+        <span>I&apos;m 16 or over, and I agree to Study Club keeping and using my information like this, and to the terms of use.</span>
       </label>
       {state.message && (
         <p role="alert" className="text-red-700">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ABN, CONTACT_EMAIL } from "@/lib/billing/rules";
 import { currentBillingMode } from "@/lib/billing/stripe";
 import { PUBLIC_PAGES_OPEN } from "@/lib/marketing/config";
 
@@ -20,7 +21,8 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-semibold">Who we are</h2>
           <p className="mt-1">
-            Study Club is a small, invite-only study app for VCE students, run by Geval Pty Ltd, trading as Study Club.
+            Study Club is a small, invite-only study app for VCE students, run by Geval Pty Ltd (ABN {ABN}), trading as
+            Study Club.
             You can only use it if the person who runs the club has said yes to you. Most of our students are under 18, and students
             of 16 or over agree for themselves before they start. For anyone younger, a parent or guardian agrees first.
             {PUBLIC_PAGES_OPEN && " Our front page and guides are public, and parents can join a waitlist there."}
@@ -56,7 +58,14 @@ export default function PrivacyPage() {
               picture of your screen. It&apos;s all kept while you&apos;re in the club,
               unless you ask us to delete it.
             </li>
+            <li>
+              Safety alerts. If the AI thinks something a student wrote may show they&apos;re upset or unsafe, we keep that there was an
+              alert, which part of the app it came from, when, and who followed it up.
+            </li>
           </ul>
+          <p className="mt-2">
+            Where we haven&apos;t given a time, we keep it for as long as the account is open, and it goes when the account is deleted.
+          </p>
           <p className="mt-2">
             If a friend sends you their invite link and you ask to join, we keep the first name, email, year level and subjects
             you give us, when you asked, and whose link it was. Only the club admin sees them, to decide if you can join. If the
@@ -106,11 +115,11 @@ export default function PrivacyPage() {
             <li>Mentors linked to a student see that student&apos;s answers, flagged questions, explanations, notes photos and progress, and how
               their linked students&apos; ratings compare.</li>
             <li>
-              Parents linked to a student see a progress summary (topic stages, how many questions were right in each
-              topic, and how much daily review was done),
-              not the student&apos;s answers, flagged questions, explanations, notes or rating.
+              Parents linked to a student see a progress summary (topic stages, quizzes passed, how many questions were
+              right in each topic and each part of it, and how much daily review was done), not the student&apos;s answers, flagged questions, explanations, notes or rating.
             </li>
             <li>Only you and the club admin see the feedback you send about the app. It isn&apos;t sent to the AI.</li>
+            <li>Mentors linked to a student, and the club admin, see that student&apos;s safety alerts. The app doesn&apos;t show them to parents.</li>
             <li>The club admin can see everything, to run the app.</li>
             <li>
               If you email us for help, the club admin and our AI assistant can read it (see below).
@@ -159,7 +168,9 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-semibold">Where it&apos;s stored</h2>
           <p className="mt-1">
-            The app and its database run in Sydney (Vercel and Supabase). Log-in emails are sent through Resend.
+            The app and its database run in Sydney (Vercel and Supabase). Log-in emails are sent through Resend,
+            which handles your email address outside Australia. Emails to and from us are kept by Google, which may store them outside
+            Australia too.
             Files such as notes photos are kept in private storage that only the people above can open.
           </p>
         </section>
@@ -168,8 +179,9 @@ export default function PrivacyPage() {
           <h2 className="font-semibold">Keeping students safe</h2>
           <p className="mt-1">
             The AI only helps with schoolwork and is told to keep everything age-appropriate. If a student&apos;s
-            answer suggests they may be upset or unsafe, the app shows them where to get help and lets their mentor
-            know, so an adult can check in.
+            answer suggests they may be upset or unsafe, the app shows them where to get help and puts an alert
+            on their mentor&apos;s and the club admin&apos;s page, so an adult can check in. Nobody watches those pages around the clock, so
+            an alert may not be seen straight away.
           </p>
           <p className="mt-2">
             If you need to talk to someone: Kids Helpline <strong>1800 55 1800</strong> (free, any time), Lifeline{" "}
@@ -180,11 +192,27 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-semibold">Seeing, fixing or deleting your information</h2>
           <p className="mt-1">
-            Ask your mentor or the club admin to see what we hold about you or your child, to correct it, or to have
-            it deleted. Parents can ask on behalf of their child. On their own page, parents can also download their child&apos;s
+            Email{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="break-words underline">
+              {CONTACT_EMAIL}
+            </a>
+            , or ask your mentor or the club admin, to see what we hold about you or your child, to correct it, or to have it deleted.
+            We&apos;ll answer within 30 days. Parents can ask on behalf of their child. On their own page, parents can also download their child&apos;s
             account details and progress, and ask for the account to be deleted. The club admin then deletes it, with the
-            student&apos;s progress, answers, explanations, notes photos and feedback. We keep what the AI cost us, with nothing
+            student&apos;s progress, answers, explanations, notes photos and feedback. If there&apos;s a safety alert nobody has followed up, we do that first. We keep what the AI cost us, with nothing
             that says who it was for.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-semibold">Questions and complaints</h2>
+          <p className="mt-1">
+            If you&apos;re worried about how we&apos;ve handled your information, email us at the address above and say what happened. You can
+            ask for a person to read it. We&apos;ll answer within 30 days. If you&apos;re not happy with our answer, you can contact the{" "}
+            <a href="https://www.oaic.gov.au/privacy/privacy-complaints" className="underline">
+              Office of the Australian Information Commissioner
+            </a>
+            , who can tell you whether they can look into it.
           </p>
         </section>
       </div>
